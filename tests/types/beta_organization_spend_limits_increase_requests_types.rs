@@ -1,0 +1,48 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_spend_limit_increase_request_reply,
+    anthropic::types::beta::organization::spend_limits::increase_requests::BetaSpendLimitIncreaseRequest,
+    r#"{"type":"spend_limit_increase_request","id":"x","actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"created_at":"2026-01-01T00:00:00Z","period":"daily","resolution":{"type":"decision"},"resolved_at":"2026-01-01T00:00:00Z","resolved_by":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"spend_summary":{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"amount":"x","auto_raise":{"expires_at":"2026-01-01T00:00:00Z","reverts_to":{"type":"amount","amount":"x"},"spend_limit_increase_request_id":"x"},"currency":"x","period":"daily","period_to_date_spend":"x","scope":{"type":"user","user_id":"x"},"source":{"type":"user","user_id":"x"},"spend_limit_id":"x"},"status":"approved"}"#,
+);
+kinds!(
+    beta_spend_limit_increase_request_actor_kinds,
+    anthropic::types::beta::organization::spend_limits::increase_requests::BetaSpendLimitIncreaseRequestActor,
+    "type",
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+    r#"{"type":"scoped_api_key_actor","scoped_api_key_id":"x"}"#,
+);
+reply!(
+    beta_spend_limit_increase_request_auto_approval_resolution_reply,
+    anthropic::types::beta::organization::spend_limits::increase_requests::BetaSpendLimitIncreaseRequestAutoApprovalResolution,
+    r#"{"type":"auto_approval","amount":"x","currency":"x","increase_amount":"x"}"#,
+);
+reply!(
+    beta_spend_limit_increase_request_decision_resolution_reply,
+    anthropic::types::beta::organization::spend_limits::increase_requests::BetaSpendLimitIncreaseRequestDecisionResolution,
+    r#"{"type":"decision"}"#,
+);
+kinds!(
+    beta_spend_limit_increase_request_resolution_kinds,
+    anthropic::types::beta::organization::spend_limits::increase_requests::BetaSpendLimitIncreaseRequestResolution,
+    "type",
+    r#"{"type":"decision"}"#,
+    r#"{"type":"auto_approval","amount":"x","currency":"x","increase_amount":"x"}"#,
+);
+kinds!(
+    beta_spend_limit_increase_request_resolved_by_kinds,
+    anthropic::types::beta::organization::spend_limits::increase_requests::BetaSpendLimitIncreaseRequestResolvedBy,
+    "type",
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+    r#"{"type":"scoped_api_key_actor","scoped_api_key_id":"x"}"#,
+);
+words!(
+    beta_spend_limit_increase_request_status_words,
+    anthropic::types::beta::organization::spend_limits::increase_requests::BetaSpendLimitIncreaseRequestStatus,
+);
+reply!(
+    increase_request_approve_response_reply,
+    anthropic::types::beta::organization::spend_limits::increase_requests::IncreaseRequestApproveResponse,
+    r#"{"type":"spend_limit_increase_request","id":"x","actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"created_at":"2026-01-01T00:00:00Z","period":"daily","resolution":{"type":"decision"},"resolved_at":"2026-01-01T00:00:00Z","resolved_by":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"spend_limit":{"type":"spend_limit","id":"x","amount":"x","auto_raise":{"expires_at":"2026-01-01T00:00:00Z","reverts_to":{"type":"amount","amount":"x"},"spend_limit_increase_request_id":"x"},"created_at":"2026-01-01T00:00:00Z","currency":"x","is_enabled":true,"period":"daily","scope":{"type":"user","user_id":"x"},"updated_at":"2026-01-01T00:00:00Z"},"spend_summary":{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"amount":"x","auto_raise":{"expires_at":"2026-01-01T00:00:00Z","reverts_to":{"type":"amount","amount":"x"},"spend_limit_increase_request_id":"x"},"currency":"x","period":"daily","period_to_date_spend":"x","scope":{"type":"user","user_id":"x"},"source":{"type":"user","user_id":"x"},"spend_limit_id":"x"},"status":"approved"}"#,
+);

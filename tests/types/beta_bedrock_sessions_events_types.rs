@@ -1,0 +1,723 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_managed_agents_bedrock_agent_mcp_elicitation_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockAgentMcpElicitationEvent,
+    r#"{"type":"agent.mcp_elicitation","id":"x","mcp_server_name":"x","mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","request":{"type":"url","message":"x","url":"x"},"session_thread_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_agent_mcp_tool_result_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockAgentMcpToolResultEvent,
+    r#"{"type":"agent.mcp_tool_result","id":"x","content":[],"is_error":true,"mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_agent_tool_result_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockAgentToolResultEvent,
+    r#"{"type":"agent.tool_result","id":"x","content":[],"is_error":true,"processed_at":"2026-01-01T00:00:00Z","tool_use_id":"x"}"#,
+);
+request!(
+    beta_managed_agents_bedrock_document_block_request,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockDocumentBlock,
+    r#"{"type":"document","source":{"type":"base64","data":"x","media_type":"x"}}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_document_source_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockDocumentSource,
+    "type",
+    r#"{"type":"base64","data":"x","media_type":"x"}"#,
+    r#"{"media_type":"text/plain","type":"text","data":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_event_params_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockEventParams,
+    "type",
+    r#"{"type":"user.message","content":[]}"#,
+    r#"{"type":"user.interrupt"}"#,
+    r#"{"type":"user.tool_confirmation","result":"allow","tool_use_id":"x"}"#,
+    r#"{"type":"user.custom_tool_result","custom_tool_use_id":"x"}"#,
+    r#"{"type":"system.message","content":[]}"#,
+    r#"{"type":"user.mcp_elicitation_response","mcp_elicitation_id":"x","response":{"type":"accept"}}"#,
+);
+request!(
+    beta_managed_agents_bedrock_image_block_request,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockImageBlock,
+    r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"x"}}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_image_source_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockImageSource,
+    "type",
+    r#"{"type":"base64","data":"x","media_type":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_input_event_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+    "type",
+    r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"tool_use_id":"x"}"#,
+    r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept"},"sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"session_thread_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_mcp_elicitation_accept_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockMcpElicitationAccept,
+    r#"{"type":"accept"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_mcp_elicitation_cancel_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockMcpElicitationCancel,
+    r#"{"type":"cancel"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_mcp_elicitation_decline_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockMcpElicitationDecline,
+    r#"{"type":"decline"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_mcp_elicitation_request_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockMcpElicitationRequest,
+    "type",
+    r#"{"type":"url","message":"x","url":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_mcp_elicitation_response_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockMcpElicitationResponse,
+    "type",
+    r#"{"type":"accept"}"#,
+    r#"{"type":"decline"}"#,
+    r#"{"type":"cancel"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_mcp_elicitation_url_request_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockMcpElicitationUrlRequest,
+    r#"{"type":"url","message":"x","url":"x"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_session_error_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionErrorEvent,
+    r#"{"type":"session.error","id":"x","error":{"type":"unknown_error","message":"x","retry_status":{"type":"retrying"}},"processed_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_session_error_event_error_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionErrorEventError,
+    "type",
+    r#"{"type":"unknown_error","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"model_overloaded_error","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"model_rate_limited_error","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"model_request_failed_error","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"mcp_connection_failed_error","mcp_server_name":"x","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"mcp_authentication_failed_error","mcp_server_name":"x","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"tool_use_limit_reached_error","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"compaction_limit_reached_error","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"s3_access_denied_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"s3_not_found_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"s3_mount_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"s3_copy_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"mount_path_conflict_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"working_directory_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_session_event_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+    "type",
+    r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"tool_use_id":"x"}"#,
+    r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","processed_at":"2026-01-01T00:00:00Z","rubric":{"type":"file","file_id":"x"},"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.tool_result","id":"x","tool_use_id":"x"}"#,
+    r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"agent.custom_tool_use","id":"x","input":{},"name":"x"}"#,
+    r#"{"type":"agent.message","id":"x","content":[]}"#,
+    r#"{"type":"agent.thinking","id":"x"}"#,
+    r#"{"type":"agent.mcp_tool_use","id":"x","input":{},"mcp_server_name":"x","name":"x"}"#,
+    r#"{"type":"agent.mcp_tool_result","id":"x","content":[],"is_error":true,"mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"agent.tool_use","id":"x","input":{},"name":"x"}"#,
+    r#"{"type":"agent.tool_result","id":"x","content":[],"is_error":true,"processed_at":"2026-01-01T00:00:00Z","tool_use_id":"x"}"#,
+    r#"{"type":"agent.thread_message_received","id":"x","content":[],"from_session_thread_id":"x"}"#,
+    r#"{"type":"agent.thread_message_sent","id":"x","content":[],"to_session_thread_id":"x"}"#,
+    r#"{"type":"agent.thread_context_compacted","id":"x"}"#,
+    r#"{"type":"session.error","id":"x","error":{"type":"unknown_error","message":"x","retry_status":{"type":"retrying"}},"processed_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"session.status_rescheduled","id":"x"}"#,
+    r#"{"type":"session.status_running","id":"x"}"#,
+    r#"{"type":"session.status_idle","id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":{"type":"end_turn"}}"#,
+    r#"{"type":"session.status_terminated","id":"x"}"#,
+    r#"{"type":"session.thread_created","id":"x","agent_name":"x","session_thread_id":"x","workflow_run_id":"x"}"#,
+    r#"{"type":"session.thread_status_running","id":"x","agent_name":"x","session_thread_id":"x"}"#,
+    r#"{"type":"session.thread_status_idle","id":"x","agent_name":"x","session_thread_id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":{"type":"end_turn"}}"#,
+    r#"{"type":"session.thread_status_terminated","id":"x","agent_name":"x","session_thread_id":"x"}"#,
+    r#"{"type":"session.thread_status_rescheduled","id":"x","agent_name":"x","session_thread_id":"x"}"#,
+    r#"{"type":"session.updated","id":"x","processed_at":"2026-01-01T00:00:00Z","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"session.deleted","id":"x"}"#,
+    r#"{"type":"session.usage","id":"x","usage":{}}"#,
+    r#"{"type":"agent.mcp_elicitation","id":"x","mcp_server_name":"x","mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","request":{"type":"url","message":"x","url":"x"},"session_thread_id":"x"}"#,
+    r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept"},"sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"session_thread_id":"x"}"#,
+    r#"{"type":"span.model_request_start","id":"x"}"#,
+    r#"{"type":"span.model_request_end","id":"x","is_error":true,"model_request_start_id":"x","model_usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1}}"#,
+    r#"{"type":"span.outcome_evaluation_start","id":"x","iteration":1,"outcome_id":"x"}"#,
+    r#"{"type":"span.outcome_evaluation_ongoing","id":"x","iteration":1,"outcome_id":"x"}"#,
+    r#"{"type":"span.outcome_evaluation_end","id":"x","explanation":"x","iteration":1,"outcome_evaluation_start_id":"x","outcome_id":"x","result":"x","usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1}}"#,
+);
+words!(
+    beta_managed_agents_bedrock_session_event_type_words,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEventType,
+);
+kinds!(
+    beta_managed_agents_bedrock_user_content_block_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserContentBlock,
+    "type",
+    r#"{"type":"text","text":"x"}"#,
+    r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"x"}}"#,
+    r#"{"type":"document","source":{"type":"base64","data":"x","media_type":"x"}}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_user_custom_tool_result_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserCustomToolResultEvent,
+    r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_user_define_outcome_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserDefineOutcomeEvent,
+    r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","processed_at":"2026-01-01T00:00:00Z","rubric":{"type":"file","file_id":"x"},"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_user_interrupt_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserInterruptEvent,
+    r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_user_mcp_elicitation_response_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserMcpElicitationResponseEvent,
+    r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept"},"sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"session_thread_id":"x"}"#,
+);
+request!(
+    beta_managed_agents_bedrock_user_mcp_elicitation_response_event_params_request,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserMcpElicitationResponseEventParams,
+    r#"{"type":"user.mcp_elicitation_response","mcp_elicitation_id":"x","response":{"type":"accept"}}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_user_message_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserMessageEvent,
+    r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+);
+request!(
+    beta_managed_agents_bedrock_user_message_event_params_request,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserMessageEventParams,
+    r#"{"type":"user.message","content":[]}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_user_tool_confirmation_event_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockUserToolConfirmationEvent,
+    r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"tool_use_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_mount_path_conflict_error_object_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsMountPathConflictErrorObject,
+    r#"{"type":"mount_path_conflict_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+);
+reply!(
+    beta_managed_agents_s3_access_denied_error_object_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsS3AccessDeniedErrorObject,
+    r#"{"type":"s3_access_denied_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+);
+reply!(
+    beta_managed_agents_s3_copy_error_object_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsS3CopyErrorObject,
+    r#"{"type":"s3_copy_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+);
+reply!(
+    beta_managed_agents_s3_mount_error_object_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsS3MountErrorObject,
+    r#"{"type":"s3_mount_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+);
+reply!(
+    beta_managed_agents_s3_not_found_error_object_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsS3NotFoundErrorObject,
+    r#"{"type":"s3_not_found_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+);
+reply!(
+    beta_managed_agents_send_bedrock_session_events_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsSendBedrockSessionEvents,
+    r#"{"data":[]}"#,
+);
+kinds!(
+    beta_managed_agents_stream_bedrock_session_events_kinds,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsStreamBedrockSessionEvents,
+    "type",
+    r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"tool_use_id":"x"}"#,
+    r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","processed_at":"2026-01-01T00:00:00Z","rubric":{"type":"file","file_id":"x"},"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"user.tool_result","id":"x","tool_use_id":"x"}"#,
+    r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"agent.custom_tool_use","id":"x","input":{},"name":"x"}"#,
+    r#"{"type":"agent.message","id":"x","content":[]}"#,
+    r#"{"type":"agent.thinking","id":"x"}"#,
+    r#"{"type":"agent.mcp_tool_use","id":"x","input":{},"mcp_server_name":"x","name":"x"}"#,
+    r#"{"type":"agent.mcp_tool_result","id":"x","content":[],"is_error":true,"mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"agent.tool_use","id":"x","input":{},"name":"x"}"#,
+    r#"{"type":"agent.tool_result","id":"x","content":[],"is_error":true,"processed_at":"2026-01-01T00:00:00Z","tool_use_id":"x"}"#,
+    r#"{"type":"agent.thread_message_received","id":"x","content":[],"from_session_thread_id":"x"}"#,
+    r#"{"type":"agent.thread_message_sent","id":"x","content":[],"to_session_thread_id":"x"}"#,
+    r#"{"type":"agent.thread_context_compacted","id":"x"}"#,
+    r#"{"type":"session.error","id":"x","error":{"type":"unknown_error","message":"x","retry_status":{"type":"retrying"}},"processed_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"session.status_rescheduled","id":"x"}"#,
+    r#"{"type":"session.status_running","id":"x"}"#,
+    r#"{"type":"session.status_idle","id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":{"type":"end_turn"}}"#,
+    r#"{"type":"session.status_terminated","id":"x"}"#,
+    r#"{"type":"session.thread_created","id":"x","agent_name":"x","session_thread_id":"x","workflow_run_id":"x"}"#,
+    r#"{"type":"session.thread_status_running","id":"x","agent_name":"x","session_thread_id":"x"}"#,
+    r#"{"type":"session.thread_status_idle","id":"x","agent_name":"x","session_thread_id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":{"type":"end_turn"}}"#,
+    r#"{"type":"session.thread_status_terminated","id":"x","agent_name":"x","session_thread_id":"x"}"#,
+    r#"{"type":"session.thread_status_rescheduled","id":"x","agent_name":"x","session_thread_id":"x"}"#,
+    r#"{"type":"session.updated","id":"x","processed_at":"2026-01-01T00:00:00Z","sent_by":{"type":"person_actor","issuer":"x","subject":"x"}}"#,
+    r#"{"type":"session.deleted","id":"x"}"#,
+    r#"{"type":"session.usage","id":"x","usage":{}}"#,
+    r#"{"type":"agent.mcp_elicitation","id":"x","mcp_server_name":"x","mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","request":{"type":"url","message":"x","url":"x"},"session_thread_id":"x"}"#,
+    r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept"},"sent_by":{"type":"person_actor","issuer":"x","subject":"x"},"session_thread_id":"x"}"#,
+    r#"{"type":"span.model_request_start","id":"x"}"#,
+    r#"{"type":"span.model_request_end","id":"x","is_error":true,"model_request_start_id":"x","model_usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1}}"#,
+    r#"{"type":"span.outcome_evaluation_start","id":"x","iteration":1,"outcome_id":"x"}"#,
+    r#"{"type":"span.outcome_evaluation_ongoing","id":"x","iteration":1,"outcome_id":"x"}"#,
+    r#"{"type":"span.outcome_evaluation_end","id":"x","explanation":"x","iteration":1,"outcome_evaluation_start_id":"x","outcome_id":"x","result":"x","usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1}}"#,
+    r#"{"type":"event_start","event":{"type":"agent.message","id":"x"}}"#,
+    r#"{"type":"event_delta","delta":{"type":"content_delta","content":{"type":"text","text":"x"}},"event_id":"x"}"#,
+);
+converts!(
+    beta_managed_agents_stream_bedrock_session_events_converts,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsStreamBedrockSessionEvents,
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+        r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+        r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+        r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"tool_use_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"tool_use_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+        r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+        r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+        r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockInputEvent,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"tool_use_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"tool_use_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","processed_at":"2026-01-01T00:00:00Z","rubric":{"type":"file","file_id":"x","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","processed_at":"2026-01-01T00:00:00Z","rubric":{"type":"file","file_id":"x","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"user.tool_result","id":"x","tool_use_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.tool_result","id":"x","tool_use_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.custom_tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.custom_tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.message","id":"x","content":[],"field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.message","id":"x","content":[],"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.thinking","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thinking","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.mcp_tool_use","id":"x","input":{},"mcp_server_name":"x","name":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_tool_use","id":"x","input":{},"mcp_server_name":"x","name":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.mcp_tool_result","id":"x","content":[],"is_error":true,"mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_tool_result","id":"x","content":[],"is_error":true,"mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.tool_result","id":"x","content":[],"is_error":true,"processed_at":"2026-01-01T00:00:00Z","tool_use_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.tool_result","id":"x","content":[],"is_error":true,"processed_at":"2026-01-01T00:00:00Z","tool_use_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.thread_message_received","id":"x","content":[],"from_session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thread_message_received","id":"x","content":[],"from_session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.thread_message_sent","id":"x","content":[],"to_session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thread_message_sent","id":"x","content":[],"to_session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.thread_context_compacted","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thread_context_compacted","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.error","id":"x","error":{"type":"unknown_error","message":"x","retry_status":{"type":"retrying","field_added_later":{"n":1}},"field_added_later":{"n":1}},"processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.error","id":"x","error":{"type":"unknown_error","message":"x","retry_status":{"type":"retrying","field_added_later":{"n":1}},"field_added_later":{"n":1}},"processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.status_rescheduled","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_rescheduled","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.status_running","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_running","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.status_idle","id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_idle","id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.status_terminated","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_terminated","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.thread_created","id":"x","agent_name":"x","session_thread_id":"x","workflow_run_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_created","id":"x","agent_name":"x","session_thread_id":"x","workflow_run_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.thread_status_running","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_running","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.thread_status_idle","id":"x","agent_name":"x","session_thread_id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_idle","id":"x","agent_name":"x","session_thread_id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.thread_status_terminated","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_terminated","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.thread_status_rescheduled","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_rescheduled","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.updated","id":"x","processed_at":"2026-01-01T00:00:00Z","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.updated","id":"x","processed_at":"2026-01-01T00:00:00Z","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.deleted","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.deleted","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"agent.mcp_elicitation","id":"x","mcp_server_name":"x","mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","request":{"type":"url","message":"x","url":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_elicitation","id":"x","mcp_server_name":"x","mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","request":{"type":"url","message":"x","url":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"span.model_request_start","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"span.model_request_start","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"span.model_request_end","id":"x","is_error":true,"model_request_start_id":"x","model_usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"span.model_request_end","id":"x","is_error":true,"model_request_start_id":"x","model_usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"span.outcome_evaluation_start","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"span.outcome_evaluation_start","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"span.outcome_evaluation_ongoing","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"span.outcome_evaluation_ongoing","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"span.outcome_evaluation_end","id":"x","explanation":"x","iteration":1,"outcome_evaluation_start_id":"x","outcome_id":"x","result":"x","usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"span.outcome_evaluation_end","id":"x","explanation":"x","iteration":1,"outcome_evaluation_start_id":"x","outcome_id":"x","result":"x","usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.interrupt","id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"tool_use_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.tool_confirmation","id":"x","result":"allow","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"tool_use_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.custom_tool_result","id":"x","custom_tool_use_id":"x","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","processed_at":"2026-01-01T00:00:00Z","rubric":{"type":"file","file_id":"x","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","processed_at":"2026-01-01T00:00:00Z","rubric":{"type":"file","file_id":"x","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"user.tool_result","id":"x","tool_use_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.tool_result","id":"x","tool_use_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"system.message","id":"x","content":[],"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.custom_tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.custom_tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.message","id":"x","content":[],"field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.message","id":"x","content":[],"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.thinking","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thinking","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.mcp_tool_use","id":"x","input":{},"mcp_server_name":"x","name":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_tool_use","id":"x","input":{},"mcp_server_name":"x","name":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.mcp_tool_result","id":"x","content":[],"is_error":true,"mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_tool_result","id":"x","content":[],"is_error":true,"mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.tool_use","id":"x","input":{},"name":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.tool_result","id":"x","content":[],"is_error":true,"processed_at":"2026-01-01T00:00:00Z","tool_use_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.tool_result","id":"x","content":[],"is_error":true,"processed_at":"2026-01-01T00:00:00Z","tool_use_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.thread_message_received","id":"x","content":[],"from_session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thread_message_received","id":"x","content":[],"from_session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.thread_message_sent","id":"x","content":[],"to_session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thread_message_sent","id":"x","content":[],"to_session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.thread_context_compacted","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.thread_context_compacted","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.error","id":"x","error":{"type":"unknown_error","message":"x","retry_status":{"type":"retrying","field_added_later":{"n":1}},"field_added_later":{"n":1}},"processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.error","id":"x","error":{"type":"unknown_error","message":"x","retry_status":{"type":"retrying","field_added_later":{"n":1}},"field_added_later":{"n":1}},"processed_at":"2026-01-01T00:00:00Z","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.status_rescheduled","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_rescheduled","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.status_running","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_running","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.status_idle","id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_idle","id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.status_terminated","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.status_terminated","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.thread_created","id":"x","agent_name":"x","session_thread_id":"x","workflow_run_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_created","id":"x","agent_name":"x","session_thread_id":"x","workflow_run_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.thread_status_running","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_running","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.thread_status_idle","id":"x","agent_name":"x","session_thread_id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_idle","id":"x","agent_name":"x","session_thread_id":"x","stop_details":{"type":"refusal","category":"cyber","explanation":"x","field_added_later":{"n":1}},"stop_reason":{"type":"end_turn","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.thread_status_terminated","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_terminated","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.thread_status_rescheduled","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.thread_status_rescheduled","id":"x","agent_name":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.updated","id":"x","processed_at":"2026-01-01T00:00:00Z","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.updated","id":"x","processed_at":"2026-01-01T00:00:00Z","sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.deleted","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"session.deleted","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"agent.mcp_elicitation","id":"x","mcp_server_name":"x","mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","request":{"type":"url","message":"x","url":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_elicitation","id":"x","mcp_server_name":"x","mcp_tool_use_id":"x","processed_at":"2026-01-01T00:00:00Z","request":{"type":"url","message":"x","url":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.mcp_elicitation_response","id":"x","mcp_elicitation_id":"x","processed_at":"2026-01-01T00:00:00Z","response":{"type":"accept","field_added_later":{"n":1}},"sent_by":{"type":"person_actor","issuer":"x","subject":"x","field_added_later":{"n":1}},"session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"span.model_request_start","id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"span.model_request_start","id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"span.model_request_end","id":"x","is_error":true,"model_request_start_id":"x","model_usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"span.model_request_end","id":"x","is_error":true,"model_request_start_id":"x","model_usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"span.outcome_evaluation_start","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"span.outcome_evaluation_start","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"span.outcome_evaluation_ongoing","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"span.outcome_evaluation_ongoing","id":"x","iteration":1,"outcome_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"span.outcome_evaluation_end","id":"x","explanation":"x","iteration":1,"outcome_evaluation_start_id":"x","outcome_id":"x","result":"x","usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"span.outcome_evaluation_end","id":"x","explanation":"x","iteration":1,"outcome_evaluation_start_id":"x","outcome_id":"x","result":"x","usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1,"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"event_start","event":{"type":"agent.message","id":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"event_start","event":{"type":"agent.message","id":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"event_delta","delta":{"type":"content_delta","content":{"type":"text","text":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}},"event_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"event_delta","delta":{"type":"content_delta","content":{"type":"text","text":"x","field_added_later":{"n":1}},"field_added_later":{"n":1}},"event_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsStreamBedrockSessionThreadEvents,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+    ),
+);
+reply!(
+    beta_managed_agents_working_directory_error_object_reply,
+    anthropic::types::beta::bedrock::sessions::events::BetaManagedAgentsWorkingDirectoryErrorObject,
+    r#"{"type":"working_directory_error","message":"x","path":"x","retry_status":{"type":"retrying"}}"#,
+);

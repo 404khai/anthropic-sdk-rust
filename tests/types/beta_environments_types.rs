@@ -1,0 +1,110 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+kinds!(
+    environment_create_config_kinds,
+    anthropic::types::beta::environments::EnvironmentCreateConfig,
+    "type",
+    r#"{"type":"cloud"}"#,
+    r#"{"type":"self_hosted"}"#,
+);
+words!(
+    environment_create_scope_words,
+    anthropic::types::beta::environments::EnvironmentCreateScope
+);
+request!(
+    environment_create_params_request,
+    anthropic::types::beta::environments::EnvironmentCreateParams,
+    r#"{"name":"x","config":{"type":"cloud"},"description":"x","metadata":{},"scope":"organization"}"#,
+);
+kinds!(
+    environment_update_config_kinds,
+    anthropic::types::beta::environments::EnvironmentUpdateConfig,
+    "type",
+    r#"{"type":"cloud"}"#,
+    r#"{"type":"self_hosted"}"#,
+);
+words!(
+    environment_update_scope_words,
+    anthropic::types::beta::environments::EnvironmentUpdateScope
+);
+reply!(
+    beta_cloud_config_reply,
+    anthropic::types::beta::environments::BetaCloudConfig,
+    r#"{"type":"cloud","networking":{"type":"unrestricted"},"packages":{"type":"packages","apt":[],"cargo":[],"gem":[],"go":[],"npm":[],"pip":[]}}"#,
+);
+kinds!(
+    beta_cloud_config_networking_kinds,
+    anthropic::types::beta::environments::BetaCloudConfigNetworking,
+    "type",
+    r#"{"type":"unrestricted"}"#,
+    r#"{"type":"limited","allow_mcp_servers":true,"allow_package_managers":true,"allowed_hosts":[]}"#,
+);
+request!(
+    beta_cloud_config_params_request,
+    anthropic::types::beta::environments::BetaCloudConfigParams,
+    r#"{"type":"cloud"}"#,
+);
+kinds!(
+    beta_cloud_config_params_networking_kinds,
+    anthropic::types::beta::environments::BetaCloudConfigParamsNetworking,
+    "type",
+    r#"{"type":"unrestricted"}"#,
+    r#"{"type":"limited"}"#,
+);
+reply!(
+    beta_environment_reply,
+    anthropic::types::beta::environments::BetaEnvironment,
+    r#"{"type":"environment","id":"x","archived_at":"x","config":{"type":"cloud","networking":{"type":"unrestricted"},"packages":{"type":"packages","apt":[],"cargo":[],"gem":[],"go":[],"npm":[],"pip":[]}},"created_at":"x","description":"x","metadata":{},"name":"x","updated_at":"x"}"#,
+);
+kinds!(
+    beta_environment_config_kinds,
+    anthropic::types::beta::environments::BetaEnvironmentConfig,
+    "type",
+    r#"{"type":"cloud","networking":{"type":"unrestricted"},"packages":{"type":"packages","apt":[],"cargo":[],"gem":[],"go":[],"npm":[],"pip":[]}}"#,
+    r#"{"type":"self_hosted"}"#,
+);
+words!(
+    beta_environment_scope_words,
+    anthropic::types::beta::environments::BetaEnvironmentScope
+);
+reply!(
+    beta_environment_delete_response_reply,
+    anthropic::types::beta::environments::BetaEnvironmentDeleteResponse,
+    r#"{"type":"environment_deleted","id":"x"}"#,
+);
+reply!(
+    beta_limited_network_reply,
+    anthropic::types::beta::environments::BetaLimitedNetwork,
+    r#"{"type":"limited","allow_mcp_servers":true,"allow_package_managers":true,"allowed_hosts":[]}"#,
+);
+request!(
+    beta_limited_network_params_request,
+    anthropic::types::beta::environments::BetaLimitedNetworkParams,
+    r#"{"type":"limited"}"#,
+);
+reply!(
+    beta_packages_reply,
+    anthropic::types::beta::environments::BetaPackages,
+    r#"{"type":"packages","apt":[],"cargo":[],"gem":[],"go":[],"npm":[],"pip":[]}"#,
+);
+request!(
+    beta_packages_params_request,
+    anthropic::types::beta::environments::BetaPackagesParams,
+    r#"{"type":"packages"}"#,
+);
+reply!(
+    beta_self_hosted_config_reply,
+    anthropic::types::beta::environments::BetaSelfHostedConfig,
+    r#"{"type":"self_hosted"}"#,
+);
+request!(
+    beta_self_hosted_config_params_request,
+    anthropic::types::beta::environments::BetaSelfHostedConfigParams,
+    r#"{"type":"self_hosted"}"#,
+);
+reply!(
+    beta_unrestricted_network_reply,
+    anthropic::types::beta::environments::BetaUnrestrictedNetwork,
+    r#"{"type":"unrestricted"}"#,
+);

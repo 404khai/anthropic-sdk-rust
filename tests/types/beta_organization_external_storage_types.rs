@@ -1,0 +1,89 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+kinds!(
+    external_storage_create_provider_config_kinds,
+    anthropic::types::beta::organization::external_storage::ExternalStorageCreateProviderConfig,
+    "type",
+    r#"{"type":"aws","account_id":"x","bucket_name":"x","region":"x"}"#,
+    r#"{"type":"gcp","bucket_name":"x","project_number":"x","region":"x"}"#,
+);
+request!(
+    external_storage_create_params_request,
+    anthropic::types::beta::organization::external_storage::ExternalStorageCreateParams,
+    r#"{"provider_config":{"type":"aws","account_id":"x","bucket_name":"x","region":"x"},"display_name":"x","user_profile_id":"x"}"#,
+);
+reply!(
+    beta_active_external_storage_status_reply,
+    anthropic::types::beta::organization::external_storage::BetaActiveExternalStorageStatus,
+    r#"{"type":"active","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_available_external_storage_status_reply,
+    anthropic::types::beta::organization::external_storage::BetaAvailableExternalStorageStatus,
+    r#"{"type":"available","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_aws_external_storage_config_reply,
+    anthropic::types::beta::organization::external_storage::BetaAwsExternalStorageConfig,
+    r#"{"type":"aws","account_id":"x","bucket_name":"x","region":"x"}"#,
+);
+request!(
+    beta_aws_external_storage_config_param_request,
+    anthropic::types::beta::organization::external_storage::BetaAwsExternalStorageConfigParam,
+    r#"{"type":"aws","account_id":"x","bucket_name":"x","region":"x"}"#,
+);
+reply!(
+    beta_deleted_external_storage_reply,
+    anthropic::types::beta::organization::external_storage::BetaDeletedExternalStorage,
+    r#"{"type":"external_storage_deleted","id":"x","external_storage_id":"x"}"#,
+);
+reply!(
+    beta_draining_external_storage_status_reply,
+    anthropic::types::beta::organization::external_storage::BetaDrainingExternalStorageStatus,
+    r#"{"type":"draining","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z","removal_started":true}"#,
+);
+defaults!(
+    beta_draining_external_storage_status_defaults,
+    anthropic::types::beta::organization::external_storage::BetaDrainingExternalStorageStatus,
+    (
+        r#"{"type":"draining","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z"}"#,
+        r#"{"type":"draining","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z","removal_started":false}"#,
+    ),
+);
+reply!(
+    beta_external_storage_reply,
+    anthropic::types::beta::organization::external_storage::BetaExternalStorage,
+    r#"{"type":"external_storage","id":"x","created_at":"2026-01-01T00:00:00Z","display_name":"x","provider_config":{"type":"aws","account_id":"x","bucket_name":"x","region":"x"},"setup_template_version":"x","status":{"type":"pending_configuration"},"updated_at":"2026-01-01T00:00:00Z","user_profile_id":"x"}"#,
+);
+kinds!(
+    beta_external_storage_provider_config_kinds,
+    anthropic::types::beta::organization::external_storage::BetaExternalStorageProviderConfig,
+    "type",
+    r#"{"type":"aws","account_id":"x","bucket_name":"x","region":"x"}"#,
+    r#"{"type":"gcp","bucket_name":"x","project_number":"x","region":"x"}"#,
+);
+kinds!(
+    beta_external_storage_status_kinds,
+    anthropic::types::beta::organization::external_storage::BetaExternalStorageStatus,
+    "type",
+    r#"{"type":"pending_configuration"}"#,
+    r#"{"type":"available","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"active","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"draining","healthy":true,"last_checked_at":"2026-01-01T00:00:00Z","removal_started":true}"#,
+);
+reply!(
+    beta_gcp_external_storage_config_reply,
+    anthropic::types::beta::organization::external_storage::BetaGcpExternalStorageConfig,
+    r#"{"type":"gcp","bucket_name":"x","project_number":"x","region":"x"}"#,
+);
+request!(
+    beta_gcp_external_storage_config_param_request,
+    anthropic::types::beta::organization::external_storage::BetaGcpExternalStorageConfigParam,
+    r#"{"type":"gcp","bucket_name":"x","project_number":"x","region":"x"}"#,
+);
+reply!(
+    beta_pending_configuration_external_storage_status_reply,
+    anthropic::types::beta::organization::external_storage::BetaPendingConfigurationExternalStorageStatus,
+    r#"{"type":"pending_configuration"}"#,
+);

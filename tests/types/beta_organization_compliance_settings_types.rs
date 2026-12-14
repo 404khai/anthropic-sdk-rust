@@ -1,0 +1,56 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    compliance_setting_update_params_request,
+    anthropic::types::beta::organization::compliance_settings::ComplianceSettingUpdateParams,
+    r#"{"state":{"type":"enabled"}}"#,
+);
+reply!(
+    beta_access_transparency_reply,
+    anthropic::types::beta::organization::compliance_settings::BetaAccessTransparency,
+    r#"{"type":"disabled"}"#,
+);
+words!(
+    beta_access_transparency_type_words,
+    anthropic::types::beta::organization::compliance_settings::BetaAccessTransparencyType,
+);
+reply!(
+    beta_compliance_settings_reply,
+    anthropic::types::beta::organization::compliance_settings::BetaComplianceSettings,
+    r#"{"type":"compliance_settings","state":{"type":"enabled"}}"#,
+);
+kinds!(
+    beta_compliance_settings_state_kinds,
+    anthropic::types::beta::organization::compliance_settings::BetaComplianceSettingsState,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_compliance_settings_state_disabled_reply,
+    anthropic::types::beta::organization::compliance_settings::BetaComplianceSettingsStateDisabled,
+    r#"{"type":"disabled"}"#,
+);
+request!(
+    beta_compliance_settings_state_disabled_param_request,
+    anthropic::types::beta::organization::compliance_settings::BetaComplianceSettingsStateDisabledParam,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_compliance_settings_state_enabled_reply,
+    anthropic::types::beta::organization::compliance_settings::BetaComplianceSettingsStateEnabled,
+    r#"{"type":"enabled"}"#,
+);
+request!(
+    beta_compliance_settings_state_enabled_param_request,
+    anthropic::types::beta::organization::compliance_settings::BetaComplianceSettingsStateEnabledParam,
+    r#"{"type":"enabled"}"#,
+);
+kinds!(
+    beta_compliance_settings_state_param_kinds,
+    anthropic::types::beta::organization::compliance_settings::BetaComplianceSettingsStateParam,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);

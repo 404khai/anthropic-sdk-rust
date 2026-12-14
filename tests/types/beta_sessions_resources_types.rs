@@ -1,0 +1,62 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+secret_params!(
+    resource_update_params_secret_params,
+    anthropic::types::beta::sessions::resources::ResourceUpdateParams,
+    anthropic::types::beta::sessions::resources::ResourceUpdateParams::builder()
+        .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+        .resource_id("sesrsc_011CZkZBJq5dWxk9fVLNcPht")
+        .authorization_token("hunter2")
+        .build(),
+);
+kinds!(
+    resource_add_body_kinds,
+    anthropic::types::beta::sessions::resources::ResourceAddBody,
+    "type",
+    r#"{"type":"file","file_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_delete_session_resource_reply,
+    anthropic::types::beta::sessions::resources::BetaManagedAgentsDeleteSessionResource,
+    r#"{"type":"session_resource_deleted","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_file_resource_reply,
+    anthropic::types::beta::sessions::resources::BetaManagedAgentsFileResource,
+    r#"{"type":"file","id":"x","created_at":"2026-01-01T00:00:00Z","file_id":"x","mount_path":"x","updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_managed_agents_get_session_resource_kinds,
+    anthropic::types::beta::sessions::resources::BetaManagedAgentsGetSessionResource,
+    "type",
+    r#"{"type":"github_repository","id":"x","created_at":"2026-01-01T00:00:00Z","mount_path":"x","updated_at":"2026-01-01T00:00:00Z","url":"x"}"#,
+    r#"{"type":"file","id":"x","created_at":"2026-01-01T00:00:00Z","file_id":"x","mount_path":"x","updated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_github_repository_resource_reply,
+    anthropic::types::beta::sessions::resources::BetaManagedAgentsGitHubRepositoryResource,
+    r#"{"type":"github_repository","id":"x","created_at":"2026-01-01T00:00:00Z","mount_path":"x","updated_at":"2026-01-01T00:00:00Z","url":"x"}"#,
+);
+reply!(
+    beta_managed_agents_memory_store_resource_reply,
+    anthropic::types::beta::sessions::resources::BetaManagedAgentsMemoryStoreResource,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_session_resource_kinds,
+    anthropic::types::beta::sessions::resources::BetaManagedAgentsSessionResource,
+    "type",
+    r#"{"type":"github_repository","id":"x","created_at":"2026-01-01T00:00:00Z","mount_path":"x","updated_at":"2026-01-01T00:00:00Z","url":"x"}"#,
+    r#"{"type":"file","id":"x","created_at":"2026-01-01T00:00:00Z","file_id":"x","mount_path":"x","updated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_update_session_resource_kinds,
+    anthropic::types::beta::sessions::resources::BetaManagedAgentsUpdateSessionResource,
+    "type",
+    r#"{"type":"github_repository","id":"x","created_at":"2026-01-01T00:00:00Z","mount_path":"x","updated_at":"2026-01-01T00:00:00Z","url":"x"}"#,
+    r#"{"type":"file","id":"x","created_at":"2026-01-01T00:00:00Z","file_id":"x","mount_path":"x","updated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);

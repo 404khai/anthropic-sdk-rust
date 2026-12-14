@@ -1,0 +1,130 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_managed_agents_agent_archived_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsAgentArchivedRunErrorObject,
+    r#"{"type":"agent_archived_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_deployment_run_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsDeploymentRun,
+    r#"{"type":"deployment_run","id":"x","agent":{"type":"agent","id":"x","version":1},"created_at":"2026-01-01T00:00:00Z","deployment_id":"x","error":{"type":"environment_archived_error","message":"x"},"session_id":"x","trigger_context":{"type":"schedule","scheduled_at":"2026-01-01T00:00:00Z"}}"#,
+);
+reply!(
+    beta_managed_agents_environment_archived_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsEnvironmentArchivedRunErrorObject,
+    r#"{"type":"environment_archived_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_environment_not_found_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsEnvironmentNotFoundRunErrorObject,
+    r#"{"type":"environment_not_found_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_file_not_found_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsFileNotFoundRunErrorObject,
+    r#"{"type":"file_not_found_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_manual_trigger_context_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsManualTriggerContext,
+    r#"{"type":"manual"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_egress_blocked_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsMcpEgressBlockedRunErrorObject,
+    r#"{"type":"mcp_egress_blocked_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_memory_store_archived_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsMemoryStoreArchivedRunErrorObject,
+    r#"{"type":"memory_store_archived_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_organization_disabled_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsOrganizationDisabledRunErrorObject,
+    r#"{"type":"organization_disabled_error","message":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_run_error_kinds,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsRunError,
+    "type",
+    r#"{"type":"environment_archived_error","message":"x"}"#,
+    r#"{"type":"agent_archived_error","message":"x"}"#,
+    r#"{"type":"environment_not_found_error","message":"x"}"#,
+    r#"{"type":"vault_not_found_error","message":"x"}"#,
+    r#"{"type":"vault_archived_error","message":"x"}"#,
+    r#"{"type":"file_not_found_error","message":"x"}"#,
+    r#"{"type":"memory_store_archived_error","message":"x"}"#,
+    r#"{"type":"skill_not_found_error","message":"x"}"#,
+    r#"{"type":"session_resource_not_found_error","message":"x"}"#,
+    r#"{"type":"workspace_archived_error","message":"x"}"#,
+    r#"{"type":"organization_disabled_error","message":"x"}"#,
+    r#"{"type":"session_rate_limited_error","message":"x"}"#,
+    r#"{"type":"session_creation_rejected_error","message":"x"}"#,
+    r#"{"type":"unknown_error","message":"x"}"#,
+    r#"{"type":"self_hosted_resources_unsupported_error","message":"x"}"#,
+    r#"{"type":"mcp_egress_blocked_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_schedule_trigger_context_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsScheduleTriggerContext,
+    r#"{"type":"schedule","scheduled_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_managed_agents_self_hosted_resources_unsupported_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject,
+    r#"{"type":"self_hosted_resources_unsupported_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_session_creation_rejected_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsSessionCreationRejectedRunErrorObject,
+    r#"{"type":"session_creation_rejected_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_session_rate_limited_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsSessionRateLimitedRunErrorObject,
+    r#"{"type":"session_rate_limited_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_session_resource_not_found_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsSessionResourceNotFoundRunErrorObject,
+    r#"{"type":"session_resource_not_found_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_skill_not_found_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsSkillNotFoundRunErrorObject,
+    r#"{"type":"skill_not_found_error","message":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_trigger_context_kinds,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsTriggerContext,
+    "type",
+    r#"{"type":"schedule","scheduled_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"manual"}"#,
+);
+words!(
+    beta_managed_agents_trigger_type_words,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsTriggerType,
+);
+reply!(
+    beta_managed_agents_unknown_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsUnknownRunErrorObject,
+    r#"{"type":"unknown_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_vault_archived_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsVaultArchivedRunErrorObject,
+    r#"{"type":"vault_archived_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_vault_not_found_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsVaultNotFoundRunErrorObject,
+    r#"{"type":"vault_not_found_error","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_workspace_archived_run_error_object_reply,
+    anthropic::types::beta::deployment_runs::BetaManagedAgentsWorkspaceArchivedRunErrorObject,
+    r#"{"type":"workspace_archived_error","message":"x"}"#,
+);

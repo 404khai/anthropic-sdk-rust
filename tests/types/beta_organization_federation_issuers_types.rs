@@ -1,0 +1,41 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    issuer_create_params_request,
+    anthropic::types::beta::organization::federation::issuers::IssuerCreateParams,
+    r#"{"issuer_url":"x","name":"x","check_jti":true,"jwks":{"type":"discovery"},"max_jwt_lifetime_seconds":1}"#,
+);
+reply!(
+    beta_federation_issuer_reply,
+    anthropic::types::beta::organization::federation::issuers::BetaFederationIssuer,
+    r#"{"type":"federation_issuer","id":"x","archived_at":"2026-01-01T00:00:00Z","archived_by_actor_id":"x","check_jti":true,"created_at":"2026-01-01T00:00:00Z","created_by_actor_id":"x","issuer_url":"x","jwks":{"type":"discovery"},"jwks_polling_disabled_at":"2026-01-01T00:00:00Z","max_jwt_lifetime_seconds":1,"name":"x","poll_status":{"consecutive_failures":1,"last_fetched_at":"2026-01-01T00:00:00Z","next_poll_at":"2026-01-01T00:00:00Z"},"updated_at":"2026-01-01T00:00:00Z","updated_by_actor_id":"x"}"#,
+);
+reply!(
+    beta_federation_issuer_poll_status_reply,
+    anthropic::types::beta::organization::federation::issuers::BetaFederationIssuerPollStatus,
+    r#"{"consecutive_failures":1,"last_fetched_at":"2026-01-01T00:00:00Z","next_poll_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_jwks_kinds,
+    anthropic::types::beta::organization::federation::issuers::BetaJwks,
+    "type",
+    r#"{"type":"discovery"}"#,
+    r#"{"type":"explicit_url","url":"x"}"#,
+    r#"{"type":"inline","keys":[]}"#,
+);
+reply!(
+    beta_jwks_discovery_reply,
+    anthropic::types::beta::organization::federation::issuers::BetaJwksDiscovery,
+    r#"{"type":"discovery"}"#,
+);
+reply!(
+    beta_jwks_explicit_url_reply,
+    anthropic::types::beta::organization::federation::issuers::BetaJwksExplicitUrl,
+    r#"{"type":"explicit_url","url":"x"}"#,
+);
+reply!(
+    beta_jwks_inline_reply,
+    anthropic::types::beta::organization::federation::issuers::BetaJwksInline,
+    r#"{"type":"inline","keys":[]}"#,
+);

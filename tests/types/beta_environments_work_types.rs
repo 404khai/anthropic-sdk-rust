@@ -1,0 +1,59 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_self_hosted_work_reply,
+    anthropic::types::beta::environments::work::BetaSelfHostedWork,
+    r#"{"type":"work","id":"x","acknowledged_at":"x","created_at":"x","environment_id":"x","latest_heartbeat_at":"x","metadata":{},"secret":"x","started_at":"x","state":"queued","stop_requested_at":"x","stopped_at":"x"}"#,
+);
+secrets!(
+    beta_self_hosted_work_secrets,
+    anthropic::types::beta::environments::work::BetaSelfHostedWork,
+    r#"{"type":"work","id":"x","acknowledged_at":"x","created_at":"x","environment_id":"x","latest_heartbeat_at":"x","metadata":{},"secret":"hunter2","started_at":"x","state":"queued","stop_requested_at":"x","stopped_at":"x"}"#,
+);
+words!(
+    beta_self_hosted_work_state_words,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkState,
+);
+reply!(
+    beta_self_hosted_work_heartbeat_response_reply,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkHeartbeatResponse,
+    r#"{"type":"work_heartbeat","last_heartbeat":"x","lease_extended":true,"state":"queued","ttl_seconds":1}"#,
+);
+words!(
+    beta_self_hosted_work_heartbeat_response_state_words,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkHeartbeatResponseState,
+);
+reply!(
+    beta_self_hosted_work_list_response_reply,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkListResponse,
+    r#"{"data":[],"next_page":"x"}"#,
+);
+reply!(
+    beta_self_hosted_work_queue_stats_reply,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkQueueStats,
+    r#"{"type":"work_queue_stats","depth":1,"oldest_queued_at":"x","pending":1,"workers_polling":1}"#,
+);
+defaults!(
+    beta_self_hosted_work_queue_stats_defaults,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkQueueStats,
+    (
+        r#"{"type":"work_queue_stats","depth":1,"oldest_queued_at":"x","workers_polling":1}"#,
+        r#"{"type":"work_queue_stats","depth":1,"oldest_queued_at":"x","workers_polling":1,"pending":0}"#,
+    ),
+);
+reply!(
+    beta_self_hosted_work_stop_request_reply,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkStopRequest,
+    r#"{}"#,
+);
+reply!(
+    beta_self_hosted_work_update_request_reply,
+    anthropic::types::beta::environments::work::BetaSelfHostedWorkUpdateRequest,
+    r#"{"metadata":{}}"#,
+);
+reply!(
+    beta_session_work_data_reply,
+    anthropic::types::beta::environments::work::BetaSessionWorkData,
+    r#"{"type":"session","id":"x"}"#,
+);

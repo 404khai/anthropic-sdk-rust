@@ -1,0 +1,126 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_claude_tag_default_setting_source_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagDefaultSettingSource,
+    r#"{"type":"default"}"#,
+);
+kinds!(
+    beta_claude_tag_guest_policy_kinds,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagGuestPolicy,
+    "type",
+    r#"{"type":"allow"}"#,
+    r#"{"type":"restrict"}"#,
+    r#"{"type":"channel_only"}"#,
+);
+reply!(
+    beta_claude_tag_guest_policy_allow_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagGuestPolicyAllow,
+    r#"{"type":"allow"}"#,
+);
+reply!(
+    beta_claude_tag_guest_policy_channel_only_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagGuestPolicyChannelOnly,
+    r#"{"type":"channel_only"}"#,
+);
+reply!(
+    beta_claude_tag_guest_policy_restrict_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagGuestPolicyRestrict,
+    r#"{"type":"restrict"}"#,
+);
+kinds!(
+    beta_claude_tag_reply_mode_kinds,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagReplyMode,
+    "type",
+    r#"{"type":"automatic"}"#,
+    r#"{"type":"mention_only"}"#,
+    r#"{"type":"always_awake"}"#,
+    r#"{"type":"thread"}"#,
+);
+reply!(
+    beta_claude_tag_reply_mode_always_awake_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagReplyModeAlwaysAwake,
+    r#"{"type":"always_awake"}"#,
+);
+reply!(
+    beta_claude_tag_reply_mode_automatic_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagReplyModeAutomatic,
+    r#"{"type":"automatic"}"#,
+);
+reply!(
+    beta_claude_tag_reply_mode_mention_only_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagReplyModeMentionOnly,
+    r#"{"type":"mention_only"}"#,
+);
+reply!(
+    beta_claude_tag_reply_mode_thread_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagReplyModeThread,
+    r#"{"type":"thread"}"#,
+);
+kinds!(
+    beta_claude_tag_setting_source_kinds,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSettingSource,
+    "type",
+    r#"{"type":"slack_channel","slack_channel_id":"x"}"#,
+    r#"{"type":"slack_workspace","slack_workspace_id":"x"}"#,
+    r#"{"type":"slack_parent_channel","slack_channel_id":"x"}"#,
+    r#"{"type":"slack_default"}"#,
+    r#"{"type":"default"}"#,
+    r#"{"type":"slack_grid_channel","slack":{"channel_id":"x","workspace_id":"x"}}"#,
+);
+reply!(
+    beta_claude_tag_setting_sources_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSettingSources,
+    r#"{"enabled":{"type":"slack_channel","slack_channel_id":"x"},"environment_id":{"type":"slack_channel","slack_channel_id":"x"},"guest_policy":{"type":"slack_channel","slack_channel_id":"x"},"instructions":[],"model":{"type":"slack_channel","slack_channel_id":"x"},"reply_mode":{"type":"slack_channel","slack_channel_id":"x"}}"#,
+);
+reply!(
+    beta_claude_tag_settings_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSettings,
+    r#"{"enabled":true,"environment_id":"x","guest_policy":{"type":"allow"},"instructions":"x","model":"x","reply_mode":{"type":"automatic"}}"#,
+);
+request!(
+    beta_claude_tag_settings_create_request,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSettingsCreate,
+    r#"{}"#,
+);
+request!(
+    beta_claude_tag_settings_update_request,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSettingsUpdate,
+    r#"{}"#,
+);
+reply!(
+    beta_claude_tag_slack_channel_identifiers_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSlackChannelIdentifiers,
+    r#"{"channel_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_claude_tag_slack_channel_setting_source_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSlackChannelSettingSource,
+    r#"{"type":"slack_channel","slack_channel_id":"x"}"#,
+);
+reply!(
+    beta_claude_tag_slack_default_setting_source_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSlackDefaultSettingSource,
+    r#"{"type":"slack_default"}"#,
+);
+reply!(
+    beta_claude_tag_slack_grid_channel_setting_source_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSlackGridChannelSettingSource,
+    r#"{"type":"slack_grid_channel","slack":{"channel_id":"x","workspace_id":"x"}}"#,
+);
+reply!(
+    beta_claude_tag_slack_parent_channel_setting_source_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSlackParentChannelSettingSource,
+    r#"{"type":"slack_parent_channel","slack_channel_id":"x"}"#,
+);
+reply!(
+    beta_claude_tag_slack_workspace_identifiers_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSlackWorkspaceIdentifiers,
+    r#"{"workspace_id":"x"}"#,
+);
+reply!(
+    beta_claude_tag_slack_workspace_setting_source_reply,
+    anthropic::types::beta::organization::claude_tag::BetaClaudeTagSlackWorkspaceSettingSource,
+    r#"{"type":"slack_workspace","slack_workspace_id":"x"}"#,
+);

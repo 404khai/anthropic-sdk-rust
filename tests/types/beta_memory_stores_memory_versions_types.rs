@@ -1,0 +1,41 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+kinds!(
+    beta_managed_agents_actor_kinds,
+    anthropic::types::beta::memory_stores::memory_versions::BetaManagedAgentsActor,
+    "type",
+    r#"{"type":"session_actor","session_id":"x"}"#,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+    r#"{"type":"user_actor","user_id":"x"}"#,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_api_actor_reply,
+    anthropic::types::beta::memory_stores::memory_versions::BetaManagedAgentsApiActor,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_memory_version_reply,
+    anthropic::types::beta::memory_stores::memory_versions::BetaManagedAgentsMemoryVersion,
+    r#"{"type":"memory_version","id":"x","created_at":"2026-01-01T00:00:00Z","memory_id":"x","memory_store_id":"x","operation":"created"}"#,
+);
+words!(
+    beta_managed_agents_memory_version_operation_words,
+    anthropic::types::beta::memory_stores::memory_versions::BetaManagedAgentsMemoryVersionOperation,
+);
+reply!(
+    beta_managed_agents_service_account_actor_reply,
+    anthropic::types::beta::memory_stores::memory_versions::BetaManagedAgentsServiceAccountActor,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_session_actor_reply,
+    anthropic::types::beta::memory_stores::memory_versions::BetaManagedAgentsSessionActor,
+    r#"{"type":"session_actor","session_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_user_actor_reply,
+    anthropic::types::beta::memory_stores::memory_versions::BetaManagedAgentsUserActor,
+    r#"{"type":"user_actor","user_id":"x"}"#,
+);

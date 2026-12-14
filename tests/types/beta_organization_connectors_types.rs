@@ -1,0 +1,60 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    connector_list_installation_source_words,
+    anthropic::types::beta::organization::connectors::ConnectorListInstallationSource,
+);
+reply!(
+    beta_connector_reply,
+    anthropic::types::beta::organization::connectors::BetaConnector,
+    r#"{"type":"connector","id":"x","created_at":"2026-01-01T00:00:00Z","created_by":{"type":"user_actor","email_address":"x","name":"x","user_id":"x"},"directory_connector":{"type":"directory_connector","id":"x","description":"x","directory_url":"x","name":"x","url":"x"},"enabled":true,"installation_source":"custom","managed_auth":true,"name":"x","tool_policies":[],"updated_at":"2026-01-01T00:00:00Z","updated_by":{"type":"user_actor","email_address":"x","name":"x","user_id":"x"},"url":"x"}"#,
+);
+kinds!(
+    beta_connector_created_by_kinds,
+    anthropic::types::beta::organization::connectors::BetaConnectorCreatedBy,
+    "type",
+    r#"{"type":"user_actor","email_address":"x","name":"x","user_id":"x"}"#,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+    r#"{"type":"system_actor","service":"x"}"#,
+);
+words!(
+    beta_connector_installation_source_words,
+    anthropic::types::beta::organization::connectors::BetaConnectorInstallationSource,
+);
+kinds!(
+    beta_connector_updated_by_kinds,
+    anthropic::types::beta::organization::connectors::BetaConnectorUpdatedBy,
+    "type",
+    r#"{"type":"user_actor","email_address":"x","name":"x","user_id":"x"}"#,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+reply!(
+    beta_connector_api_actor_reply,
+    anthropic::types::beta::organization::connectors::BetaConnectorApiActor,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+reply!(
+    beta_connector_system_actor_reply,
+    anthropic::types::beta::organization::connectors::BetaConnectorSystemActor,
+    r#"{"type":"system_actor","service":"x"}"#,
+);
+reply!(
+    beta_connector_tool_policy_reply,
+    anthropic::types::beta::organization::connectors::BetaConnectorToolPolicy,
+    r#"{"max_permission":"allow","tool_name":"x"}"#,
+);
+words!(
+    beta_connector_tool_policy_max_permission_words,
+    anthropic::types::beta::organization::connectors::BetaConnectorToolPolicyMaxPermission,
+);
+reply!(
+    beta_connector_user_actor_reply,
+    anthropic::types::beta::organization::connectors::BetaConnectorUserActor,
+    r#"{"type":"user_actor","email_address":"x","name":"x","user_id":"x"}"#,
+);
+reply!(
+    beta_directory_connector_reply,
+    anthropic::types::beta::organization::connectors::BetaDirectoryConnector,
+    r#"{"type":"directory_connector","id":"x","description":"x","directory_url":"x","name":"x","url":"x"}"#,
+);

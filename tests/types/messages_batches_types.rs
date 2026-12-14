@@ -1,0 +1,95 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    batch_create_request_request,
+    anthropic::types::messages::batches::BatchCreateRequest,
+    r#"{"custom_id":"x","params":{"max_tokens":1,"messages":[],"model":"claude-fable-5-2"}}"#,
+);
+request!(
+    batch_create_request_params_request,
+    anthropic::types::messages::batches::BatchCreateRequestParams,
+    r#"{"max_tokens":1,"messages":[],"model":"claude-fable-5-2"}"#,
+);
+request!(
+    batch_create_params_request,
+    anthropic::types::messages::batches::BatchCreateParams,
+    r#"{"requests":[]}"#,
+);
+reply!(
+    deleted_message_batch_reply,
+    anthropic::types::messages::batches::DeletedMessageBatch,
+    r#"{"type":"message_batch_deleted","id":"x","message_batch_id":"x"}"#,
+);
+reply!(
+    message_batch_reply,
+    anthropic::types::messages::batches::MessageBatch,
+    r#"{"type":"message_batch","id":"x","archived_at":"2026-01-01T00:00:00Z","cancel_initiated_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","ended_at":"2026-01-01T00:00:00Z","expires_at":"2026-01-01T00:00:00Z","processing_status":"in_progress","request_counts":{"canceled":1,"errored":1,"expired":1,"processing":1,"succeeded":1},"results_url":"x"}"#,
+);
+words!(
+    message_batch_processing_status_words,
+    anthropic::types::messages::batches::MessageBatchProcessingStatus,
+);
+reply!(
+    message_batch_canceled_result_reply,
+    anthropic::types::messages::batches::MessageBatchCanceledResult,
+    r#"{"type":"canceled"}"#,
+);
+reply!(
+    message_batch_errored_result_reply,
+    anthropic::types::messages::batches::MessageBatchErroredResult,
+    r#"{"type":"errored","error":{"type":"error","error":{"type":"invalid_request_error","message":"x"},"request_id":"x"}}"#,
+);
+reply!(
+    message_batch_expired_result_reply,
+    anthropic::types::messages::batches::MessageBatchExpiredResult,
+    r#"{"type":"expired"}"#,
+);
+reply!(
+    message_batch_individual_response_reply,
+    anthropic::types::messages::batches::MessageBatchIndividualResponse,
+    r#"{"custom_id":"x","result":{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}}"#,
+);
+reply!(
+    message_batch_request_counts_reply,
+    anthropic::types::messages::batches::MessageBatchRequestCounts,
+    r#"{"canceled":1,"errored":1,"expired":1,"processing":1,"succeeded":1}"#,
+);
+defaults!(
+    message_batch_request_counts_defaults,
+    anthropic::types::messages::batches::MessageBatchRequestCounts,
+    (
+        r#"{"errored":1,"expired":1,"processing":1,"succeeded":1}"#,
+        r#"{"errored":1,"expired":1,"processing":1,"succeeded":1,"canceled":0}"#,
+    ),
+    (
+        r#"{"canceled":1,"expired":1,"processing":1,"succeeded":1}"#,
+        r#"{"canceled":1,"expired":1,"processing":1,"succeeded":1,"errored":0}"#,
+    ),
+    (
+        r#"{"canceled":1,"errored":1,"processing":1,"succeeded":1}"#,
+        r#"{"canceled":1,"errored":1,"processing":1,"succeeded":1,"expired":0}"#,
+    ),
+    (
+        r#"{"canceled":1,"errored":1,"expired":1,"succeeded":1}"#,
+        r#"{"canceled":1,"errored":1,"expired":1,"succeeded":1,"processing":0}"#,
+    ),
+    (
+        r#"{"canceled":1,"errored":1,"expired":1,"processing":1}"#,
+        r#"{"canceled":1,"errored":1,"expired":1,"processing":1,"succeeded":0}"#,
+    ),
+);
+kinds!(
+    message_batch_result_kinds,
+    anthropic::types::messages::batches::MessageBatchResult,
+    "type",
+    r#"{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
+    r#"{"type":"errored","error":{"type":"error","error":{"type":"invalid_request_error","message":"x"},"request_id":"x"}}"#,
+    r#"{"type":"canceled"}"#,
+    r#"{"type":"expired"}"#,
+);
+reply!(
+    message_batch_succeeded_result_reply,
+    anthropic::types::messages::batches::MessageBatchSucceededResult,
+    r#"{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
+);

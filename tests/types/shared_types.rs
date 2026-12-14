@@ -1,0 +1,623 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    api_error_object_reply,
+    anthropic::types::shared::ApiErrorObject,
+    r#"{"type":"api_error","message":"x"}"#,
+);
+defaults!(
+    api_error_object_defaults,
+    anthropic::types::shared::ApiErrorObject,
+    (
+        r#"{"type":"api_error"}"#,
+        r#"{"type":"api_error","message":"Internal server error"}"#
+    ),
+);
+reply!(
+    authentication_error_object_reply,
+    anthropic::types::shared::AuthenticationErrorObject,
+    r#"{"type":"authentication_error","message":"x"}"#,
+);
+defaults!(
+    authentication_error_object_defaults,
+    anthropic::types::shared::AuthenticationErrorObject,
+    (
+        r#"{"type":"authentication_error"}"#,
+        r#"{"type":"authentication_error","message":"Authentication error"}"#,
+    ),
+);
+reply!(
+    billing_error_object_reply,
+    anthropic::types::shared::BillingErrorObject,
+    r#"{"type":"billing_error","message":"x"}"#,
+);
+defaults!(
+    billing_error_object_defaults,
+    anthropic::types::shared::BillingErrorObject,
+    (
+        r#"{"type":"billing_error"}"#,
+        r#"{"type":"billing_error","message":"Billing error"}"#
+    ),
+);
+reply!(
+    claude_code_key_creator_not_member_error_details_reply,
+    anthropic::types::shared::ClaudeCodeKeyCreatorNotMemberErrorDetails,
+    r#"{"error_code":"claude_code_key_creator_not_member"}"#,
+);
+reply!(
+    claude_code_version_too_old_error_details_reply,
+    anthropic::types::shared::ClaudeCodeVersionTooOldErrorDetails,
+    r#"{"error_code":"claude_code_version_too_old"}"#,
+);
+reply!(
+    cmek_context_unavailable_error_details_reply,
+    anthropic::types::shared::CmekContextUnavailableErrorDetails,
+    r#"{"error_code":"cmek_context_unavailable"}"#,
+);
+reply!(
+    cmek_key_disabled_error_details_reply,
+    anthropic::types::shared::CmekKeyDisabledErrorDetails,
+    r#"{"error_code":"cmek_key_disabled"}"#,
+);
+reply!(
+    cmek_key_network_blocked_error_details_reply,
+    anthropic::types::shared::CmekKeyNetworkBlockedErrorDetails,
+    r#"{"error_code":"cmek_key_network_blocked"}"#,
+);
+reply!(
+    cmek_key_unreachable_error_details_reply,
+    anthropic::types::shared::CmekKeyUnreachableErrorDetails,
+    r#"{"error_code":"cmek_key_unreachable"}"#,
+);
+reply!(
+    contract_spend_limit_reached_error_details_reply,
+    anthropic::types::shared::ContractSpendLimitReachedErrorDetails,
+    r#"{"error_code":"contract_spend_limit_reached"}"#,
+);
+reply!(
+    enforced_spend_limit_reached_error_details_reply,
+    anthropic::types::shared::EnforcedSpendLimitReachedErrorDetails,
+    r#"{"error_code":"enforced_spend_limit_reached"}"#,
+);
+kinds!(
+    error_details_kinds,
+    anthropic::types::shared::ErrorDetails,
+    "error_code",
+    r#"{"error_code":"available_tools_limit_exceeded"}"#,
+    r#"{"error_code":"claude_code_key_creator_not_member"}"#,
+    r#"{"error_code":"claude_code_version_too_old"}"#,
+    r#"{"error_code":"cmek_key_disabled"}"#,
+    r#"{"error_code":"cmek_key_network_blocked"}"#,
+    r#"{"error_code":"compaction_block_ambiguous"}"#,
+    r#"{"error_code":"compaction_block_misplaced"}"#,
+    r#"{"error_code":"compaction_content_mismatch"}"#,
+    r#"{"error_code":"compaction_incomplete_turn"}"#,
+    r#"{"error_code":"compaction_nothing_to_summarize"}"#,
+    r#"{"error_code":"compaction_signature_invalid"}"#,
+    r#"{"error_code":"compaction_too_many_tool_references"}"#,
+    r#"{"error_code":"compaction_tool_changes_mismatch"}"#,
+    r#"{"error_code":"image_dimensions_too_large","max_side_length_pixels":1,"paths":[]}"#,
+    r#"{"error_code":"inference_geo_required"}"#,
+    r#"{"error_code":"media_download_failed","paths":[]}"#,
+    r#"{"error_code":"media_processing_failed","paths":[]}"#,
+    r#"{"error_code":"organization_on_hold"}"#,
+    r#"{"error_code":"organization_url_fetch_disabled"}"#,
+    r#"{"error_code":"request_body_encoding_invalid"}"#,
+    r#"{"error_code":"request_body_encoding_unsupported"}"#,
+    r#"{"error_code":"request_json_values_limit_exceeded"}"#,
+    r#"{"error_code":"thread_already_continued"}"#,
+    r#"{"error_code":"thread_continue_in_flight"}"#,
+    r#"{"error_code":"thread_fingerprint_mismatch"}"#,
+    r#"{"error_code":"thread_unsupported_request"}"#,
+    r#"{"error_code":"tool_name_conflict"}"#,
+    r#"{"error_code":"tool_reference_unresolved"}"#,
+    r#"{"error_code":"user_profile_required"}"#,
+    r#"{"error_code":"linked_organization_billing_unavailable"}"#,
+    r#"{"error_code":"linked_organization_spend_limit_reached"}"#,
+    r#"{"error_code":"linked_billing_required"}"#,
+    r#"{"error_code":"user_profile_billing_not_authorized"}"#,
+    r#"{"error_code":"user_profile_not_billable"}"#,
+    r#"{"error_code":"thread_not_found"}"#,
+    r#"{"error_code":"skill_read_blocked_undecryptable"}"#,
+    r#"{"error_code":"request_body_too_large_after_decoding"}"#,
+    r#"{"error_code":"contract_spend_limit_reached"}"#,
+    r#"{"error_code":"enforced_spend_limit_reached"}"#,
+    r#"{"error_code":"ramp_limit_exceeded"}"#,
+    r#"{"error_code":"cmek_key_unreachable"}"#,
+    r#"{"error_code":"storage_not_ready"}"#,
+    r#"{"error_code":"compaction_unavailable"}"#,
+    r#"{"error_code":"document_text_limit_exceeded"}"#,
+    r#"{"error_code":"workspace_human_review_disabled"}"#,
+    r#"{"error_code":"storage_quota_exceeded"}"#,
+    r#"{"error_code":"file_not_downloadable"}"#,
+    r#"{"error_code":"file_expired"}"#,
+    r#"{"error_code":"cmek_context_unavailable"}"#,
+    r#"{"error_code":"org_api_key_limit_exceeded"}"#,
+    r#"{"error_code":"workspace_api_key_limit_exceeded"}"#,
+    r#"{"error_code":"api_key_requester_unconfirmed"}"#,
+    r#"{"error_code":"sandbox_egress_restricted"}"#,
+    r#"{"error_code":"user_profile_not_found"}"#,
+    r#"{"error_code":"external_key_in_workspace_policy"}"#,
+    r#"{"error_code":"already_member"}"#,
+    r#"{"error_code":"cannot_invite_emails_with_unverified_domains"}"#,
+    r#"{"error_code":"email_domain_not_allowed"}"#,
+    r#"{"error_code":"invite_already_exists"}"#,
+    r#"{"error_code":"org_member_limit_exceeded"}"#,
+    r#"{"error_code":"rbac_group_grants_owner_access"}"#,
+    r#"{"error_code":"rbac_group_owner_access_unconfirmed"}"#,
+    r#"{"error_code":"cannot_remove_last_member"}"#,
+    r#"{"error_code":"concurrent_membership_change"}"#,
+    r#"{"error_code":"external_key_validation_failed"}"#,
+    r#"{"error_code":"external_key_validation_timed_out"}"#,
+    r#"{"error_code":"key_profile_mismatch"}"#,
+    r#"{"error_code":"workspace_policy_violation","field":"external_key_id"}"#,
+    r#"{"error_code":"external_key_changed"}"#,
+    r#"{"error_code":"workspace_created_incomplete","workspace_id":"x"}"#,
+    r#"{"error_code":"baa_confirmation_required"}"#,
+    r#"{"error_code":"storage_profile_mismatch","field":"x"}"#,
+    r#"{"error_code":"user_profile_cleared"}"#,
+    r#"{"error_code":"change_outcome_unknown"}"#,
+    r#"{"error_code":"storage_attached_during_archive"}"#,
+    r#"{"error_code":"workspace_member_limit_exceeded"}"#,
+    r#"{"error_code":"compliance_api_in_use"}"#,
+    r#"{"error_code":"organization_type_not_supported"}"#,
+    r#"{"error_code":"parent_organization_required"}"#,
+    r#"{"error_code":"rbac_role_not_found"}"#,
+    r#"{"error_code":"unsupported_charset"}"#,
+    r#"{"error_code":"plugin_name_taken"}"#,
+    r#"{"error_code":"skill_name_taken","skill_name":"x"}"#,
+    r#"{"error_code":"registration_pending","plugin_id":"x","plugin_version_id":"x"}"#,
+    r#"{"error_code":"scan_failed","plugin_version_id":"x"}"#,
+    r#"{"error_code":"scan_pending","plugin_version_id":"x"}"#,
+    r#"{"error_code":"mcp_server_name_invalid"}"#,
+    r#"{"error_code":"environment_create_disabled"}"#,
+    r#"{"error_code":"environment_archived"}"#,
+    r#"{"error_code":"invalid_config_type_change"}"#,
+    r#"{"error_code":"environment_update_disabled"}"#,
+    r#"{"error_code":"heartbeat_precondition_failed","current_state":{"last_heartbeat":"x","lease_extended":true,"state":"queued","ttl_seconds":1}}"#,
+    r#"{"error_code":"invalid_metadata"}"#,
+    r#"{"error_code":"authorization_check_unavailable"}"#,
+    r#"{"error_code":"eligibility_list_not_found"}"#,
+    r#"{"error_code":"eligibility_list_file_retired"}"#,
+    r#"{"error_code":"grant_required"}"#,
+    r#"{"error_code":"organization_not_eligible"}"#,
+    r#"{"error_code":"provider_not_allowed"}"#,
+    r#"{"error_code":"unsupported_region"}"#,
+    r#"{"error_code":"storage_already_registered"}"#,
+    r#"{"error_code":"invalid_storage_arn"}"#,
+    r#"{"error_code":"external_storage_in_use"}"#,
+    r#"{"error_code":"external_storage_in_workspace_policy"}"#,
+    r#"{"error_code":"storage_verification_failed","failed_checks":[]}"#,
+    r#"{"error_code":"cmek_not_approved"}"#,
+    r#"{"error_code":"external_key_not_found"}"#,
+    r#"{"error_code":"external_key_provider_mismatch"}"#,
+    r#"{"error_code":"gcp_project_not_verified"}"#,
+    r#"{"error_code":"region_not_supported"}"#,
+    r#"{"error_code":"storage_not_approved"}"#,
+    r#"{"error_code":"gcp_project_controlled_by_another_organization"}"#,
+    r#"{"error_code":"storage_in_use"}"#,
+    r#"{"error_code":"cannot_sign_out_primary_owner"}"#,
+    r#"{"error_code":"cannot_sign_out_self"}"#,
+    r#"{"error_code":"organization_not_enrolled_in_beta"}"#,
+    r#"{"error_code":"cannot_sign_out_managed_member"}"#,
+    r#"{"error_code":"cannot_sign_out_membership_admin"}"#,
+    r#"{"error_code":"cannot_sign_out_owner"}"#,
+    r#"{"error_code":"cannot_sign_out_privileged_member"}"#,
+    r#"{"error_code":"approval_required","field":"x"}"#,
+    r#"{"error_code":"external_storage_not_available"}"#,
+    r#"{"error_code":"human_review_not_available"}"#,
+    r#"{"error_code":"human_review_on_with_external_storage"}"#,
+    r#"{"error_code":"storage_capacity_reached","field":"x"}"#,
+    r#"{"error_code":"storage_not_attachable","field":"x"}"#,
+    r#"{"error_code":"transcripts_storage_required"}"#,
+    r#"{"error_code":"storage_attach_limit_reached"}"#,
+    r#"{"error_code":"storage_profile_still_required"}"#,
+    r#"{"error_code":"storage_changed_concurrently","field":"x"}"#,
+    r#"{"error_code":"workspace_changed_concurrently","field":"inference_data_privacy.human_review"}"#,
+    r#"{"error_code":"ip_not_in_allowed_range"}"#,
+    r#"{"error_code":"ip_allowlist_cannot_remove_last_range"}"#,
+    r#"{"error_code":"ip_allowlist_duplicate_range","ip_range":"x"}"#,
+    r#"{"error_code":"ip_allowlist_range_too_broad","ip_range":"x","min_prefix_length":1}"#,
+    r#"{"error_code":"ip_allowlist_too_many_changes","added":1,"max_changes":1,"removed":1}"#,
+    r#"{"error_code":"ip_allowlist_too_many_ranges","max_ranges":1}"#,
+    r#"{"error_code":"ip_allowlist_would_lock_out","current_ip":"x"}"#,
+    r#"{"error_code":"ip_allowlist_changes_disabled"}"#,
+    r#"{"error_code":"ip_allowlist_busy"}"#,
+    r#"{"error_code":"ip_allowlist_version_mismatch"}"#,
+    r#"{"error_code":"report_page_too_large"}"#,
+    r#"{"error_code":"too_many_report_groups"}"#,
+    r#"{"error_code":"spend_limits_admin_api_writes_not_enabled"}"#,
+    r#"{"error_code":"too_many_connectors"}"#,
+    r#"{"error_code":"too_many_connector_requests"}"#,
+    r#"{"error_code":"connector_previously_removed"}"#,
+    r#"{"error_code":"connector_request_denied"}"#,
+    r#"{"error_code":"connector_requires_setup","setup":"install_settings"}"#,
+    r#"{"error_code":"connector_unavailable"}"#,
+    r#"{"error_code":"legal_attestation_required"}"#,
+    r#"{"error_code":"block_not_removed"}"#,
+    r#"{"error_code":"connector_request_approved"}"#,
+    r#"{"error_code":"block_not_recorded"}"#,
+    r#"{"error_code":"tag_key_not_list"}"#,
+    r#"{"error_code":"invalid_tag_value"}"#,
+    r#"{"error_code":"tag_key_archived"}"#,
+    r#"{"error_code":"too_many_listed_tag_values"}"#,
+    r#"{"error_code":"tag_value_archived"}"#,
+    r#"{"error_code":"tag_value_not_on_list"}"#,
+    r#"{"error_code":"too_many_unlisted_tag_values"}"#,
+    r#"{"error_code":"unknown_tag_key"}"#,
+    r#"{"error_code":"request_body_timeout"}"#,
+    r#"{"error_code":"settings_document_limit_exceeded"}"#,
+    r#"{"error_code":"settings_history_limit_exceeded"}"#,
+    r#"{"error_code":"cmek_feature_unsupported"}"#,
+    r#"{"error_code":"rbac_group_managed_settings_not_found"}"#,
+    r#"{"error_code":"rbac_group_order_limit_exceeded"}"#,
+    r#"{"error_code":"rbac_group_not_found"}"#,
+    r#"{"error_code":"slack_channel_set_up_settings_refused","slack_channel_id":"x"}"#,
+    r#"{"error_code":"api_key_scope_missing"}"#,
+    r#"{"error_code":"claude_tag_writes_not_enabled"}"#,
+    r#"{"error_code":"compliance_configuration_restricted"}"#,
+    r#"{"error_code":"organization_level_scoped_api_key_required"}"#,
+    r#"{"error_code":"environment_not_found"}"#,
+    r#"{"error_code":"slack_channel_set_up_environment_not_found","slack_channel_id":"x"}"#,
+    r#"{"error_code":"slack_channel_set_up_settings_conflict","slack_channel_id":"x"}"#,
+    r#"{"error_code":"bundle_attachment_not_supported"}"#,
+    r#"{"error_code":"bundle_on_call"}"#,
+    r#"{"error_code":"cmek_not_ruled_out"}"#,
+    r#"{"error_code":"cmek_operation_unsupported"}"#,
+    r#"{"error_code":"plugin_limit_exceeded"}"#,
+    r#"{"error_code":"plugin_not_available","plugin_ids":[]}"#,
+    r#"{"error_code":"remote_sessions_not_enabled"}"#,
+    r#"{"error_code":"repository_limit_exceeded"}"#,
+    r#"{"error_code":"repository_not_available","repositories":[]}"#,
+    r#"{"error_code":"repository_read_only","repositories":[]}"#,
+    r#"{"error_code":"repository_renamed","current_names":{}}"#,
+    r#"{"error_code":"repository_writable","repositories":[]}"#,
+);
+kinds!(
+    error_object_kinds,
+    anthropic::types::shared::ErrorObject,
+    "type",
+    r#"{"type":"invalid_request_error","message":"x"}"#,
+    r#"{"type":"authentication_error","message":"x"}"#,
+    r#"{"type":"billing_error","message":"x"}"#,
+    r#"{"type":"permission_error","message":"x"}"#,
+    r#"{"type":"not_found_error","message":"x"}"#,
+    r#"{"type":"rate_limit_error","message":"x"}"#,
+    r#"{"type":"timeout_error","message":"x"}"#,
+    r#"{"type":"api_error","message":"x"}"#,
+    r#"{"type":"overloaded_error","message":"x"}"#,
+);
+reply!(
+    error_response_reply,
+    anthropic::types::shared::ErrorResponse,
+    r#"{"type":"error","error":{"type":"invalid_request_error","message":"x"},"request_id":"x"}"#,
+);
+words!(error_type_words, anthropic::types::shared::ErrorType);
+reply!(
+    gateway_timeout_error_object_reply,
+    anthropic::types::shared::GatewayTimeoutErrorObject,
+    r#"{"type":"timeout_error","message":"x"}"#,
+);
+defaults!(
+    gateway_timeout_error_object_defaults,
+    anthropic::types::shared::GatewayTimeoutErrorObject,
+    (
+        r#"{"type":"timeout_error"}"#,
+        r#"{"type":"timeout_error","message":"Request timeout"}"#
+    ),
+);
+reply!(
+    inference_geo_required_error_details_reply,
+    anthropic::types::shared::InferenceGeoRequiredErrorDetails,
+    r#"{"error_code":"inference_geo_required"}"#,
+);
+reply!(
+    invalid_request_error_object_reply,
+    anthropic::types::shared::InvalidRequestErrorObject,
+    r#"{"type":"invalid_request_error","message":"x"}"#,
+);
+defaults!(
+    invalid_request_error_object_defaults,
+    anthropic::types::shared::InvalidRequestErrorObject,
+    (
+        r#"{"type":"invalid_request_error"}"#,
+        r#"{"type":"invalid_request_error","message":"Invalid request"}"#,
+    ),
+);
+reply!(
+    linked_billing_required_error_details_reply,
+    anthropic::types::shared::LinkedBillingRequiredErrorDetails,
+    r#"{"error_code":"linked_billing_required"}"#,
+);
+reply!(
+    linked_organization_billing_unavailable_error_details_reply,
+    anthropic::types::shared::LinkedOrganizationBillingUnavailableErrorDetails,
+    r#"{"error_code":"linked_organization_billing_unavailable"}"#,
+);
+reply!(
+    linked_organization_spend_limit_reached_error_details_reply,
+    anthropic::types::shared::LinkedOrganizationSpendLimitReachedErrorDetails,
+    r#"{"error_code":"linked_organization_spend_limit_reached"}"#,
+);
+reply!(
+    not_found_error_object_reply,
+    anthropic::types::shared::NotFoundErrorObject,
+    r#"{"type":"not_found_error","message":"x"}"#,
+);
+defaults!(
+    not_found_error_object_defaults,
+    anthropic::types::shared::NotFoundErrorObject,
+    (
+        r#"{"type":"not_found_error"}"#,
+        r#"{"type":"not_found_error","message":"Not found"}"#
+    ),
+);
+reply!(
+    organization_on_hold_error_details_reply,
+    anthropic::types::shared::OrganizationOnHoldErrorDetails,
+    r#"{"error_code":"organization_on_hold"}"#,
+);
+reply!(
+    organization_type_not_supported_error_details_reply,
+    anthropic::types::shared::OrganizationTypeNotSupportedErrorDetails,
+    r#"{"error_code":"organization_type_not_supported"}"#,
+);
+reply!(
+    organization_url_fetch_disabled_error_details_reply,
+    anthropic::types::shared::OrganizationUrlFetchDisabledErrorDetails,
+    r#"{"error_code":"organization_url_fetch_disabled"}"#,
+);
+reply!(
+    overloaded_error_object_reply,
+    anthropic::types::shared::OverloadedErrorObject,
+    r#"{"type":"overloaded_error","message":"x"}"#,
+);
+defaults!(
+    overloaded_error_object_defaults,
+    anthropic::types::shared::OverloadedErrorObject,
+    (
+        r#"{"type":"overloaded_error"}"#,
+        r#"{"type":"overloaded_error","message":"Overloaded"}"#
+    ),
+);
+reply!(
+    parent_organization_required_error_details_reply,
+    anthropic::types::shared::ParentOrganizationRequiredErrorDetails,
+    r#"{"error_code":"parent_organization_required"}"#,
+);
+reply!(
+    permission_error_object_reply,
+    anthropic::types::shared::PermissionErrorObject,
+    r#"{"type":"permission_error","message":"x"}"#,
+);
+defaults!(
+    permission_error_object_defaults,
+    anthropic::types::shared::PermissionErrorObject,
+    (
+        r#"{"type":"permission_error"}"#,
+        r#"{"type":"permission_error","message":"Permission denied"}"#,
+    ),
+);
+reply!(
+    ramp_limit_exceeded_error_details_reply,
+    anthropic::types::shared::RampLimitExceededErrorDetails,
+    r#"{"error_code":"ramp_limit_exceeded"}"#,
+);
+reply!(
+    rate_limit_error_object_reply,
+    anthropic::types::shared::RateLimitErrorObject,
+    r#"{"type":"rate_limit_error","message":"x"}"#,
+);
+defaults!(
+    rate_limit_error_object_defaults,
+    anthropic::types::shared::RateLimitErrorObject,
+    (
+        r#"{"type":"rate_limit_error"}"#,
+        r#"{"type":"rate_limit_error","message":"Rate limited"}"#
+    ),
+);
+reply!(
+    request_body_encoding_invalid_error_details_reply,
+    anthropic::types::shared::RequestBodyEncodingInvalidErrorDetails,
+    r#"{"error_code":"request_body_encoding_invalid"}"#,
+);
+reply!(
+    request_body_encoding_unsupported_error_details_reply,
+    anthropic::types::shared::RequestBodyEncodingUnsupportedErrorDetails,
+    r#"{"error_code":"request_body_encoding_unsupported"}"#,
+);
+reply!(
+    request_body_too_large_after_decoding_error_details_reply,
+    anthropic::types::shared::RequestBodyTooLargeAfterDecodingErrorDetails,
+    r#"{"error_code":"request_body_too_large_after_decoding"}"#,
+);
+reply!(
+    request_json_values_limit_exceeded_error_details_reply,
+    anthropic::types::shared::RequestJsonValuesLimitExceededErrorDetails,
+    r#"{"error_code":"request_json_values_limit_exceeded"}"#,
+);
+reply!(
+    sandbox_egress_restricted_error_details_reply,
+    anthropic::types::shared::SandboxEgressRestrictedErrorDetails,
+    r#"{"error_code":"sandbox_egress_restricted"}"#,
+);
+reply!(
+    skill_name_taken_error_details_reply,
+    anthropic::types::shared::SkillNameTakenErrorDetails,
+    r#"{"error_code":"skill_name_taken","skill_name":"x"}"#,
+);
+reply!(
+    storage_not_ready_error_details_reply,
+    anthropic::types::shared::StorageNotReadyErrorDetails,
+    r#"{"error_code":"storage_not_ready"}"#,
+);
+reply!(
+    unsupported_charset_error_details_reply,
+    anthropic::types::shared::UnsupportedCharsetErrorDetails,
+    r#"{"error_code":"unsupported_charset"}"#,
+);
+reply!(
+    workspace_human_review_disabled_error_details_reply,
+    anthropic::types::shared::WorkspaceHumanReviewDisabledErrorDetails,
+    r#"{"error_code":"workspace_human_review_disabled"}"#,
+);
+reply!(
+    api_key_requester_unconfirmed_error_details_reply,
+    anthropic::types::shared::ApiKeyRequesterUnconfirmedErrorDetails,
+    r#"{"error_code":"api_key_requester_unconfirmed"}"#,
+);
+reply!(
+    change_outcome_unknown_error_details_reply,
+    anthropic::types::shared::ChangeOutcomeUnknownErrorDetails,
+    r#"{"error_code":"change_outcome_unknown"}"#,
+);
+reply!(
+    concurrent_membership_change_error_details_reply,
+    anthropic::types::shared::ConcurrentMembershipChangeErrorDetails,
+    r#"{"error_code":"concurrent_membership_change"}"#,
+);
+reply!(
+    org_member_limit_exceeded_error_details_reply,
+    anthropic::types::shared::OrgMemberLimitExceededErrorDetails,
+    r#"{"error_code":"org_member_limit_exceeded"}"#,
+);
+reply!(
+    rbac_role_not_found_error_details_reply,
+    anthropic::types::shared::RbacRoleNotFoundErrorDetails,
+    r#"{"error_code":"rbac_role_not_found"}"#,
+);
+reply!(
+    org_api_key_limit_exceeded_error_details_reply,
+    anthropic::types::shared::OrgApiKeyLimitExceededErrorDetails,
+    r#"{"error_code":"org_api_key_limit_exceeded"}"#,
+);
+reply!(
+    workspace_api_key_limit_exceeded_error_details_reply,
+    anthropic::types::shared::WorkspaceApiKeyLimitExceededErrorDetails,
+    r#"{"error_code":"workspace_api_key_limit_exceeded"}"#,
+);
+reply!(
+    external_key_changed_error_details_reply,
+    anthropic::types::shared::ExternalKeyChangedErrorDetails,
+    r#"{"error_code":"external_key_changed"}"#,
+);
+reply!(
+    external_key_in_workspace_policy_error_details_reply,
+    anthropic::types::shared::ExternalKeyInWorkspacePolicyErrorDetails,
+    r#"{"error_code":"external_key_in_workspace_policy"}"#,
+);
+reply!(
+    external_key_validation_failed_error_details_reply,
+    anthropic::types::shared::ExternalKeyValidationFailedErrorDetails,
+    r#"{"error_code":"external_key_validation_failed"}"#,
+);
+reply!(
+    external_key_validation_timed_out_error_details_reply,
+    anthropic::types::shared::ExternalKeyValidationTimedOutErrorDetails,
+    r#"{"error_code":"external_key_validation_timed_out"}"#,
+);
+reply!(
+    already_member_error_details_reply,
+    anthropic::types::shared::AlreadyMemberErrorDetails,
+    r#"{"error_code":"already_member"}"#,
+);
+reply!(
+    cannot_invite_emails_with_unverified_domains_error_details_reply,
+    anthropic::types::shared::CannotInviteEmailsWithUnverifiedDomainsErrorDetails,
+    r#"{"error_code":"cannot_invite_emails_with_unverified_domains"}"#,
+);
+reply!(
+    email_domain_not_allowed_error_details_reply,
+    anthropic::types::shared::EmailDomainNotAllowedErrorDetails,
+    r#"{"error_code":"email_domain_not_allowed"}"#,
+);
+reply!(
+    invite_already_exists_error_details_reply,
+    anthropic::types::shared::InviteAlreadyExistsErrorDetails,
+    r#"{"error_code":"invite_already_exists"}"#,
+);
+reply!(
+    cannot_remove_last_member_error_details_reply,
+    anthropic::types::shared::CannotRemoveLastMemberErrorDetails,
+    r#"{"error_code":"cannot_remove_last_member"}"#,
+);
+reply!(
+    baa_confirmation_required_error_details_reply,
+    anthropic::types::shared::BaaConfirmationRequiredErrorDetails,
+    r#"{"error_code":"baa_confirmation_required"}"#,
+);
+reply!(
+    key_profile_mismatch_error_details_reply,
+    anthropic::types::shared::KeyProfileMismatchErrorDetails,
+    r#"{"error_code":"key_profile_mismatch"}"#,
+);
+reply!(
+    storage_attached_during_archive_error_details_reply,
+    anthropic::types::shared::StorageAttachedDuringArchiveErrorDetails,
+    r#"{"error_code":"storage_attached_during_archive"}"#,
+);
+reply!(
+    storage_profile_mismatch_error_details_reply,
+    anthropic::types::shared::StorageProfileMismatchErrorDetails,
+    r#"{"error_code":"storage_profile_mismatch","field":"x"}"#,
+);
+reply!(
+    user_profile_cleared_error_details_reply,
+    anthropic::types::shared::UserProfileClearedErrorDetails,
+    r#"{"error_code":"user_profile_cleared"}"#,
+);
+reply!(
+    workspace_created_incomplete_error_details_reply,
+    anthropic::types::shared::WorkspaceCreatedIncompleteErrorDetails,
+    r#"{"error_code":"workspace_created_incomplete","workspace_id":"x"}"#,
+);
+reply!(
+    workspace_member_limit_exceeded_error_details_reply,
+    anthropic::types::shared::WorkspaceMemberLimitExceededErrorDetails,
+    r#"{"error_code":"workspace_member_limit_exceeded"}"#,
+);
+words!(
+    workspace_policy_field_words,
+    anthropic::types::shared::WorkspacePolicyField
+);
+reply!(
+    workspace_policy_violation_error_details_reply,
+    anthropic::types::shared::WorkspacePolicyViolationErrorDetails,
+    r#"{"error_code":"workspace_policy_violation","field":"external_key_id"}"#,
+);
+reply!(
+    compliance_api_in_use_error_details_reply,
+    anthropic::types::shared::ComplianceApiInUseErrorDetails,
+    r#"{"error_code":"compliance_api_in_use"}"#,
+);
+reply!(
+    rbac_group_grants_owner_access_error_details_reply,
+    anthropic::types::shared::RbacGroupGrantsOwnerAccessErrorDetails,
+    r#"{"error_code":"rbac_group_grants_owner_access"}"#,
+);
+reply!(
+    rbac_group_owner_access_unconfirmed_error_details_reply,
+    anthropic::types::shared::RbacGroupOwnerAccessUnconfirmedErrorDetails,
+    r#"{"error_code":"rbac_group_owner_access_unconfirmed"}"#,
+);
+reply!(
+    plugin_name_taken_error_details_reply,
+    anthropic::types::shared::PluginNameTakenErrorDetails,
+    r#"{"error_code":"plugin_name_taken"}"#,
+);
+reply!(
+    registration_pending_error_details_reply,
+    anthropic::types::shared::RegistrationPendingErrorDetails,
+    r#"{"error_code":"registration_pending","plugin_id":"x","plugin_version_id":"x"}"#,
+);
+reply!(
+    scan_failed_error_details_reply,
+    anthropic::types::shared::ScanFailedErrorDetails,
+    r#"{"error_code":"scan_failed","plugin_version_id":"x"}"#,
+);
+reply!(
+    scan_pending_error_details_reply,
+    anthropic::types::shared::ScanPendingErrorDetails,
+    r#"{"error_code":"scan_pending","plugin_version_id":"x"}"#,
+);

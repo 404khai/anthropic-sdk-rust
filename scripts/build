@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> Building the packages as they would be published"
+cargo package --locked --package anthropic-wire-derive "$@"
+# With the derive crate of this checkout, which may not be published yet.
+cargo package --locked --all-features --config 'patch.crates-io.anthropic-wire-derive.path="derive"' "$@"

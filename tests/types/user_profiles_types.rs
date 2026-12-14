@@ -1,0 +1,139 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    user_profile_create_params_request,
+    anthropic::types::user_profiles::UserProfileCreateParams,
+    r#"{"access_type":"application","external_user_details":{},"metadata":{},"name":"x"}"#,
+);
+reply!(
+    deleted_user_profile_reply,
+    anthropic::types::user_profiles::DeletedUserProfile,
+    r#"{"type":"user_profile_deleted","id":"x"}"#,
+);
+reply!(
+    user_profile_reply,
+    anthropic::types::user_profiles::UserProfile,
+    r#"{"type":"user_profile","id":"x","access_type":"application","created_at":"2026-01-01T00:00:00Z","enforcement_status":"unrestricted","external_user_details":{"account_status":"active","country":"x","email_hash":"x","entity_type":"individual","name_hash":"x","onboarded_at":"2026-01-01T00:00:00Z","reference_id":"x"},"metadata":{},"name":"x","programs":{"cyber":{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}},"efs":{"features":{},"status":"active"}},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+words!(
+    user_profile_access_type_words,
+    anthropic::types::user_profiles::UserProfileAccessType
+);
+reply!(
+    user_profile_billing_not_authorized_error_details_reply,
+    anthropic::types::user_profiles::UserProfileBillingNotAuthorizedErrorDetails,
+    r#"{"error_code":"user_profile_billing_not_authorized"}"#,
+);
+reply!(
+    user_profile_cyber_program_reply,
+    anthropic::types::user_profiles::UserProfileCyberProgram,
+    r#"{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}}"#,
+);
+reply!(
+    user_profile_cyber_requirements_reply,
+    anthropic::types::user_profiles::UserProfileCyberRequirements,
+    r#"{"data_retention":true,"human_review":true}"#,
+);
+reply!(
+    user_profile_cyber_tier_reply,
+    anthropic::types::user_profiles::UserProfileCyberTier,
+    r#"{"status":"active"}"#,
+);
+words!(
+    user_profile_cyber_tier_status_words,
+    anthropic::types::user_profiles::UserProfileCyberTierStatus,
+);
+reply!(
+    user_profile_efs_feature_reply,
+    anthropic::types::user_profiles::UserProfileEfsFeature,
+    r#"{"status":"active"}"#,
+);
+words!(
+    user_profile_efs_feature_status_words,
+    anthropic::types::user_profiles::UserProfileEfsFeatureStatus,
+);
+reply!(
+    user_profile_efs_program_reply,
+    anthropic::types::user_profiles::UserProfileEfsProgram,
+    r#"{"features":{},"status":"active"}"#,
+);
+kinds!(
+    user_profile_enforcement_action_kinds,
+    anthropic::types::user_profiles::UserProfileEnforcementAction,
+    "type",
+    r#"{"type":"restriction","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+    r#"{"type":"ban","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+);
+reply!(
+    user_profile_enforcement_action_ban_reply,
+    anthropic::types::user_profiles::UserProfileEnforcementActionBan,
+    r#"{"type":"ban","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+);
+words!(
+    user_profile_enforcement_action_next_step_words,
+    anthropic::types::user_profiles::UserProfileEnforcementActionNextStep,
+);
+words!(
+    user_profile_enforcement_action_reason_words,
+    anthropic::types::user_profiles::UserProfileEnforcementActionReason,
+);
+reply!(
+    user_profile_enforcement_action_restriction_reply,
+    anthropic::types::user_profiles::UserProfileEnforcementActionRestriction,
+    r#"{"type":"restriction","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+);
+words!(
+    user_profile_enforcement_status_words,
+    anthropic::types::user_profiles::UserProfileEnforcementStatus,
+);
+words!(
+    user_profile_external_user_account_status_words,
+    anthropic::types::user_profiles::UserProfileExternalUserAccountStatus,
+);
+reply!(
+    user_profile_external_user_details_reply,
+    anthropic::types::user_profiles::UserProfileExternalUserDetails,
+    r#"{"account_status":"active","country":"x","email_hash":"x","entity_type":"individual","name_hash":"x","onboarded_at":"2026-01-01T00:00:00Z","reference_id":"x"}"#,
+);
+request!(
+    user_profile_external_user_details_params_request,
+    anthropic::types::user_profiles::UserProfileExternalUserDetailsParams,
+    r#"{}"#,
+);
+words!(
+    user_profile_external_user_entity_type_words,
+    anthropic::types::user_profiles::UserProfileExternalUserEntityType,
+);
+words!(
+    user_profile_list_order_words,
+    anthropic::types::user_profiles::UserProfileListOrder
+);
+words!(
+    user_profile_list_order_by_words,
+    anthropic::types::user_profiles::UserProfileListOrderBy
+);
+reply!(
+    user_profile_not_billable_error_details_reply,
+    anthropic::types::user_profiles::UserProfileNotBillableErrorDetails,
+    r#"{"error_code":"user_profile_not_billable"}"#,
+);
+reply!(
+    user_profile_not_found_error_details_reply,
+    anthropic::types::user_profiles::UserProfileNotFoundErrorDetails,
+    r#"{"error_code":"user_profile_not_found"}"#,
+);
+words!(
+    user_profile_program_status_words,
+    anthropic::types::user_profiles::UserProfileProgramStatus
+);
+reply!(
+    user_profile_programs_reply,
+    anthropic::types::user_profiles::UserProfilePrograms,
+    r#"{"cyber":{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}},"efs":{"features":{},"status":"active"}}"#,
+);
+reply!(
+    user_profile_required_error_details_reply,
+    anthropic::types::user_profiles::UserProfileRequiredErrorDetails,
+    r#"{"error_code":"user_profile_required"}"#,
+);

@@ -1,0 +1,192 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    telemetry_destination_create_params_request,
+    anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationCreateParams,
+    r#"{"endpoint_url":"x","workspaces":{"type":"all"},"display_name":"x","headers":{},"traces":{}}"#,
+);
+secret_params!(
+    telemetry_destination_create_params_secret_params,
+    anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationCreateParams,
+    anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationCreateParams::builder()
+        .endpoint_url("https://gateway.example.com")
+        .workspaces(
+            anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesParams::all(),
+        )
+        .headers([("key".to_string(), "hunter2".to_string())])
+        .build(),
+);
+secret_params!(
+    telemetry_destination_update_params_secret_params,
+    anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationUpdateParams,
+    anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationUpdateParams::new(
+        "destination_id",
+    )
+        .headers([("key".to_string(), Some("hunter2".to_string()))]),
+);
+reply!(
+    beta_deleted_telemetry_destination_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaDeletedTelemetryDestination,
+    r#"{"type":"telemetry_destination_deleted","id":"x","telemetry_destination_id":"x"}"#,
+);
+reply!(
+    beta_telemetry_destination_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestination,
+    r#"{"type":"telemetry_destination","id":"x","created_at":"2026-01-01T00:00:00Z","delivery_health":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z","traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}},"display_name":"x","endpoint_url":"x","header_names":[],"state":{"type":"enabled"},"traces":{"content_mode":"metadata_only","enabled":true,"endpoint_url":"x","max_content_bytes":1},"updated_at":"2026-01-01T00:00:00Z","workspaces":{"type":"all"}}"#,
+);
+words!(
+    beta_telemetry_destination_content_mode_words,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationContentMode,
+);
+reply!(
+    beta_telemetry_destination_delivery_health_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationDeliveryHealth,
+    r#"{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z","traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}}"#,
+);
+kinds!(
+    beta_telemetry_destination_disabled_reason_kinds,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationDisabledReason,
+    "type",
+    r#"{"type":"caller"}"#,
+    r#"{"type":"sustained_failure"}"#,
+    r#"{"type":"invalid_address"}"#,
+    r#"{"type":"redirect"}"#,
+);
+reply!(
+    beta_telemetry_destination_disabled_reason_caller_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationDisabledReasonCaller,
+    r#"{"type":"caller"}"#,
+);
+reply!(
+    beta_telemetry_destination_disabled_reason_invalid_address_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationDisabledReasonInvalidAddress,
+    r#"{"type":"invalid_address"}"#,
+);
+reply!(
+    beta_telemetry_destination_disabled_reason_redirect_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationDisabledReasonRedirect,
+    r#"{"type":"redirect"}"#,
+);
+reply!(
+    beta_telemetry_destination_disabled_reason_sustained_failure_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationDisabledReasonSustainedFailure,
+    r#"{"type":"sustained_failure"}"#,
+);
+reply!(
+    beta_telemetry_destination_signal_delivery_health_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationSignalDeliveryHealth,
+    r#"{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_telemetry_destination_state_kinds,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationState,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled","reason":{"type":"caller"}}"#,
+);
+reply!(
+    beta_telemetry_destination_state_disabled_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationStateDisabled,
+    r#"{"type":"disabled","reason":{"type":"caller"}}"#,
+);
+request!(
+    beta_telemetry_destination_state_disabled_params_request,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationStateDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_telemetry_destination_state_enabled_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationStateEnabled,
+    r#"{"type":"enabled"}"#,
+);
+request!(
+    beta_telemetry_destination_state_enabled_params_request,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationStateEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+kinds!(
+    beta_telemetry_destination_state_params_kinds,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationStateParams,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_telemetry_destination_test_failure_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationTestFailure,
+    r#"{"type":"failure","error":"x"}"#,
+);
+reply!(
+    beta_telemetry_destination_test_response_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationTestResponse,
+    r#"{"type":"telemetry_destination_test","result":{"type":"success"}}"#,
+);
+kinds!(
+    beta_telemetry_destination_test_result_kinds,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationTestResult,
+    "type",
+    r#"{"type":"success"}"#,
+    r#"{"type":"failure","error":"x"}"#,
+);
+reply!(
+    beta_telemetry_destination_test_success_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationTestSuccess,
+    r#"{"type":"success"}"#,
+);
+reply!(
+    beta_telemetry_destination_traces_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationTraces,
+    r#"{"content_mode":"metadata_only","enabled":true,"endpoint_url":"x","max_content_bytes":1}"#,
+);
+request!(
+    beta_telemetry_destination_traces_params_request,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationTracesParams,
+    r#"{}"#,
+);
+kinds!(
+    beta_telemetry_destination_workspaces_kinds,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspaces,
+    "type",
+    r#"{"type":"all"}"#,
+    r#"{"type":"include"}"#,
+    r#"{"type":"exclude"}"#,
+);
+reply!(
+    beta_telemetry_destination_workspaces_all_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesAll,
+    r#"{"type":"all"}"#,
+);
+request!(
+    beta_telemetry_destination_workspaces_all_params_request,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesAllParams,
+    r#"{"type":"all"}"#,
+);
+reply!(
+    beta_telemetry_destination_workspaces_exclude_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesExclude,
+    r#"{"type":"exclude"}"#,
+);
+request!(
+    beta_telemetry_destination_workspaces_exclude_params_request,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesExcludeParams,
+    r#"{"type":"exclude"}"#,
+);
+reply!(
+    beta_telemetry_destination_workspaces_include_reply,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesInclude,
+    r#"{"type":"include"}"#,
+);
+request!(
+    beta_telemetry_destination_workspaces_include_params_request,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesIncludeParams,
+    r#"{"type":"include"}"#,
+);
+kinds!(
+    beta_telemetry_destination_workspaces_params_kinds,
+    anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesParams,
+    "type",
+    r#"{"type":"all"}"#,
+    r#"{"type":"include"}"#,
+    r#"{"type":"exclude"}"#,
+);

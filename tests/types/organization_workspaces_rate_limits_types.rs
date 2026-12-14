@@ -1,0 +1,54 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    rate_limit_list_group_type_words,
+    anthropic::types::organization::workspaces::rate_limits::RateLimitListGroupType,
+);
+reply!(
+    workspace_rate_limit_reply,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimit,
+    r#"{"type":"workspace_rate_limit","group":{"type":"model_group","id":"x","display_name":"x"},"limits":[],"models":[],"rate_limit_id":"x","workspace_id":"x"}"#,
+);
+kinds!(
+    workspace_rate_limit_group_kinds,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimitGroup,
+    "type",
+    r#"{"type":"model_group","id":"x","display_name":"x"}"#,
+    r#"{"type":"batch","id":"x"}"#,
+    r#"{"type":"token_count","id":"x"}"#,
+    r#"{"type":"files","id":"x"}"#,
+    r#"{"type":"skills","id":"x"}"#,
+    r#"{"type":"web_search","id":"x"}"#,
+);
+reply!(
+    workspace_rate_limit_organization_source_reply,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimitOrganizationSource,
+    r#"{"type":"organization"}"#,
+);
+words!(
+    workspace_rate_limit_type_words,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimitType,
+);
+request!(
+    workspace_rate_limit_update_value_request,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimitUpdateValue,
+    r#"{"type":"fast_itpmca","value":1}"#,
+);
+reply!(
+    workspace_rate_limit_value_reply,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimitValue,
+    r#"{"org_limit":1,"source":{"type":"workspace"},"type":"x","value":1}"#,
+);
+kinds!(
+    workspace_rate_limit_value_source_kinds,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimitValueSource,
+    "type",
+    r#"{"type":"workspace"}"#,
+    r#"{"type":"organization"}"#,
+);
+reply!(
+    workspace_rate_limit_workspace_source_reply,
+    anthropic::types::organization::workspaces::rate_limits::WorkspaceRateLimitWorkspaceSource,
+    r#"{"type":"workspace"}"#,
+);

@@ -1,0 +1,331 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    session_create_params_request,
+    anthropic::types::beta::sessions::SessionCreateParams,
+    r#"{"agent":"x","environment_id":"x","async_tools":{"type":"enabled"},"budget":{"type":"limit","max_list_cost":{"amount":"x","currency":"USD"}},"initial_events":[],"metadata":{},"resources":[],"title":"x","vault_ids":[]}"#,
+);
+request!(
+    beta_managed_agents_advisor_params_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsAdvisorParams,
+    r#"{"type":"advisor","model":"x"}"#,
+);
+reply!(
+    beta_managed_agents_agent_message_preview_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsAgentMessagePreview,
+    r#"{"type":"agent.message","id":"x"}"#,
+);
+request!(
+    beta_managed_agents_agent_params_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsAgentParams,
+    r#"{"type":"agent","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_agent_thinking_preview_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsAgentThinkingPreview,
+    r#"{"type":"agent.thinking","id":"x"}"#,
+);
+request!(
+    beta_managed_agents_agent_with_overrides_params_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsAgentWithOverridesParams,
+    r#"{"type":"agent_with_overrides","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_branch_checkout_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsBranchCheckout,
+    r#"{"type":"branch","name":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_budget_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsBudget,
+    "type",
+    r#"{"type":"limit","max_list_cost":{"amount":"x","currency":"USD"}}"#,
+);
+reply!(
+    beta_managed_agents_budget_limit_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsBudgetLimit,
+    r#"{"type":"limit","max_list_cost":{"amount":"x","currency":"USD"}}"#,
+);
+reply!(
+    beta_managed_agents_cache_creation_usage_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsCacheCreationUsage,
+    r#"{}"#,
+);
+reply!(
+    beta_managed_agents_commit_checkout_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsCommitCheckout,
+    r#"{"type":"commit","sha":"x"}"#,
+);
+shapes!(
+    beta_managed_agents_create_session_agent_params_shapes,
+    anthropic::types::beta::sessions::BetaManagedAgentsCreateSessionAgentParams,
+    r#""x""#,
+    r#"{"type":"agent","id":"x"}"#,
+    r#"{"type":"agent_with_overrides","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_deleted_session_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsDeletedSession,
+    r#"{"type":"session_deleted","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_delta_content_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsDeltaContent,
+    r#"{"type":"content_delta","content":{"type":"text","text":"x"}}"#,
+);
+reply!(
+    beta_managed_agents_delta_event_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsDeltaEvent,
+    r#"{"type":"event_delta","delta":{"type":"content_delta","content":{"type":"text","text":"x"}},"event_id":"x"}"#,
+);
+words!(
+    beta_managed_agents_delta_type_words,
+    anthropic::types::beta::sessions::BetaManagedAgentsDeltaType,
+);
+kinds!(
+    beta_managed_agents_event_delta_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsEventDelta,
+    "type",
+    r#"{"type":"content_delta","content":{"type":"text","text":"x"}}"#,
+);
+request!(
+    beta_managed_agents_file_resource_params_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsFileResourceParams,
+    r#"{"type":"file","file_id":"x"}"#,
+);
+request!(
+    beta_managed_agents_github_repository_resource_params_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsGitHubRepositoryResourceParams,
+    r#"{"type":"github_repository","url":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_github_repository_resource_params_secrets,
+    anthropic::types::beta::sessions::BetaManagedAgentsGitHubRepositoryResourceParams,
+    r#"{"type":"github_repository","url":"x","authorization_token":"hunter2"}"#,
+);
+words!(
+    beta_managed_agents_list_order_words,
+    anthropic::types::beta::sessions::BetaManagedAgentsListOrder,
+);
+request!(
+    beta_managed_agents_memory_store_resource_param_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsMemoryStoreResourceParam,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+words!(
+    beta_managed_agents_mount_mode_words,
+    anthropic::types::beta::sessions::BetaManagedAgentsMountMode,
+);
+kinds!(
+    beta_managed_agents_multiagent_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsMultiagent,
+    "type",
+    r#"{"type":"coordinator","agents":[]}"#,
+    r#"{"type":"multiagent_20261001","advisor":{"type":"enabled","model":"x"},"subagents":{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]},"workflows":{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]}}"#,
+);
+kinds!(
+    beta_managed_agents_multiagent_params_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsMultiagentParams,
+    "type",
+    r#"{"type":"coordinator","agents":[]}"#,
+    r#"{"type":"multiagent_20261001"}"#,
+);
+shapes!(
+    beta_managed_agents_multiagent_roster_entry_params_shapes,
+    anthropic::types::beta::sessions::BetaManagedAgentsMultiagentRosterEntryParams,
+    r#""x""#,
+    r#"{"type":"agent","id":"x"}"#,
+    r#"{"type":"self"}"#,
+    r#"{"type":"advisor","model":"x"}"#,
+);
+reply!(
+    beta_managed_agents_outcome_evaluation_resource_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsOutcomeEvaluationResource,
+    r#"{"type":"outcome_evaluation","completed_at":"2026-01-01T00:00:00Z","description":"x","explanation":"x","iteration":1,"outcome_id":"x","result":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_repository_checkout_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsRepositoryCheckout,
+    "type",
+    r#"{"type":"branch","name":"x"}"#,
+    r#"{"type":"commit","sha":"x"}"#,
+);
+reply!(
+    beta_managed_agents_server_tool_usage_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsServerToolUsage,
+    r#"{}"#,
+);
+reply!(
+    beta_managed_agents_session_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSession,
+    r#"{"type":"session","id":"x","agent":{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"version":1},"archived_at":"2026-01-01T00:00:00Z","budget":{"type":"limit","max_list_cost":{"amount":"x","currency":"USD"}},"created_at":"2026-01-01T00:00:00Z","environment_id":"x","metadata":{},"outcome_evaluations":[],"resources":[],"stats":{},"status":"rescheduling","title":"x","updated_at":"2026-01-01T00:00:00Z","usage":{},"vault_ids":[]}"#,
+);
+reply!(
+    beta_managed_agents_session_agent_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAgent,
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+);
+request!(
+    beta_managed_agents_session_agent_update_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAgentUpdate,
+    r#"{}"#,
+);
+kinds!(
+    beta_managed_agents_session_async_tools_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAsyncTools,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_managed_agents_session_async_tools_disabled_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAsyncToolsDisabled,
+    r#"{"type":"disabled"}"#,
+);
+request!(
+    beta_managed_agents_session_async_tools_disabled_params_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAsyncToolsDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_managed_agents_session_async_tools_enabled_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAsyncToolsEnabled,
+    r#"{"type":"enabled"}"#,
+);
+request!(
+    beta_managed_agents_session_async_tools_enabled_params_request,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+kinds!(
+    beta_managed_agents_session_async_tools_params_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionAsyncToolsParams,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);
+kinds!(
+    beta_managed_agents_session_initial_event_params_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionInitialEventParams,
+    "type",
+    r#"{"type":"user.message","content":[]}"#,
+    r#"{"type":"user.define_outcome","description":"x","rubric":{"type":"file","file_id":"x"}}"#,
+);
+kinds!(
+    beta_managed_agents_session_multiagent_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionMultiagent,
+    "type",
+    r#"{"type":"coordinator","agents":[]}"#,
+    r#"{"type":"multiagent_20261001","advisor":{"type":"enabled","model":"x"},"subagents":{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]},"workflows":{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]}}"#,
+);
+reply!(
+    beta_managed_agents_session_multiagent_coordinator_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionMultiagentCoordinator,
+    r#"{"type":"coordinator","agents":[]}"#,
+);
+kinds!(
+    beta_managed_agents_session_multiagent_subagents_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionMultiagentSubagents,
+    "type",
+    r#"{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_managed_agents_session_multiagent_subagents_enabled_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionMultiagentSubagentsEnabled,
+    r#"{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]}"#,
+);
+kinds!(
+    beta_managed_agents_session_multiagent_workflows_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionMultiagentWorkflows,
+    "type",
+    r#"{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_managed_agents_session_multiagent_workflows_enabled_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionMultiagentWorkflowsEnabled,
+    r#"{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]}"#,
+);
+reply!(
+    beta_managed_agents_session_multiagent20261001_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionMultiagent20261001,
+    r#"{"type":"multiagent_20261001","advisor":{"type":"enabled","model":"x"},"subagents":{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]},"workflows":{"type":"enabled","inline_agents":{"type":"enabled"},"predefined_agents":[]}}"#,
+);
+kinds!(
+    beta_managed_agents_session_resource_params_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionResourceParams,
+    "type",
+    r#"{"type":"github_repository","url":"x"}"#,
+    r#"{"type":"file","file_id":"x"}"#,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_session_roster_entry_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionRosterEntry,
+    "type",
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+    r#"{"type":"advisor","model":"x"}"#,
+);
+reply!(
+    beta_managed_agents_session_stats_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionStats,
+    r#"{}"#,
+);
+words!(
+    beta_managed_agents_session_status_words,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionStatus,
+);
+reply!(
+    beta_managed_agents_session_updated_event_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionUpdatedEvent,
+    r#"{"type":"session.updated","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_session_usage_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionUsage,
+    r#"{}"#,
+);
+reply!(
+    beta_managed_agents_session_usage_event_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSessionUsageEvent,
+    r#"{"type":"session.usage","id":"x","usage":{}}"#,
+);
+reply!(
+    beta_managed_agents_start_event_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsStartEvent,
+    r#"{"type":"event_start","event":{"type":"agent.message","id":"x"}}"#,
+);
+kinds!(
+    beta_managed_agents_start_event_preview_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsStartEventPreview,
+    "type",
+    r#"{"type":"agent.message","id":"x"}"#,
+    r#"{"type":"agent.thinking","id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_system_content_block_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsSystemContentBlock,
+    "type",
+    r#"{"type":"text","text":"x"}"#,
+);
+reply!(
+    beta_managed_agents_system_message_event_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsSystemMessageEvent,
+    r#"{"type":"system.message","id":"x","content":[]}"#,
+);
+kinds!(
+    beta_managed_agents_tool_result_content_block_kinds,
+    anthropic::types::beta::sessions::BetaManagedAgentsToolResultContentBlock,
+    "type",
+    r#"{"type":"text","text":"x"}"#,
+    r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"x"}}"#,
+    r#"{"type":"document","source":{"type":"base64","data":"x","media_type":"x"}}"#,
+    r#"{"type":"search_result","citations":{"enabled":true},"content":[],"source":"x","title":"x"}"#,
+);
+reply!(
+    beta_managed_agents_user_tool_result_event_reply,
+    anthropic::types::beta::sessions::BetaManagedAgentsUserToolResultEvent,
+    r#"{"type":"user.tool_result","id":"x","tool_use_id":"x"}"#,
+);

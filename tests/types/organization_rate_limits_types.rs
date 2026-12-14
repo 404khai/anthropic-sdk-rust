@@ -1,0 +1,58 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    rate_limit_list_group_type_words,
+    anthropic::types::organization::rate_limits::RateLimitListGroupType,
+);
+reply!(
+    organization_rate_limit_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimit,
+    r#"{"type":"rate_limit","id":"x","group":{"type":"model_group","id":"x","display_name":"x"},"limits":[],"models":[]}"#,
+);
+kinds!(
+    organization_rate_limit_group_kinds,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitGroup,
+    "type",
+    r#"{"type":"model_group","id":"x","display_name":"x"}"#,
+    r#"{"type":"batch","id":"x"}"#,
+    r#"{"type":"token_count","id":"x"}"#,
+    r#"{"type":"files","id":"x"}"#,
+    r#"{"type":"skills","id":"x"}"#,
+    r#"{"type":"web_search","id":"x"}"#,
+);
+reply!(
+    organization_rate_limit_batch_group_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitBatchGroup,
+    r#"{"type":"batch","id":"x"}"#,
+);
+reply!(
+    organization_rate_limit_files_group_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitFilesGroup,
+    r#"{"type":"files","id":"x"}"#,
+);
+reply!(
+    organization_rate_limit_model_group_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitModelGroup,
+    r#"{"type":"model_group","id":"x","display_name":"x"}"#,
+);
+reply!(
+    organization_rate_limit_skills_group_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitSkillsGroup,
+    r#"{"type":"skills","id":"x"}"#,
+);
+reply!(
+    organization_rate_limit_token_count_group_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitTokenCountGroup,
+    r#"{"type":"token_count","id":"x"}"#,
+);
+reply!(
+    organization_rate_limit_value_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitValue,
+    r#"{"type":"x","value":1}"#,
+);
+reply!(
+    organization_rate_limit_web_search_group_reply,
+    anthropic::types::organization::rate_limits::OrganizationRateLimitWebSearchGroup,
+    r#"{"type":"web_search","id":"x"}"#,
+);

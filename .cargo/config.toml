@@ -1,0 +1,4 @@
+[env]
+# The tests talk to servers on this machine, whatever proxy the developer has set.
+NO_PROXY = { value = "127.0.0.1,localhost", force = true }
+no_proxy = { value = "127.0.0.1,localhost", force = true }

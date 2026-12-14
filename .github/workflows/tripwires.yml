@@ -1,0 +1,37 @@
+name: Tripwires
+# Runs on the branch that releases start from. A branch with an early version of the API has
+# names that the lists must not have yet. Start it by hand to check another branch.
+on:
+  push:
+    branches:
+      - synced/published
+  workflow_dispatch: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tripwires:
+    timeout-minutes: 30
+    name: tripwires
+    runs-on: sdk-ubuntu-latest-4-core
+    if: github.repository != 'anthropics/anthropic-sdk-rust'
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install Rust (stable)
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+
+      - name: Compare the hand-written lists with the generated code
+        run: ./scripts/tripwires

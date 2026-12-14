@@ -1,0 +1,245 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    analytics_artifact_activity_reply,
+    anthropic::types::organization::analytics::AnalyticsArtifactActivity,
+    r#"{"artifact_type":"x","artifacts_created_count":1,"distinct_user_count":1,"is_shared":true,"published_artifacts_created_count":1}"#,
+);
+words!(
+    analytics_artifact_group_by_words,
+    anthropic::types::organization::analytics::AnalyticsArtifactGroupBy,
+);
+reply!(
+    analytics_chat_cowork_unified_chat_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsChatCoworkUnifiedChatMetrics,
+    r#"{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1}"#,
+);
+reply!(
+    analytics_chat_cowork_unified_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsChatCoworkUnifiedMetrics,
+    r#"{"chat":{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1},"sessions":{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1}}"#,
+);
+reply!(
+    analytics_chat_cowork_unified_sessions_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsChatCoworkUnifiedSessionsMetrics,
+    r#"{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1}"#,
+);
+reply!(
+    analytics_chat_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsChatMetrics,
+    r#"{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1}"#,
+);
+reply!(
+    analytics_claude_code_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsClaudeCodeMetrics,
+    r#"{"core_metrics":{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1},"tool_actions":{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}}"#,
+);
+reply!(
+    analytics_claude_tag_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsClaudeTagMetrics,
+    r#"{"active_day_count":1,"active_message_count":1}"#,
+);
+reply!(
+    analytics_connector_activity_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorActivity,
+    r#"{"chat_metrics":{"distinct_conversation_connector_used_count":1},"claude_code_metrics":{"distinct_session_connector_used_count":1},"connector_display_name":"x","connector_name":"x","cowork_metrics":{"distinct_session_connector_used_count":1},"distinct_user_count":1,"individual_auth_distinct_user_count":1,"managed_auth_distinct_user_count":1,"office_metrics":{"excel":{"distinct_session_connector_used_count":1},"outlook":{"distinct_session_connector_used_count":1},"powerpoint":{"distinct_session_connector_used_count":1},"word":{"distinct_session_connector_used_count":1}},"read_call_count":1,"unclassified_call_count":1,"write_call_count":1}"#,
+);
+reply!(
+    analytics_connector_chat_cowork_unified_chat_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorChatCoworkUnifiedChatMetrics,
+    r#"{"distinct_conversation_connector_used_count":1}"#,
+);
+reply!(
+    analytics_connector_chat_cowork_unified_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorChatCoworkUnifiedMetrics,
+    r#"{"chat":{"distinct_conversation_connector_used_count":1},"sessions":{"distinct_session_connector_used_count":1}}"#,
+);
+reply!(
+    analytics_connector_chat_cowork_unified_sessions_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorChatCoworkUnifiedSessionsMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+reply!(
+    analytics_connector_chat_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorChatMetrics,
+    r#"{"distinct_conversation_connector_used_count":1}"#,
+);
+reply!(
+    analytics_connector_claude_code_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorClaudeCodeMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+reply!(
+    analytics_connector_cowork_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorCoworkMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+words!(
+    analytics_connector_group_by_words,
+    anthropic::types::organization::analytics::AnalyticsConnectorGroupBy,
+);
+reply!(
+    analytics_connector_office_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorOfficeMetrics,
+    r#"{"excel":{"distinct_session_connector_used_count":1},"outlook":{"distinct_session_connector_used_count":1},"powerpoint":{"distinct_session_connector_used_count":1},"word":{"distinct_session_connector_used_count":1}}"#,
+);
+reply!(
+    analytics_connector_office_product_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsConnectorOfficeProductMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+reply!(
+    analytics_core_code_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsCoreCodeMetrics,
+    r#"{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1}"#,
+);
+reply!(
+    analytics_cowork_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsCoworkMetrics,
+    r#"{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1}"#,
+);
+reply!(
+    analytics_design_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsDesignMetrics,
+    r#"{"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_session_count":1,"message_count":1}"#,
+);
+reply!(
+    analytics_lines_of_code_reply,
+    anthropic::types::organization::analytics::AnalyticsLinesOfCode,
+    r#"{"added_count":1,"removed_count":1}"#,
+);
+reply!(
+    analytics_office_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsOfficeMetrics,
+    r#"{"excel":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"outlook":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"powerpoint":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"word":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}}"#,
+);
+reply!(
+    analytics_office_product_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsOfficeProductMetrics,
+    r#"{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}"#,
+);
+words!(
+    analytics_order_words,
+    anthropic::types::organization::analytics::AnalyticsOrder
+);
+reply!(
+    analytics_plugin_activity_reply,
+    anthropic::types::organization::analytics::AnalyticsPluginActivity,
+    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"plugin_id":"x","plugin_name":"x"}"#,
+);
+reply!(
+    analytics_plugin_chat_cowork_unified_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsPluginChatCoworkUnifiedMetrics,
+    r#"{"distinct_session_plugin_used_count":1}"#,
+);
+reply!(
+    analytics_plugin_claude_code_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsPluginClaudeCodeMetrics,
+    r#"{"distinct_session_plugin_used_count":1}"#,
+);
+reply!(
+    analytics_plugin_cowork_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsPluginCoworkMetrics,
+    r#"{"distinct_session_plugin_used_count":1}"#,
+);
+words!(
+    analytics_plugin_group_by_words,
+    anthropic::types::organization::analytics::AnalyticsPluginGroupBy,
+);
+reply!(
+    analytics_project_activity_reply,
+    anthropic::types::organization::analytics::AnalyticsProjectActivity,
+    r#"{"created_at":"2026-01-01T00:00:00Z","created_by":{"type":"user","id":"x","email_address":"x"},"distinct_conversation_count":1,"distinct_user_count":1,"message_count":1,"project_id":"x","project_name":"x"}"#,
+);
+words!(
+    analytics_project_group_by_words,
+    anthropic::types::organization::analytics::AnalyticsProjectGroupBy,
+);
+reply!(
+    analytics_science_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsScienceMetrics,
+    r#"{"delegation_count":1,"distinct_session_count":1,"message_count":1,"remote_compute_job_count":1,"skills_used_count":1}"#,
+);
+reply!(
+    analytics_single_day_activity_summary_reply,
+    anthropic::types::organization::analytics::AnalyticsSingleDayActivitySummary,
+    r#"{"assigned_seat_count":1,"cowork_daily_active_user_count":1,"cowork_monthly_active_user_count":1,"cowork_weekly_active_user_count":1,"daily_active_user_count":1,"daily_adoption_rate":1.5,"ending_at":"2026-01-01T00:00:00Z","monthly_active_user_count":1,"monthly_adoption_rate":1.5,"pending_invite_count":1,"starting_at":"2026-01-01T00:00:00Z","weekly_active_user_count":1,"weekly_adoption_rate":1.5}"#,
+);
+reply!(
+    analytics_skill_activity_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillActivity,
+    r#"{"attributed_list_price":"x","chat_metrics":{"distinct_conversation_skill_used_count":1},"claude_code_metrics":{"distinct_session_skill_used_count":1},"cowork_metrics":{"distinct_session_skill_used_count":1},"currency":"x","distinct_user_count":1,"enable_count":1,"estimated_overage_spend":"x","invocation_count":1,"office_metrics":{"excel":{"distinct_session_skill_used_count":1},"outlook":{"distinct_session_skill_used_count":1},"powerpoint":{"distinct_session_skill_used_count":1},"word":{"distinct_session_skill_used_count":1}},"plugin_id":"x","share_status":"organization","skill_display_name":"x","skill_name":"x"}"#,
+);
+words!(
+    analytics_skill_activity_share_status_words,
+    anthropic::types::organization::analytics::AnalyticsSkillActivityShareStatus,
+);
+reply!(
+    analytics_skill_chat_cowork_unified_chat_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillChatCoworkUnifiedChatMetrics,
+    r#"{"distinct_conversation_skill_used_count":1}"#,
+);
+reply!(
+    analytics_skill_chat_cowork_unified_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillChatCoworkUnifiedMetrics,
+    r#"{"chat":{"distinct_conversation_skill_used_count":1},"sessions":{"distinct_session_skill_used_count":1}}"#,
+);
+reply!(
+    analytics_skill_chat_cowork_unified_sessions_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillChatCoworkUnifiedSessionsMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+reply!(
+    analytics_skill_chat_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillChatMetrics,
+    r#"{"distinct_conversation_skill_used_count":1}"#,
+);
+reply!(
+    analytics_skill_claude_code_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillClaudeCodeMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+reply!(
+    analytics_skill_cowork_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillCoworkMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+words!(
+    analytics_skill_group_by_words,
+    anthropic::types::organization::analytics::AnalyticsSkillGroupBy,
+);
+reply!(
+    analytics_skill_office_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillOfficeMetrics,
+    r#"{"excel":{"distinct_session_skill_used_count":1},"outlook":{"distinct_session_skill_used_count":1},"powerpoint":{"distinct_session_skill_used_count":1},"word":{"distinct_session_skill_used_count":1}}"#,
+);
+reply!(
+    analytics_skill_office_product_metrics_reply,
+    anthropic::types::organization::analytics::AnalyticsSkillOfficeProductMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+reply!(
+    analytics_tool_action_counts_reply,
+    anthropic::types::organization::analytics::AnalyticsToolActionCounts,
+    r#"{"accepted_count":1,"rejected_count":1}"#,
+);
+reply!(
+    analytics_tool_actions_reply,
+    anthropic::types::organization::analytics::AnalyticsToolActions,
+    r#"{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}"#,
+);
+reply!(
+    analytics_user_reply,
+    anthropic::types::organization::analytics::AnalyticsUser,
+    r#"{"type":"user","id":"x","email_address":"x"}"#,
+);
+reply!(
+    analytics_user_activity_reply,
+    anthropic::types::organization::analytics::AnalyticsUserActivity,
+    r#"{"chat_metrics":{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1},"claude_code_metrics":{"core_metrics":{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1},"tool_actions":{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}},"cowork_metrics":{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1},"design_metrics":{"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_session_count":1,"message_count":1},"distinct_user_count":1,"office_metrics":{"excel":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"outlook":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"powerpoint":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"word":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}},"science_metrics":{"delegation_count":1,"distinct_session_count":1,"message_count":1,"remote_compute_job_count":1,"skills_used_count":1},"user":{"type":"user","id":"x","email_address":"x"},"web_search_count":1}"#,
+);
+words!(
+    analytics_user_group_by_words,
+    anthropic::types::organization::analytics::AnalyticsUserGroupBy
+);

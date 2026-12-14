@@ -1,0 +1,16 @@
+[package]
+name = "anthropic-wire-derive"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94.1"
+description = "Private derive macros of the Rust library for the Anthropic API (public beta)"
+license = "Apache-2.0"
+repository = "https://github.com/anthropics/anthropic-sdk-rust"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1.0.91"
+quote = "1.0.35"
+syn = { version = "3", default-features = false, features = ["clone-impls", "derive", "parsing", "printing", "proc-macro"] }

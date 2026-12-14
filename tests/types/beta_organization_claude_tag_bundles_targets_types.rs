@@ -1,0 +1,42 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+kinds!(
+    beta_claude_tag_bundle_target_kinds,
+    anthropic::types::beta::organization::claude_tag::bundles::targets::BetaClaudeTagBundleTarget,
+    "type",
+    r#"{"type":"slack_channel","id":"x","created_at":"2026-01-01T00:00:00Z","slack_channel_id":"x"}"#,
+    r#"{"type":"slack_workspace","id":"x","created_at":"2026-01-01T00:00:00Z","slack_workspace_id":"x"}"#,
+);
+kinds!(
+    beta_claude_tag_bundle_target_create_kinds,
+    anthropic::types::beta::organization::claude_tag::bundles::targets::BetaClaudeTagBundleTargetCreate,
+    "type",
+    r#"{"type":"slack_channel","slack_channel_id":"x"}"#,
+    r#"{"type":"slack_workspace","slack_workspace_id":"x"}"#,
+);
+reply!(
+    beta_claude_tag_deleted_bundle_target_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::targets::BetaClaudeTagDeletedBundleTarget,
+    r#"{"type":"bundle_target_deleted","id":"x"}"#,
+);
+reply!(
+    beta_claude_tag_slack_channel_bundle_target_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::targets::BetaClaudeTagSlackChannelBundleTarget,
+    r#"{"type":"slack_channel","id":"x","created_at":"2026-01-01T00:00:00Z","slack_channel_id":"x"}"#,
+);
+request!(
+    beta_claude_tag_slack_channel_bundle_target_create_request,
+    anthropic::types::beta::organization::claude_tag::bundles::targets::BetaClaudeTagSlackChannelBundleTargetCreate,
+    r#"{"type":"slack_channel","slack_channel_id":"x"}"#,
+);
+reply!(
+    beta_claude_tag_slack_workspace_bundle_target_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::targets::BetaClaudeTagSlackWorkspaceBundleTarget,
+    r#"{"type":"slack_workspace","id":"x","created_at":"2026-01-01T00:00:00Z","slack_workspace_id":"x"}"#,
+);
+request!(
+    beta_claude_tag_slack_workspace_bundle_target_create_request,
+    anthropic::types::beta::organization::claude_tag::bundles::targets::BetaClaudeTagSlackWorkspaceBundleTargetCreate,
+    r#"{"type":"slack_workspace","slack_workspace_id":"x"}"#,
+);

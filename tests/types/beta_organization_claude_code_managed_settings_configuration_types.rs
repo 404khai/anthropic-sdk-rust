@@ -1,0 +1,47 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    configuration_update_params_request,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::ConfigurationUpdateParams,
+    r#"{"mode":{"type":"organization"},"rbac_group_order":[],"rbac_group_order_version":"x"}"#,
+);
+reply!(
+    beta_claude_code_managed_settings_configuration_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::BetaClaudeCodeManagedSettingsConfiguration,
+    r#"{"type":"claude_code_managed_settings_configuration","mode":{"type":"organization"},"mode_updated_at":"2026-01-01T00:00:00Z","rbac_group_order":[],"rbac_group_order_version":"x"}"#,
+);
+kinds!(
+    beta_claude_code_managed_settings_mode_kinds,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::BetaClaudeCodeManagedSettingsMode,
+    "type",
+    r#"{"type":"organization"}"#,
+    r#"{"type":"rbac_groups"}"#,
+);
+kinds!(
+    beta_claude_code_managed_settings_mode_param_kinds,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::BetaClaudeCodeManagedSettingsModeParam,
+    "type",
+    r#"{"type":"organization"}"#,
+    r#"{"type":"rbac_groups"}"#,
+);
+reply!(
+    beta_claude_code_managed_settings_organization_mode_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::BetaClaudeCodeManagedSettingsOrganizationMode,
+    r#"{"type":"organization"}"#,
+);
+request!(
+    beta_claude_code_managed_settings_organization_mode_param_request,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::BetaClaudeCodeManagedSettingsOrganizationModeParam,
+    r#"{"type":"organization"}"#,
+);
+reply!(
+    beta_claude_code_managed_settings_rbac_groups_mode_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::BetaClaudeCodeManagedSettingsRbacGroupsMode,
+    r#"{"type":"rbac_groups"}"#,
+);
+request!(
+    beta_claude_code_managed_settings_rbac_groups_mode_param_request,
+    anthropic::types::beta::organization::claude_code::managed_settings::configuration::BetaClaudeCodeManagedSettingsRbacGroupsModeParam,
+    r#"{"type":"rbac_groups"}"#,
+);

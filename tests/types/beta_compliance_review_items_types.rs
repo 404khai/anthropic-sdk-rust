@@ -1,0 +1,81 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+kinds!(
+    beta_compliance_review_actor_kinds,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewActor,
+    "type",
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+);
+reply!(
+    beta_compliance_review_api_actor_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewApiActor,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+reply!(
+    beta_compliance_review_content_not_captured_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewContentNotCaptured,
+    r#"{"type":"not_captured"}"#,
+);
+kinds!(
+    beta_compliance_review_content_unavailable_reason_kinds,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewContentUnavailableReason,
+    "type",
+    r#"{"type":"not_captured"}"#,
+    r#"{"type":"stored_copy_unavailable"}"#,
+);
+reply!(
+    beta_compliance_review_create_message_content_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewCreateMessageContent,
+    r#"{"type":"create_message","request":{},"response":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x","fallback_credit_token":"x","fallback_has_prefill_claim":true,"recommended_model":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"fallback_credit":{"status":{"type":"redeemed"}},"inference_geo":"x","input_tokens":1,"iterations":[],"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
+);
+reply!(
+    beta_compliance_review_item_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewItem,
+    r#"{"type":"compliance_review_item","actor":{"type":"user_actor","email_address":"x","user_id":"x"},"content_expires_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","details":{"type":"message","content":{"type":"create_message","request":{},"response":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x","fallback_credit_token":"x","fallback_has_prefill_claim":true,"recommended_model":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"fallback_credit":{"status":{"type":"redeemed"}},"inference_geo":"x","input_tokens":1,"iterations":[],"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}},"content_unavailable_reason":{"type":"not_captured"},"model":"x"},"organization_id":"x","read_reason":{"type":"safeguards_review"},"user_profile_id":"x","workspace_id":"x"}"#,
+);
+kinds!(
+    beta_compliance_review_item_details_kinds,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewItemDetails,
+    "type",
+    r#"{"type":"message","content":{"type":"create_message","request":{},"response":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x","fallback_credit_token":"x","fallback_has_prefill_claim":true,"recommended_model":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"fallback_credit":{"status":{"type":"redeemed"}},"inference_geo":"x","input_tokens":1,"iterations":[],"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}},"content_unavailable_reason":{"type":"not_captured"},"model":"x"}"#,
+);
+kinds!(
+    beta_compliance_review_message_content_kinds,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewMessageContent,
+    "type",
+    r#"{"type":"create_message","request":{},"response":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x","fallback_credit_token":"x","fallback_has_prefill_claim":true,"recommended_model":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"fallback_credit":{"status":{"type":"redeemed"}},"inference_geo":"x","input_tokens":1,"iterations":[],"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
+);
+reply!(
+    beta_compliance_review_message_details_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewMessageDetails,
+    r#"{"type":"message","content":{"type":"create_message","request":{},"response":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x","fallback_credit_token":"x","fallback_has_prefill_claim":true,"recommended_model":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"fallback_credit":{"status":{"type":"redeemed"}},"inference_geo":"x","input_tokens":1,"iterations":[],"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}},"content_unavailable_reason":{"type":"not_captured"},"model":"x"}"#,
+);
+kinds!(
+    beta_compliance_review_read_reason_kinds,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewReadReason,
+    "type",
+    r#"{"type":"safeguards_review"}"#,
+);
+reply!(
+    beta_compliance_review_safeguards_reason_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewSafeguardsReason,
+    r#"{"type":"safeguards_review"}"#,
+);
+reply!(
+    beta_compliance_review_service_account_actor_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewServiceAccountActor,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+);
+reply!(
+    beta_compliance_review_stored_copy_unavailable_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewStoredCopyUnavailable,
+    r#"{"type":"stored_copy_unavailable"}"#,
+);
+reply!(
+    beta_compliance_review_user_actor_reply,
+    anthropic::types::beta::compliance::review::items::BetaComplianceReviewUserActor,
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+);

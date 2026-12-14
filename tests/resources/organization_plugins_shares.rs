@@ -1,0 +1,43 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+use anthropic::types::organization::plugins::shares::{ShareListParams, ShareListTargetType};
+
+use crate::support::*;
+
+#[tokio::test]
+async fn list() {
+    let Some(client) = mock_client() else { return };
+    client
+        .organization()
+        .plugins()
+        .shares()
+        .list(ShareListParams::new("plugin_id"))
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn list_with_all_params() {
+    let Some(client) = mock_client() else { return };
+    client
+        .organization()
+        .plugins()
+        .shares()
+        .list(
+            ShareListParams::new("plugin_id")
+                .limit(1)
+                .organization_id("organization_id")
+                .page("page")
+                .target_type(ShareListTargetType::Organization),
+        )
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn list_rejects_empty_plugin_id() {
+    let client = test_client();
+    let result = client.organization().plugins().shares().list("").await;
+    assert_refuses_empty("plugin_id", result);
+}

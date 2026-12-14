@@ -1,0 +1,45 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+shapes!(
+    cost_list_group_by_item_shapes,
+    anthropic::types::beta::organization::analytics::cost::CostListGroupByItem,
+    r#""actor""#,
+    r#""x""#,
+);
+request!(
+    cost_list_tags_request,
+    anthropic::types::beta::organization::analytics::cost::CostListTags,
+    r#"{}"#,
+);
+reply!(
+    beta_analytics_cost_group_reply,
+    anthropic::types::beta::organization::analytics::cost::BetaAnalyticsCostGroup,
+    r#"{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"actor_type":"api_actor","agent_id":"x","api_key_id":"x","claude_project_id":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","deployment_id":"x","environment_id":"x","inference_geo":"global","model":"x","organization_id":"x","product":"x","rbac_group_id":"x","service_tier":"batch","session_id":"x","slack_channel_id":"x","speed":"fast","tags":{},"token_type":"cache_creation.ephemeral_1h_input_tokens","user_profile_id":"x","workspace_id":"x"}"#,
+);
+words!(
+    beta_analytics_cost_group_by_words,
+    anthropic::types::beta::organization::analytics::cost::BetaAnalyticsCostGroupBy,
+);
+reply!(
+    beta_analytics_cost_item_reply,
+    anthropic::types::beta::organization::analytics::cost::BetaAnalyticsCostItem,
+    r#"{"cost":{"amount":"x","currency":"x","list_amount":"x","requests":1},"ending_at":"2026-01-01T00:00:00Z","group":{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"actor_type":"api_actor","agent_id":"x","api_key_id":"x","claude_project_id":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","deployment_id":"x","environment_id":"x","inference_geo":"global","model":"x","organization_id":"x","product":"x","rbac_group_id":"x","service_tier":"batch","session_id":"x","slack_channel_id":"x","speed":"fast","tags":{},"token_type":"cache_creation.ephemeral_1h_input_tokens","user_profile_id":"x","workspace_id":"x"},"starting_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_analytics_cost_metrics_reply,
+    anthropic::types::beta::organization::analytics::cost::BetaAnalyticsCostMetrics,
+    r#"{"amount":"x","currency":"x","list_amount":"x","requests":1}"#,
+);
+defaults!(
+    beta_analytics_cost_metrics_defaults,
+    anthropic::types::beta::organization::analytics::cost::BetaAnalyticsCostMetrics,
+    (
+        r#"{"amount":"x","list_amount":"x","requests":1}"#,
+        r#"{"amount":"x","list_amount":"x","requests":1,"currency":"USD"}"#,
+    ),
+);
+words!(
+    beta_analytics_cost_order_by_words,
+    anthropic::types::beta::organization::analytics::cost::BetaAnalyticsCostOrderBy,
+);

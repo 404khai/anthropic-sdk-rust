@@ -1,0 +1,87 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    webhook_create_enabled_event_words,
+    anthropic::types::beta::organization::webhooks::WebhookCreateEnabledEvent,
+);
+request!(
+    webhook_create_params_request,
+    anthropic::types::beta::organization::webhooks::WebhookCreateParams,
+    r#"{"enabled_events":[],"url":"x","description":"x","name":"x"}"#,
+);
+secret_params!(
+    webhook_create_params_secret_params,
+    anthropic::types::beta::organization::webhooks::WebhookCreateParams,
+    anthropic::types::beta::organization::webhooks::WebhookCreateParams::builder()
+        .enabled_events(
+            [anthropic::types::beta::organization::webhooks::WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened, anthropic::types::beta::organization::webhooks::WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved],
+        )
+        .url("hunter2")
+        .build(),
+);
+words!(
+    webhook_update_enabled_event_words,
+    anthropic::types::beta::organization::webhooks::WebhookUpdateEnabledEvent,
+);
+words!(
+    webhook_update_state_words,
+    anthropic::types::beta::organization::webhooks::WebhookUpdateState
+);
+secret_params!(
+    webhook_update_params_secret_params,
+    anthropic::types::beta::organization::webhooks::WebhookUpdateParams,
+    anthropic::types::beta::organization::webhooks::WebhookUpdateParams::new("webhook_endpoint_id")
+        .url("hunter2"),
+);
+words!(
+    webhook_list_order_words,
+    anthropic::types::beta::organization::webhooks::WebhookListOrder
+);
+reply!(
+    beta_deleted_organization_webhook_endpoint_reply,
+    anthropic::types::beta::organization::webhooks::BetaDeletedOrganizationWebhookEndpoint,
+    r#"{"type":"webhook_endpoint_deleted","id":"x","webhook_endpoint_id":"x"}"#,
+);
+reply!(
+    beta_new_organization_webhook_endpoint_reply,
+    anthropic::types::beta::organization::webhooks::BetaNewOrganizationWebhookEndpoint,
+    r#"{"id":"x","created_at":"2026-01-01T00:00:00Z","description":"x","disabled_reason":"x","enabled_events":[],"name":"x","signing_secret":"x","state":"disabled","updated_at":"2026-01-01T00:00:00Z","url":"x"}"#,
+);
+secrets!(
+    beta_new_organization_webhook_endpoint_secrets,
+    anthropic::types::beta::organization::webhooks::BetaNewOrganizationWebhookEndpoint,
+    r#"{"id":"x","created_at":"2026-01-01T00:00:00Z","description":"x","disabled_reason":"x","enabled_events":[],"name":"x","signing_secret":"hunter2","state":"disabled","updated_at":"2026-01-01T00:00:00Z","url":"hunter2"}"#,
+);
+words!(
+    beta_new_organization_webhook_endpoint_enabled_event_words,
+    anthropic::types::beta::organization::webhooks::BetaNewOrganizationWebhookEndpointEnabledEvent,
+);
+reply!(
+    beta_organization_webhook_endpoint_reply,
+    anthropic::types::beta::organization::webhooks::BetaOrganizationWebhookEndpoint,
+    r#"{"id":"x","created_at":"2026-01-01T00:00:00Z","description":"x","disabled_reason":"x","enabled_events":[],"name":"x","state":"disabled","updated_at":"2026-01-01T00:00:00Z","url":"x"}"#,
+);
+secrets!(
+    beta_organization_webhook_endpoint_secrets,
+    anthropic::types::beta::organization::webhooks::BetaOrganizationWebhookEndpoint,
+    r#"{"id":"x","created_at":"2026-01-01T00:00:00Z","description":"x","disabled_reason":"x","enabled_events":[],"name":"x","state":"disabled","updated_at":"2026-01-01T00:00:00Z","url":"hunter2"}"#,
+);
+words!(
+    beta_organization_webhook_endpoint_enabled_event_words,
+    anthropic::types::beta::organization::webhooks::BetaOrganizationWebhookEndpointEnabledEvent,
+);
+reply!(
+    beta_organization_webhook_endpoint_signing_secret_reply,
+    anthropic::types::beta::organization::webhooks::BetaOrganizationWebhookEndpointSigningSecret,
+    r#"{"signing_secret":"x"}"#,
+);
+secrets!(
+    beta_organization_webhook_endpoint_signing_secret_secrets,
+    anthropic::types::beta::organization::webhooks::BetaOrganizationWebhookEndpointSigningSecret,
+    r#"{"signing_secret":"hunter2"}"#,
+);
+words!(
+    beta_organization_webhook_endpoint_state_words,
+    anthropic::types::beta::organization::webhooks::BetaOrganizationWebhookEndpointState,
+);

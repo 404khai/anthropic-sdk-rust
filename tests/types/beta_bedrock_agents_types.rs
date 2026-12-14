@@ -1,0 +1,196 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    bedrock_agent_create_params_request,
+    anthropic::types::beta::bedrock::agents::BedrockAgentCreateParams,
+    r#"{"name":"x","model":"x","execution_identity":{"type":"aws_role","role_arn":"x"},"description":"x","mcp_servers":[],"metadata":{},"multiagent":{"type":"coordinator","agents":[]},"skills":[],"system":"x","tools":[]}"#,
+);
+reply!(
+    beta_managed_agents_aws_agentcore_gateway_mcp_server_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsAwsAgentCoreGatewayMcpServer,
+    r#"{"type":"aws_agentcore_gateway","gateway_arn":"x","name":"x"}"#,
+);
+request!(
+    beta_managed_agents_aws_agentcore_gateway_mcp_server_params_request,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsAwsAgentCoreGatewayMcpServerParams,
+    r#"{"type":"aws_agentcore_gateway","gateway_arn":"x","name":"x"}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_agent_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockAgent,
+    r#"{"type":"agent","id":"x","archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","created_by":{"type":"person_actor","issuer":"x","subject":"x"},"description":"x","mcp_servers":[],"metadata":{},"model":{"id":"claude-fable-5-2"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","resource_arn":"x","skills":[],"system":"x","tools":[],"updated_at":"2026-01-01T00:00:00Z","version":1}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_agent_list_item_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockAgentListItem,
+    r#"{"type":"agent","id":"x","archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","model":{"id":"claude-fable-5-2"},"name":"x","resource_arn":"x","updated_at":"2026-01-01T00:00:00Z","version":1}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_agent_list_item_model_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockAgentListItemModel,
+    r#"{"id":"claude-fable-5-2"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_agent_tool_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockAgentTool,
+    "type",
+    r#"{"type":"agent_toolset_20260401","configs":[],"default_config":{"enabled":true,"permission_policy":{"type":"always_allow"}}}"#,
+    r#"{"type":"mcp_toolset","configs":[],"default_config":{"enabled":true,"permission_policy":{"type":"always_allow"}},"mcp_server_name":"x"}"#,
+    r#"{"type":"custom","description":"x","input_schema":{"type":"object"},"name":"x"}"#,
+    r#"{"type":"memory_toolset_20261030","configs":[],"default_config":{"enabled":true,"permission_policy":{"type":"always_allow"}}}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_agent_tool_params_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockAgentToolParams,
+    "type",
+    r#"{"type":"agent_toolset_20260401"}"#,
+    r#"{"type":"mcp_toolset","mcp_server_name":"x"}"#,
+    r#"{"type":"custom","description":"x","input_schema":{"type":"object"},"name":"x"}"#,
+    r#"{"type":"memory_toolset_20261030"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_execution_identity_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockExecutionIdentity,
+    "type",
+    r#"{"type":"aws_role","role_arn":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_execution_identity_params_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockExecutionIdentityParams,
+    "type",
+    r#"{"type":"aws_role","role_arn":"x"}"#,
+);
+request!(
+    beta_managed_agents_bedrock_model_config_params_request,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockModelConfigParams,
+    r#"{"id":"x"}"#,
+);
+shapes!(
+    beta_managed_agents_bedrock_model_params_shapes,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockModelParams,
+    r#""x""#,
+    r#"{"id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_multiagent_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockMultiagent,
+    "type",
+    r#"{"type":"coordinator","agents":[]}"#,
+);
+reply!(
+    beta_managed_agents_bedrock_multiagent_coordinator_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockMultiagentCoordinator,
+    r#"{"type":"coordinator","agents":[]}"#,
+);
+request!(
+    beta_managed_agents_bedrock_multiagent_coordinator_params_request,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockMultiagentCoordinatorParams,
+    r#"{"type":"coordinator","agents":[]}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_multiagent_params_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockMultiagentParams,
+    "type",
+    r#"{"type":"coordinator","agents":[]}"#,
+);
+kinds!(
+    beta_managed_agents_bedrock_multiagent_roster_entry_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockMultiagentRosterEntry,
+    "type",
+    r#"{"type":"agent","id":"x","version":1}"#,
+);
+shapes!(
+    beta_managed_agents_bedrock_multiagent_roster_entry_params_shapes,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsBedrockMultiagentRosterEntryParams,
+    r#""x""#,
+    r#"{"type":"agent","id":"x"}"#,
+    r#"{"type":"self"}"#,
+);
+kinds!(
+    beta_managed_agents_caller_identity_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsCallerIdentity,
+    "type",
+    r#"{"type":"person_actor","issuer":"x","subject":"x"}"#,
+    r#"{"type":"role_actor","arn":"x","role_id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_gateway_mcp_server_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsGatewayMcpServer,
+    "type",
+    r#"{"type":"aws_agentcore_gateway","gateway_arn":"x","name":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_gateway_mcp_server_params_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsGatewayMcpServerParams,
+    "type",
+    r#"{"type":"aws_agentcore_gateway","gateway_arn":"x","name":"x"}"#,
+);
+reply!(
+    beta_managed_agents_memory_tool_config_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsMemoryToolConfig,
+    r#"{"enabled":true,"name":"memory_list","permission_policy":{"type":"always_allow"},"type":"memory_list"}"#,
+);
+request!(
+    beta_managed_agents_memory_tool_config_params_request,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsMemoryToolConfigParams,
+    r#"{"name":"memory_list"}"#,
+);
+words!(
+    beta_managed_agents_memory_tool_name_words,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsMemoryToolName,
+);
+reply!(
+    beta_managed_agents_memory_toolset20261030_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsMemoryToolset20261030,
+    r#"{"type":"memory_toolset_20261030","configs":[],"default_config":{"enabled":true,"permission_policy":{"type":"always_allow"}}}"#,
+);
+request!(
+    beta_managed_agents_memory_toolset20261030_params_request,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsMemoryToolset20261030Params,
+    r#"{"type":"memory_toolset_20261030"}"#,
+);
+reply!(
+    beta_managed_agents_person_actor_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsPersonActor,
+    r#"{"type":"person_actor","issuer":"x","subject":"x"}"#,
+);
+reply!(
+    beta_managed_agents_role_actor_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsRoleActor,
+    r#"{"type":"role_actor","arn":"x","role_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_s3_mount_skill_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsS3MountSkill,
+    r#"{"type":"s3_mount","mount_path":"x","region":"x","s3_uri":"x"}"#,
+);
+request!(
+    beta_managed_agents_s3_mount_skill_params_request,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsS3MountSkillParams,
+    r#"{"type":"s3_mount","mount_path":"x","region":"x","s3_uri":"x"}"#,
+);
+reply!(
+    beta_managed_agents_sandbox_path_skill_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsSandboxPathSkill,
+    r#"{"type":"sandbox_path","path":"x"}"#,
+);
+request!(
+    beta_managed_agents_sandbox_path_skill_params_request,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsSandboxPathSkillParams,
+    r#"{"type":"sandbox_path","path":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_sandbox_skill_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsSandboxSkill,
+    "type",
+    r#"{"type":"sandbox_path","path":"x"}"#,
+    r#"{"type":"s3_mount","mount_path":"x","region":"x","s3_uri":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_sandbox_skill_params_kinds,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsSandboxSkillParams,
+    "type",
+    r#"{"type":"sandbox_path","path":"x"}"#,
+    r#"{"type":"s3_mount","mount_path":"x","region":"x","s3_uri":"x"}"#,
+);

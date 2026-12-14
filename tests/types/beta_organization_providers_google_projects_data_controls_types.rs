@@ -1,0 +1,184 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    beta_google_managed_project_bucket_reference_request,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectBucketReference,
+    r#"{"bucket_name":"x","project_number":"x"}"#,
+);
+kinds!(
+    beta_google_managed_project_cmek_control_kinds,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekControl,
+    "type",
+    r#"{"type":"disabled","retired_keys":[]}"#,
+    r#"{"type":"enabled","external_key_ids":{},"retired_keys":[],"status":{}}"#,
+);
+kinds!(
+    beta_google_managed_project_cmek_control_params_kinds,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekControlParams,
+    "type",
+    r#"{"type":"disabled"}"#,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_project_cmek_disabled_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekDisabled,
+    r#"{"type":"disabled","retired_keys":[]}"#,
+);
+request!(
+    beta_google_managed_project_cmek_disabled_params_request,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_google_managed_project_cmek_enabled_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekEnabled,
+    r#"{"type":"enabled","external_key_ids":{},"retired_keys":[],"status":{}}"#,
+);
+request!(
+    beta_google_managed_project_cmek_enabled_params_request,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_project_cmek_region_active_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekRegionActive,
+    r#"{"type":"active","effective_external_key_id":"x","error":"x","last_checked_at":"2026-01-01T00:00:00Z","validated_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_google_managed_project_cmek_region_failed_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekRegionFailed,
+    r#"{"type":"failed","effective_external_key_id":"x","error":"x"}"#,
+);
+reply!(
+    beta_google_managed_project_cmek_region_not_configured_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekRegionNotConfigured,
+    r#"{"type":"not_configured","effective_external_key_id":"x"}"#,
+);
+reply!(
+    beta_google_managed_project_cmek_region_pending_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekRegionPending,
+    r#"{"type":"pending","effective_external_key_id":"x","error":"x"}"#,
+);
+kinds!(
+    beta_google_managed_project_cmek_region_status_kinds,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekRegionStatus,
+    "type",
+    r#"{"type":"not_configured","effective_external_key_id":"x"}"#,
+    r#"{"type":"pending","effective_external_key_id":"x","error":"x"}"#,
+    r#"{"type":"active","effective_external_key_id":"x","error":"x","last_checked_at":"2026-01-01T00:00:00Z","validated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"failed","effective_external_key_id":"x","error":"x"}"#,
+    r#"{"type":"suspended","effective_external_key_id":"x"}"#,
+);
+reply!(
+    beta_google_managed_project_cmek_region_suspended_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectCmekRegionSuspended,
+    r#"{"type":"suspended","effective_external_key_id":"x"}"#,
+);
+reply!(
+    beta_google_managed_project_data_controls_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectDataControls,
+    r#"{"type":"google_managed_project_data_controls","cmek":{"type":"disabled","retired_keys":[]},"project_number":"x","storage":{"type":"disabled","retired_buckets":[]},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_google_managed_project_effective_bucket_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectEffectiveBucket,
+    r#"{"bucket_name":"x","project_number":"x"}"#,
+);
+reply!(
+    beta_google_managed_project_retired_bucket_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectRetiredBucket,
+    r#"{"bucket_name":"x","expires_at":"2026-01-01T00:00:00Z","project_number":"x","region":"x"}"#,
+);
+reply!(
+    beta_google_managed_project_retired_key_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectRetiredKey,
+    r#"{"expires_at":"2026-01-01T00:00:00Z","external_key_id":"x","region":"x"}"#,
+);
+reply!(
+    beta_google_managed_project_storage_bucket_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageBucket,
+    r#"{"bucket_name":"x","kms_key_name":"x","location":"x","project_id":"x","project_number":"x"}"#,
+);
+kinds!(
+    beta_google_managed_project_storage_control_kinds,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageControl,
+    "type",
+    r#"{"type":"disabled","retired_buckets":[]}"#,
+    r#"{"type":"enabled","buckets":{},"retired_buckets":[],"status":{}}"#,
+);
+kinds!(
+    beta_google_managed_project_storage_control_params_kinds,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageControlParams,
+    "type",
+    r#"{"type":"disabled"}"#,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_project_storage_disabled_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageDisabled,
+    r#"{"type":"disabled","retired_buckets":[]}"#,
+);
+request!(
+    beta_google_managed_project_storage_disabled_params_request,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_google_managed_project_storage_enabled_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageEnabled,
+    r#"{"type":"enabled","buckets":{},"retired_buckets":[],"status":{}}"#,
+);
+request!(
+    beta_google_managed_project_storage_enabled_params_request,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_project_storage_failed_check_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageFailedCheck,
+    r#"{"check":"bucket_settings","message":"x","role":"ingest"}"#,
+);
+words!(
+    beta_google_managed_project_storage_failed_check_check_words,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageFailedCheckCheck,
+);
+words!(
+    beta_google_managed_project_storage_failed_check_role_words,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageFailedCheckRole,
+);
+reply!(
+    beta_google_managed_project_storage_region_active_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageRegionActive,
+    r#"{"type":"active","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[],"validated_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_google_managed_project_storage_region_failed_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageRegionFailed,
+    r#"{"type":"failed","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+);
+reply!(
+    beta_google_managed_project_storage_region_not_configured_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageRegionNotConfigured,
+    r#"{"type":"not_configured","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+);
+reply!(
+    beta_google_managed_project_storage_region_pending_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageRegionPending,
+    r#"{"type":"pending","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+);
+kinds!(
+    beta_google_managed_project_storage_region_status_kinds,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageRegionStatus,
+    "type",
+    r#"{"type":"not_configured","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+    r#"{"type":"pending","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+    r#"{"type":"active","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[],"validated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"failed","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+    r#"{"type":"suspended","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+);
+reply!(
+    beta_google_managed_project_storage_region_suspended_reply,
+    anthropic::types::beta::organization::providers::google::projects::data_controls::BetaGoogleManagedProjectStorageRegionSuspended,
+    r#"{"type":"suspended","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+);

@@ -1,0 +1,205 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    deployment_create_params_request,
+    anthropic::types::beta::deployments::DeploymentCreateParams,
+    r#"{"name":"x","agent":"x","environment_id":"x","initial_events":[],"async_tools":{"type":"enabled"},"budget":{"type":"limit","max_list_cost":{"amount":"x","currency":"USD"}},"description":"x","metadata":{},"resources":[],"schedule":{"type":"cron","expression":"x","timezone":"x"},"vault_ids":[]}"#,
+);
+reply!(
+    beta_managed_agents_agent_archived_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorObject,
+    r#"{"type":"agent_archived_error"}"#,
+);
+shapes!(
+    beta_managed_agents_agent_union_params_shapes,
+    anthropic::types::beta::deployments::BetaManagedAgentsAgentUnionParams,
+    r#""x""#,
+    r#"{"type":"agent","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_cron_schedule_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsCronSchedule,
+    r#"{"type":"cron","expression":"x","timezone":"x"}"#,
+);
+request!(
+    beta_managed_agents_cron_schedule_params_request,
+    anthropic::types::beta::deployments::BetaManagedAgentsCronScheduleParams,
+    r#"{"type":"cron","expression":"x","timezone":"x"}"#,
+);
+reply!(
+    beta_managed_agents_deployment_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeployment,
+    r#"{"type":"deployment","id":"x","agent":{"type":"agent","id":"x","version":1},"archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","description":"x","environment_id":"x","initial_events":[],"metadata":{},"name":"x","paused_reason":{"type":"manual"},"resources":[],"schedule":{"type":"cron","expression":"x","timezone":"x"},"status":"active","updated_at":"2026-01-01T00:00:00Z","vault_ids":[]}"#,
+);
+kinds!(
+    beta_managed_agents_deployment_initial_event_kinds,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentInitialEvent,
+    "type",
+    r#"{"type":"user.message","content":[]}"#,
+    r#"{"type":"user.define_outcome","description":"x","rubric":{"type":"file","file_id":"x"}}"#,
+    r#"{"type":"system.message","content":[]}"#,
+);
+kinds!(
+    beta_managed_agents_deployment_initial_event_params_kinds,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentInitialEventParams,
+    "type",
+    r#"{"type":"user.message","content":[]}"#,
+    r#"{"type":"user.define_outcome","description":"x","rubric":{"type":"file","file_id":"x"}}"#,
+    r#"{"type":"system.message","content":[]}"#,
+);
+kinds!(
+    beta_managed_agents_deployment_paused_reason_kinds,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentPausedReason,
+    "type",
+    r#"{"type":"manual"}"#,
+    r#"{"type":"error","error":{"type":"environment_archived_error"}}"#,
+);
+kinds!(
+    beta_managed_agents_deployment_paused_reason_error_object_kinds,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentPausedReasonErrorObject,
+    "type",
+    r#"{"type":"environment_archived_error"}"#,
+    r#"{"type":"agent_archived_error"}"#,
+    r#"{"type":"environment_not_found_error"}"#,
+    r#"{"type":"vault_not_found_error"}"#,
+    r#"{"type":"file_not_found_error"}"#,
+    r#"{"type":"session_resource_not_found_error"}"#,
+    r#"{"type":"workspace_archived_error"}"#,
+    r#"{"type":"organization_disabled_error"}"#,
+    r#"{"type":"memory_store_archived_error"}"#,
+    r#"{"type":"skill_not_found_error"}"#,
+    r#"{"type":"vault_archived_error"}"#,
+    r#"{"type":"unknown_error"}"#,
+    r#"{"type":"self_hosted_resources_unsupported_error"}"#,
+    r#"{"type":"mcp_egress_blocked_error"}"#,
+);
+words!(
+    beta_managed_agents_deployment_status_words,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentStatus,
+);
+reply!(
+    beta_managed_agents_deployment_system_message_event_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentSystemMessageEvent,
+    r#"{"type":"system.message","content":[]}"#,
+);
+reply!(
+    beta_managed_agents_deployment_user_define_outcome_event_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentUserDefineOutcomeEvent,
+    r#"{"type":"user.define_outcome","description":"x","rubric":{"type":"file","file_id":"x"}}"#,
+);
+reply!(
+    beta_managed_agents_deployment_user_message_event_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsDeploymentUserMessageEvent,
+    r#"{"type":"user.message","content":[]}"#,
+);
+reply!(
+    beta_managed_agents_environment_archived_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorObject,
+    r#"{"type":"environment_archived_error"}"#,
+);
+reply!(
+    beta_managed_agents_environment_not_found_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorObject,
+    r#"{"type":"environment_not_found_error"}"#,
+);
+reply!(
+    beta_managed_agents_error_deployment_paused_reason_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsErrorDeploymentPausedReason,
+    r#"{"type":"error","error":{"type":"environment_archived_error"}}"#,
+);
+reply!(
+    beta_managed_agents_file_not_found_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorObject,
+    r#"{"type":"file_not_found_error"}"#,
+);
+reply!(
+    beta_managed_agents_file_resource_config_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsFileResourceConfig,
+    r#"{"type":"file","file_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_github_repository_resource_config_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsGitHubRepositoryResourceConfig,
+    r#"{"type":"github_repository","url":"x"}"#,
+);
+reply!(
+    beta_managed_agents_manual_deployment_paused_reason_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsManualDeploymentPausedReason,
+    r#"{"type":"manual"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_egress_blocked_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorObject,
+    r#"{"type":"mcp_egress_blocked_error"}"#,
+);
+reply!(
+    beta_managed_agents_memory_store_archived_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonErrorObject,
+    r#"{"type":"memory_store_archived_error"}"#,
+);
+reply!(
+    beta_managed_agents_memory_store_resource_config_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsMemoryStoreResourceConfig,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_organization_disabled_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorObject,
+    r#"{"type":"organization_disabled_error"}"#,
+);
+kinds!(
+    beta_managed_agents_schedule_kinds,
+    anthropic::types::beta::deployments::BetaManagedAgentsSchedule,
+    "type",
+    r#"{"type":"cron","expression":"x","timezone":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_schedule_params_kinds,
+    anthropic::types::beta::deployments::BetaManagedAgentsScheduleParams,
+    "type",
+    r#"{"type":"cron","expression":"x","timezone":"x"}"#,
+);
+reply!(
+    beta_managed_agents_self_hosted_resources_unsupported_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorObject,
+    r#"{"type":"self_hosted_resources_unsupported_error"}"#,
+);
+kinds!(
+    beta_managed_agents_session_resource_config_kinds,
+    anthropic::types::beta::deployments::BetaManagedAgentsSessionResourceConfig,
+    "type",
+    r#"{"type":"github_repository","url":"x"}"#,
+    r#"{"type":"file","file_id":"x"}"#,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_session_resource_not_found_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorObject,
+    r#"{"type":"session_resource_not_found_error"}"#,
+);
+reply!(
+    beta_managed_agents_skill_not_found_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorObject,
+    r#"{"type":"skill_not_found_error"}"#,
+);
+reply!(
+    beta_managed_agents_unknown_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsUnknownDeploymentPausedReasonErrorObject,
+    r#"{"type":"unknown_error"}"#,
+);
+reply!(
+    beta_managed_agents_vault_archived_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorObject,
+    r#"{"type":"vault_archived_error"}"#,
+);
+reply!(
+    beta_managed_agents_vault_not_found_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorObject,
+    r#"{"type":"vault_not_found_error"}"#,
+);
+reply!(
+    beta_managed_agents_workspace_archived_deployment_paused_reason_error_object_reply,
+    anthropic::types::beta::deployments::BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorObject,
+    r#"{"type":"workspace_archived_error"}"#,
+);

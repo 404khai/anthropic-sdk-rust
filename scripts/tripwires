@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# The tests that fail when the API gains a name that hand-written code has to know.
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+cargo test --locked --all-features --no-fail-fast --tests -- --ignored tripwire | tee "$log"
+
+marked=$(grep -rF '#[ignore = "a tripwire' src tests | wc -l)
+passed=$(grep -c ' \.\.\. ok$' "$log" || true)
+if [ "$passed" -ne "$marked" ]; then
+  echo "$marked tests are marked as tripwires, but $passed ran. Each needs #[ignore = \"a tripwire…\"], and \"tripwire\" in its name or module." >&2
+  exit 1
+fi

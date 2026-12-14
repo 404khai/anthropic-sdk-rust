@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Adds what Cargo.toml needs and drops what it no longer does. Every
+# other dependency keeps the version it is locked at.
+echo "==> Updating Cargo.lock"
+cargo update --workspace

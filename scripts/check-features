@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# CI gives each of its machines a part of the features: 2/3 is the second of three.
+part=${1:-1/1}
+
+# Each check uses one core and about 3 GB of memory, so three lanes run at once.
+if [ $# -lt 2 ]; then
+  printf '%s\n' 0 1 2 | xargs -P 3 -I{} ./scripts/check-features "$part" {}
+  exit
+fi
+lane=$2
+# Cargo runs only one build at a time in each target directory.
+export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-target}/check-features-$lane
+
+check() {
+  local label="${1:-no feature}"
+  echo "==> Checking with: $label"
+  RUSTFLAGS="-D warnings" cargo check --locked --lib --no-default-features --features "$1" 2>&1 |
+    awk -v label="$label" '{ print "[" label "] " $0; fflush() }'
+}
+
+features=("" $(sed -n '/^\[features]/,/^\[/s/^\([a-z0-9_-]*\) = .*/\1/p' Cargo.toml))
+
+for ((i = ${part%/*} - 1 + ${part#*/} * lane; i < ${#features[@]}; i += ${part#*/} * 3)); do
+  feature=${features[i]}
+  check "$feature"
+  case ",admin,managed-agents," in
+    *",$feature,"*) ;; # The set below would be the one that no feature gets.
+    # Again beside every resource, whose code uses more of the client.
+    *) check "admin,managed-agents,$feature" ;;
+  esac
+done

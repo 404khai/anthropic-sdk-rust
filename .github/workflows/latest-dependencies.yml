@@ -1,0 +1,67 @@
+name: Latest dependencies
+on:
+  schedule:
+    # Weekly, Monday 07:30 UTC.
+    - cron: '30 7 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  NODE_OPTIONS: --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:HIGH:!kDHE:!aNULL:!PSK:!SRP:!CAMELLIA
+  # Nothing here is built twice or debugged.
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  latest-deps:
+    timeout-minutes: 60
+    name: lint and test against the newest compatible dependencies
+    runs-on: ${{ github.repository == 'anthropics/anthropic-sdk-rust' && 'ubuntu-latest' || 'sdk-ubuntu-latest-4-core' }}
+    if: github.repository == 'anthropics/anthropic-sdk-rust'
+    steps:
+      - uses: $/.github/actions/setup-tls
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install Rust (stable)
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update
+          rustup default stable
+
+      - name: Move Cargo.lock to the newest compatible versions
+        run: cargo update --verbose
+        env:
+          # Also the ones that need a newer compiler than our minimum.
+          CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: allow
+
+      - name: Run lints
+        run: ./scripts/lint
+
+      - name: Run tests
+        run: ./scripts/test
+
+  advisories:
+    timeout-minutes: 15
+    name: advisories
+    runs-on: ${{ github.repository == 'anthropics/anthropic-sdk-rust' && 'ubuntu-latest' || 'sdk-ubuntu-latest-4-core' }}
+    steps:
+      - uses: $/.github/actions/setup-tls
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install Rust (stable)
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+
+      - name: Install cargo-deny
+        run: cargo install cargo-deny --version 0.20.2 --locked
+
+      - name: Check Cargo.lock against the RustSec advisories
+        run: cargo deny --locked check advisories

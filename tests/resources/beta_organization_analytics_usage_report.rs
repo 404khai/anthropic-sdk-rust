@@ -1,0 +1,67 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+use anthropic::{
+    Timestamp,
+    types::beta::organization::analytics::{
+        BetaAnalyticsClaudeTagCategory, BetaAnalyticsContextWindow,
+        BetaAnalyticsInferenceGeoFilter, BetaAnalyticsProductFilter,
+        usage_report::{
+            UsageReportListBucketWidth, UsageReportListGroupByItem, UsageReportListParams,
+            UsageReportListSpeed,
+        },
+    },
+};
+
+use crate::support::*;
+
+#[tokio::test]
+async fn list() {
+    let Some(client) = mock_client() else { return };
+    client
+        .beta()
+        .organization()
+        .analytics()
+        .usage_report()
+        .list(
+            UsageReportListParams::builder()
+                .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z").unwrap())
+                .build(),
+        )
+        .options(route(&[("beta", "true")]))
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn list_with_all_params() {
+    let Some(client) = mock_client() else { return };
+    client
+        .beta()
+        .organization()
+        .analytics()
+        .usage_report()
+        .list(
+            UsageReportListParams::builder()
+                .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z").unwrap())
+                .bucket_width(UsageReportListBucketWidth::Day)
+                .claude_tag_categories([BetaAnalyticsClaudeTagCategory::Engaged])
+                .claude_tag_user_ids(["U0123ABCDEF"])
+                .context_windows([BetaAnalyticsContextWindow::From0To200k])
+                .ending_at(Timestamp::try_from("2019-12-27T18:11:19.117Z").unwrap())
+                .group_by([UsageReportListGroupByItem::ClaudeTagCategory])
+                .inference_geos([BetaAnalyticsInferenceGeoFilter::Global])
+                .limit(1)
+                .models(["string"])
+                .page("page")
+                .products([BetaAnalyticsProductFilter::Chat])
+                .rbac_group_ids(["rbac_group_012rppKaSVsmTo6NqRDXQXNF"])
+                .slack_channel_ids(["C0123ABCDEF"])
+                .speeds([UsageReportListSpeed::Fast])
+                .user_ids(["string"])
+                .build(),
+        )
+        .options(route(&[("beta", "true")]))
+        .await
+        .unwrap();
+}

@@ -1,0 +1,157 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    spend_limit_list_scope_type_item_words,
+    anthropic::types::beta::organization::spend_limits::SpendLimitListScopeTypeItem,
+);
+kinds!(
+    spend_limit_set_scope_kinds,
+    anthropic::types::beta::organization::spend_limits::SpendLimitSetScope,
+    "type",
+    r#"{"type":"user","user_id":"x"}"#,
+    r#"{"type":"organization"}"#,
+    r#"{"type":"workspace","workspace_id":"x"}"#,
+);
+request!(
+    spend_limit_set_params_request,
+    anthropic::types::beta::organization::spend_limits::SpendLimitSetParams,
+    r#"{"amount":"x","scope":{"type":"user","user_id":"x"},"period":"daily"}"#,
+);
+reply!(
+    beta_spend_limit_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimit,
+    r#"{"type":"spend_limit","id":"x","amount":"x","auto_raise":{"expires_at":"2026-01-01T00:00:00Z","reverts_to":{"type":"amount","amount":"x"},"spend_limit_increase_request_id":"x"},"created_at":"2026-01-01T00:00:00Z","currency":"x","is_enabled":true,"period":"daily","scope":{"type":"user","user_id":"x"},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_spend_limit_scope_kinds,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitScope,
+    "type",
+    r#"{"type":"user","user_id":"x"}"#,
+    r#"{"type":"seat_tier","seat_tier":"x"}"#,
+    r#"{"type":"rbac_group","rbac_group_id":"x"}"#,
+    r#"{"type":"organization_service","service":"x"}"#,
+    r#"{"type":"organization"}"#,
+    r#"{"type":"workspace","workspace_id":"x"}"#,
+    r#"{"type":"usage_tier"}"#,
+);
+reply!(
+    beta_spend_limit_auto_raise_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitAutoRaise,
+    r#"{"expires_at":"2026-01-01T00:00:00Z","reverts_to":{"type":"amount","amount":"x"},"spend_limit_increase_request_id":"x"}"#,
+);
+kinds!(
+    beta_spend_limit_auto_raise_reverts_to_kinds,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitAutoRaiseRevertsTo,
+    "type",
+    r#"{"type":"amount","amount":"x"}"#,
+    r#"{"type":"inherited"}"#,
+);
+reply!(
+    beta_spend_limit_auto_raise_reverts_to_amount_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitAutoRaiseRevertsToAmount,
+    r#"{"type":"amount","amount":"x"}"#,
+);
+reply!(
+    beta_spend_limit_auto_raise_reverts_to_inherited_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitAutoRaiseRevertsToInherited,
+    r#"{"type":"inherited"}"#,
+);
+reply!(
+    beta_spend_limit_organization_scope_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitOrganizationScope,
+    r#"{"type":"organization"}"#,
+);
+reply!(
+    beta_spend_limit_organization_service_scope_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitOrganizationServiceScope,
+    r#"{"type":"organization_service","service":"x"}"#,
+);
+words!(
+    beta_spend_limit_period_words,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitPeriod,
+);
+reply!(
+    beta_spend_limit_rbac_group_scope_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitRbacGroupScope,
+    r#"{"type":"rbac_group","rbac_group_id":"x"}"#,
+);
+reply!(
+    beta_spend_limit_scoped_api_key_actor_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitScopedApiKeyActor,
+    r#"{"type":"scoped_api_key_actor","scoped_api_key_id":"x"}"#,
+);
+reply!(
+    beta_spend_limit_seat_tier_scope_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitSeatTierScope,
+    r#"{"type":"seat_tier","seat_tier":"x"}"#,
+);
+reply!(
+    beta_spend_limit_usage_tier_scope_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitUsageTierScope,
+    r#"{"type":"usage_tier"}"#,
+);
+reply!(
+    beta_spend_limit_user_actor_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitUserActor,
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+);
+defaults!(
+    beta_spend_limit_user_actor_defaults,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitUserActor,
+    (
+        r#"{"type":"user_actor","email_address":"x","name":"x","user_id":"x"}"#,
+        r#"{"type":"user_actor","email_address":"x","name":"x","user_id":"x","deleted":false}"#,
+    ),
+);
+reply!(
+    beta_spend_limit_user_scope_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitUserScope,
+    r#"{"type":"user","user_id":"x"}"#,
+);
+reply!(
+    beta_spend_limit_workspace_scope_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendLimitWorkspaceScope,
+    r#"{"type":"workspace","workspace_id":"x"}"#,
+);
+reply!(
+    beta_spend_summary_reply,
+    anthropic::types::beta::organization::spend_limits::BetaSpendSummary,
+    r#"{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"amount":"x","auto_raise":{"expires_at":"2026-01-01T00:00:00Z","reverts_to":{"type":"amount","amount":"x"},"spend_limit_increase_request_id":"x"},"currency":"x","period":"daily","period_to_date_spend":"x","scope":{"type":"user","user_id":"x"},"source":{"type":"user","user_id":"x"},"spend_limit_id":"x"}"#,
+);
+kinds!(
+    beta_spend_summary_actor_kinds,
+    anthropic::types::beta::organization::spend_limits::BetaSpendSummaryActor,
+    "type",
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+    r#"{"type":"scoped_api_key_actor","scoped_api_key_id":"x"}"#,
+);
+kinds!(
+    beta_spend_summary_scope_kinds,
+    anthropic::types::beta::organization::spend_limits::BetaSpendSummaryScope,
+    "type",
+    r#"{"type":"user","user_id":"x"}"#,
+    r#"{"type":"seat_tier","seat_tier":"x"}"#,
+    r#"{"type":"rbac_group","rbac_group_id":"x"}"#,
+    r#"{"type":"organization_service","service":"x"}"#,
+    r#"{"type":"organization"}"#,
+    r#"{"type":"workspace","workspace_id":"x"}"#,
+    r#"{"type":"usage_tier"}"#,
+);
+kinds!(
+    beta_spend_summary_source_kinds,
+    anthropic::types::beta::organization::spend_limits::BetaSpendSummarySource,
+    "type",
+    r#"{"type":"user","user_id":"x"}"#,
+    r#"{"type":"seat_tier","seat_tier":"x"}"#,
+    r#"{"type":"rbac_group","rbac_group_id":"x"}"#,
+    r#"{"type":"organization_service","service":"x"}"#,
+    r#"{"type":"organization"}"#,
+    r#"{"type":"workspace","workspace_id":"x"}"#,
+    r#"{"type":"usage_tier"}"#,
+);
+reply!(
+    spend_limit_delete_response_reply,
+    anthropic::types::beta::organization::spend_limits::SpendLimitDeleteResponse,
+    r#"{"type":"spend_limit_deleted","id":"x","spend_limit_id":"x"}"#,
+);

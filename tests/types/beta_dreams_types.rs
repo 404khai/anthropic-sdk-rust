@@ -1,0 +1,108 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    dream_create_params_request,
+    anthropic::types::beta::dreams::DreamCreateParams,
+    r#"{"inputs":[],"model":"x","instructions":"x","output_behavior":{"type":"create_new"}}"#,
+);
+reply!(
+    beta_dream_reply,
+    anthropic::types::beta::dreams::BetaDream,
+    r#"{"type":"dream","id":"x","archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","ended_at":"2026-01-01T00:00:00Z","error":{"message":"x","type":"x"},"inputs":[],"instructions":"x","model":{"id":"x"},"output_behavior":{"type":"create_new"},"outputs":[],"session_id":"x","status":"pending","usage":{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1}}"#,
+);
+reply!(
+    beta_dream_error_object_reply,
+    anthropic::types::beta::dreams::BetaDreamErrorObject,
+    r#"{"message":"x","type":"x"}"#,
+);
+kinds!(
+    beta_dream_input_kinds,
+    anthropic::types::beta::dreams::BetaDreamInput,
+    "type",
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+    r#"{"type":"sessions","session_ids":[]}"#,
+);
+reply!(
+    beta_dream_memory_store_input_reply,
+    anthropic::types::beta::dreams::BetaDreamMemoryStoreInput,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_dream_memory_store_output_reply,
+    anthropic::types::beta::dreams::BetaDreamMemoryStoreOutput,
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_dream_model_config_reply,
+    anthropic::types::beta::dreams::BetaDreamModelConfig,
+    r#"{"id":"x"}"#,
+);
+request!(
+    beta_dream_model_config_param_request,
+    anthropic::types::beta::dreams::BetaDreamModelConfigParam,
+    r#"{"id":"x"}"#,
+);
+shapes!(
+    beta_dream_model_params_shapes,
+    anthropic::types::beta::dreams::BetaDreamModelParams,
+    r#""x""#,
+    r#"{"id":"x"}"#,
+);
+kinds!(
+    beta_dream_output_kinds,
+    anthropic::types::beta::dreams::BetaDreamOutput,
+    "type",
+    r#"{"type":"memory_store","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_dream_sessions_input_reply,
+    anthropic::types::beta::dreams::BetaDreamSessionsInput,
+    r#"{"type":"sessions","session_ids":[]}"#,
+);
+words!(
+    beta_dream_status_words,
+    anthropic::types::beta::dreams::BetaDreamStatus
+);
+reply!(
+    beta_dream_usage_reply,
+    anthropic::types::beta::dreams::BetaDreamUsage,
+    r#"{"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"input_tokens":1,"output_tokens":1}"#,
+);
+kinds!(
+    beta_dreaming_error_object_kinds,
+    anthropic::types::beta::dreams::BetaDreamingErrorObject,
+    "type",
+    r#"{"type":"invalid_request_error","message":"x"}"#,
+    r#"{"type":"authentication_error","message":"x"}"#,
+    r#"{"type":"billing_error","message":"x"}"#,
+    r#"{"type":"permission_error","message":"x"}"#,
+    r#"{"type":"not_found_error","message":"x"}"#,
+    r#"{"type":"rate_limit_error","message":"x"}"#,
+    r#"{"type":"timeout_error","message":"x"}"#,
+    r#"{"type":"api_error","message":"x"}"#,
+    r#"{"type":"overloaded_error","message":"x"}"#,
+    r#"{"type":"conflict_error"}"#,
+);
+kinds!(
+    beta_output_behavior_kinds,
+    anthropic::types::beta::dreams::BetaOutputBehavior,
+    "type",
+    r#"{"type":"create_new"}"#,
+    r#"{"type":"update_existing","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_output_behavior_create_new_reply,
+    anthropic::types::beta::dreams::BetaOutputBehaviorCreateNew,
+    r#"{"type":"create_new"}"#,
+);
+reply!(
+    beta_output_behavior_update_existing_reply,
+    anthropic::types::beta::dreams::BetaOutputBehaviorUpdateExisting,
+    r#"{"type":"update_existing","memory_store_id":"x"}"#,
+);
+reply!(
+    beta_target_store_held_error_object_reply,
+    anthropic::types::beta::dreams::BetaTargetStoreHeldErrorObject,
+    r#"{"type":"conflict_error"}"#,
+);

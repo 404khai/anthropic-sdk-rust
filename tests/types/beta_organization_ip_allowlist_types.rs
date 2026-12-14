@@ -1,0 +1,47 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    ip_allowlist_update_params_request,
+    anthropic::types::beta::organization::ip_allowlist::IpAllowlistUpdateParams,
+    r#"{"ip_ranges":[],"ip_ranges_version":"x"}"#,
+);
+reply!(
+    beta_ip_allowlist_reply,
+    anthropic::types::beta::organization::ip_allowlist::BetaIpAllowlist,
+    r#"{"type":"ip_allowlist","enforcement":{"type":"enabled","admin_access":{"type":"any_address"}},"ip_ranges":[],"ip_ranges_version":"x"}"#,
+);
+kinds!(
+    beta_ip_allowlist_admin_access_kinds,
+    anthropic::types::beta::organization::ip_allowlist::BetaIpAllowlistAdminAccess,
+    "type",
+    r#"{"type":"any_address"}"#,
+    r#"{"type":"listed_addresses_only"}"#,
+);
+reply!(
+    beta_ip_allowlist_admin_access_any_address_reply,
+    anthropic::types::beta::organization::ip_allowlist::BetaIpAllowlistAdminAccessAnyAddress,
+    r#"{"type":"any_address"}"#,
+);
+reply!(
+    beta_ip_allowlist_admin_access_listed_addresses_only_reply,
+    anthropic::types::beta::organization::ip_allowlist::BetaIpAllowlistAdminAccessListedAddressesOnly,
+    r#"{"type":"listed_addresses_only"}"#,
+);
+kinds!(
+    beta_ip_allowlist_enforcement_kinds,
+    anthropic::types::beta::organization::ip_allowlist::BetaIpAllowlistEnforcement,
+    "type",
+    r#"{"type":"enabled","admin_access":{"type":"any_address"}}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_ip_allowlist_enforcement_disabled_reply,
+    anthropic::types::beta::organization::ip_allowlist::BetaIpAllowlistEnforcementDisabled,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_ip_allowlist_enforcement_enabled_reply,
+    anthropic::types::beta::organization::ip_allowlist::BetaIpAllowlistEnforcementEnabled,
+    r#"{"type":"enabled","admin_access":{"type":"any_address"}}"#,
+);

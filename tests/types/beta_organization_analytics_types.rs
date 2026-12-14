@@ -1,0 +1,461 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+kinds!(
+    beta_analytics_actor_kinds,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsActor,
+    "type",
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+    r#"{"type":"federated_actor","provider":{"type":"aws","account_id":"x","signed_principal":"x"},"subject":"x"}"#,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+words!(
+    beta_analytics_actor_type_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsActorType,
+);
+reply!(
+    beta_analytics_api_actor_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsApiActor,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+reply!(
+    beta_analytics_artifact_activity_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsArtifactActivity,
+    r#"{"artifact_type":"x","artifacts_created_count":1,"distinct_user_count":1,"is_shared":true,"published_artifacts_created_count":1}"#,
+);
+words!(
+    beta_analytics_artifact_group_by_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsArtifactGroupBy,
+);
+reply!(
+    beta_analytics_chat_cowork_unified_chat_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsChatCoworkUnifiedChatMetrics,
+    r#"{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1}"#,
+);
+reply!(
+    beta_analytics_chat_cowork_unified_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsChatCoworkUnifiedMetrics,
+    r#"{"chat":{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1},"sessions":{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1}}"#,
+);
+reply!(
+    beta_analytics_chat_cowork_unified_sessions_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsChatCoworkUnifiedSessionsMetrics,
+    r#"{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1}"#,
+);
+reply!(
+    beta_analytics_chat_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsChatMetrics,
+    r#"{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1}"#,
+);
+reply!(
+    beta_analytics_claude_code_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsClaudeCodeMetrics,
+    r#"{"core_metrics":{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1},"tool_actions":{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}}"#,
+);
+words!(
+    beta_analytics_claude_tag_category_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsClaudeTagCategory,
+);
+reply!(
+    beta_analytics_claude_tag_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsClaudeTagMetrics,
+    r#"{"active_day_count":1,"active_message_count":1}"#,
+);
+reply!(
+    beta_analytics_connector_activity_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorActivity,
+    r#"{"chat_metrics":{"distinct_conversation_connector_used_count":1},"claude_code_metrics":{"distinct_session_connector_used_count":1},"connector_display_name":"x","connector_name":"x","cowork_metrics":{"distinct_session_connector_used_count":1},"distinct_user_count":1,"individual_auth_distinct_user_count":1,"managed_auth_distinct_user_count":1,"office_metrics":{"excel":{"distinct_session_connector_used_count":1},"outlook":{"distinct_session_connector_used_count":1},"powerpoint":{"distinct_session_connector_used_count":1},"word":{"distinct_session_connector_used_count":1}},"read_call_count":1,"unclassified_call_count":1,"write_call_count":1}"#,
+);
+reply!(
+    beta_analytics_connector_chat_cowork_unified_chat_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics,
+    r#"{"distinct_conversation_connector_used_count":1}"#,
+);
+reply!(
+    beta_analytics_connector_chat_cowork_unified_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorChatCoworkUnifiedMetrics,
+    r#"{"chat":{"distinct_conversation_connector_used_count":1},"sessions":{"distinct_session_connector_used_count":1}}"#,
+);
+reply!(
+    beta_analytics_connector_chat_cowork_unified_sessions_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+reply!(
+    beta_analytics_connector_chat_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorChatMetrics,
+    r#"{"distinct_conversation_connector_used_count":1}"#,
+);
+reply!(
+    beta_analytics_connector_claude_code_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorClaudeCodeMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+reply!(
+    beta_analytics_connector_cowork_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorCoworkMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+words!(
+    beta_analytics_connector_group_by_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorGroupBy,
+);
+reply!(
+    beta_analytics_connector_office_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorOfficeMetrics,
+    r#"{"excel":{"distinct_session_connector_used_count":1},"outlook":{"distinct_session_connector_used_count":1},"powerpoint":{"distinct_session_connector_used_count":1},"word":{"distinct_session_connector_used_count":1}}"#,
+);
+reply!(
+    beta_analytics_connector_office_product_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsConnectorOfficeProductMetrics,
+    r#"{"distinct_session_connector_used_count":1}"#,
+);
+words!(
+    beta_analytics_context_window_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsContextWindow,
+);
+reply!(
+    beta_analytics_core_code_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCoreCodeMetrics,
+    r#"{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1}"#,
+);
+reply!(
+    beta_analytics_cost_bucketed_result_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostBucketedResult,
+    r#"{"amount":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","currency":"x","inference_geo":"global","list_amount":"x","model":"x","product":"x","rbac_group_id":"x","requests":1,"slack_channel_id":"x","speed":"fast","token_type":"cache_creation.ephemeral_1h_input_tokens"}"#,
+);
+defaults!(
+    beta_analytics_cost_bucketed_result_defaults,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostBucketedResult,
+    (
+        r#"{"amount":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","inference_geo":"global","list_amount":"x","model":"x","product":"x","rbac_group_id":"x","requests":1,"slack_channel_id":"x","speed":"fast","token_type":"cache_creation.ephemeral_1h_input_tokens"}"#,
+        r#"{"amount":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","inference_geo":"global","list_amount":"x","model":"x","product":"x","rbac_group_id":"x","requests":1,"slack_channel_id":"x","speed":"fast","token_type":"cache_creation.ephemeral_1h_input_tokens","currency":"USD"}"#,
+    ),
+);
+words!(
+    beta_analytics_cost_bucketed_result_speed_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostBucketedResultSpeed,
+);
+reply!(
+    beta_analytics_cost_report_time_bucket_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostReportTimeBucket,
+    r#"{"ending_at":"2026-01-01T00:00:00Z","results":[],"starting_at":"2026-01-01T00:00:00Z"}"#,
+);
+words!(
+    beta_analytics_cost_type_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostType,
+);
+reply!(
+    beta_analytics_cost_users_item_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostUsersItem,
+    r#"{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"amount":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","currency":"x","ending_at":"2026-01-01T00:00:00Z","inference_geo":"global","list_amount":"x","model":"x","product":"x","rbac_group_id":"x","requests":1,"slack_channel_id":"x","speed":"fast","starting_at":"2026-01-01T00:00:00Z","token_type":"cache_creation.ephemeral_1h_input_tokens"}"#,
+);
+defaults!(
+    beta_analytics_cost_users_item_defaults,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostUsersItem,
+    (
+        r#"{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"amount":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","ending_at":"2026-01-01T00:00:00Z","inference_geo":"global","list_amount":"x","model":"x","product":"x","rbac_group_id":"x","requests":1,"slack_channel_id":"x","speed":"fast","starting_at":"2026-01-01T00:00:00Z","token_type":"cache_creation.ephemeral_1h_input_tokens"}"#,
+        r#"{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"amount":"x","claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","cost_type":"code_execution","ending_at":"2026-01-01T00:00:00Z","inference_geo":"global","list_amount":"x","model":"x","product":"x","rbac_group_id":"x","requests":1,"slack_channel_id":"x","speed":"fast","starting_at":"2026-01-01T00:00:00Z","token_type":"cache_creation.ephemeral_1h_input_tokens","currency":"USD"}"#,
+    ),
+);
+kinds!(
+    beta_analytics_cost_users_item_actor_kinds,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostUsersItemActor,
+    "type",
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+);
+words!(
+    beta_analytics_cost_users_item_speed_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCostUsersItemSpeed,
+);
+reply!(
+    beta_analytics_cowork_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsCoworkMetrics,
+    r#"{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1}"#,
+);
+reply!(
+    beta_analytics_design_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsDesignMetrics,
+    r#"{"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_session_count":1,"message_count":1}"#,
+);
+reply!(
+    beta_analytics_federated_actor_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsFederatedActor,
+    r#"{"type":"federated_actor","provider":{"type":"aws","account_id":"x","signed_principal":"x"},"subject":"x"}"#,
+);
+reply!(
+    beta_analytics_federated_actor_aws_provider_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsFederatedActorAwsProvider,
+    r#"{"type":"aws","account_id":"x","signed_principal":"x"}"#,
+);
+reply!(
+    beta_analytics_federated_actor_azure_provider_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsFederatedActorAzureProvider,
+    r#"{"type":"azure","subscription_id":"x"}"#,
+);
+reply!(
+    beta_analytics_federated_actor_gcp_provider_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsFederatedActorGcpProvider,
+    r#"{"type":"gcp","project_number":"x"}"#,
+);
+reply!(
+    beta_analytics_federated_actor_oidc_provider_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsFederatedActorOidcProvider,
+    r#"{"type":"oidc","issuer":"x"}"#,
+);
+kinds!(
+    beta_analytics_federated_actor_provider_kinds,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsFederatedActorProvider,
+    "type",
+    r#"{"type":"aws","account_id":"x","signed_principal":"x"}"#,
+    r#"{"type":"azure","subscription_id":"x"}"#,
+    r#"{"type":"gcp","project_number":"x"}"#,
+    r#"{"type":"oidc","issuer":"x"}"#,
+);
+words!(
+    beta_analytics_grouped_cost_type_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsGroupedCostType,
+);
+words!(
+    beta_analytics_inference_geo_filter_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsInferenceGeoFilter,
+);
+reply!(
+    beta_analytics_lines_of_code_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsLinesOfCode,
+    r#"{"added_count":1,"removed_count":1}"#,
+);
+reply!(
+    beta_analytics_office_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsOfficeMetrics,
+    r#"{"excel":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"outlook":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"powerpoint":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"word":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}}"#,
+);
+reply!(
+    beta_analytics_office_product_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsOfficeProductMetrics,
+    r#"{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}"#,
+);
+words!(
+    beta_analytics_order_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsOrder
+);
+reply!(
+    beta_analytics_plugin_activity_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsPluginActivity,
+    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"plugin_id":"x","plugin_name":"x"}"#,
+);
+reply!(
+    beta_analytics_plugin_chat_cowork_unified_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsPluginChatCoworkUnifiedMetrics,
+    r#"{"distinct_session_plugin_used_count":1}"#,
+);
+reply!(
+    beta_analytics_plugin_claude_code_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsPluginClaudeCodeMetrics,
+    r#"{"distinct_session_plugin_used_count":1}"#,
+);
+reply!(
+    beta_analytics_plugin_cowork_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsPluginCoworkMetrics,
+    r#"{"distinct_session_plugin_used_count":1}"#,
+);
+words!(
+    beta_analytics_plugin_group_by_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsPluginGroupBy,
+);
+words!(
+    beta_analytics_product_filter_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsProductFilter,
+);
+reply!(
+    beta_analytics_project_activity_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsProjectActivity,
+    r#"{"created_at":"2026-01-01T00:00:00Z","created_by":{"type":"user","id":"x","email_address":"x"},"distinct_conversation_count":1,"distinct_user_count":1,"message_count":1,"project_id":"x","project_name":"x"}"#,
+);
+reply!(
+    beta_analytics_project_creator_actor_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsProjectCreatorActor,
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+);
+words!(
+    beta_analytics_project_group_by_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsProjectGroupBy,
+);
+reply!(
+    beta_analytics_report_user_actor_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsReportUserActor,
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+);
+reply!(
+    beta_analytics_science_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsScienceMetrics,
+    r#"{"delegation_count":1,"distinct_session_count":1,"message_count":1,"remote_compute_job_count":1,"skills_used_count":1}"#,
+);
+reply!(
+    beta_analytics_server_tool_use_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsServerToolUse,
+    r#"{"web_search_requests":1}"#,
+);
+reply!(
+    beta_analytics_service_account_actor_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsServiceAccountActor,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+);
+words!(
+    beta_analytics_service_tier_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsServiceTier,
+);
+reply!(
+    beta_analytics_session_project_activity_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSessionProjectActivity,
+    r#"{"attributed_list_price":"x","created_at":"2026-01-01T00:00:00Z","created_by":{"type":"user_actor","email_address":"x","user_id":"x"},"currency":"x","distinct_session_count":1,"distinct_user_count":1,"estimated_overage_spend":"x","message_count":1,"project_id":"x","project_name":"x","project_status":"active"}"#,
+);
+words!(
+    beta_analytics_session_project_group_by_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSessionProjectGroupBy,
+);
+words!(
+    beta_analytics_session_project_status_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSessionProjectStatus,
+);
+reply!(
+    beta_analytics_single_day_activity_summary_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSingleDayActivitySummary,
+    r#"{"assigned_seat_count":1,"cowork_daily_active_user_count":1,"cowork_monthly_active_user_count":1,"cowork_weekly_active_user_count":1,"daily_active_user_count":1,"daily_adoption_rate":1.5,"ending_at":"2026-01-01T00:00:00Z","monthly_active_user_count":1,"monthly_adoption_rate":1.5,"pending_invite_count":1,"starting_at":"2026-01-01T00:00:00Z","weekly_active_user_count":1,"weekly_adoption_rate":1.5}"#,
+);
+reply!(
+    beta_analytics_skill_activity_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillActivity,
+    r#"{"attributed_list_price":"x","chat_metrics":{"distinct_conversation_skill_used_count":1},"claude_code_metrics":{"distinct_session_skill_used_count":1},"cowork_metrics":{"distinct_session_skill_used_count":1},"currency":"x","distinct_user_count":1,"enable_count":1,"estimated_overage_spend":"x","invocation_count":1,"office_metrics":{"excel":{"distinct_session_skill_used_count":1},"outlook":{"distinct_session_skill_used_count":1},"powerpoint":{"distinct_session_skill_used_count":1},"word":{"distinct_session_skill_used_count":1}},"plugin_id":"x","share_status":"organization","skill_display_name":"x","skill_name":"x"}"#,
+);
+words!(
+    beta_analytics_skill_activity_share_status_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillActivityShareStatus,
+);
+reply!(
+    beta_analytics_skill_chat_cowork_unified_chat_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillChatCoworkUnifiedChatMetrics,
+    r#"{"distinct_conversation_skill_used_count":1}"#,
+);
+reply!(
+    beta_analytics_skill_chat_cowork_unified_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillChatCoworkUnifiedMetrics,
+    r#"{"chat":{"distinct_conversation_skill_used_count":1},"sessions":{"distinct_session_skill_used_count":1}}"#,
+);
+reply!(
+    beta_analytics_skill_chat_cowork_unified_sessions_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillChatCoworkUnifiedSessionsMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+reply!(
+    beta_analytics_skill_chat_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillChatMetrics,
+    r#"{"distinct_conversation_skill_used_count":1}"#,
+);
+reply!(
+    beta_analytics_skill_claude_code_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillClaudeCodeMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+reply!(
+    beta_analytics_skill_cowork_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillCoworkMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+words!(
+    beta_analytics_skill_group_by_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillGroupBy,
+);
+reply!(
+    beta_analytics_skill_office_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillOfficeMetrics,
+    r#"{"excel":{"distinct_session_skill_used_count":1},"outlook":{"distinct_session_skill_used_count":1},"powerpoint":{"distinct_session_skill_used_count":1},"word":{"distinct_session_skill_used_count":1}}"#,
+);
+reply!(
+    beta_analytics_skill_office_product_metrics_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSkillOfficeProductMetrics,
+    r#"{"distinct_session_skill_used_count":1}"#,
+);
+words!(
+    beta_analytics_speed_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSpeed
+);
+words!(
+    beta_analytics_time_bucket_width_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsTimeBucketWidth,
+);
+words!(
+    beta_analytics_token_type_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsTokenType,
+);
+reply!(
+    beta_analytics_tool_action_counts_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsToolActionCounts,
+    r#"{"accepted_count":1,"rejected_count":1}"#,
+);
+reply!(
+    beta_analytics_tool_actions_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsToolActions,
+    r#"{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}"#,
+);
+reply!(
+    beta_analytics_usage_bucketed_result_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageBucketedResult,
+    r#"{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_read_input_tokens":1,"claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","inference_geo":"global","model":"x","output_tokens":1,"product":"x","rbac_group_id":"x","requests":1,"server_tool_use":{"web_search_requests":1},"slack_channel_id":"x","speed":"fast","uncached_input_tokens":1}"#,
+);
+words!(
+    beta_analytics_usage_bucketed_result_speed_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageBucketedResultSpeed,
+);
+words!(
+    beta_analytics_usage_cost_inference_geo_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageCostInferenceGeo,
+);
+words!(
+    beta_analytics_usage_cost_product_filter_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageCostProductFilter,
+);
+words!(
+    beta_analytics_usage_cost_sort_order_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageCostSortOrder,
+);
+reply!(
+    beta_analytics_usage_report_time_bucket_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageReportTimeBucket,
+    r#"{"ending_at":"2026-01-01T00:00:00Z","results":[],"starting_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_analytics_usage_users_item_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageUsersItem,
+    r#"{"actor":{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"},"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_read_input_tokens":1,"claude_tag_category":"dm","claude_tag_user_id":"x","context_window":"0-200k","ending_at":"2026-01-01T00:00:00Z","inference_geo":"global","model":"x","output_tokens":1,"product":"x","rbac_group_id":"x","requests":1,"server_tool_use":{"web_search_requests":1},"slack_channel_id":"x","speed":"fast","starting_at":"2026-01-01T00:00:00Z","total_tokens":1,"uncached_input_tokens":1}"#,
+);
+kinds!(
+    beta_analytics_usage_users_item_actor_kinds,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageUsersItemActor,
+    "type",
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+);
+words!(
+    beta_analytics_usage_users_item_speed_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUsageUsersItemSpeed,
+);
+reply!(
+    beta_analytics_user_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUser,
+    r#"{"type":"user","id":"x","email_address":"x"}"#,
+);
+reply!(
+    beta_analytics_user_activity_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUserActivity,
+    r#"{"chat_metrics":{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1},"claude_code_metrics":{"core_metrics":{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1},"tool_actions":{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}},"cowork_metrics":{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1},"design_metrics":{"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_session_count":1,"message_count":1},"distinct_user_count":1,"office_metrics":{"excel":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"outlook":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"powerpoint":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"word":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}},"science_metrics":{"delegation_count":1,"distinct_session_count":1,"message_count":1,"remote_compute_job_count":1,"skills_used_count":1},"user":{"type":"user","id":"x","email_address":"x"},"web_search_count":1}"#,
+);
+reply!(
+    beta_analytics_user_actor_reply,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUserActor,
+    r#"{"type":"user_actor","deleted":true,"email_address":"x","name":"x","user_id":"x"}"#,
+);
+words!(
+    beta_analytics_user_group_by_words,
+    anthropic::types::beta::organization::analytics::BetaAnalyticsUserGroupBy,
+);

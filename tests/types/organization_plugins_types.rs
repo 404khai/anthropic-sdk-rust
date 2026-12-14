@@ -1,0 +1,115 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    deleted_plugin_reply,
+    anthropic::types::organization::plugins::DeletedPlugin,
+    r#"{"type":"plugin_deleted","id":"x","plugin_id":"x"}"#,
+);
+reply!(
+    plugin_reply,
+    anthropic::types::organization::plugins::Plugin,
+    r#"{"type":"plugin","id":"x","components":[],"content_scan":{"assessment":"fail","reason":"covert_behavior_override","status":"completed"},"created_at":"2026-01-01T00:00:00Z","created_by":{"type":"user_actor","email_address":"x","user_id":"x"},"description":"x","display_name":"x","latest_version_id":"x","manifest_version":"x","marketplace_id":"x","name":"x","organization_installation_preference":"auto_install","organization_installation_preference_inherited":true,"owner":{"type":"organization"},"reach":"contained","served_version_id":"x","served_version_pinned":true,"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    plugin_actor_kinds,
+    anthropic::types::organization::plugins::PluginActor,
+    "type",
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+reply!(
+    plugin_api_actor_reply,
+    anthropic::types::organization::plugins::PluginApiActor,
+    r#"{"type":"api_actor","api_key_id":"x"}"#,
+);
+reply!(
+    plugin_component_reply,
+    anthropic::types::organization::plugins::PluginComponent,
+    r#"{"description":"x","name":"x","type":"agent"}"#,
+);
+words!(
+    plugin_component_type_words,
+    anthropic::types::organization::plugins::PluginComponentType
+);
+reply!(
+    plugin_content_scan_reply,
+    anthropic::types::organization::plugins::PluginContentScan,
+    r#"{"assessment":"fail","reason":"covert_behavior_override","status":"completed"}"#,
+);
+words!(
+    plugin_content_scan_assessment_words,
+    anthropic::types::organization::plugins::PluginContentScanAssessment,
+);
+words!(
+    plugin_content_scan_reason_words,
+    anthropic::types::organization::plugins::PluginContentScanReason,
+);
+words!(
+    plugin_content_scan_status_words,
+    anthropic::types::organization::plugins::PluginContentScanStatus,
+);
+words!(
+    plugin_installation_preference_words,
+    anthropic::types::organization::plugins::PluginInstallationPreference,
+);
+kinds!(
+    plugin_installation_target_kinds,
+    anthropic::types::organization::plugins::PluginInstallationTarget,
+    "type",
+    r#"{"type":"organization"}"#,
+    r#"{"type":"rbac_group","rbac_group_id":"x"}"#,
+);
+kinds!(
+    plugin_owner_kinds,
+    anthropic::types::organization::plugins::PluginOwner,
+    "type",
+    r#"{"type":"organization"}"#,
+    r#"{"type":"user","user_id":"x"}"#,
+);
+reply!(
+    plugin_owner_organization_reply,
+    anthropic::types::organization::plugins::PluginOwnerOrganization,
+    r#"{"type":"organization"}"#,
+);
+words!(
+    plugin_owner_type_words,
+    anthropic::types::organization::plugins::PluginOwnerType
+);
+reply!(
+    plugin_owner_user_reply,
+    anthropic::types::organization::plugins::PluginOwnerUser,
+    r#"{"type":"user","user_id":"x"}"#,
+);
+words!(
+    plugin_reach_words,
+    anthropic::types::organization::plugins::PluginReach
+);
+kinds!(
+    plugin_share_target_kinds,
+    anthropic::types::organization::plugins::PluginShareTarget,
+    "type",
+    r#"{"type":"organization"}"#,
+    r#"{"type":"rbac_group","rbac_group_id":"x"}"#,
+    r#"{"type":"organization_member","user_id":"x"}"#,
+);
+reply!(
+    plugin_target_organization_reply,
+    anthropic::types::organization::plugins::PluginTargetOrganization,
+    r#"{"type":"organization"}"#,
+);
+reply!(
+    plugin_target_organization_member_reply,
+    anthropic::types::organization::plugins::PluginTargetOrganizationMember,
+    r#"{"type":"organization_member","user_id":"x"}"#,
+);
+reply!(
+    plugin_target_rbac_group_reply,
+    anthropic::types::organization::plugins::PluginTargetRbacGroup,
+    r#"{"type":"rbac_group","rbac_group_id":"x"}"#,
+);
+reply!(
+    plugin_user_actor_reply,
+    anthropic::types::organization::plugins::PluginUserActor,
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+);

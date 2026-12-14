@@ -1,0 +1,72 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_managed_agents_conflict_error_object_reply,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsConflictErrorObject,
+    r#"{"type":"conflict_error"}"#,
+);
+request!(
+    beta_managed_agents_content_sha256_precondition_request,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsContentSha256Precondition,
+    r#"{"type":"content_sha256"}"#,
+);
+reply!(
+    beta_managed_agents_deleted_memory_reply,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsDeletedMemory,
+    r#"{"type":"memory_deleted","id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_error_object_kinds,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsErrorObject,
+    "type",
+    r#"{"type":"invalid_request_error","message":"x"}"#,
+    r#"{"type":"authentication_error","message":"x"}"#,
+    r#"{"type":"billing_error","message":"x"}"#,
+    r#"{"type":"permission_error","message":"x"}"#,
+    r#"{"type":"not_found_error","message":"x"}"#,
+    r#"{"type":"rate_limit_error","message":"x"}"#,
+    r#"{"type":"timeout_error","message":"x"}"#,
+    r#"{"type":"api_error","message":"x"}"#,
+    r#"{"type":"overloaded_error","message":"x"}"#,
+    r#"{"type":"memory_precondition_failed_error"}"#,
+    r#"{"type":"memory_path_conflict_error"}"#,
+    r#"{"type":"conflict_error"}"#,
+);
+reply!(
+    beta_managed_agents_memory_reply,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsMemory,
+    r#"{"type":"memory","id":"x","content_sha256":"x","content_size_bytes":1,"created_at":"2026-01-01T00:00:00Z","memory_store_id":"x","memory_version_id":"x","path":"x","updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_managed_agents_memory_list_item_kinds,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsMemoryListItem,
+    "type",
+    r#"{"type":"memory","id":"x","content_sha256":"x","content_size_bytes":1,"created_at":"2026-01-01T00:00:00Z","memory_store_id":"x","memory_version_id":"x","path":"x","updated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"memory_prefix","path":"x"}"#,
+);
+reply!(
+    beta_managed_agents_memory_path_conflict_error_object_reply,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsMemoryPathConflictErrorObject,
+    r#"{"type":"memory_path_conflict_error"}"#,
+);
+reply!(
+    beta_managed_agents_memory_precondition_failed_error_object_reply,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsMemoryPreconditionFailedErrorObject,
+    r#"{"type":"memory_precondition_failed_error"}"#,
+);
+reply!(
+    beta_managed_agents_memory_prefix_reply,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsMemoryPrefix,
+    r#"{"type":"memory_prefix","path":"x"}"#,
+);
+words!(
+    beta_managed_agents_memory_view_words,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsMemoryView,
+);
+kinds!(
+    beta_managed_agents_precondition_kinds,
+    anthropic::types::beta::memory_stores::memories::BetaManagedAgentsPrecondition,
+    "type",
+    r#"{"type":"content_sha256"}"#,
+);

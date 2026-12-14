@@ -1,0 +1,47 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    compliance_setting_update_params_request,
+    anthropic::types::organization::compliance_settings::ComplianceSettingUpdateParams,
+    r#"{"state":{"type":"enabled"}}"#,
+);
+kinds!(
+    compliance_settings_state_kinds,
+    anthropic::types::organization::compliance_settings::ComplianceSettingsState,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    compliance_settings_state_disabled_reply,
+    anthropic::types::organization::compliance_settings::ComplianceSettingsStateDisabled,
+    r#"{"type":"disabled"}"#,
+);
+request!(
+    compliance_settings_state_disabled_param_request,
+    anthropic::types::organization::compliance_settings::ComplianceSettingsStateDisabledParam,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    compliance_settings_state_enabled_reply,
+    anthropic::types::organization::compliance_settings::ComplianceSettingsStateEnabled,
+    r#"{"type":"enabled"}"#,
+);
+request!(
+    compliance_settings_state_enabled_param_request,
+    anthropic::types::organization::compliance_settings::ComplianceSettingsStateEnabledParam,
+    r#"{"type":"enabled"}"#,
+);
+kinds!(
+    compliance_settings_state_param_kinds,
+    anthropic::types::organization::compliance_settings::ComplianceSettingsStateParam,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    organization_compliance_settings_reply,
+    anthropic::types::organization::compliance_settings::OrganizationComplianceSettings,
+    r#"{"type":"compliance_settings","state":{"type":"enabled"}}"#,
+);

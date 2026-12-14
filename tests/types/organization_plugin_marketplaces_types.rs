@@ -1,0 +1,41 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    plugin_marketplace_validate_repository_params_request,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidateRepositoryParams,
+    r#"{"repository_url":"x","ref":"x"}"#,
+);
+reply!(
+    plugin_marketplace_reply,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplace,
+    r#"{"type":"plugin_marketplace","id":"x","created_at":"2026-01-01T00:00:00Z","default_installation_preference":"auto_install","last_sync_ended_at":"2026-01-01T00:00:00Z","last_sync_read_sha":"x","name":"x","owner":{"type":"organization"},"source":"directory","sync_status":"failed_auth"}"#,
+);
+words!(
+    plugin_marketplace_sync_status_words,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplaceSyncStatus,
+);
+words!(
+    plugin_marketplace_source_words,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplaceSource,
+);
+reply!(
+    plugin_marketplace_validation_plugin_error_object_reply,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidationPluginErrorObject,
+    r#"{"error":"x","error_code":"x","name":"x"}"#,
+);
+reply!(
+    plugin_marketplace_validation_plugin_warning_reply,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidationPluginWarning,
+    r#"{"error_code":"x","message":"x"}"#,
+);
+reply!(
+    plugin_marketplace_validation_plugin_warnings_reply,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidationPluginWarnings,
+    r#"{"name":"x","warnings":[]}"#,
+);
+reply!(
+    plugin_marketplace_validation_report_reply,
+    anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidationReport,
+    r#"{"type":"plugin_marketplace_validation_report","commit_sha":"x","manifest_error":"x","manifest_error_code":"x","plugin_errors":[],"plugin_warnings":[],"ref":"x","total_plugin_count":1,"valid":true}"#,
+);

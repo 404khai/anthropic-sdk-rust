@@ -1,0 +1,179 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_google_managed_bucket_reference_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedBucketReference,
+    r#"{"bucket_name":"x","project_number":"x"}"#,
+);
+kinds!(
+    beta_google_managed_cmek_control_kinds,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekControl,
+    "type",
+    r#"{"type":"disabled","retired_keys":[]}"#,
+    r#"{"type":"enabled","external_key_ids":{},"retired_keys":[],"status":{}}"#,
+);
+kinds!(
+    beta_google_managed_cmek_control_params_kinds,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekControlParams,
+    "type",
+    r#"{"type":"disabled"}"#,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_cmek_disabled_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekDisabled,
+    r#"{"type":"disabled","retired_keys":[]}"#,
+);
+request!(
+    beta_google_managed_cmek_disabled_params_request,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_google_managed_cmek_enabled_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekEnabled,
+    r#"{"type":"enabled","external_key_ids":{},"retired_keys":[],"status":{}}"#,
+);
+request!(
+    beta_google_managed_cmek_enabled_params_request,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_cmek_region_active_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekRegionActive,
+    r#"{"type":"active","effective_external_key_id":"x","error":"x","last_checked_at":"2026-01-01T00:00:00Z","validated_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_google_managed_cmek_region_failed_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekRegionFailed,
+    r#"{"type":"failed","effective_external_key_id":"x","error":"x"}"#,
+);
+reply!(
+    beta_google_managed_cmek_region_not_configured_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekRegionNotConfigured,
+    r#"{"type":"not_configured","effective_external_key_id":"x"}"#,
+);
+reply!(
+    beta_google_managed_cmek_region_pending_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekRegionPending,
+    r#"{"type":"pending","effective_external_key_id":"x","error":"x"}"#,
+);
+kinds!(
+    beta_google_managed_cmek_region_status_kinds,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekRegionStatus,
+    "type",
+    r#"{"type":"not_configured","effective_external_key_id":"x"}"#,
+    r#"{"type":"pending","effective_external_key_id":"x","error":"x"}"#,
+    r#"{"type":"active","effective_external_key_id":"x","error":"x","last_checked_at":"2026-01-01T00:00:00Z","validated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"failed","effective_external_key_id":"x","error":"x"}"#,
+    r#"{"type":"suspended","effective_external_key_id":"x"}"#,
+);
+reply!(
+    beta_google_managed_cmek_region_suspended_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedCmekRegionSuspended,
+    r#"{"type":"suspended","effective_external_key_id":"x"}"#,
+);
+reply!(
+    beta_google_managed_data_controls_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedDataControls,
+    r#"{"type":"google_managed_data_controls","bucket_label_value":"x","cmek":{"type":"disabled","retired_keys":[]},"storage":{"type":"disabled","retired_buckets":[]},"updated_at":"2026-01-01T00:00:00Z","user_profile_id":"x"}"#,
+);
+reply!(
+    beta_google_managed_retired_bucket_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedRetiredBucket,
+    r#"{"bucket_name":"x","expires_at":"2026-01-01T00:00:00Z","project_number":"x","region":"x"}"#,
+);
+reply!(
+    beta_google_managed_retired_key_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedRetiredKey,
+    r#"{"expires_at":"2026-01-01T00:00:00Z","external_key_id":"x","region":"x"}"#,
+);
+reply!(
+    beta_google_managed_storage_bucket_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageBucket,
+    r#"{"bucket_name":"x","kms_key_name":"x","location":"x","project_id":"x","project_number":"x"}"#,
+);
+kinds!(
+    beta_google_managed_storage_control_kinds,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageControl,
+    "type",
+    r#"{"type":"disabled","retired_buckets":[]}"#,
+    r#"{"type":"enabled","buckets":{},"retired_buckets":[],"status":{}}"#,
+);
+kinds!(
+    beta_google_managed_storage_control_params_kinds,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageControlParams,
+    "type",
+    r#"{"type":"disabled"}"#,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_storage_disabled_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageDisabled,
+    r#"{"type":"disabled","retired_buckets":[]}"#,
+);
+request!(
+    beta_google_managed_storage_disabled_params_request,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_google_managed_storage_enabled_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageEnabled,
+    r#"{"type":"enabled","buckets":{},"retired_buckets":[],"status":{}}"#,
+);
+request!(
+    beta_google_managed_storage_enabled_params_request,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+reply!(
+    beta_google_managed_storage_failed_check_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageFailedCheck,
+    r#"{"check":"label_mismatch","message":"x","role":"ingest"}"#,
+);
+words!(
+    beta_google_managed_storage_failed_check_check_words,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageFailedCheckCheck,
+);
+words!(
+    beta_google_managed_storage_failed_check_role_words,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageFailedCheckRole,
+);
+reply!(
+    beta_google_managed_storage_region_active_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageRegionActive,
+    r#"{"type":"active","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[],"validated_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_google_managed_storage_region_failed_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageRegionFailed,
+    r#"{"type":"failed","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+);
+reply!(
+    beta_google_managed_storage_region_not_configured_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageRegionNotConfigured,
+    r#"{"type":"not_configured","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+);
+reply!(
+    beta_google_managed_storage_region_pending_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageRegionPending,
+    r#"{"type":"pending","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+);
+kinds!(
+    beta_google_managed_storage_region_status_kinds,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageRegionStatus,
+    "type",
+    r#"{"type":"not_configured","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+    r#"{"type":"pending","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+    r#"{"type":"active","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[],"validated_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"failed","effective_bucket":{"bucket_name":"x","project_number":"x"},"failed_checks":[]}"#,
+    r#"{"type":"suspended","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+);
+reply!(
+    beta_google_managed_storage_region_suspended_reply,
+    anthropic::types::beta::user_profiles::providers::google::data_controls::BetaGoogleManagedStorageRegionSuspended,
+    r#"{"type":"suspended","effective_bucket":{"bucket_name":"x","project_number":"x"}}"#,
+);

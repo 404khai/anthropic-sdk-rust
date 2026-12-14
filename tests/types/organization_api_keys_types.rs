@@ -1,0 +1,72 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    api_key_update_status_words,
+    anthropic::types::organization::api_keys::ApiKeyUpdateStatus
+);
+words!(
+    api_key_list_status_words,
+    anthropic::types::organization::api_keys::ApiKeyListStatus
+);
+reply!(
+    api_key_reply,
+    anthropic::types::organization::api_keys::ApiKey,
+    r#"{"type":"api_key","id":"x","created_at":"2026-01-01T00:00:00Z","created_by":{"id":"x","type":"service_account"},"expires_at":"2026-01-01T00:00:00Z","key_type":"legacy_admin","name":"x","partial_key_hint":"x","principal":{"type":"user_actor","user_id":"x"},"scope":{"type":"organization"},"status":"active"}"#,
+);
+kinds!(
+    api_key_principal_kinds,
+    anthropic::types::organization::api_keys::ApiKeyPrincipal,
+    "type",
+    r#"{"type":"user_actor","user_id":"x"}"#,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+);
+kinds!(
+    api_key_scope_kinds,
+    anthropic::types::organization::api_keys::ApiKeyScope,
+    "type",
+    r#"{"type":"organization"}"#,
+    r#"{"type":"workspace","workspace_id":"x"}"#,
+);
+words!(
+    api_key_status_words,
+    anthropic::types::organization::api_keys::ApiKeyStatus
+);
+reply!(
+    api_key_created_by_reply,
+    anthropic::types::organization::api_keys::ApiKeyCreatedBy,
+    r#"{"id":"x","type":"service_account"}"#,
+);
+words!(
+    api_key_created_by_type_words,
+    anthropic::types::organization::api_keys::ApiKeyCreatedByType
+);
+reply!(
+    api_key_organization_scope_reply,
+    anthropic::types::organization::api_keys::ApiKeyOrganizationScope,
+    r#"{"type":"organization"}"#,
+);
+reply!(
+    api_key_service_account_actor_reply,
+    anthropic::types::organization::api_keys::ApiKeyServiceAccountActor,
+    r#"{"type":"service_account_actor","service_account_id":"x"}"#,
+);
+words!(
+    api_key_type_words,
+    anthropic::types::organization::api_keys::ApiKeyType
+);
+reply!(
+    api_key_user_actor_reply,
+    anthropic::types::organization::api_keys::ApiKeyUserActor,
+    r#"{"type":"user_actor","user_id":"x"}"#,
+);
+reply!(
+    api_key_workspace_scope_reply,
+    anthropic::types::organization::api_keys::ApiKeyWorkspaceScope,
+    r#"{"type":"workspace","workspace_id":"x"}"#,
+);
+reply!(
+    deleted_api_key_reply,
+    anthropic::types::organization::api_keys::DeletedApiKey,
+    r#"{"type":"api_key_deleted","api_key_id":"x"}"#,
+);

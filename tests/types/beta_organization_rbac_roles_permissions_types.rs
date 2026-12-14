@@ -1,0 +1,43 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_rbac_all_connectors_permission_resource_reply,
+    anthropic::types::beta::organization::rbac_roles::permissions::BetaRbacAllConnectorsPermissionResource,
+    r#"{"type":"all_connectors"}"#,
+);
+reply!(
+    beta_rbac_connector_permission_resource_reply,
+    anthropic::types::beta::organization::rbac_roles::permissions::BetaRbacConnectorPermissionResource,
+    r#"{"type":"connector","connector_id":"x"}"#,
+);
+reply!(
+    beta_rbac_connector_scope_permission_resource_reply,
+    anthropic::types::beta::organization::rbac_roles::permissions::BetaRbacConnectorScopePermissionResource,
+    r#"{"type":"connector_scope","connector_id":"x","scope":"x"}"#,
+);
+reply!(
+    beta_rbac_connector_tool_permission_resource_reply,
+    anthropic::types::beta::organization::rbac_roles::permissions::BetaRbacConnectorToolPermissionResource,
+    r#"{"type":"connector_tool","connector_id":"x","tool_name":"x"}"#,
+);
+reply!(
+    beta_rbac_organization_permission_resource_reply,
+    anthropic::types::beta::organization::rbac_roles::permissions::BetaRbacOrganizationPermissionResource,
+    r#"{"type":"organization","organization_id":"x"}"#,
+);
+reply!(
+    beta_rbac_role_permission_reply,
+    anthropic::types::beta::organization::rbac_roles::permissions::BetaRbacRolePermission,
+    r#"{"type":"rbac_role_permission","action":"x","resource":{"type":"organization","organization_id":"x"}}"#,
+);
+kinds!(
+    beta_rbac_role_permission_resource_kinds,
+    anthropic::types::beta::organization::rbac_roles::permissions::BetaRbacRolePermissionResource,
+    "type",
+    r#"{"type":"organization","organization_id":"x"}"#,
+    r#"{"type":"connector_tool","connector_id":"x","tool_name":"x"}"#,
+    r#"{"type":"connector_scope","connector_id":"x","scope":"x"}"#,
+    r#"{"type":"connector","connector_id":"x"}"#,
+    r#"{"type":"all_connectors"}"#,
+);

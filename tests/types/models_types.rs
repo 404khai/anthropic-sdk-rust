@@ -1,0 +1,60 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    model_list_lifecycle_item_words,
+    anthropic::types::models::ModelListLifecycleItem
+);
+reply!(
+    capability_support_reply,
+    anthropic::types::models::CapabilitySupport,
+    r#"{"supported":true}"#
+);
+reply!(
+    context_management_capability_reply,
+    anthropic::types::models::ContextManagementCapability,
+    r#"{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true}"#,
+);
+reply!(
+    effort_capability_reply,
+    anthropic::types::models::EffortCapability,
+    r#"{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}}"#,
+);
+reply!(
+    model_capabilities_reply,
+    anthropic::types::models::ModelCapabilities,
+    r#"{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}}"#,
+);
+reply!(
+    model_info_reply,
+    anthropic::types::models::ModelInfo,
+    r#"{"type":"model","id":"x","capabilities":{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}},"created_at":"2026-01-01T00:00:00Z","deprecated_at":"2026-01-01T00:00:00Z","display_name":"x","lifecycle":"active","line":"haiku","max_input_tokens":1,"max_tokens":1,"retires_at":"2026-01-01T00:00:00Z"}"#,
+);
+defaults!(
+    model_info_defaults,
+    anthropic::types::models::ModelInfo,
+    (
+        r#"{"type":"model","id":"x","capabilities":{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}},"created_at":"2026-01-01T00:00:00Z","deprecated_at":"2026-01-01T00:00:00Z","display_name":"x","line":"haiku","max_input_tokens":1,"max_tokens":1,"retires_at":"2026-01-01T00:00:00Z"}"#,
+        r#"{"type":"model","id":"x","capabilities":{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}},"created_at":"2026-01-01T00:00:00Z","deprecated_at":"2026-01-01T00:00:00Z","display_name":"x","line":"haiku","max_input_tokens":1,"max_tokens":1,"retires_at":"2026-01-01T00:00:00Z","lifecycle":"active"}"#,
+    ),
+);
+words!(
+    model_info_lifecycle_words,
+    anthropic::types::models::ModelInfoLifecycle
+);
+words!(model_line_words, anthropic::types::models::ModelLine);
+reply!(
+    server_tools_capability_reply,
+    anthropic::types::models::ServerToolsCapability,
+    r#"{"code_execution":{"supported":true},"supported":true,"web_search":{"supported":true}}"#,
+);
+reply!(
+    thinking_capability_reply,
+    anthropic::types::models::ThinkingCapability,
+    r#"{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}"#,
+);
+reply!(
+    thinking_types_reply,
+    anthropic::types::models::ThinkingTypes,
+    r#"{"adaptive":{"supported":true},"enabled":{"supported":true}}"#,
+);

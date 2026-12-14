@@ -1,0 +1,58 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    rate_limit_list_group_type_words,
+    anthropic::types::beta::organization::rate_limits::RateLimitListGroupType,
+);
+reply!(
+    beta_organization_rate_limit_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimit,
+    r#"{"type":"rate_limit","id":"x","group":{"type":"model_group","id":"x","display_name":"x"},"limits":[],"models":[]}"#,
+);
+kinds!(
+    beta_organization_rate_limit_group_kinds,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitGroup,
+    "type",
+    r#"{"type":"model_group","id":"x","display_name":"x"}"#,
+    r#"{"type":"batch","id":"x"}"#,
+    r#"{"type":"token_count","id":"x"}"#,
+    r#"{"type":"files","id":"x"}"#,
+    r#"{"type":"skills","id":"x"}"#,
+    r#"{"type":"web_search","id":"x"}"#,
+);
+reply!(
+    beta_organization_rate_limit_batch_group_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitBatchGroup,
+    r#"{"type":"batch","id":"x"}"#,
+);
+reply!(
+    beta_organization_rate_limit_files_group_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitFilesGroup,
+    r#"{"type":"files","id":"x"}"#,
+);
+reply!(
+    beta_organization_rate_limit_model_group_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitModelGroup,
+    r#"{"type":"model_group","id":"x","display_name":"x"}"#,
+);
+reply!(
+    beta_organization_rate_limit_skills_group_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitSkillsGroup,
+    r#"{"type":"skills","id":"x"}"#,
+);
+reply!(
+    beta_organization_rate_limit_token_count_group_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitTokenCountGroup,
+    r#"{"type":"token_count","id":"x"}"#,
+);
+reply!(
+    beta_organization_rate_limit_value_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitValue,
+    r#"{"type":"x","value":1}"#,
+);
+reply!(
+    beta_organization_rate_limit_web_search_group_reply,
+    anthropic::types::beta::organization::rate_limits::BetaOrganizationRateLimitWebSearchGroup,
+    r#"{"type":"web_search","id":"x"}"#,
+);

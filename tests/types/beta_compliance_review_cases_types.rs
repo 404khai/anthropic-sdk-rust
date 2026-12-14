@@ -1,0 +1,75 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_compliance_review_case_reply,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCase,
+    r#"{"type":"compliance_review_case","id":"x","created_at":"2026-01-01T00:00:00Z","enforcement_action":{"type":"refusal"},"organization_id":"x","policy_categories":[],"status":{"type":"open"},"transcripts":[],"updated_at":"2026-01-01T00:00:00Z","workspace_id":"x"}"#,
+);
+reply!(
+    beta_compliance_review_case_close_reason_reply,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCaseCloseReason,
+    r#"{"type":"responded"}"#,
+);
+words!(
+    beta_compliance_review_case_close_reason_type_words,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCaseCloseReasonType,
+);
+reply!(
+    beta_compliance_review_case_closed_reply,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCaseClosed,
+    r#"{"type":"closed","reason":{"type":"responded"}}"#,
+);
+reply!(
+    beta_compliance_review_case_open_reply,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCaseOpen,
+    r#"{"type":"open"}"#,
+);
+words!(
+    beta_compliance_review_case_order_by_words,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCaseOrderBy,
+);
+kinds!(
+    beta_compliance_review_case_status_kinds,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCaseStatus,
+    "type",
+    r#"{"type":"open"}"#,
+    r#"{"type":"closed","reason":{"type":"responded"}}"#,
+);
+words!(
+    beta_compliance_review_case_status_filter_words,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewCaseStatusFilter,
+);
+words!(
+    beta_compliance_review_determination_words,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewDetermination,
+);
+kinds!(
+    beta_compliance_review_enforcement_action_kinds,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewEnforcementAction,
+    "type",
+    r#"{"type":"refusal"}"#,
+);
+words!(
+    beta_compliance_review_policy_category_words,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewPolicyCategory,
+);
+reply!(
+    beta_compliance_review_refusal_action_reply,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewRefusalAction,
+    r#"{"type":"refusal"}"#,
+);
+reply!(
+    beta_compliance_review_transcript_reply,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewTranscript,
+    r#"{"item_id":"x","user_profile_id":"x"}"#,
+);
+request!(
+    beta_compliance_review_verdict_param_request,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewVerdictParam,
+    r#"{"determination":"violation","item_id":"x"}"#,
+);
+words!(
+    beta_compliance_review_violated_policy_category_words,
+    anthropic::types::beta::compliance::review::cases::BetaComplianceReviewViolatedPolicyCategory,
+);

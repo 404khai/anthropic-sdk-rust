@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+function steady_is_running() {
+  curl --silent "http://127.0.0.1:4010/_x-steady/health" >/dev/null 2>&1
+}
+
+# scripts/mock --daemon starts steady from its own shell, so this script
+# cannot wait for it or signal it as a job. Once it is up, note which
+# processes listen on its port and stop exactly those on exit, not
+# whatever holds the port by then. (Without lsof there is nothing to
+# note and the server outlives the run, as it would if started by hand.)
+steady_pids=""
+function stop_steady() {
+  if [ -n "$steady_pids" ]; then
+    # shellcheck disable=SC2086 # one pid per word
+    kill $steady_pids 2>/dev/null || true
+  fi
+}
+
+if [ -z "${TEST_API_BASE_URL:-}" ] && ! steady_is_running; then
+  trap stop_steady EXIT
+  ./scripts/mock --daemon
+  steady_pids=$(lsof -t -iTCP@127.0.0.1:4010 -sTCP:LISTEN 2>/dev/null || true)
+fi
+
+# The platforms read these when a client is built.
+unset ANTHROPIC_{AWS,BEDROCK,BEDROCK_MANTLE,FOUNDRY,GOOGLE_CLOUD,VERTEX}_BASE_URL
+unset ANTHROPIC_AWS_API_KEY ANTHROPIC_CUSTOM_HEADERS ANTHROPIC_GOOGLE_CLOUD_LOCATION
+unset AWS_BEARER_TOKEN_BEDROCK
+
+echo "==> Running cargo test"
+cargo test --locked --all-features "$@"
+
+# All features together select native-tls and HTTP/2, which most programs do not use.
+echo "==> Running cargo test with the default features"
+cargo test --locked --test it "$@"
+
+echo "==> Running the certificate tests with the default TLS library"
+cargo test --locked --features reqwest-0_13 --test tls "$@"
+
+# The core has to work without reqwest and tokio.
+echo "==> Running cargo test without default features"
+cargo test --locked --no-default-features --features "test-util,admin,managed-agents" --lib --tests "$@"
+
+echo "==> Running the tests of the Google clients without Google's library"
+cargo test --locked --no-default-features --features "test-util,rt-tokio,admin,managed-agents,google-cloud-no-google-auth,vertex-no-google-auth" --test helpers platforms::
+
+echo "==> Running the network tests without TLS, and without a crypto provider"
+cargo test --locked --no-default-features --features "reqwest,admin,managed-agents" --test it network::
+cargo test --locked --no-default-features --features "rustls-no-provider,admin,managed-agents" --test it network::tls::

@@ -1,0 +1,312 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_managed_agents_credential_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredential,
+    r#"{"type":"vault_credential","id":"x","archived_at":"2026-01-01T00:00:00Z","auth":{"type":"mcp_oauth","mcp_server_url":"x"},"created_at":"2026-01-01T00:00:00Z","metadata":{},"updated_at":"2026-01-01T00:00:00Z","vault_id":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_credential_auth_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialAuth,
+    "type",
+    r#"{"type":"mcp_oauth","mcp_server_url":"x"}"#,
+    r#"{"type":"static_bearer","mcp_server_url":"x"}"#,
+    r#"{"type":"environment_variable","injection_location":{"body":true,"header":true},"networking":{"type":"unrestricted"},"secret_name":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_credential_create_auth_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialCreateAuth,
+    "type",
+    r#"{"type":"mcp_oauth","access_token":"x","mcp_server_url":"x"}"#,
+    r#"{"type":"static_bearer","token":"x","mcp_server_url":"x"}"#,
+    r#"{"type":"environment_variable","networking":{"type":"unrestricted"},"secret_name":"x","secret_value":"x"}"#,
+);
+kinds!(
+    beta_managed_agents_credential_networking_params_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialNetworkingParams,
+    "type",
+    r#"{"type":"unrestricted"}"#,
+    r#"{"type":"limited","allowed_hosts":[]}"#,
+);
+kinds!(
+    beta_managed_agents_credential_networking_response_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialNetworkingResponse,
+    "type",
+    r#"{"type":"unrestricted"}"#,
+    r#"{"type":"limited","allowed_hosts":[]}"#,
+);
+words!(
+    beta_managed_agents_credential_refresh_status_words,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialRefreshStatus,
+);
+kinds!(
+    beta_managed_agents_credential_update_auth_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialUpdateAuth,
+    "type",
+    r#"{"type":"mcp_oauth"}"#,
+    r#"{"type":"static_bearer"}"#,
+    r#"{"type":"environment_variable"}"#,
+);
+reply!(
+    beta_managed_agents_credential_validation_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialValidation,
+    r#"{"type":"vault_credential_validation","credential_id":"x","has_refresh_token":true,"mcp_probe":{"http_response":{"body":"x","body_truncated":true,"content_type":"x","status_code":1},"method":"x"},"refresh":{"http_response":{"body":"x","body_truncated":true,"content_type":"x","status_code":1},"status":"succeeded"},"status":"valid","validated_at":"2026-01-01T00:00:00Z","vault_id":"x"}"#,
+);
+words!(
+    beta_managed_agents_credential_validation_status_words,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsCredentialValidationStatus,
+);
+reply!(
+    beta_managed_agents_deleted_credential_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsDeletedCredential,
+    r#"{"type":"vault_credential_deleted","id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_environment_variable_auth_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsEnvironmentVariableAuthResponse,
+    r#"{"type":"environment_variable","injection_location":{"body":true,"header":true},"networking":{"type":"unrestricted"},"secret_name":"x"}"#,
+);
+request!(
+    beta_managed_agents_environment_variable_create_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsEnvironmentVariableCreateParams,
+    r#"{"type":"environment_variable","networking":{"type":"unrestricted"},"secret_name":"x","secret_value":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_environment_variable_create_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsEnvironmentVariableCreateParams,
+    r#"{"type":"environment_variable","networking":{"type":"unrestricted"},"secret_name":"x","secret_value":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_environment_variable_update_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsEnvironmentVariableUpdateParams,
+    r#"{"type":"environment_variable"}"#,
+);
+secrets!(
+    beta_managed_agents_environment_variable_update_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsEnvironmentVariableUpdateParams,
+    r#"{"type":"environment_variable","secret_value":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_injection_location_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsInjectionLocationParams,
+    r#"{}"#,
+);
+reply!(
+    beta_managed_agents_injection_location_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsInjectionLocationResponse,
+    r#"{"body":true,"header":true}"#,
+);
+request!(
+    beta_managed_agents_injection_location_update_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsInjectionLocationUpdateParams,
+    r#"{}"#,
+);
+request!(
+    beta_managed_agents_limited_credential_networking_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsLimitedCredentialNetworkingParams,
+    r#"{"type":"limited","allowed_hosts":[]}"#,
+);
+reply!(
+    beta_managed_agents_limited_credential_networking_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsLimitedCredentialNetworkingResponse,
+    r#"{"type":"limited","allowed_hosts":[]}"#,
+);
+reply!(
+    beta_managed_agents_mcp_oauth_auth_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthAuthResponse,
+    r#"{"type":"mcp_oauth","mcp_server_url":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_mcp_oauth_auth_response_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthAuthResponse,
+    r#"{"expires_at":"2026-01-01T00:00:00Z","type":"mcp_oauth","mcp_server_url":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_mcp_oauth_create_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthCreateParams,
+    r#"{"type":"mcp_oauth","access_token":"x","mcp_server_url":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_mcp_oauth_create_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthCreateParams,
+    r#"{"expires_at":"2026-01-01T00:00:00Z","type":"mcp_oauth","access_token":"hunter2","mcp_server_url":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_mcp_oauth_refresh_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshParams,
+    r#"{"client_id":"x","refresh_token":"x","token_endpoint":"x","token_endpoint_auth":{"type":"none"}}"#,
+);
+secrets!(
+    beta_managed_agents_mcp_oauth_refresh_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshParams,
+    r#"{"client_id":"x","refresh_token":"hunter2","token_endpoint":"hunter2","token_endpoint_auth":{"type":"none"},"resource":"hunter2"}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_oauth_refresh_params_token_endpoint_auth_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshParamsTokenEndpointAuth,
+    "type",
+    r#"{"type":"none"}"#,
+    r#"{"type":"client_secret_basic","client_secret":"x"}"#,
+    r#"{"type":"client_secret_post","client_secret":"x"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_oauth_refresh_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshResponse,
+    r#"{"client_id":"x","token_endpoint":"x","token_endpoint_auth":{"type":"none"}}"#,
+);
+secrets!(
+    beta_managed_agents_mcp_oauth_refresh_response_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshResponse,
+    r#"{"client_id":"x","token_endpoint":"hunter2","token_endpoint_auth":{"type":"none"},"resource":"hunter2"}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_oauth_refresh_response_token_endpoint_auth_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshResponseTokenEndpointAuth,
+    "type",
+    r#"{"type":"none"}"#,
+    r#"{"type":"client_secret_basic"}"#,
+    r#"{"type":"client_secret_post"}"#,
+);
+request!(
+    beta_managed_agents_mcp_oauth_refresh_update_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshUpdateParams,
+    r#"{}"#,
+);
+secrets!(
+    beta_managed_agents_mcp_oauth_refresh_update_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshUpdateParams,
+    r#"{"refresh_token":"hunter2"}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_oauth_refresh_update_params_token_endpoint_auth_kinds,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthRefreshUpdateParamsTokenEndpointAuth,
+    "type",
+    r#"{"type":"client_secret_basic"}"#,
+    r#"{"type":"client_secret_post"}"#,
+);
+request!(
+    beta_managed_agents_mcp_oauth_update_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthUpdateParams,
+    r#"{"type":"mcp_oauth"}"#,
+);
+secrets!(
+    beta_managed_agents_mcp_oauth_update_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpOAuthUpdateParams,
+    r#"{"expires_at":"2026-01-01T00:00:00Z","type":"mcp_oauth","access_token":"hunter2"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_probe_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsMcpProbe,
+    r#"{"http_response":{"body":"x","body_truncated":true,"content_type":"x","status_code":1},"method":"x"}"#,
+);
+reply!(
+    beta_managed_agents_refresh_http_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsRefreshHttpResponse,
+    r#"{"body":"x","body_truncated":true,"content_type":"x","status_code":1}"#,
+);
+reply!(
+    beta_managed_agents_refresh_object_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsRefreshObject,
+    r#"{"http_response":{"body":"x","body_truncated":true,"content_type":"x","status_code":1},"status":"succeeded"}"#,
+);
+reply!(
+    beta_managed_agents_static_bearer_auth_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsStaticBearerAuthResponse,
+    r#"{"type":"static_bearer","mcp_server_url":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_static_bearer_auth_response_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsStaticBearerAuthResponse,
+    r#"{"type":"static_bearer","mcp_server_url":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_static_bearer_create_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsStaticBearerCreateParams,
+    r#"{"type":"static_bearer","token":"x","mcp_server_url":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_static_bearer_create_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsStaticBearerCreateParams,
+    r#"{"type":"static_bearer","token":"hunter2","mcp_server_url":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_static_bearer_update_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsStaticBearerUpdateParams,
+    r#"{"type":"static_bearer"}"#,
+);
+secrets!(
+    beta_managed_agents_static_bearer_update_params_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsStaticBearerUpdateParams,
+    r#"{"type":"static_bearer","token":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_token_endpoint_auth_basic_param_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthBasicParam,
+    r#"{"type":"client_secret_basic","client_secret":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_token_endpoint_auth_basic_param_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthBasicParam,
+    r#"{"type":"client_secret_basic","client_secret":"hunter2"}"#,
+);
+reply!(
+    beta_managed_agents_token_endpoint_auth_basic_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthBasicResponse,
+    r#"{"type":"client_secret_basic"}"#,
+);
+request!(
+    beta_managed_agents_token_endpoint_auth_basic_update_param_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthBasicUpdateParam,
+    r#"{"type":"client_secret_basic"}"#,
+);
+secrets!(
+    beta_managed_agents_token_endpoint_auth_basic_update_param_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthBasicUpdateParam,
+    r#"{"type":"client_secret_basic","client_secret":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_token_endpoint_auth_none_param_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthNoneParam,
+    r#"{"type":"none"}"#,
+);
+reply!(
+    beta_managed_agents_token_endpoint_auth_none_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthNoneResponse,
+    r#"{"type":"none"}"#,
+);
+request!(
+    beta_managed_agents_token_endpoint_auth_post_param_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthPostParam,
+    r#"{"type":"client_secret_post","client_secret":"x"}"#,
+);
+secrets!(
+    beta_managed_agents_token_endpoint_auth_post_param_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthPostParam,
+    r#"{"type":"client_secret_post","client_secret":"hunter2"}"#,
+);
+reply!(
+    beta_managed_agents_token_endpoint_auth_post_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthPostResponse,
+    r#"{"type":"client_secret_post"}"#,
+);
+request!(
+    beta_managed_agents_token_endpoint_auth_post_update_param_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthPostUpdateParam,
+    r#"{"type":"client_secret_post"}"#,
+);
+secrets!(
+    beta_managed_agents_token_endpoint_auth_post_update_param_secrets,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsTokenEndpointAuthPostUpdateParam,
+    r#"{"type":"client_secret_post","client_secret":"hunter2"}"#,
+);
+request!(
+    beta_managed_agents_unrestricted_credential_networking_params_request,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsUnrestrictedCredentialNetworkingParams,
+    r#"{"type":"unrestricted"}"#,
+);
+reply!(
+    beta_managed_agents_unrestricted_credential_networking_response_reply,
+    anthropic::types::beta::vaults::credentials::BetaManagedAgentsUnrestrictedCredentialNetworkingResponse,
+    r#"{"type":"unrestricted"}"#,
+);

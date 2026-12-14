@@ -1,0 +1,199 @@
+[package]
+name = "anthropic"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94.1"
+description = "Anthropic's client library for the Claude API (public beta)"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/anthropics/anthropic-sdk-rust"
+homepage = "https://platform.claude.com/docs/en/api/sdks/rust"
+documentation = "https://docs.rs/anthropic"
+categories = ["api-bindings", "asynchronous", "web-programming::http-client"]
+keywords = ["anthropic", "claude", "llm", "ai", "sdk"]
+# The integration tests need this repository's scripts, so they are not packaged.
+include = ["/src/**", "/examples/**", "/build.rs", "/Cargo.toml", "/README.md", "/api.md", "/CHANGELOG.md", "/LICENSE*", "/SECURITY.md"]
+
+[features]
+default = ["managed-agents", "log", "rustls"]
+# The Admin API (organization, compliance).
+admin = []
+# Managed Agents (agents, sessions, environments, vaults, memory stores, deployments, dreams, tunnels).
+managed-agents = []
+# Without a tracing subscriber, events go to the `log` crate's logger.
+# This holds for every user of tracing in the build.
+log = ["tracing/log"]
+# TLS for the default HTTP client. Each of these three enables `reqwest`.
+# rustls with aws-lc-rs and the system's trust store.
+rustls = ["reqwest", "reqwest/rustls", "rustls/prefer-post-quantum"]
+# rustls with the crypto provider that the program installs.
+rustls-no-provider = ["reqwest", "reqwest/rustls-no-provider", "dep:rustls"]
+# The system's TLS library. It takes precedence over rustls.
+native-tls = ["reqwest", "reqwest/native-tls"]
+# HTTP/2 where the server offers it. Requests then share one connection.
+http2 = ["reqwest", "reqwest/http2"]
+# The default HTTP client, without TLS. On wasm32-unknown-unknown it uses fetch.
+reqwest = ["dep:reqwest", "dep:hyper", "rt-tokio", "dep:gloo-timers", "dep:send_wrapper", "dep:wasm-bindgen-futures", "dep:web-sys"]
+# APIs that expose reqwest 0.13's types: `ReqwestClient::configure`, and `reqwest::Client`
+# as the HTTP client. Without it, the version of reqwest is an implementation detail.
+reqwest-0_13 = ["reqwest"]
+# The default timer, and file uploads and downloads.
+rt-tokio = ["dep:tokio"]
+# A span for each call; see the `telemetry` module. The name carries the version, which
+# has to match that of the program's tracer provider.
+opentelemetry-0_33 = ["dep:opentelemetry"]
+# Conversions between `Timestamp` or `Date` and these crates' types.
+jiff-0_2 = ["dep:jiff"]
+time-0_3 = ["dep:time"]
+# Schemas from types that derive schemars::JsonSchema.
+schemars = ["dep:schemars"]
+# Claude Platform on AWS: `platforms::aws`.
+aws = ["rt-tokio", "dep:aws-config", "dep:aws-credential-types", "dep:aws-sigv4", "dep:aws-types"]
+# Amazon Bedrock: `platforms::{bedrock, bedrock_mantle}`.
+bedrock = [
+    "rt-tokio",
+    "dep:aws-config",
+    "dep:aws-credential-types",
+    "dep:aws-sigv4",
+    "dep:aws-smithy-eventstream",
+    "dep:aws-smithy-types",
+    "dep:aws-types",
+]
+# Claude in Microsoft Foundry: `platforms::foundry`.
+foundry = []
+# Claude Models on Google Cloud (Anthropic managed): `platforms::google_cloud`.
+google-cloud = ["google-cloud-no-google-auth", "rt-tokio", "dep:google-cloud-auth", "dep:google-cloud-gax"]
+# The same client without google-cloud-auth: the program supplies the tokens.
+google-cloud-no-google-auth = []
+# Claude on Vertex AI: `platforms::vertex`.
+vertex = ["vertex-no-google-auth", "rt-tokio", "dep:google-cloud-auth", "dep:google-cloud-gax"]
+# The same client without google-cloud-auth.
+vertex-no-google-auth = []
+# In-process test doubles: `transport::mock::{MockHttpClient, InstantSleep}`.
+test-util = []
+
+[dependencies]
+aws-credential-types = { version = "1.3.1", optional = true }
+aws-sigv4 = { version = "1.6.2", default-features = false, features = ["http1", "sign-http"], optional = true }
+aws-smithy-eventstream = { version = "0.61.5", optional = true }
+aws-smithy-types = { version = "1.9", optional = true }
+aws-types = { version = "1.7", optional = true }
+base64 = "0.23"
+bytes = "1.10.1"
+futures-util = { version = "0.3.31", default-features = false, features = ["std"] }
+# A weak feature under `rustls` could select the provider, but would add some 50 crates to every
+# user's Cargo.lock.
+google-cloud-auth = { version = "1.19", default-features = false, features = ["default-rustls-provider"], optional = true }
+# To read the HTTP status in google-cloud-auth's errors. The version follows that crate's.
+google-cloud-gax = { version = "1.15", default-features = false, optional = true }
+# hmac and sha2 verify webhook signatures.
+hmac = "0.13"
+http = "1.1"
+http-body = "1"
+http-body-util = "0.1.2"
+httpdate = "1"
+jiff = { version = "0.2.10", default-features = false, optional = true }
+# The API only. One version, not a range: a newer one than the application's would not
+# see its global tracer provider.
+opentelemetry = { version = "0.33", default-features = false, features = ["trace"], optional = true }
+percent-encoding = "2.3"
+schemars = { version = "1.2", default-features = false, optional = true }
+serde = { version = "1.0.194", features = ["derive"] }
+# Floats serialize back unchanged, and objects keep the order of their keys.
+serde_json = { version = "1.0.129", features = ["float_roundtrip", "preserve_order"] }
+serde_path_to_error = "0.1.16"
+sha2 = "0.11"
+sync_wrapper = { version = "1", features = ["futures"] }
+thiserror = "2"
+time = { version = "0.3.36", default-features = false, optional = true }
+tokio = { version = "1.40", features = ["rt", "time"], optional = true }
+tracing = { version = "0.1.40", default-features = false, features = ["std"] }
+url = "2.5.9"
+wire-derive = { package = "anthropic-wire-derive", path = "derive", version = "=0.1.0" }
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+aws-config = { version = "1.13", default-features = false, features = ["credentials-process", "default-https-client", "rt-tokio", "sso"], optional = true }
+# Only to set the oldest version that reqwest may use.
+hyper = { version = "1.10", default-features = false, optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["gzip", "socks", "system-proxy"], optional = true }
+# To check that a crypto provider is installed, and to offer ML-KEM first. The version follows reqwest's.
+rustls = { version = "0.23.27", default-features = false, features = ["std"], optional = true }
+tokio = { version = "1.40", features = ["fs", "io-util"], optional = true }
+
+[target.'cfg(all(target_family = "wasm", target_os = "unknown"))'.dependencies]
+gloo-timers = { version = "0.3", features = ["futures"], optional = true }
+js-sys = "0.3.77"
+send_wrapper = { version = "0.6", features = ["futures"], optional = true }
+wasm-bindgen-futures = { version = "0.4.43", optional = true }
+# fetch is called directly, because reqwest's wrapper always follows redirects.
+web-sys = { version = "0.3.70", features = ["AbortController", "AbortSignal", "Headers", "ReadableStream", "ReadableStreamDefaultReader", "Request", "RequestInit", "RequestRedirect", "Response", "ResponseType"], optional = true }
+web-time = "1.1"
+
+[dev-dependencies]
+# Makes keys for the tests.
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
+flate2 = "1.1"
+# The server of the certificate tests.
+rustls = { version = "0.23.27", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace"] }
+schemars = "1.2"
+# Many programs enable raw_value, which changes how a Value is deserialized.
+serde_json = { version = "1.0.129", features = ["raw_value"] }
+tempfile = "3.20"
+tokio = { version = "1.40", features = ["io-util", "macros", "rt-multi-thread", "signal", "sync", "test-util", "time"] }
+tracing-subscriber = { version = "0.3.18", default-features = false, features = ["env-filter", "fmt", "std"] }
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+# A checkout inside another workspace does not join it.
+[workspace]
+
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+# The tests need these features whatever else is on, so that plain `cargo test` runs them.
+anthropic = { path = ".", default-features = false, features = ["admin", "managed-agents", "test-util"] }
+
+[[example]]
+name = "batches"
+required-features = ["reqwest"]
+
+[[example]]
+name = "bedrock"
+required-features = ["bedrock", "reqwest"]
+
+[[example]]
+name = "file_upload"
+required-features = ["reqwest"]
+
+[[example]]
+name = "foundry"
+required-features = ["foundry", "reqwest"]
+
+[[example]]
+name = "messages"
+required-features = ["reqwest"]
+
+[[example]]
+name = "messages_stream"
+required-features = ["reqwest"]
+
+[[example]]
+name = "open_telemetry"
+required-features = ["opentelemetry-0_33", "reqwest"]
+
+[[example]]
+name = "structured_outputs"
+required-features = ["reqwest", "schemars"]
+
+[[example]]
+name = "tools"
+required-features = ["reqwest", "schemars"]
+
+[[example]]
+name = "vertex"
+required-features = ["reqwest", "vertex"]
+
+[[example]]
+name = "workload_identity"
+required-features = ["reqwest"]

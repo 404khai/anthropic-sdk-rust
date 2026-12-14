@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> Running cargo fmt"
+# Editors and a plain `cargo fmt` leave imports as they are: rustfmt.toml can hold this option on nightly only.
+cargo fmt --all -- --config imports_granularity=Crate
+
+echo "==> Adding license headers"
+spdx='// SPDX-License-Identifier: Apache-2.0'
+{ find . -name '*.rs' -not -path '*/target/*' -exec grep --files-without-match -xF "$spdx" {} + || true; } | while IFS= read -r file; do
+  { printf '%s\n' '// Copyright 2026 Anthropic PBC' "$spdx" ''; cat "$file"; } > "$file.tmp"
+  mv "$file.tmp" "$file"
+done

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> Running cargo fmt --check"
+cargo fmt --all --check
+
+echo "==> Checking license headers (./scripts/format adds them)"
+if { find . -name '*.rs' -not -path '*/target/*' -exec grep --files-without-match -xF '// SPDX-License-Identifier: Apache-2.0' {} + || true; } | grep .; then
+  exit 1
+fi
+
+echo "==> Checking that every locked dependency comes from crates.io"
+if grep '^source = ' Cargo.lock | grep -vxF 'source = "registry+https://github.com/rust-lang/crates.io-index"'; then
+  exit 1
+fi
+
+echo "==> Running cargo clippy"
+cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+
+# The core has to build without reqwest and tokio.
+echo "==> Running cargo clippy without default features"
+cargo clippy --locked --all-targets --no-default-features --features "test-util,admin,managed-agents" -- -D warnings
+# A program on tokio with a custom HTTP client.
+echo "==> Running cargo clippy with rt-tokio only"
+cargo clippy --locked --all-targets --no-default-features --features "rt-tokio,admin,managed-agents" -- -D warnings
+
+# All features together select native-tls, so rustls needs separate runs.
+echo "==> Running cargo clippy with each rustls provider"
+cargo clippy --locked --lib -- -D warnings
+cargo clippy --locked --lib --no-default-features --features rustls-no-provider -- -D warnings
+
+echo "==> Running cargo doc (warnings are errors)"
+RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --document-private-items --all-features

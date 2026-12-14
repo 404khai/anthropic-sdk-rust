@@ -1,0 +1,148 @@
+# Publishes the version in Cargo.toml. It can be run again: a version that crates.io has is left as it is.
+name: Publish to crates.io
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_OPTIONS: --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:HIGH:!kDHE:!aNULL:!PSK:!SRP:!CAMELLIA
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.repository == 'anthropics/anthropic-sdk-rust'
+    steps:
+      - uses: $/.github/actions/setup-tls
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Build the package
+        run: ./scripts/build
+
+  publish:
+    name: publish
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production-release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NODE_OPTIONS: --use-openssl-ca --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:HIGH:!kDHE:!aNULL:!PSK:!SRP:!CAMELLIA
+      GIT_ATTR_SOURCE: 4b825dc642cb6eb9a060e54bf8d69288fbee4904
+
+    steps:
+      - uses: $/.github/actions/setup-tls
+
+      - name: Set up CA certificates
+        shell: sudo /usr/bin/python3 -I {0}
+        run: |
+          import base64, hashlib, pathlib, re, subprocess, sys
+
+          EXCLUDED = set("""
+          86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b
+          bc4d809b15189d78db3e1d8cf4f9726a795da1643ca5f1358e1ddb0edc0d7eb3
+          40f6af0346a99aa1cd1d555a4e9cce62c7f9634603ee406615833dc8c8d00367
+          125609aa301da0a249b97a8239cb6a34216f44dcac9f3954b14292f2e8c8608f
+          """.split())
+          PEM = re.compile(b"-----BEGIN [A-Z0-9 ]*CERTIFICATE-----(.+?)-----END", re.S)
+          SEQUENCE = bytes.fromhex("3082")
+
+          def stop(what):
+              sys.exit(
+                  what + " The job stops here, before it fetches or publishes anything."
+                  " If a re-run fails too, the runner image has changed and this step has to follow it."
+              )
+
+          def excluded(path):
+              data = path.read_bytes()
+              for blob in [data] + [base64.b64decode(body) for body in PEM.findall(data)]:
+                  for match in re.finditer(SEQUENCE, blob):
+                      end = match.start() + 4 + int.from_bytes(blob[match.start() + 2 : match.start() + 4], "big")
+                      if hashlib.sha256(blob[match.start() : end]).hexdigest() in EXCLUDED:
+                          return True
+              return False
+
+          conf = pathlib.Path("/etc/ca-certificates.conf")
+          source = pathlib.Path("/usr/share/ca-certificates")
+          store = pathlib.Path("/etc/ssl/certs")
+
+          lines = conf.read_text().splitlines(keepends=True)
+          for i, line in enumerate(lines):
+              file = source / line.strip()
+              if line.strip() and line[0] not in "#!" and file.is_file() and excluded(file):
+                  lines[i] = "!" + line
+          conf.write_text("".join(lines))
+          for arguments in ([], ["--fresh"]):
+              run = subprocess.run(["update-ca-certificates", *arguments], capture_output=True)
+              if run.returncode or b"exited with code" in run.stdout + run.stderr:
+                  stop("update-ca-certificates failed.")
+
+          for file in [*store.rglob("*"), pathlib.Path("/etc/ssl/cert.pem")]:
+              if file.is_file() and excluded(file):
+                  stop("A file under /etc/ssl still holds an excluded CA certificate.")
+          print(len(PEM.findall((store / "ca-certificates.crt").read_bytes())), "CA certificates")
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Get a token from crates.io
+        id: auth
+        uses: rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18 # v1.0.5
+
+      - name: Publish anthropic-wire-derive
+        shell: bash
+        # Outside the checkout, so that the repo's .cargo/config.toml and rust-toolchain.toml are not read.
+        working-directory: ${{ runner.temp }}
+        run: |
+          cargo publish --locked --no-verify --manifest-path "$GITHUB_WORKSPACE/Cargo.toml" --package anthropic-wire-derive 2>&1 | tee "$RUNNER_TEMP/publish.log" ||
+            grep --quiet --extended-regexp 'already exists on|is already uploaded' "$RUNNER_TEMP/publish.log"
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: Compare derive/ with what crates.io has
+        shell: bash
+        # Outside the checkout, so that the repo's .cargo/config.toml and rust-toolchain.toml are not read.
+        working-directory: ${{ runner.temp }}
+        run: |
+          # Of the files that cargo writes, only the manifest matters, and its form changes with cargo, so it is compared by what it declares.
+          derive=anthropic-wire-derive-0.1.0
+          cargo package --locked --no-verify --manifest-path "$GITHUB_WORKSPACE/Cargo.toml" --target-dir "$RUNNER_TEMP/target" --package anthropic-wire-derive
+          tar -xzf "$RUNNER_TEMP/target/package/$derive.crate" -C "$RUNNER_TEMP/target/package"
+          cargo new --quiet --lib --vcs none "$RUNNER_TEMP/probe"
+          # So that its dependencies are those that we locked.
+          cp "$GITHUB_WORKSPACE/Cargo.lock" "$RUNNER_TEMP/probe"
+          cargo add --quiet --manifest-path "$RUNNER_TEMP/probe/Cargo.toml" anthropic-wire-derive@=0.1.0
+          cargo fetch --quiet --manifest-path "$RUNNER_TEMP/probe/Cargo.toml"
+          ours="$RUNNER_TEMP/target/package/$derive" theirs=$(echo ~/.cargo/registry/src/*/"$derive")
+          differs() { echo "derive/ differs from the published $derive, so it needs the next minor version (DERIVE_RELEASE in the generator). If derive/ has not changed since we published that version, or we never published it, someone else may have: find out before releasing."; exit 1; }
+          # diff -x would skip these names in subfolders too, where they could hide a build script.
+          sources() { cp -R "$1" "$2" && rm -f "$2"/{Cargo.toml,Cargo.lock,.cargo_vcs_info.json,.cargo-ok}; }
+          sources "$ours" "$RUNNER_TEMP/ours"
+          sources "$theirs" "$RUNNER_TEMP/theirs"
+          diff --recursive --no-dereference "$RUNNER_TEMP/ours" "$RUNNER_TEMP/theirs" || differs
+          declared() {
+            cargo metadata --no-deps --format-version 1 --manifest-path "$1/Cargo.toml" |
+              jq --sort-keys --arg dir "$1/" 'if (.packages | length) == 1 then .packages[0] else error("more than one package") end | {name, version, edition, rust_version, license, dependencies, features, links, targets: [.targets[] | {kind, name, edition, path: (.src_path | ltrimstr($dir))}]}'
+          }
+          declared "$ours" > "$RUNNER_TEMP/ours.json"
+          declared "$theirs" > "$RUNNER_TEMP/theirs.json" || differs
+          diff "$RUNNER_TEMP/ours.json" "$RUNNER_TEMP/theirs.json" || differs
+
+      - name: Publish anthropic
+        shell: bash
+        # Outside the checkout, so that the repo's .cargo/config.toml and rust-toolchain.toml are not read.
+        working-directory: ${{ runner.temp }}
+        run: |
+          cargo publish --locked --no-verify --manifest-path "$GITHUB_WORKSPACE/Cargo.toml" --package anthropic 2>&1 | tee "$RUNNER_TEMP/publish.log" ||
+            grep --quiet --extended-regexp 'already exists on|is already uploaded' "$RUNNER_TEMP/publish.log"
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

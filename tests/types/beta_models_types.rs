@@ -1,0 +1,68 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    model_list_lifecycle_item_words,
+    anthropic::types::beta::models::ModelListLifecycleItem
+);
+reply!(
+    beta_capability_support_reply,
+    anthropic::types::beta::models::BetaCapabilitySupport,
+    r#"{"supported":true}"#,
+);
+reply!(
+    beta_compaction_capability_reply,
+    anthropic::types::beta::models::BetaCompactionCapability,
+    r#"{"summarize":{"supported":true},"supported":true}"#,
+);
+reply!(
+    beta_context_management_capability_reply,
+    anthropic::types::beta::models::BetaContextManagementCapability,
+    r#"{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true}"#,
+);
+reply!(
+    beta_effort_capability_reply,
+    anthropic::types::beta::models::BetaEffortCapability,
+    r#"{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}}"#,
+);
+reply!(
+    beta_model_capabilities_reply,
+    anthropic::types::beta::models::BetaModelCapabilities,
+    r#"{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"compaction":{"summarize":{"supported":true},"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}}"#,
+);
+reply!(
+    beta_model_info_reply,
+    anthropic::types::beta::models::BetaModelInfo,
+    r#"{"type":"model","id":"x","allowed_fallback_models":[],"capabilities":{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"compaction":{"summarize":{"supported":true},"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}},"created_at":"2026-01-01T00:00:00Z","deprecated_at":"2026-01-01T00:00:00Z","display_name":"x","lifecycle":"active","line":"haiku","max_input_tokens":1,"max_tokens":1,"retires_at":"2026-01-01T00:00:00Z"}"#,
+);
+defaults!(
+    beta_model_info_defaults,
+    anthropic::types::beta::models::BetaModelInfo,
+    (
+        r#"{"type":"model","id":"x","allowed_fallback_models":[],"capabilities":{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"compaction":{"summarize":{"supported":true},"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}},"created_at":"2026-01-01T00:00:00Z","deprecated_at":"2026-01-01T00:00:00Z","display_name":"x","line":"haiku","max_input_tokens":1,"max_tokens":1,"retires_at":"2026-01-01T00:00:00Z"}"#,
+        r#"{"type":"model","id":"x","allowed_fallback_models":[],"capabilities":{"batch":{"supported":true},"citations":{"supported":true},"code_execution":{"supported":true},"compaction":{"summarize":{"supported":true},"supported":true},"context_management":{"clear_thinking_20251015":{"supported":true},"clear_tool_uses_20250919":{"supported":true},"compact_20260112":{"supported":true},"supported":true},"effort":{"high":{"supported":true},"low":{"supported":true},"max":{"supported":true},"medium":{"supported":true},"supported":true,"xhigh":{"supported":true}},"image_input":{"supported":true},"pdf_input":{"supported":true},"structured_outputs":{"supported":true},"thinking":{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}},"created_at":"2026-01-01T00:00:00Z","deprecated_at":"2026-01-01T00:00:00Z","display_name":"x","line":"haiku","max_input_tokens":1,"max_tokens":1,"retires_at":"2026-01-01T00:00:00Z","lifecycle":"active"}"#,
+    ),
+);
+words!(
+    beta_model_info_lifecycle_words,
+    anthropic::types::beta::models::BetaModelInfoLifecycle
+);
+words!(
+    beta_model_line_words,
+    anthropic::types::beta::models::BetaModelLine
+);
+reply!(
+    beta_server_tools_capability_reply,
+    anthropic::types::beta::models::BetaServerToolsCapability,
+    r#"{"code_execution":{"supported":true},"supported":true,"web_search":{"supported":true}}"#,
+);
+reply!(
+    beta_thinking_capability_reply,
+    anthropic::types::beta::models::BetaThinkingCapability,
+    r#"{"supported":true,"types":{"adaptive":{"supported":true},"enabled":{"supported":true}}}"#,
+);
+reply!(
+    beta_thinking_types_reply,
+    anthropic::types::beta::models::BetaThinkingTypes,
+    r#"{"adaptive":{"supported":true},"enabled":{"supported":true}}"#,
+);

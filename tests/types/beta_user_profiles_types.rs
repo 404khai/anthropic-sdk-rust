@@ -1,0 +1,159 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    user_profile_create_params_request,
+    anthropic::types::beta::user_profiles::UserProfileCreateParams,
+    r#"{"access_type":"application","external_user_details":{},"metadata":{},"name":"x","policy_attestations":{}}"#,
+);
+reply!(
+    beta_deleted_user_profile_reply,
+    anthropic::types::beta::user_profiles::BetaDeletedUserProfile,
+    r#"{"type":"user_profile_deleted","id":"x"}"#,
+);
+reply!(
+    beta_user_profile_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfile,
+    r#"{"type":"user_profile","id":"x","access_type":"application","created_at":"2026-01-01T00:00:00Z","enforcement_status":"unrestricted","external_user_details":{"account_status":"active","country":"x","email_hash":"x","entity_type":"individual","name_hash":"x","onboarded_at":"2026-01-01T00:00:00Z","reference_id":"x"},"metadata":{},"name":"x","policy_attestations":{},"programs":{"cyber":{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}},"efs":{"features":{},"status":"active"}},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+words!(
+    beta_user_profile_access_type_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileAccessType,
+);
+reply!(
+    beta_user_profile_cyber_program_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileCyberProgram,
+    r#"{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}}"#,
+);
+reply!(
+    beta_user_profile_cyber_requirements_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileCyberRequirements,
+    r#"{"data_retention":true,"human_review":true}"#,
+);
+reply!(
+    beta_user_profile_cyber_tier_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileCyberTier,
+    r#"{"status":"active"}"#,
+);
+words!(
+    beta_user_profile_cyber_tier_status_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileCyberTierStatus,
+);
+reply!(
+    beta_user_profile_efs_feature_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileEfsFeature,
+    r#"{"status":"active"}"#,
+);
+words!(
+    beta_user_profile_efs_feature_status_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileEfsFeatureStatus,
+);
+reply!(
+    beta_user_profile_efs_program_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileEfsProgram,
+    r#"{"features":{},"status":"active"}"#,
+);
+kinds!(
+    beta_user_profile_enforcement_action_kinds,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnforcementAction,
+    "type",
+    r#"{"type":"restriction","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+    r#"{"type":"ban","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+);
+reply!(
+    beta_user_profile_enforcement_action_ban_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnforcementActionBan,
+    r#"{"type":"ban","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+);
+words!(
+    beta_user_profile_enforcement_action_next_step_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnforcementActionNextStep,
+);
+words!(
+    beta_user_profile_enforcement_action_reason_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnforcementActionReason,
+);
+reply!(
+    beta_user_profile_enforcement_action_restriction_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnforcementActionRestriction,
+    r#"{"type":"restriction","id":"x","action":"verify","expires_at":"2026-01-01T00:00:00Z","opened_at":"2026-01-01T00:00:00Z","reason":"unsupported_region"}"#,
+);
+words!(
+    beta_user_profile_enforcement_status_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnforcementStatus,
+);
+reply!(
+    beta_user_profile_enrollment_url_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnrollmentUrl,
+    r#"{"type":"enrollment_url","expires_at":"2026-01-01T00:00:00Z","url":"x"}"#,
+);
+secrets!(
+    beta_user_profile_enrollment_url_secrets,
+    anthropic::types::beta::user_profiles::BetaUserProfileEnrollmentUrl,
+    r#"{"expires_at":"2026-01-01T00:00:00Z","type":"enrollment_url","url":"hunter2"}"#,
+);
+words!(
+    beta_user_profile_external_user_account_status_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileExternalUserAccountStatus,
+);
+reply!(
+    beta_user_profile_external_user_details_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfileExternalUserDetails,
+    r#"{"account_status":"active","country":"x","email_hash":"x","entity_type":"individual","name_hash":"x","onboarded_at":"2026-01-01T00:00:00Z","reference_id":"x"}"#,
+);
+request!(
+    beta_user_profile_external_user_details_params_request,
+    anthropic::types::beta::user_profiles::BetaUserProfileExternalUserDetailsParams,
+    r#"{}"#,
+);
+words!(
+    beta_user_profile_external_user_entity_type_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileExternalUserEntityType,
+);
+words!(
+    beta_user_profile_list_order_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileListOrder,
+);
+words!(
+    beta_user_profile_list_order_by_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileListOrderBy,
+);
+kinds!(
+    beta_user_profile_policy_attestation_kinds,
+    anthropic::types::beta::user_profiles::BetaUserProfilePolicyAttestation,
+    "type",
+    r#"{"type":"list","eligibility_list_id":"x"}"#,
+    r#"{"type":"policy"}"#,
+    r#"{"type":"unspecified"}"#,
+);
+reply!(
+    beta_user_profile_policy_attestation_definition_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfilePolicyAttestationDefinition,
+    r#"{"type":"policy"}"#,
+);
+reply!(
+    beta_user_profile_policy_attestation_list_match_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfilePolicyAttestationListMatch,
+    r#"{"type":"list","eligibility_list_id":"x"}"#,
+);
+kinds!(
+    beta_user_profile_policy_attestation_params_kinds,
+    anthropic::types::beta::user_profiles::BetaUserProfilePolicyAttestationParams,
+    "type",
+    r#"{"type":"list","eligibility_list_id":"x"}"#,
+    r#"{"type":"policy"}"#,
+);
+reply!(
+    beta_user_profile_policy_attestation_unspecified_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfilePolicyAttestationUnspecified,
+    r#"{"type":"unspecified"}"#,
+);
+words!(
+    beta_user_profile_program_status_words,
+    anthropic::types::beta::user_profiles::BetaUserProfileProgramStatus,
+);
+reply!(
+    beta_user_profile_programs_reply,
+    anthropic::types::beta::user_profiles::BetaUserProfilePrograms,
+    r#"{"cyber":{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}},"efs":{"features":{},"status":"active"}}"#,
+);

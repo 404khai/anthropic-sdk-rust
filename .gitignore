@@ -1,0 +1,4 @@
+/target
+# The mock server's log (scripts/mock, started by scripts/test).
+.stdy.log
+Brewfile.lock.json

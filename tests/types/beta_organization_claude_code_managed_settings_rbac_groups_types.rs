@@ -1,0 +1,41 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_claude_code_rbac_group_managed_settings_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaClaudeCodeRbacGroupManagedSettings,
+    r#"{"type":"claude_code_rbac_group_managed_settings","created_at":"2026-01-01T00:00:00Z","rbac_group_id":"x","rbac_group_status":{"type":"active"},"settings":{},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_claude_code_rbac_group_managed_settings_summary_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaClaudeCodeRbacGroupManagedSettingsSummary,
+    r#"{"type":"claude_code_rbac_group_managed_settings_summary","created_at":"2026-01-01T00:00:00Z","rbac_group_id":"x","rbac_group_status":{"type":"active"},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_claude_code_rbac_group_status_kinds,
+    anthropic::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaClaudeCodeRbacGroupStatus,
+    "type",
+    r#"{"type":"active"}"#,
+    r#"{"type":"deleted"}"#,
+    r#"{"type":"unknown"}"#,
+);
+reply!(
+    beta_claude_code_rbac_group_status_active_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaClaudeCodeRbacGroupStatusActive,
+    r#"{"type":"active"}"#,
+);
+reply!(
+    beta_claude_code_rbac_group_status_deleted_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaClaudeCodeRbacGroupStatusDeleted,
+    r#"{"type":"deleted"}"#,
+);
+reply!(
+    beta_claude_code_rbac_group_status_unknown_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaClaudeCodeRbacGroupStatusUnknown,
+    r#"{"type":"unknown"}"#,
+);
+reply!(
+    beta_deleted_claude_code_rbac_group_managed_settings_reply,
+    anthropic::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaDeletedClaudeCodeRbacGroupManagedSettings,
+    r#"{"type":"claude_code_rbac_group_managed_settings_deleted","rbac_group_id":"x"}"#,
+);

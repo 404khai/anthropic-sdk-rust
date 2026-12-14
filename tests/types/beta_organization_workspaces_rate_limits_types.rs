@@ -1,0 +1,54 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    rate_limit_list_group_type_words,
+    anthropic::types::beta::organization::workspaces::rate_limits::RateLimitListGroupType,
+);
+reply!(
+    beta_workspace_rate_limit_reply,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimit,
+    r#"{"type":"workspace_rate_limit","group":{"type":"model_group","id":"x","display_name":"x"},"limits":[],"models":[],"rate_limit_id":"x","workspace_id":"x"}"#,
+);
+kinds!(
+    beta_workspace_rate_limit_group_kinds,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimitGroup,
+    "type",
+    r#"{"type":"model_group","id":"x","display_name":"x"}"#,
+    r#"{"type":"batch","id":"x"}"#,
+    r#"{"type":"token_count","id":"x"}"#,
+    r#"{"type":"files","id":"x"}"#,
+    r#"{"type":"skills","id":"x"}"#,
+    r#"{"type":"web_search","id":"x"}"#,
+);
+reply!(
+    beta_workspace_rate_limit_organization_source_reply,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimitOrganizationSource,
+    r#"{"type":"organization"}"#,
+);
+words!(
+    beta_workspace_rate_limit_type_words,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimitType,
+);
+request!(
+    beta_workspace_rate_limit_update_value_request,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimitUpdateValue,
+    r#"{"type":"fast_itpmca","value":1}"#,
+);
+reply!(
+    beta_workspace_rate_limit_value_reply,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimitValue,
+    r#"{"org_limit":1,"source":{"type":"workspace"},"type":"x","value":1}"#,
+);
+kinds!(
+    beta_workspace_rate_limit_value_source_kinds,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimitValueSource,
+    "type",
+    r#"{"type":"workspace"}"#,
+    r#"{"type":"organization"}"#,
+);
+reply!(
+    beta_workspace_rate_limit_workspace_source_reply,
+    anthropic::types::beta::organization::workspaces::rate_limits::BetaWorkspaceRateLimitWorkspaceSource,
+    r#"{"type":"workspace"}"#,
+);

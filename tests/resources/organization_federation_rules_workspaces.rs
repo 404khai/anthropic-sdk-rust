@@ -1,0 +1,141 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+use anthropic::types::organization::federation::rules::workspaces::{
+    WorkspaceAddParams, WorkspaceListParams, WorkspaceRemoveParams,
+};
+
+use crate::support::*;
+
+#[tokio::test]
+async fn list() {
+    let Some(client) = mock_client() else { return };
+    client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .list(WorkspaceListParams::new("federation_rule_id"))
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn list_with_all_params() {
+    let Some(client) = mock_client() else { return };
+    client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .list(
+            WorkspaceListParams::new("federation_rule_id")
+                .limit(1)
+                .page("page"),
+        )
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn list_rejects_empty_federation_rule_id() {
+    let client = test_client();
+    let result = client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .list("")
+        .await;
+    assert_refuses_empty("federation_rule_id", result);
+}
+
+#[tokio::test]
+async fn add() {
+    let Some(client) = mock_client() else { return };
+    client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .add(
+            WorkspaceAddParams::builder()
+                .federation_rule_id("federation_rule_id")
+                .workspace_id("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+                .build(),
+        )
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn add_rejects_empty_federation_rule_id() {
+    let client = test_client();
+    let result = client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .add(
+            WorkspaceAddParams::builder()
+                .federation_rule_id("")
+                .workspace_id("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+                .build(),
+        )
+        .await;
+    assert_refuses_empty("federation_rule_id", result);
+}
+
+#[tokio::test]
+async fn remove() {
+    let Some(client) = mock_client() else { return };
+    client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .remove(
+            WorkspaceRemoveParams::builder()
+                .federation_rule_id("federation_rule_id")
+                .workspace_id("workspace_id")
+                .build(),
+        )
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn remove_rejects_empty_federation_rule_id() {
+    let client = test_client();
+    let result = client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .remove(
+            WorkspaceRemoveParams::builder()
+                .federation_rule_id("")
+                .workspace_id("workspace_id")
+                .build(),
+        )
+        .await;
+    assert_refuses_empty("federation_rule_id", result);
+}
+
+#[tokio::test]
+async fn remove_rejects_empty_workspace_id() {
+    let client = test_client();
+    let result = client
+        .organization()
+        .federation()
+        .rules()
+        .workspaces()
+        .remove(
+            WorkspaceRemoveParams::builder()
+                .federation_rule_id("federation_rule_id")
+                .workspace_id("")
+                .build(),
+        )
+        .await;
+    assert_refuses_empty("workspace_id", result);
+}

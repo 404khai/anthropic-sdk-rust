@@ -1,0 +1,71 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+request!(
+    workspace_create_params_request,
+    anthropic::types::organization::workspaces::WorkspaceCreateParams,
+    r#"{"name":"x","data_residency":{},"display_color":"x","external_key_id":"x","tags":{},"user_profile_id":"x"}"#,
+);
+words!(
+    allowed_inference_geo_words,
+    anthropic::types::organization::workspaces::AllowedInferenceGeo
+);
+reply!(
+    data_residency_reply,
+    anthropic::types::organization::workspaces::DataResidency,
+    r#"{"allowed_inference_geos":[],"default_inference_geo":"global","workspace_geo":"us"}"#,
+);
+shapes!(
+    data_residency_allowed_inference_geos_shapes,
+    anthropic::types::organization::workspaces::DataResidencyAllowedInferenceGeos,
+    r#"[]"#,
+    r#""unrestricted""#,
+);
+request!(
+    data_residency_create_config_request,
+    anthropic::types::organization::workspaces::DataResidencyCreateConfig,
+    r#"{}"#,
+);
+shapes!(
+    data_residency_create_config_allowed_inference_geos_shapes,
+    anthropic::types::organization::workspaces::DataResidencyCreateConfigAllowedInferenceGeos,
+    r#"[]"#,
+    r#""unrestricted""#,
+);
+request!(
+    data_residency_update_config_request,
+    anthropic::types::organization::workspaces::DataResidencyUpdateConfig,
+    r#"{}"#,
+);
+shapes!(
+    data_residency_update_config_allowed_inference_geos_shapes,
+    anthropic::types::organization::workspaces::DataResidencyUpdateConfigAllowedInferenceGeos,
+    r#"[]"#,
+    r#""unrestricted""#,
+);
+words!(
+    inference_geo_words,
+    anthropic::types::organization::workspaces::InferenceGeo
+);
+words!(
+    no_billing_workspace_role_words,
+    anthropic::types::organization::workspaces::NoBillingWorkspaceRole,
+);
+reply!(
+    workspace_reply,
+    anthropic::types::organization::workspaces::Workspace,
+    r#"{"type":"workspace","id":"x","archived_at":"2026-01-01T00:00:00Z","compartment_id":"x","created_at":"2026-01-01T00:00:00Z","data_residency":{"allowed_inference_geos":[],"default_inference_geo":"global","workspace_geo":"us"},"display_color":"x","external_key_id":"x","name":"x","tags":{},"user_profile_id":"x"}"#,
+);
+words!(
+    workspace_geo_words,
+    anthropic::types::organization::workspaces::WorkspaceGeo
+);
+reply!(
+    workspace_member_reply,
+    anthropic::types::organization::workspaces::WorkspaceMember,
+    r#"{"type":"workspace_member","user_id":"x","workspace_id":"x","workspace_role":"workspace_admin"}"#,
+);
+words!(
+    workspace_role_words,
+    anthropic::types::organization::workspaces::WorkspaceRole
+);

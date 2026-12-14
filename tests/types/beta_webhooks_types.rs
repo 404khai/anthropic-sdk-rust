@@ -1,0 +1,319 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_webhook_agent_archived_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookAgentArchivedEventData,
+    r#"{"type":"agent.archived","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_agent_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookAgentCreatedEventData,
+    r#"{"type":"agent.created","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_agent_deleted_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookAgentDeletedEventData,
+    r#"{"type":"agent.deleted","id":"x","agent_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_agent_updated_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookAgentUpdatedEventData,
+    r#"{"type":"agent.updated","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_archived_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentArchivedEventData,
+    r#"{"type":"deployment.archived","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentCreatedEventData,
+    r#"{"type":"deployment.created","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_deleted_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentDeletedEventData,
+    r#"{"type":"deployment.deleted","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_paused_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentPausedEventData,
+    r#"{"type":"deployment.paused","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_run_failed_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentRunFailedEventData,
+    r#"{"type":"deployment_run.failed","id":"x","deployment_run_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_run_started_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentRunStartedEventData,
+    r#"{"type":"deployment_run.started","id":"x","deployment_run_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_run_succeeded_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentRunSucceededEventData,
+    r#"{"type":"deployment_run.succeeded","id":"x","deployment_run_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_unpaused_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentUnpausedEventData,
+    r#"{"type":"deployment.unpaused","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_deployment_updated_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookDeploymentUpdatedEventData,
+    r#"{"type":"deployment.updated","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_environment_archived_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookEnvironmentArchivedEventData,
+    r#"{"type":"environment.archived","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_environment_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookEnvironmentCreatedEventData,
+    r#"{"type":"environment.created","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_environment_deleted_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookEnvironmentDeletedEventData,
+    r#"{"type":"environment.deleted","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_environment_updated_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookEnvironmentUpdatedEventData,
+    r#"{"type":"environment.updated","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_event_reply,
+    anthropic::types::beta::webhooks::BetaWebhookEvent,
+    r#"{"type":"event","id":"x","created_at":"2026-01-01T00:00:00Z","data":{"type":"session.created","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}}"#,
+);
+kinds!(
+    beta_webhook_event_data_kinds,
+    anthropic::types::beta::webhooks::BetaWebhookEventData,
+    "type",
+    r#"{"type":"session.created","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.pending","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.running","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.idled","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.requires_action","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.archived","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.deleted","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.status_rescheduled","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.status_run_started","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.status_idled","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.status_terminated","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.thread_created","id":"x","organization_id":"x","session_thread_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.thread_idled","id":"x","organization_id":"x","session_thread_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.thread_terminated","id":"x","organization_id":"x","session_thread_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.outcome_evaluation_ended","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"vault.created","id":"x","organization_id":"x","vault_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"vault.archived","id":"x","organization_id":"x","vault_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"vault.deleted","id":"x","organization_id":"x","vault_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"vault_credential.created","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"vault_credential.archived","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"vault_credential.deleted","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"vault_credential.refresh_failed","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.updated","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"agent.created","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"agent.archived","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"agent.deleted","id":"x","agent_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment.paused","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment_run.failed","id":"x","deployment_run_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment.created","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment.updated","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment.unpaused","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"agent.updated","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment.archived","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment_run.started","id":"x","deployment_run_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment.deleted","id":"x","deployment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"deployment_run.succeeded","id":"x","deployment_run_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"environment.created","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"environment.updated","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"environment.archived","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"environment.deleted","id":"x","environment_id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"memory_store.created","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"memory_store.archived","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"memory_store.deleted","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"session.budget_reached","id":"x","organization_id":"x","workspace_id":"x"}"#,
+    r#"{"type":"user_profile.enforcement_action_opened","id":"x","enforcement_action_id":"x","organization_id":"x","user_profile_id":"x"}"#,
+    r#"{"type":"user_profile.enforcement_action_resolved","id":"x","enforcement_action_id":"x","organization_id":"x","user_profile_id":"x"}"#,
+    r#"{"type":"user_profile.program_status_updated","id":"x","organization_id":"x","user_profile_id":"x"}"#,
+    r#"{"type":"external_key.failed","id":"x","external_key_id":"x","organization_id":"x"}"#,
+    r#"{"type":"external_key.recovered","id":"x","external_key_id":"x","organization_id":"x"}"#,
+    r#"{"type":"external_storage.failed","id":"x","external_storage_id":"x","organization_id":"x"}"#,
+    r#"{"type":"external_storage.recovered","id":"x","external_storage_id":"x","organization_id":"x"}"#,
+);
+reply!(
+    beta_webhook_external_key_failed_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookExternalKeyFailedEventData,
+    r#"{"type":"external_key.failed","id":"x","external_key_id":"x","organization_id":"x"}"#,
+);
+reply!(
+    beta_webhook_external_key_recovered_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookExternalKeyRecoveredEventData,
+    r#"{"type":"external_key.recovered","id":"x","external_key_id":"x","organization_id":"x"}"#,
+);
+reply!(
+    beta_webhook_external_storage_failed_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookExternalStorageFailedEventData,
+    r#"{"type":"external_storage.failed","id":"x","external_storage_id":"x","organization_id":"x"}"#,
+);
+reply!(
+    beta_webhook_external_storage_recovered_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookExternalStorageRecoveredEventData,
+    r#"{"type":"external_storage.recovered","id":"x","external_storage_id":"x","organization_id":"x"}"#,
+);
+reply!(
+    beta_webhook_memory_store_archived_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookMemoryStoreArchivedEventData,
+    r#"{"type":"memory_store.archived","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_memory_store_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookMemoryStoreCreatedEventData,
+    r#"{"type":"memory_store.created","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_memory_store_deleted_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookMemoryStoreDeletedEventData,
+    r#"{"type":"memory_store.deleted","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_archived_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionArchivedEventData,
+    r#"{"type":"session.archived","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_budget_reached_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionBudgetReachedEventData,
+    r#"{"type":"session.budget_reached","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionCreatedEventData,
+    r#"{"type":"session.created","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_deleted_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionDeletedEventData,
+    r#"{"type":"session.deleted","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_idled_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionIdledEventData,
+    r#"{"type":"session.idled","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_outcome_evaluation_ended_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionOutcomeEvaluationEndedEventData,
+    r#"{"type":"session.outcome_evaluation_ended","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_pending_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionPendingEventData,
+    r#"{"type":"session.pending","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_requires_action_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionRequiresActionEventData,
+    r#"{"type":"session.requires_action","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_running_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionRunningEventData,
+    r#"{"type":"session.running","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_status_idled_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionStatusIdledEventData,
+    r#"{"type":"session.status_idled","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_status_rescheduled_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionStatusRescheduledEventData,
+    r#"{"type":"session.status_rescheduled","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_status_run_started_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionStatusRunStartedEventData,
+    r#"{"type":"session.status_run_started","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_status_terminated_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionStatusTerminatedEventData,
+    r#"{"type":"session.status_terminated","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_thread_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionThreadCreatedEventData,
+    r#"{"type":"session.thread_created","id":"x","organization_id":"x","session_thread_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_thread_idled_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionThreadIdledEventData,
+    r#"{"type":"session.thread_idled","id":"x","organization_id":"x","session_thread_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_thread_terminated_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionThreadTerminatedEventData,
+    r#"{"type":"session.thread_terminated","id":"x","organization_id":"x","session_thread_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_session_updated_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookSessionUpdatedEventData,
+    r#"{"type":"session.updated","id":"x","organization_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_user_profile_enforcement_action_opened_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookUserProfileEnforcementActionOpenedEventData,
+    r#"{"type":"user_profile.enforcement_action_opened","id":"x","enforcement_action_id":"x","organization_id":"x","user_profile_id":"x"}"#,
+);
+reply!(
+    beta_webhook_user_profile_enforcement_action_resolved_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookUserProfileEnforcementActionResolvedEventData,
+    r#"{"type":"user_profile.enforcement_action_resolved","id":"x","enforcement_action_id":"x","organization_id":"x","user_profile_id":"x"}"#,
+);
+reply!(
+    beta_webhook_user_profile_program_status_updated_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookUserProfileProgramStatusUpdatedEventData,
+    r#"{"type":"user_profile.program_status_updated","id":"x","organization_id":"x","user_profile_id":"x"}"#,
+);
+reply!(
+    beta_webhook_vault_archived_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookVaultArchivedEventData,
+    r#"{"type":"vault.archived","id":"x","organization_id":"x","vault_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_vault_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookVaultCreatedEventData,
+    r#"{"type":"vault.created","id":"x","organization_id":"x","vault_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_vault_credential_archived_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookVaultCredentialArchivedEventData,
+    r#"{"type":"vault_credential.archived","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_vault_credential_created_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookVaultCredentialCreatedEventData,
+    r#"{"type":"vault_credential.created","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_vault_credential_deleted_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookVaultCredentialDeletedEventData,
+    r#"{"type":"vault_credential.deleted","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_vault_credential_refresh_failed_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookVaultCredentialRefreshFailedEventData,
+    r#"{"type":"vault_credential.refresh_failed","id":"x","organization_id":"x","vault_credential_id":"x","vault_id":"x","workspace_id":"x"}"#,
+);
+reply!(
+    beta_webhook_vault_deleted_event_data_reply,
+    anthropic::types::beta::webhooks::BetaWebhookVaultDeletedEventData,
+    r#"{"type":"vault.deleted","id":"x","organization_id":"x","vault_id":"x","workspace_id":"x"}"#,
+);

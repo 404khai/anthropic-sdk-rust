@@ -1,0 +1,88 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+kinds!(
+    external_key_create_provider_config_kinds,
+    anthropic::types::beta::organization::external_keys::ExternalKeyCreateProviderConfig,
+    "type",
+    r#"{"type":"aws","kms_arn":"x"}"#,
+    r#"{"type":"gcp","key_name":"x"}"#,
+    r#"{"type":"azure","key_name":"x","tenant_id":"x","vault_uri":"x"}"#,
+);
+request!(
+    external_key_create_params_request,
+    anthropic::types::beta::organization::external_keys::ExternalKeyCreateParams,
+    r#"{"provider_config":{"type":"aws","kms_arn":"x"},"display_name":"x","geo":"us","user_profile_id":"x"}"#,
+);
+kinds!(
+    external_key_update_provider_config_kinds,
+    anthropic::types::beta::organization::external_keys::ExternalKeyUpdateProviderConfig,
+    "type",
+    r#"{"type":"aws","kms_arn":"x"}"#,
+    r#"{"type":"gcp","key_name":"x"}"#,
+    r#"{"type":"azure","key_name":"x","tenant_id":"x","vault_uri":"x"}"#,
+);
+reply!(
+    beta_aws_external_key_config_reply,
+    anthropic::types::beta::organization::external_keys::BetaAwsExternalKeyConfig,
+    r#"{"type":"aws","kms_arn":"x"}"#,
+);
+reply!(
+    beta_azure_external_key_config_reply,
+    anthropic::types::beta::organization::external_keys::BetaAzureExternalKeyConfig,
+    r#"{"type":"azure","key_name":"x","tenant_id":"x","vault_uri":"x"}"#,
+);
+request!(
+    beta_azure_external_key_config_param_request,
+    anthropic::types::beta::organization::external_keys::BetaAzureExternalKeyConfigParam,
+    r#"{"type":"azure","key_name":"x","tenant_id":"x","vault_uri":"x"}"#,
+);
+reply!(
+    beta_external_key_reply,
+    anthropic::types::beta::organization::external_keys::BetaExternalKey,
+    r#"{"type":"external_key","id":"x","attachment":{"type":"attached"},"created_at":"2026-01-01T00:00:00Z","display_name":"x","geo":"x","provider_config":{"type":"aws","kms_arn":"x"},"updated_at":"2026-01-01T00:00:00Z","user_profile_id":"x"}"#,
+);
+kinds!(
+    beta_external_key_attachment_kinds,
+    anthropic::types::beta::organization::external_keys::BetaExternalKeyAttachment,
+    "type",
+    r#"{"type":"attached"}"#,
+    r#"{"type":"unattached"}"#,
+);
+kinds!(
+    beta_external_key_provider_config_kinds,
+    anthropic::types::beta::organization::external_keys::BetaExternalKeyProviderConfig,
+    "type",
+    r#"{"type":"aws","kms_arn":"x"}"#,
+    r#"{"type":"gcp","key_name":"x"}"#,
+    r#"{"type":"azure","key_name":"x","tenant_id":"x","vault_uri":"x"}"#,
+);
+reply!(
+    beta_external_key_attached_attachment_reply,
+    anthropic::types::beta::organization::external_keys::BetaExternalKeyAttachedAttachment,
+    r#"{"type":"attached"}"#,
+);
+reply!(
+    beta_external_key_unattached_attachment_reply,
+    anthropic::types::beta::organization::external_keys::BetaExternalKeyUnattachedAttachment,
+    r#"{"type":"unattached"}"#,
+);
+reply!(
+    beta_gcp_external_key_config_reply,
+    anthropic::types::beta::organization::external_keys::BetaGcpExternalKeyConfig,
+    r#"{"type":"gcp","key_name":"x"}"#,
+);
+reply!(
+    external_key_delete_response_reply,
+    anthropic::types::beta::organization::external_keys::ExternalKeyDeleteResponse,
+    r#"{"type":"external_key_deleted","id":"x","external_key_id":"x"}"#,
+);
+reply!(
+    external_key_validate_response_reply,
+    anthropic::types::beta::organization::external_keys::ExternalKeyValidateResponse,
+    r#"{"type":"external_key_validation","error":"x","status":"failure"}"#,
+);
+words!(
+    external_key_validate_response_status_words,
+    anthropic::types::beta::organization::external_keys::ExternalKeyValidateResponseStatus,
+);
