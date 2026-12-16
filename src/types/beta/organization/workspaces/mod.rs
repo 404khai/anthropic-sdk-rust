@@ -742,7 +742,8 @@ pub struct BetaInferenceDataPrivacy {
     /// Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends
     /// it to the External Storage that `external_storage_id` names. `internal` means no External Storage:
     /// it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage.
-    /// A recent change may not have taken effect yet.
+    /// `none` means that the organization's zero data retention applies. A recent change may not have
+    /// taken effect yet.
     #[wire(lazy)]
     pub safeguards_storage: Option<BetaStorageMember>,
     /// Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those
@@ -766,7 +767,10 @@ pub struct BetaInferenceDataPrivacyCreateParam {
     /// Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends
     /// it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal`
     /// means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform,
-    /// to that provider's storage. When omitted, `internal`. Cannot be null.
+    /// to that provider's storage. In an organization with zero data retention, `none` applies it to
+    /// the Workspace: changing to `none` turns retention off and detaches this field's External Storage.
+    /// Such an organization must use the Console to turn retention on with `external` or to change to
+    /// `internal`. When omitted, `internal`, or `none` with zero data retention. Cannot be null.
     pub safeguards_storage: Option<BetaStorageMemberParam>,
     /// Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those
     /// transcripts) go. `external` sends them, once the attach takes effect, to the External Storage
@@ -798,7 +802,10 @@ impl BetaInferenceDataPrivacyCreateParam {
     /// Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends
     /// it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal`
     /// means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform,
-    /// to that provider's storage. When omitted, `internal`. Cannot be null.
+    /// to that provider's storage. In an organization with zero data retention, `none` applies it to
+    /// the Workspace: changing to `none` turns retention off and detaches this field's External Storage.
+    /// Such an organization must use the Console to turn retention on with `external` or to change to
+    /// `internal`. When omitted, `internal`, or `none` with zero data retention. Cannot be null.
     #[must_use]
     pub fn safeguards_storage(
         mut self,
@@ -842,7 +849,10 @@ pub struct BetaInferenceDataPrivacyUpdateParam {
     /// Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes
     /// effect. `external` sends it to the External Storage that `external_storage_id` names. `internal`
     /// means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform,
-    /// to that provider's storage. When omitted, unchanged. Cannot be null.
+    /// to that provider's storage. In an organization with zero data retention, `none` applies it to
+    /// the Workspace: changing to `none` turns retention off and detaches this field's External Storage.
+    /// Such an organization must use the Console to turn retention on with `external` or to change to
+    /// `internal`. When omitted, unchanged. Cannot be null.
     pub safeguards_storage: Option<BetaStorageMemberParam>,
     /// Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those
     /// transcripts) go once the change takes effect. `external` sends them to the External Storage that
@@ -874,7 +884,10 @@ impl BetaInferenceDataPrivacyUpdateParam {
     /// Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes
     /// effect. `external` sends it to the External Storage that `external_storage_id` names. `internal`
     /// means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform,
-    /// to that provider's storage. When omitted, unchanged. Cannot be null.
+    /// to that provider's storage. In an organization with zero data retention, `none` applies it to
+    /// the Workspace: changing to `none` turns retention off and detaches this field's External Storage.
+    /// Such an organization must use the Console to turn retention on with `external` or to change to
+    /// `internal`. When omitted, unchanged. Cannot be null.
     #[must_use]
     pub fn safeguards_storage(
         mut self,
@@ -1171,6 +1184,35 @@ impl std::fmt::Display for BetaNoBillingWorkspaceRole {
     }
 }
 
+/// The organization's zero data retention applies. For `safeguards_storage` only.
+///
+/// On the wire: a JSON object with `"type": "none"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "none")]
+#[non_exhaustive]
+pub struct BetaNoStorage {
+    pub(crate) rest: Rest,
+}
+
+/// The organization's zero data retention applies. For `safeguards_storage` only.
+///
+/// On the wire: a JSON object with `"type": "none"`.
+#[derive(Clone, Default, Object)]
+#[wire(request, tag = "none")]
+#[non_exhaustive]
+pub struct BetaNoStorageParam {
+    pub(crate) rest: Rest,
+}
+
+impl BetaNoStorageParam {
+    /// Creates a value. This type has no fields to set.
+    #[must_use]
+    #[inline]
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// The type of the [`BetaInferenceDataPrivacy::safeguards_storage`] and [`BetaInferenceDataPrivacy::transcripts_storage`] fields.
 ///
 /// [`BetaInferenceDataPrivacy::safeguards_storage`]: field@crate::types::beta::organization::workspaces::BetaInferenceDataPrivacy::safeguards_storage
@@ -1189,6 +1231,11 @@ pub enum BetaStorageMember {
     /// `"type": "external"`
     #[wire("external")]
     External(BetaExternalStorageMember),
+    /// The organization's zero data retention applies. For `safeguards_storage` only.
+    ///
+    /// `"type": "none"`
+    #[wire("none")]
+    None(BetaNoStorage),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -1203,6 +1250,7 @@ impl BetaStorageMember {
         match self {
             Self::Internal(_) => "internal",
             Self::External(_) => "external",
+            Self::None(_) => "none",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
         }
     }
@@ -1219,6 +1267,13 @@ impl From<BetaExternalStorageMember> for BetaStorageMember {
     #[inline]
     fn from(value: BetaExternalStorageMember) -> Self {
         Self::External(value)
+    }
+}
+
+impl From<BetaNoStorage> for BetaStorageMember {
+    #[inline]
+    fn from(value: BetaNoStorage) -> Self {
+        Self::None(value)
     }
 }
 
@@ -1241,6 +1296,11 @@ pub enum BetaStorageMemberParam {
     /// `"type": "external"`
     #[wire("external")]
     External(BetaExternalStorageMemberParam),
+    /// The organization's zero data retention applies. For `safeguards_storage` only.
+    ///
+    /// `"type": "none"`
+    #[wire("none")]
+    None(BetaNoStorageParam),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -1264,6 +1324,15 @@ impl BetaStorageMemberParam {
         Self::External(BetaExternalStorageMemberParam::new(external_storage_id))
     }
 
+    /// Creates a value whose `type` field is `none`.
+    ///
+    /// The organization's zero data retention applies. For `safeguards_storage` only.
+    #[must_use]
+    #[inline]
+    pub fn none() -> Self {
+        Self::None(BetaNoStorageParam::new())
+    }
+
     /// Accepts any JSON. Use it to send a variant or field that this version of the SDK does not
     /// know. JSON of a known variant becomes that variant, and other JSON `Unknown`. If a tag
     /// such as `type` names the variant, nothing else is checked: a field that is missing or does
@@ -1282,6 +1351,7 @@ impl BetaStorageMemberParam {
         match self {
             Self::Internal(_) => "internal",
             Self::External(_) => "external",
+            Self::None(_) => "none",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
         }
     }
@@ -1298,6 +1368,13 @@ impl From<BetaExternalStorageMemberParam> for BetaStorageMemberParam {
     #[inline]
     fn from(value: BetaExternalStorageMemberParam) -> Self {
         Self::External(value)
+    }
+}
+
+impl From<BetaNoStorageParam> for BetaStorageMemberParam {
+    #[inline]
+    fn from(value: BetaNoStorageParam) -> Self {
+        Self::None(value)
     }
 }
 
@@ -1718,10 +1795,11 @@ pub struct WorkspaceCreateParams {
     /// on your cloud KMS; the `external_key_id` stays the same.
     pub external_key_id: Nullable<String>,
     /// Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's
-    /// human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. When omitted, `safeguards_storage`
-    /// and `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be null. An
-    /// Admin API key can't set this field, because it doesn't belong to a user or a service account.
-    /// Use an API key that belongs to one, or an OAuth token.
+    /// human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't
+    /// be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage`
+    /// and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage`
+    /// defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong
+    /// to a user or a service account. Use an API key that belongs to one, or an OAuth token.
     pub inference_data_privacy: Nullable<BetaInferenceDataPrivacyCreateParam>,
     /// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
     pub tags: Nullable<BTreeMap<String, String>>,
@@ -1804,10 +1882,11 @@ impl WorkspaceCreateParams {
     }
 
     /// Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's
-    /// human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. When omitted, `safeguards_storage`
-    /// and `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be null. An
-    /// Admin API key can't set this field, because it doesn't belong to a user or a service account.
-    /// Use an API key that belongs to one, or an OAuth token.
+    /// human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't
+    /// be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage`
+    /// and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage`
+    /// defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong
+    /// to a user or a service account. Use an API key that belongs to one, or an OAuth token.
     ///
     /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
     #[must_use]
