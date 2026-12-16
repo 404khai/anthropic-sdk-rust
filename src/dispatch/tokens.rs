@@ -162,11 +162,12 @@ impl Client {
         let Some(credentials) = &self.inner.tokens.credentials else {
             return false;
         };
-        // A cross-origin redirect strips the token, so a 401 after such a redirect does not mean
-        // that the token was rejected.
+        // A 401 after a redirect to another origin, or one that a middleware built without
+        // receiving a 401, does not mean that the token was rejected. A missing header is not
+        // checked, because a middleware can move the token to another header.
         let sent = head.extensions.get::<Sent>();
-        if head.status != http::StatusCode::UNAUTHORIZED || !sent.is_some_and(|sent| sent.has_token)
-        {
+        let stayed_on_origin = sent.is_some_and(|sent| sent.stayed_on_origin);
+        if head.status != http::StatusCode::UNAUTHORIZED || !stayed_on_origin {
             return false;
         }
         credentials.refuse(&lease.token);
@@ -237,10 +238,6 @@ pub(super) fn receive(
         Some(source) => source.receive(out, response),
         None => response,
     }
-}
-
-pub(super) fn has_token_header(headers: &http::HeaderMap) -> bool {
-    headers.contains_key("authorization")
 }
 
 fn select<'a>(headers: &http::HeaderMap, names: impl Iterator<Item = &'a str>) -> http::HeaderMap {

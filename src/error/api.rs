@@ -456,9 +456,9 @@ pub(crate) struct Sent {
     /// middleware, a send got neither a 4xx status nor a failure to connect. Read it only for a
     /// 4xx response: without middleware, it is `false` for a 2xx or 5xx.
     pub(crate) may_be_applied: bool,
-    /// Whether the header for access tokens was sent. A redirect can strip it.
-    /// For a response that a middleware built, whether the last send got a 401 with it.
-    pub(crate) has_token: bool,
+    /// Whether every redirect stayed on the origin that the request was sent to. For a response
+    /// that a middleware built, it is `true` only if the last response received was also a 401.
+    pub(crate) stayed_on_origin: bool,
     /// Whether errors must not print text of the response, because it answers a token request.
     pub(crate) hides_text: bool,
 }

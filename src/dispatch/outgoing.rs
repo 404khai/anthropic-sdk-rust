@@ -108,6 +108,7 @@ impl Client {
                 .max_redirects
                 .unwrap_or(Self::DEFAULT_MAX_REDIRECTS),
             may_be_applied: false,
+            left_origin: false,
             wants_token,
             is_cross_origin,
             removed: removed.into_iter().map(str::to_owned).collect(),
@@ -354,6 +355,7 @@ impl Target {
 }
 
 /// A fully built request, which a redirect can still change.
+#[allow(clippy::struct_excessive_bools, reason = "independent facts")]
 pub(crate) struct Outgoing {
     pub(crate) method: http::Method,
     pub(crate) url: url::Url,
@@ -365,6 +367,8 @@ pub(crate) struct Outgoing {
     /// Whether the API may have processed the call already: the request was redirected, or an
     /// earlier send by a middleware may have been processed.
     pub(super) may_be_applied: bool,
+    /// Whether a redirect led to another origin.
+    pub(super) left_origin: bool,
     /// Whether to send a token from the client's token source.
     pub(super) wants_token: bool,
     /// Whether a custom request was built with a URL whose origin differs from the base URL's.
@@ -407,6 +411,7 @@ impl Outgoing {
             extensions: head.extensions,
             max_redirects,
             may_be_applied: false,
+            left_origin: false,
             wants_token: false,
             is_cross_origin: false,
             removed: Vec::new(),
@@ -427,7 +432,7 @@ impl Outgoing {
             target: Some(Arc::clone(target)),
             may_retry: false,
             may_be_applied: self.may_be_applied,
-            has_token: super::tokens::has_token_header(&self.headers),
+            stayed_on_origin: !self.left_origin,
             hides_text: false,
         }
     }
