@@ -56,6 +56,8 @@ impl Message {
 impl ToolUseBlock {
     /// Deserializes the input of this tool call into `T`.
     ///
+    /// An empty input (`{}`) also deserializes into `()` or a unit struct.
+    ///
     /// # Errors
     ///
     /// Returns a [`ParseJsonError`] if the input does not match `T` or is not a JSON object, for
@@ -92,6 +94,8 @@ impl ToolUseBlock {
 
 impl ServerToolUseBlock {
     /// Deserializes the input of this tool call into `T`.
+    ///
+    /// An empty input (`{}`) also deserializes into `()` or a unit struct.
     ///
     /// # Errors
     ///
@@ -207,5 +211,13 @@ fn parse_input<'a, T: Deserialize<'a>>(input: &'a Value) -> Result<T, ParseJsonE
     }
     crate::wire::refuse_reserved(input)
         .and_then(|()| from_json(input))
+        .or_else(|source| match input.as_object() {
+            // serde reads a unit struct only from `null`. The size rules out an `Option`, which
+            // would become `None`.
+            Some(fields) if fields.is_empty() && size_of::<T>() == 0 => {
+                T::deserialize(&Value::Null).map_err(|_| source)
+            }
+            _ => Err(source),
+        })
         .map_err(|source| error(source, input.to_string()))
 }

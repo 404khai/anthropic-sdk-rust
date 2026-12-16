@@ -25,6 +25,8 @@
 //! - A struct can have only one enum field with `#[serde(flatten)]`. The API rejects a tool whose
 //!   input type has one, so give the enum a field of its own there.
 //! - The format of a number, such as `int32`, is left out.
+//! - A unit struct is the input of a tool without arguments. Read it with `parse_input`, because
+//!   `serde_json` does not accept `{}` for a unit struct.
 //! - Each `Option` field, and each enum with data or doc comments, counts toward the API's [limits].
 //!
 //! [limits]: https://platform.claude.com/docs/en/build-with-claude/structured-outputs

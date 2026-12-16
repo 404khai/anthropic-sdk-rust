@@ -248,6 +248,33 @@ fn a_tool_for_a_newtype_struct_has_the_fields_of_the_inner_struct() {
 }
 
 #[test]
+fn a_tool_without_arguments_has_an_object_as_its_input() {
+    #[derive(JsonSchema)]
+    struct Unit;
+    #[derive(JsonSchema)]
+    struct Newtype(Unit);
+    #[derive(JsonSchema)]
+    struct Braces {}
+
+    fn check<T: JsonSchema>() {
+        let tool = json!(Tool::for_type::<T>("get_time"));
+        assert_eq!(tool["input_schema"]["type"], "object");
+        assert_eq!(tool, json!(BetaTool::for_type::<T>("get_time")));
+
+        let tool = json!(Tool::strict_for_type::<T>("get_time"));
+        let mut schema = tool["input_schema"].clone();
+        schema.as_object_mut().unwrap().remove("$defs");
+        let expected = json!({ "type": "object", "properties": {}, "additionalProperties": false });
+        assert_eq!(schema, expected);
+        assert_eq!(tool, json!(BetaTool::strict_for_type::<T>("get_time")));
+    }
+    check::<Unit>();
+    check::<Newtype>();
+    check::<Braces>();
+    check::<()>();
+}
+
+#[test]
 fn a_recursive_output_refers_to_the_root() {
     let schema = output_schema::<Folder>();
     let parent = &schema["properties"]["parent"];

@@ -100,6 +100,10 @@ fn input_schema<T: JsonSchema>() -> Schema {
     // A newtype struct is a `$ref`, and the API rejects a strict tool with `type` beside it.
     let root = schema.clone();
     resolve_ref(schema.ensure_object(), &root);
+    // A unit struct is `null`, but the API only accepts an object, and the model sends `{}`.
+    if schema.get("type").is_some_and(|kind| kind == "null") {
+        schema.insert("type".into(), "object".into());
+    }
     RecursiveTransform(drop_number_format).transform(&mut schema);
     schema
 }
