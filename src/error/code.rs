@@ -502,12 +502,12 @@ pub enum ErrorCode {
     /// An admin of the organization has turned off MCP servers in the Console, so the request cannot
     /// use `mcp_servers`.
     ///
-    /// Status 400, code `organization_mcp_servers_disabled`.
+    /// Status 403, code `organization_mcp_servers_disabled`.
     OrganizationMcpServersDisabled,
     /// An admin of the organization has turned off URL sources in the Console, so the request cannot
     /// give an image or document by URL.
     ///
-    /// Status 400, code `organization_media_urls_disabled`.
+    /// Status 403, code `organization_media_urls_disabled`.
     OrganizationMediaUrlsDisabled,
     /// The feature isn't offered to this organization. The error's `message` names the kind of organization
     /// or, when it names none, says to contact your Anthropic account team.
@@ -1701,8 +1701,6 @@ impl ErrorCode {
             | Self::MediaProcessingFailed
             | Self::OrgApiKeyLimitExceeded
             | Self::OrgMemberLimitExceeded
-            | Self::OrganizationMcpServersDisabled
-            | Self::OrganizationMediaUrlsDisabled
             | Self::OrganizationNotEligible
             | Self::OrganizationNotEnrolledInBeta
             | Self::OrganizationOnHold
@@ -1780,6 +1778,8 @@ impl ErrorCode {
             | Self::IpNotInAllowedRange
             | Self::LinkedBillingRequired
             | Self::OrganizationLevelScopedApiKeyRequired
+            | Self::OrganizationMcpServersDisabled
+            | Self::OrganizationMediaUrlsDisabled
             | Self::RemoteSessionsNotEnabled
             | Self::SandboxEgressRestricted
             | Self::SpendLimitsAdminApiWritesNotEnabled
