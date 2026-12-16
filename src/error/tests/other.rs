@@ -407,6 +407,7 @@ fn refusals_name_what_is_wrong() {
     #[cfg(feature = "reqwest")]
     {
         let error = ConfigError::transport(Box::new(outer("no certificates in the root store")));
+        assert!(error.downcast_ref::<Outer>().is_some());
         assert_eq!(
             error.to_string(),
             "could not create the HTTP client: no certificates in the root store"

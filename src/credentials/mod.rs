@@ -528,8 +528,8 @@ impl fmt::Debug for SharedCredentials {
     }
 }
 
-/// The dyn-compatible form of [`Credentials`]. `Any` allows downcasting to a known source.
-trait DynCredentials: std::any::Any + Send + Sync {
+/// The dyn-compatible form of [`Credentials`].
+trait DynCredentials: Send + Sync {
     fn token_boxed(&self, request: TokenRequest) -> BoxFuture<'_, Result<AccessToken, BoxError>>;
 }
 
