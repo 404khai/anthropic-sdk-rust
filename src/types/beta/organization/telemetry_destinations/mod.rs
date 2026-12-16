@@ -33,9 +33,6 @@ pub mod workspaces;
 #[non_exhaustive]
 pub struct BetaDeletedTelemetryDestination {
     /// ID of the deleted destination (`tdst_...`).
-    #[deprecated(note = "Use `telemetry_destination_id` instead; `id` always has the same value.")]
-    pub id: String,
-    /// ID of the deleted destination (`tdst_...`).
     pub telemetry_destination_id: String,
     pub(crate) rest: Rest,
 }
@@ -268,32 +265,6 @@ impl<T: Into<BetaTelemetryDestinationContentMode>> From<T>
 #[wire(reply)]
 #[non_exhaustive]
 pub struct BetaTelemetryDestinationDeliveryHealth {
-    /// A message that describes the most recent failed delivery to the destination, or `null` if no
-    /// delivery has failed yet.
-    ///
-    /// Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`,
-    /// `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both
-    /// for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains
-    /// the endpoint's response body, a header value, a network address, or TLS details.
-    ///
-    /// `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear
-    /// them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
-    ///
-    /// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors)
-    /// to learn the likely cause of each error.
-    #[deprecated(note = "Read `delivery_health.traces.last_error` instead.")]
-    #[wire(required)]
-    pub last_error: Option<String>,
-    /// Time of the failure that `last_error` describes. Changes together with `last_error`. Null until
-    /// a delivery first fails.
-    #[deprecated(note = "Read `delivery_health.traces.last_error_at` instead.")]
-    #[wire(required)]
-    pub last_error_at: Option<Timestamp>,
-    /// Time of the most recent successful delivery to the destination, or `null` if no delivery has
-    /// succeeded yet.
-    #[deprecated(note = "Read `delivery_health.traces.last_success_at` instead.")]
-    #[wire(required)]
-    pub last_success_at: Option<Timestamp>,
     /// The most recent results of the deliveries of spans to this destination.
     #[wire(lazy)]
     pub traces: BetaTelemetryDestinationSignalDeliveryHealth,
@@ -649,7 +620,7 @@ impl BetaTelemetryDestinationStateParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -680,7 +651,7 @@ impl From<BetaTelemetryDestinationStateDisabledParams> for BetaTelemetryDestinat
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaTelemetryDestinationStateParams {
+impl TryFrom<Value> for BetaTelemetryDestinationStateParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -688,7 +659,7 @@ impl TryFrom<serde_json::Value> for BetaTelemetryDestinationStateParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1193,7 +1164,7 @@ impl BetaTelemetryDestinationWorkspacesParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1257,7 +1228,7 @@ impl From<BetaTelemetryDestinationWorkspacesExcludeParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaTelemetryDestinationWorkspacesParams {
+impl TryFrom<Value> for BetaTelemetryDestinationWorkspacesParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1265,7 +1236,7 @@ impl TryFrom<serde_json::Value> for BetaTelemetryDestinationWorkspacesParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1311,7 +1282,7 @@ pub struct TelemetryDestinationCreateParams {
     /// The settings for the traces that the destination receives. If you leave it out, every setting
     /// takes its default.
     pub traces: Nullable<BetaTelemetryDestinationTracesParams>,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     #[wire(beside)]
@@ -1373,7 +1344,7 @@ impl TelemetryDestinationCreateParams {
         self
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -1495,7 +1466,7 @@ impl<_S> TelemetryDestinationCreateParamsBuilder<_S> {
         self
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[inline]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.0 = self.0.betas(value);
@@ -1541,7 +1512,7 @@ impl<_S> std::fmt::Debug for TelemetryDestinationCreateParamsBuilder<_S> {
 pub struct TelemetryDestinationRetrieveParams {
     /// ID of the destination (`tdst_...`).
     pub destination_id: String,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     pub betas: Option<Vec<AnthropicBeta>>,
@@ -1557,7 +1528,7 @@ impl TelemetryDestinationRetrieveParams {
         }
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -1637,7 +1608,7 @@ pub struct TelemetryDestinationUpdateParams {
     /// The API refuses an update that changes the type or sends `workspace_ids` while the destination's
     /// list has more than 750 workspaces.
     pub workspaces: Option<BetaTelemetryDestinationWorkspacesParams>,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     #[wire(beside)]
@@ -1730,7 +1701,7 @@ impl TelemetryDestinationUpdateParams {
         self
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -1787,7 +1758,7 @@ pub struct TelemetryDestinationListParams {
     ///
     /// Sent as the `workspace_ids[]` query parameter, once for each item.
     pub workspace_ids: Option<Vec<String>>,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     pub betas: Option<Vec<AnthropicBeta>>,
@@ -1824,7 +1795,7 @@ impl TelemetryDestinationListParams {
         self
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -1857,7 +1828,7 @@ impl TelemetryDestinationListParams {
 pub struct TelemetryDestinationDeleteParams {
     /// ID of the destination (`tdst_...`).
     pub destination_id: String,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     pub betas: Option<Vec<AnthropicBeta>>,
@@ -1873,7 +1844,7 @@ impl TelemetryDestinationDeleteParams {
         }
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -1918,7 +1889,7 @@ impl IntoParams<TelemetryDestinationDeleteParams> for &String {
 pub struct TelemetryDestinationTestParams {
     /// ID of the destination to test (starts with `tdst_`).
     pub destination_id: String,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     pub betas: Option<Vec<AnthropicBeta>>,
@@ -1934,7 +1905,7 @@ impl TelemetryDestinationTestParams {
         }
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -1984,11 +1955,7 @@ impl TelemetryDestinationCreateParams {
             http::Method::POST,
             "/v1/organizations/telemetry_destinations",
         )
-        .list_header(
-            "anthropic-beta",
-            &self.betas,
-            "telemetry-destinations-2026-08-11",
-        )
+        .header("anthropic-beta", &self.betas)
         .qualifiers(&[("beta", "true")])
         .non_idempotent()
         .json(self)
@@ -2013,11 +1980,7 @@ impl TelemetryDestinationRetrieveParams {
             http::Method::GET,
             path,
         )
-        .list_header(
-            "anthropic-beta",
-            &self.betas,
-            "telemetry-destinations-2026-08-11",
-        )
+        .header("anthropic-beta", &self.betas)
         .qualifiers(&[("beta", "true")]))
     }
 }
@@ -2040,11 +2003,7 @@ impl TelemetryDestinationUpdateParams {
             http::Method::POST,
             path,
         )
-        .list_header(
-            "anthropic-beta",
-            &self.betas,
-            "telemetry-destinations-2026-08-11",
-        )
+        .header("anthropic-beta", &self.betas)
         .qualifiers(&[("beta", "true")])
         .json(self))
     }
@@ -2067,11 +2026,7 @@ impl TelemetryDestinationListParams {
         .query("limit", &self.limit)
         .query("page", &self.page)
         .query("workspace_ids", &self.workspace_ids)
-        .list_header(
-            "anthropic-beta",
-            &self.betas,
-            "telemetry-destinations-2026-08-11",
-        )
+        .header("anthropic-beta", &self.betas)
         .qualifiers(&[("beta", "true")])
     }
 }
@@ -2094,11 +2049,7 @@ impl TelemetryDestinationDeleteParams {
             http::Method::DELETE,
             path,
         )
-        .list_header(
-            "anthropic-beta",
-            &self.betas,
-            "telemetry-destinations-2026-08-11",
-        )
+        .header("anthropic-beta", &self.betas)
         .qualifiers(&[("beta", "true")]))
     }
 }
@@ -2121,11 +2072,7 @@ impl TelemetryDestinationTestParams {
             http::Method::POST,
             path,
         )
-        .list_header(
-            "anthropic-beta",
-            &self.betas,
-            "telemetry-destinations-2026-08-11",
-        )
+        .header("anthropic-beta", &self.betas)
         .qualifiers(&[("beta", "true")]))
     }
 }

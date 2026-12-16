@@ -324,7 +324,7 @@ impl<O> Report<O> {
         let notes = [
             (
                 "error_code",
-                self.error_code().map(super::ErrorCode::as_str),
+                self.error_code().map(crate::error::ErrorCode::as_str),
                 "error_code()",
             ),
             ("request_id", self.request_id(), "request_id()"),

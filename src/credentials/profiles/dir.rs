@@ -115,6 +115,7 @@ impl ConfigDir {
         super::check_version(config.version.as_deref())
             .map_err(|error| with_path(error, "read the profile", &path))?;
         config.default_login_path = Some(self.file("credentials", name)?);
+        config.path = Some(path);
         Ok(config)
     }
 

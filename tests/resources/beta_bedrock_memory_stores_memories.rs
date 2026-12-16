@@ -1,21 +1,24 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use anthropic::types::beta::{
-    AnthropicBeta,
-    bedrock::memory_stores::memories::{
-        BedrockMemoryCreateParams, BedrockMemoryDeleteParams, BedrockMemoryListParams,
-        BedrockMemoryRetrieveParams, BedrockMemoryUpdateParams,
+use anthropic::{
+    resources::beta::bedrock::Bedrock,
+    types::beta::{
+        AnthropicBeta,
+        bedrock::memory_stores::memories::{
+            BedrockMemoryCreateParams, BedrockMemoryDeleteParams, BedrockMemoryListParams,
+            BedrockMemoryRetrieveParams, BedrockMemoryUpdateParams,
+        },
+        memory_stores::memories::{BetaManagedAgentsMemoryView, BetaManagedAgentsPrecondition},
     },
-    memory_stores::memories::{BetaManagedAgentsMemoryView, BetaManagedAgentsPrecondition},
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, headers_of, mock_client, route, test_client};
 
 #[tokio::test]
 async fn create() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .create(
@@ -34,7 +37,7 @@ async fn create() {
 async fn create_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memories()
             .create(
@@ -53,7 +56,7 @@ async fn create_sends_its_default_headers() {
 #[tokio::test]
 async fn create_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .create(
@@ -73,7 +76,7 @@ async fn create_with_all_params() {
 #[tokio::test]
 async fn create_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .create(
@@ -91,7 +94,7 @@ async fn create_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn retrieve() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .retrieve(
@@ -109,7 +112,7 @@ async fn retrieve() {
 async fn retrieve_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memories()
             .retrieve(
@@ -127,7 +130,7 @@ async fn retrieve_sends_its_default_headers() {
 #[tokio::test]
 async fn retrieve_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .retrieve(
@@ -146,7 +149,7 @@ async fn retrieve_with_all_params() {
 #[tokio::test]
 async fn retrieve_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .retrieve(
@@ -163,7 +166,7 @@ async fn retrieve_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn retrieve_rejects_empty_memory_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .retrieve(
@@ -180,7 +183,7 @@ async fn retrieve_rejects_empty_memory_id() {
 #[tokio::test]
 async fn update() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .update(
@@ -198,7 +201,7 @@ async fn update() {
 async fn update_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memories()
             .update(
@@ -216,7 +219,7 @@ async fn update_sends_its_default_headers() {
 #[tokio::test]
 async fn update_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .update(
@@ -240,7 +243,7 @@ async fn update_with_all_params() {
 #[tokio::test]
 async fn update_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .update(
@@ -257,7 +260,7 @@ async fn update_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn update_rejects_empty_memory_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .update(
@@ -274,7 +277,7 @@ async fn update_rejects_empty_memory_id() {
 #[tokio::test]
 async fn list() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .list(BedrockMemoryListParams::new(
@@ -289,7 +292,7 @@ async fn list() {
 async fn list_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memories()
             .list(BedrockMemoryListParams::new(
@@ -304,7 +307,7 @@ async fn list_sends_its_default_headers() {
 #[tokio::test]
 async fn list_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .list(
@@ -324,7 +327,7 @@ async fn list_with_all_params() {
 #[tokio::test]
 async fn list_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .list("")
@@ -336,7 +339,7 @@ async fn list_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn delete() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .delete(
@@ -354,7 +357,7 @@ async fn delete() {
 async fn delete_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memories()
             .delete(
@@ -372,7 +375,7 @@ async fn delete_sends_its_default_headers() {
 #[tokio::test]
 async fn delete_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .delete(
@@ -391,7 +394,7 @@ async fn delete_with_all_params() {
 #[tokio::test]
 async fn delete_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .delete(
@@ -408,7 +411,7 @@ async fn delete_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn delete_rejects_empty_memory_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memories()
         .delete(

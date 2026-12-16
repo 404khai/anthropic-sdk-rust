@@ -3,7 +3,7 @@
 
 use anthropic::{Date, types::organization::analytics::summaries::SummaryListParams};
 
-use crate::support::*;
+use crate::support::mock_client;
 
 #[tokio::test]
 async fn list() {

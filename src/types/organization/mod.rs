@@ -80,6 +80,15 @@ pub mod rbac_roles;
 pub mod service_accounts;
 /// Params and responses of `client.organization().spend_limits()`.
 pub mod spend_limits;
+/// Params and responses of `client.organization().telemetry_destinations()`.
+///
+/// - [`create`](crate::resources::organization::telemetry_destinations::TelemetryDestinations::create) takes [`TelemetryDestinationCreateParams`](crate::types::organization::telemetry_destinations::TelemetryDestinationCreateParams) and returns [`TelemetryDestination`](crate::types::organization::telemetry_destinations::TelemetryDestination).
+/// - [`retrieve`](crate::resources::organization::telemetry_destinations::TelemetryDestinations::retrieve) takes [`TelemetryDestinationRetrieveParams`](crate::types::organization::telemetry_destinations::TelemetryDestinationRetrieveParams) and returns [`TelemetryDestination`](crate::types::organization::telemetry_destinations::TelemetryDestination).
+/// - [`update`](crate::resources::organization::telemetry_destinations::TelemetryDestinations::update) takes [`TelemetryDestinationUpdateParams`](crate::types::organization::telemetry_destinations::TelemetryDestinationUpdateParams) and returns [`TelemetryDestination`](crate::types::organization::telemetry_destinations::TelemetryDestination).
+/// - [`list`](crate::resources::organization::telemetry_destinations::TelemetryDestinations::list) takes [`TelemetryDestinationListParams`](crate::types::organization::telemetry_destinations::TelemetryDestinationListParams) and returns pages of [`TelemetryDestination`](crate::types::organization::telemetry_destinations::TelemetryDestination).
+/// - [`delete`](crate::resources::organization::telemetry_destinations::TelemetryDestinations::delete) takes [`TelemetryDestinationDeleteParams`](crate::types::organization::telemetry_destinations::TelemetryDestinationDeleteParams) and returns [`DeletedTelemetryDestination`](crate::types::organization::telemetry_destinations::DeletedTelemetryDestination).
+/// - [`test`](crate::resources::organization::telemetry_destinations::TelemetryDestinations::test) takes [`TelemetryDestinationTestParams`](crate::types::organization::telemetry_destinations::TelemetryDestinationTestParams) and returns [`TelemetryDestinationTestResponse`](crate::types::organization::telemetry_destinations::TelemetryDestinationTestResponse).
+pub mod telemetry_destinations;
 /// Params and responses of `client.organization().users()`.
 ///
 /// - [`retrieve`](crate::resources::organization::users::Users::retrieve) takes [`UserRetrieveParams`](crate::types::organization::users::UserRetrieveParams) and returns [`OrganizationUser`](crate::types::organization::users::OrganizationUser).
@@ -315,18 +324,3 @@ impl OrganizationRetrieveParams {
         )
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::shared::ApiKeyRequesterUnconfirmedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::ChangeOutcomeUnknownErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::ConcurrentMembershipChangeErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::OrgMemberLimitExceededErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::RbacRoleNotFoundErrorDetails;

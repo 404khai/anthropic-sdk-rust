@@ -148,7 +148,7 @@ impl TagUpdateParams {
     ) -> Self {
         self.tags = value
             .into_iter()
-            .map(|(key, value)| (key.into(), value.into_option()))
+            .map(|(key, item)| (key.into(), item.into_option()))
             .collect();
         self.rest.reset(Self::SHAPE, "tags");
         self

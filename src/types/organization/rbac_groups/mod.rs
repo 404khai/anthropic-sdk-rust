@@ -536,9 +536,3 @@ impl RbacGroupDeleteParams {
         ))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::shared::RbacGroupGrantsOwnerAccessErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::RbacGroupOwnerAccessUnconfirmedErrorDetails;

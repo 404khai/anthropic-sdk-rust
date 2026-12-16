@@ -72,7 +72,9 @@ pub struct BetaManagedAgentsBedrockAgentMcpToolResultEvent {
     pub(crate) rest: Rest,
 }
 
-/// Event representing the result of an agent tool execution.
+/// The result of a tool call that the service ran or ended itself, such as a memory tool call, or a built-in
+/// tool call that was interrupted or denied. A call that goes to the sandbox normally gets a `user.tool_result`
+/// event instead, even when the sandbox does not start or stops answering. Clients cannot send either event.
 ///
 /// On the wire: a JSON object with `"type": "agent.tool_result"`.
 #[derive(Clone, Object)]
@@ -95,7 +97,7 @@ pub struct BetaManagedAgentsBedrockAgentToolResultEvent {
 }
 
 /// Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document
-/// by URL or by file ID. A base64 document must be a PDF.
+/// by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 ///
 /// On the wire: a JSON object with `"type": "document"`.
 #[derive(Clone, Object)]
@@ -177,7 +179,7 @@ impl BetaManagedAgentsBedrockDocumentSource {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -234,7 +236,7 @@ impl From<BetaManagedAgentsPlainTextDocumentSource> for BetaManagedAgentsBedrock
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockDocumentSource {
+impl TryFrom<Value> for BetaManagedAgentsBedrockDocumentSource {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -242,7 +244,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockDocumentSource {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -391,7 +393,7 @@ impl BetaManagedAgentsBedrockEventParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -460,7 +462,7 @@ impl From<BetaManagedAgentsBedrockUserMcpElicitationResponseEventParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockEventParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockEventParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -468,7 +470,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockEventParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -519,7 +521,7 @@ impl BetaManagedAgentsBedrockImageSource {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -542,7 +544,7 @@ impl From<BetaManagedAgentsBase64ImageSource> for BetaManagedAgentsBedrockImageS
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockImageSource {
+impl TryFrom<Value> for BetaManagedAgentsBedrockImageSource {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -550,7 +552,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockImageSource {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -920,7 +922,7 @@ impl BetaManagedAgentsBedrockMcpElicitationResponse {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -965,7 +967,7 @@ impl From<BetaManagedAgentsBedrockMcpElicitationCancel>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockMcpElicitationResponse {
+impl TryFrom<Value> for BetaManagedAgentsBedrockMcpElicitationResponse {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -973,7 +975,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockMcpElicitationRespon
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1468,7 +1470,10 @@ pub enum BetaManagedAgentsBedrockSessionEvent {
     #[doc(alias = "agent.tool_use")]
     #[wire("agent.tool_use")]
     AgentToolUse(BetaManagedAgentsAgentToolUseEvent),
-    /// Event representing the result of an agent tool execution.
+    /// The result of a tool call that the service ran or ended itself, such as a memory tool call, or
+    /// a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally
+    /// gets a `user.tool_result` event instead, even when the sandbox does not start or stops answering.
+    /// Clients cannot send either event.
     ///
     /// `"type": "agent.tool_result"`
     #[doc(alias = "agent.tool_result")]
@@ -2619,7 +2624,7 @@ pub enum BetaManagedAgentsBedrockUserContentBlock {
     #[wire("image")]
     Image(BetaManagedAgentsBedrockImageBlock),
     /// Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a
-    /// document by URL or by file ID. A base64 document must be a PDF.
+    /// document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
     ///
     /// `"type": "document"`
     #[wire("document")]
@@ -2650,7 +2655,7 @@ impl BetaManagedAgentsBedrockUserContentBlock {
     /// Creates a value whose `type` field is `document`.
     ///
     /// Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a
-    /// document by URL or by file ID. A base64 document must be a PDF.
+    /// document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
     #[must_use]
     pub fn document(source: impl Into<BetaManagedAgentsBedrockDocumentSource>) -> Self {
         Self::Document(BetaManagedAgentsBedrockDocumentBlock::new(source))
@@ -2662,7 +2667,7 @@ impl BetaManagedAgentsBedrockUserContentBlock {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -2722,7 +2727,7 @@ impl From<BetaManagedAgentsBedrockDocumentBlock> for BetaManagedAgentsBedrockUse
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockUserContentBlock {
+impl TryFrom<Value> for BetaManagedAgentsBedrockUserContentBlock {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -2730,7 +2735,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockUserContentBlock {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

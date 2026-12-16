@@ -150,7 +150,7 @@ impl Webhooks {
         id: &str,
         signed_at: std::time::SystemTime,
         payload: impl AsRef<[u8]>,
-    ) -> Result<::http::HeaderMap, crate::error::WebhookKeyError> {
+    ) -> Result<http::HeaderMap, crate::error::WebhookKeyError> {
         let secret = self
             .key
             .as_deref()

@@ -1,6 +1,7 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+use serde_json::Value;
 use wire_derive::{Object, StringEnum, Union};
 
 use crate::{
@@ -325,7 +326,7 @@ impl BetaComplianceSettingsStateParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -356,7 +357,7 @@ impl From<BetaComplianceSettingsStateDisabledParam> for BetaComplianceSettingsSt
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaComplianceSettingsStateParam {
+impl TryFrom<Value> for BetaComplianceSettingsStateParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -364,7 +365,7 @@ impl TryFrom<serde_json::Value> for BetaComplianceSettingsStateParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

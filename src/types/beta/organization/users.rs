@@ -704,21 +704,3 @@ impl UserSignOutParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaCannotSignOutManagedMemberErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaCannotSignOutMembershipAdminErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaCannotSignOutOwnerErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaCannotSignOutPrimaryOwnerErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaCannotSignOutPrivilegedMemberErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaCannotSignOutSelfErrorDetails;

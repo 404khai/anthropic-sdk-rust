@@ -27,7 +27,8 @@ impl Events {
         Self { client }
     }
 
-    /// Lists events.
+    /// Lists the session's events. The result of a built-in tool call can be a `user.tool_result` event
+    /// or an `agent.tool_result` event, so handle both.
     ///
     /// `GET /v1/sessions/{session_id}/events`
     ///
@@ -60,8 +61,8 @@ impl Events {
         )
     }
 
-    /// Sends events to the session. Unless it holds only `user.interrupt` events, the request starts
-    /// the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object`
+    /// Sends events to the session. Unless it holds only `user.interrupt` events, the request tries
+    /// to start the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object`
     /// resource, the request does not wait for the sandbox: if the sandbox does not start, the request
     /// still succeeds. In such a session, `session.error` events report a failed mount or copy, or a
     /// `working_directory` that cannot be created, and can report other causes. Messages the session
@@ -105,7 +106,8 @@ impl Events {
         )
     }
 
-    /// Streams events.
+    /// Streams the session's events. The result of a built-in tool call can be a `user.tool_result` event
+    /// or an `agent.tool_result` event, so handle both.
     ///
     /// `GET /v1/sessions/{session_id}/events/stream`
     ///

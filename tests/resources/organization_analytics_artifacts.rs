@@ -6,7 +6,7 @@ use anthropic::{
     types::organization::analytics::{AnalyticsArtifactGroupBy, artifacts::ArtifactListParams},
 };
 
-use crate::support::*;
+use crate::support::mock_client;
 
 #[tokio::test]
 async fn list() {

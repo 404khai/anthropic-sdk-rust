@@ -112,8 +112,7 @@ impl ResponseIds {
     pub(crate) fn of(headers: &http::HeaderMap) -> Self {
         Self {
             request_id: request_id(headers).map(Into::into),
-            request_workspace_id: crate::dispatch::header_str(headers, "anthropic-workspace-id")
-                .map(Into::into),
+            request_workspace_id: header_str(headers, "anthropic-workspace-id").map(Into::into),
         }
     }
 }

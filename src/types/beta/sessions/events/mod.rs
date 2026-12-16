@@ -31,6 +31,15 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsSpeed;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsListOrder;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsToolResultContentBlock;
+
 mod agent;
 mod base64;
 mod document;
@@ -305,7 +314,7 @@ impl BetaManagedAgentsImageSource {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -344,7 +353,7 @@ impl From<BetaManagedAgentsFileImageSource> for BetaManagedAgentsImageSource {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsImageSource {
+impl TryFrom<Value> for BetaManagedAgentsImageSource {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -352,7 +361,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsImageSource {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -857,7 +866,7 @@ impl BetaManagedAgentsRubricParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -888,7 +897,7 @@ impl From<BetaManagedAgentsTextRubricParams> for BetaManagedAgentsRubricParams {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsRubricParams {
+impl TryFrom<Value> for BetaManagedAgentsRubricParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -896,7 +905,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsRubricParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1298,12 +1307,3 @@ impl BetaManagedAgentsUrlImageSource {
         }
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsSpeed;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsListOrder;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsToolResultContentBlock;

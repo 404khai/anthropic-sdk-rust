@@ -222,7 +222,6 @@ impl ClientBuilder {
     pub fn credentials(mut self, credentials: impl Credentials) -> Self {
         self.tokens.credentials = Some(TokenCache::new(credentials));
         self.config.auth_omitted = false;
-
         self
     }
 
@@ -273,7 +272,6 @@ impl<P: Platform> Builder<P> {
     ) -> Self {
         self.tokens.lookups.retain(|lookup| lookup.setter != setter);
         self.config.auth_omitted = false;
-
         self.tokens.lookups.push(Lookup {
             setter,
             find: Arc::new(find),
@@ -452,7 +450,6 @@ impl Client {
         };
         let mut extra_headers = client.inner.config.extra_headers.clone();
         extra_headers.retain(|(name, _)| name.eq_ignore_ascii_case("user-agent"));
-
         Self {
             inner: Arc::new(ClientInner {
                 http: client.http_client_for_tokens(base_url),

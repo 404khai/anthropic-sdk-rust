@@ -27,6 +27,24 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::messages::BetaCacheControl;
+
+#[doc(no_inline)]
+pub use crate::types::beta::messages::BetaSpeed;
+
+#[doc(no_inline)]
+pub use crate::types::beta::messages::MessageCreateContainer;
+
+#[doc(no_inline)]
+pub use crate::types::beta::messages::MessageCreateFallbackCreditToken;
+
+#[doc(no_inline)]
+pub use crate::types::beta::messages::MessageCreateServiceTier;
+
+#[doc(no_inline)]
+pub use crate::types::beta::messages::MessageCreateSystem;
+
 /// Returned by [`Batches::delete`].
 ///
 /// On the wire: a JSON object with `"type": "message_batch_deleted"`.
@@ -1342,11 +1360,11 @@ impl<_S> BatchCreateRequestParamsBuilder<_S> {
 
     /// A schema to specify Claude's output format in responses. `output_config.format` replaces this
     /// parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
     #[deprecated(
         note = "Use `output_config.format` instead. This parameter will be removed in a future release."
     )]
-    ///
-    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
     #[inline]
     pub fn output_format(mut self, value: impl crate::IntoNullable<BetaJsonOutputFormat>) -> Self {
         self.0 = self.0.output_format(value);
@@ -2103,21 +2121,3 @@ impl BatchResultsParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::messages::BetaSpeed;
-
-#[doc(no_inline)]
-pub use crate::types::beta::messages::BetaCacheControl;
-
-#[doc(no_inline)]
-pub use crate::types::beta::messages::MessageCreateContainer;
-
-#[doc(no_inline)]
-pub use crate::types::beta::messages::MessageCreateFallbackCreditToken;
-
-#[doc(no_inline)]
-pub use crate::types::beta::messages::MessageCreateServiceTier;
-
-#[doc(no_inline)]
-pub use crate::types::beta::messages::MessageCreateSystem;

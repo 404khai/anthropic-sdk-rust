@@ -238,12 +238,12 @@ reply!(
 );
 words!(
     beta_analytics_order_words,
-    anthropic::types::beta::organization::analytics::BetaAnalyticsOrder
+    anthropic::types::beta::organization::analytics::BetaAnalyticsOrder,
 );
 reply!(
     beta_analytics_plugin_activity_reply,
     anthropic::types::beta::organization::analytics::BetaAnalyticsPluginActivity,
-    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"plugin_id":"x","plugin_name":"x"}"#,
+    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"organization_plugin_id":"x","plugin_id":"x","plugin_name":"x","qualified_plugin_name":"x"}"#,
 );
 reply!(
     beta_analytics_plugin_chat_cowork_unified_metrics_reply,
@@ -379,7 +379,7 @@ reply!(
 );
 words!(
     beta_analytics_speed_words,
-    anthropic::types::beta::organization::analytics::BetaAnalyticsSpeed
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSpeed,
 );
 words!(
     beta_analytics_time_bucket_width_words,

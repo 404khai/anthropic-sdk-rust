@@ -1,6 +1,11 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+use anthropic::types::{
+    beta::messages::{BetaMessageParam, MessageCreateParams},
+    messages::Model,
+};
+
 request!(
     message_create_params_request,
     anthropic::types::beta::messages::MessageCreateParams,
@@ -9,12 +14,10 @@ request!(
 secret_params!(
     message_create_params_secret_params,
     anthropic::types::beta::messages::MessageCreateParams,
-    anthropic::types::beta::messages::MessageCreateParams::new(
-        anthropic::types::messages::Model::ClaudeOpus5_5,
-        [anthropic::types::beta::messages::BetaMessageParam::user(
-            "Hello, world"
-        )],
-        1024,
+    MessageCreateParams::new(
+        Model::ClaudeOpus5_5,
+        [BetaMessageParam::user("Hello, world")],
+        1024
     )
     .fallback_credit_token("hunter2"),
 );
@@ -512,7 +515,7 @@ reply!(
 reply!(
     beta_browser_key_config_reply,
     anthropic::types::beta::messages::BetaBrowserKeyConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     beta_browser_key_input_reply,
@@ -1707,7 +1710,7 @@ reply!(
 request!(
     beta_container_params_request,
     anthropic::types::beta::messages::BetaContainerParams,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     beta_container_skill_reply,
@@ -4254,7 +4257,7 @@ shapes!(
 );
 words!(
     message_create_service_tier_words,
-    anthropic::types::beta::messages::MessageCreateServiceTier
+    anthropic::types::beta::messages::MessageCreateServiceTier,
 );
 shapes!(
     message_create_system_shapes,

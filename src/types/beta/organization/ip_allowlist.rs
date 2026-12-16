@@ -13,6 +13,21 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::BetaIpAllowlistDuplicateRangeErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaIpAllowlistRangeTooBroadErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaIpAllowlistTooManyChangesErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaIpAllowlistTooManyRangesErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaIpAllowlistWouldLockOutErrorDetails;
+
 /// The organization's IP allowlist.
 ///
 /// On the wire: a JSON object with `"type": "ip_allowlist"`.
@@ -456,30 +471,3 @@ impl IpAllowlistUpdateParams {
         .json(self)
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistBusyErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistCannotRemoveLastRangeErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistChangesDisabledErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistDuplicateRangeErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistRangeTooBroadErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistTooManyChangesErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistTooManyRangesErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistVersionMismatchErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaIpAllowlistWouldLockOutErrorDetails;

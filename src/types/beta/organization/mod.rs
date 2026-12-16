@@ -5,6 +5,9 @@ use wire_derive::{Object, StringEnum};
 
 use crate::{dispatch::RequestParts, types::UnknownValue, wire::Rest};
 
+#[doc(no_inline)]
+pub use crate::types::beta::BetaApprovalRequiredErrorDetails;
+
 /// Params and responses of `client.beta().organization().analytics()`.
 pub mod analytics;
 /// Params and responses of `client.beta().organization().api_keys()`.
@@ -381,27 +384,3 @@ impl OrganizationRetrieveParams {
         .qualifiers(&[("beta", "true")])
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaApprovalRequiredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaAuthorizationCheckUnavailableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaHumanReviewNotAvailableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaInvalidTagValueErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaLegalAttestationRequiredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaOrganizationNotEligibleErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaReportPageTooLargeErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTooManyReportGroupsErrorDetails;

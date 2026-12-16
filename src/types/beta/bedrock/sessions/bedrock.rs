@@ -21,9 +21,9 @@ pub struct BedrockSessionCreateParams {
     /// Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session
     /// can run (the agent's model and the model of each agent in its `multiagent` roster) must have a
     /// list price, or the request fails with a 400 error. If the service does not support this field,
-    /// the request fails with a 400 error that says `budget` is an unknown field, and the session is
-    /// not created. A retry does not help. A session created without this field has no spend ceiling,
-    /// so send the request again without it only if you accept that.
+    /// the request fails with a 400 error that names `budget`, and the session is not created. A retry
+    /// does not help. A session created without this field has no spend ceiling, so send the request
+    /// again without it only if you accept that.
     pub budget: Option<BetaManagedAgentsBudget>,
     /// The IAM role that the session runs as, in your account, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`.
     /// It is not the execution role of the sandbox that `environment_id` names. `role_arn` is the older
@@ -96,9 +96,9 @@ impl BedrockSessionCreateParams {
     /// Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session
     /// can run (the agent's model and the model of each agent in its `multiagent` roster) must have a
     /// list price, or the request fails with a 400 error. If the service does not support this field,
-    /// the request fails with a 400 error that says `budget` is an unknown field, and the session is
-    /// not created. A retry does not help. A session created without this field has no spend ceiling,
-    /// so send the request again without it only if you accept that.
+    /// the request fails with a 400 error that names `budget`, and the session is not created. A retry
+    /// does not help. A session created without this field has no spend ceiling, so send the request
+    /// again without it only if you accept that.
     #[must_use]
     pub fn budget(mut self, value: impl crate::IntoOption<BetaManagedAgentsBudget>) -> Self {
         self.budget = value.into_option();
@@ -309,9 +309,9 @@ impl<_S> BedrockSessionCreateParamsBuilder<_S> {
     /// Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session
     /// can run (the agent's model and the model of each agent in its `multiagent` roster) must have a
     /// list price, or the request fails with a 400 error. If the service does not support this field,
-    /// the request fails with a 400 error that says `budget` is an unknown field, and the session is
-    /// not created. A retry does not help. A session created without this field has no spend ceiling,
-    /// so send the request again without it only if you accept that.
+    /// the request fails with a 400 error that names `budget`, and the session is not created. A retry
+    /// does not help. A session created without this field has no spend ceiling, so send the request
+    /// again without it only if you accept that.
     #[inline]
     pub fn budget(mut self, value: impl crate::IntoOption<BetaManagedAgentsBudget>) -> Self {
         self.0 = self.0.budget(value);
@@ -540,16 +540,16 @@ pub struct BedrockSessionUpdateParams {
     /// none is running. If the sandbox does not start, the update still succeeds. In such a session,
     /// `session.error` events report a failed mount or copy, or a `working_directory` that cannot be
     /// created, and can report other causes. If the service does not support this field, the request
-    /// fails, even with `null`, with a 400 error that says `budget` is an unknown field, and nothing
-    /// is saved. A retry does not help. To make the other changes, send the request again without this
-    /// field. The session's budget then stays as it was.
+    /// fails with a 400 error that names `budget`, even with `null`, and nothing is saved. A retry does
+    /// not help. To make the other changes, send the request again without this field. The session's
+    /// budget then stays as it was.
     pub budget: Nullable<BetaManagedAgentsBudget>,
     /// Changes to the metadata. Set a key to a string to add or replace it, or to null to delete it.
     /// Omit this field to keep the metadata as it is. Do not set the whole field to null. It does not
     /// clear the metadata: the service either ignores the null or fails the request with a 400 error
     /// and saves nothing. To clear the metadata, set each key to null.
     pub metadata: Nullable<BTreeMap<String, Option<String>>>,
-    /// Human-readable session title.
+    /// Human-readable session title. Null leaves the title unchanged.
     pub title: Nullable<String>,
     /// Additional values for the `anthropic-beta` header. The SDK always adds `managed-agents-2026-04-01`.
     ///
@@ -598,9 +598,9 @@ impl BedrockSessionUpdateParams {
     /// none is running. If the sandbox does not start, the update still succeeds. In such a session,
     /// `session.error` events report a failed mount or copy, or a `working_directory` that cannot be
     /// created, and can report other causes. If the service does not support this field, the request
-    /// fails, even with `null`, with a 400 error that says `budget` is an unknown field, and nothing
-    /// is saved. A retry does not help. To make the other changes, send the request again without this
-    /// field. The session's budget then stays as it was.
+    /// fails with a 400 error that names `budget`, even with `null`, and nothing is saved. A retry does
+    /// not help. To make the other changes, send the request again without this field. The session's
+    /// budget then stays as it was.
     ///
     /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
     #[must_use]
@@ -624,7 +624,7 @@ impl BedrockSessionUpdateParams {
         self
     }
 
-    /// Human-readable session title.
+    /// Human-readable session title. Null leaves the title unchanged.
     ///
     /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
     #[must_use]

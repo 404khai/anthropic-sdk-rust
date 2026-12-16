@@ -54,7 +54,8 @@ impl<P: Platform> Builder<P> {
             .or(found_base_url)
             .or(self.tokens.inherited_base_url().map(str::to_owned));
         let base_url_default = base_url.is_none();
-        let mut base_url = base_url.unwrap_or_else(|| Client::DEFAULT_BASE_URL.to_string());
+        let default = Client::DEFAULT_BASE_URL;
+        let mut base_url = base_url.unwrap_or_else(|| default.to_string());
         let base_query = query.unwrap_or_else(|| split_off_query(&mut base_url));
         let base_url = validate_base_url(&base_url, source)?
             .as_str()

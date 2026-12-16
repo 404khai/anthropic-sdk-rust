@@ -128,7 +128,7 @@ impl BetaToolResultBlockParamContent {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -169,10 +169,10 @@ impl From<&String> for BetaToolResultBlockParamContent {
 /// Converts JSON to text: a string is used unchanged, and anything else is serialized to a string.
 /// To send blocks as JSON, use [`from_raw`](Self::from_raw). `try_from` does the same as `from` and
 /// never fails.
-impl From<serde_json::Value> for BetaToolResultBlockParamContent {
-    fn from(json: serde_json::Value) -> Self {
+impl From<Value> for BetaToolResultBlockParamContent {
+    fn from(json: Value) -> Self {
         match json {
-            serde_json::Value::String(text) => text.into(),
+            Value::String(text) => text.into(),
             json => json.to_string().into(),
         }
     }
@@ -282,7 +282,7 @@ impl BetaToolResultBlockParamContentItem {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -423,7 +423,7 @@ impl From<BetaBrowserStateBlockParam> for BetaToolResultBlockParamContentItem {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaToolResultBlockParamContentItem {
+impl TryFrom<Value> for BetaToolResultBlockParamContentItem {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -431,7 +431,7 @@ impl TryFrom<serde_json::Value> for BetaToolResultBlockParamContentItem {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

@@ -3,22 +3,49 @@
 
 //! Checks the ranges and lengths in the schema of a type.
 
-use std::{cmp::Ordering, marker::PhantomData};
+use std::cmp::Ordering;
 
 use schemars::{JsonSchema, SchemaGenerator};
-use serde::de::{Deserialize, Deserializer, Error};
+use serde::de::{DeserializeOwned, Error};
 use serde_json::{Number, Value};
 
-/// JSON that keeps within the limits in the schema of `T`.
-pub(super) struct WithinLimits<T>(PhantomData<T>);
+use super::read;
 
-impl<'de, T: JsonSchema> Deserialize<'de> for WithinLimits<T> {
-    fn deserialize<D: Deserializer<'de>>(json: D) -> Result<Self, D::Error> {
-        let value = Value::deserialize(json)?;
-        let schema = SchemaGenerator::default().into_root_schema_for::<T>();
-        let root = schema.as_value();
-        check(&value, root, "", root, &[]).map_err(D::Error::custom)?;
-        Ok(Self(PhantomData))
+/// Like [`read`], but the JSON also has to keep within the limits in the schema of `T`.
+pub(super) fn read_within_limits<T: DeserializeOwned + JsonSchema>(
+    text: &str,
+) -> serde_json::Result<T> {
+    let output = read(text)?;
+    let schema = SchemaGenerator::default().into_root_schema_for::<T>();
+    let root = schema.as_value();
+    // Most types have no limits, and then the text is parsed only once. `T` is not read from the
+    // `Value`, because it may skip what a `Value` cannot hold, such as the number 1e999.
+    if has_limits(root)
+        && let Ok(value) = crate::wire::parse::<Value>(text)
+    {
+        check(&value, root, "", root, &[]).map_err(Error::custom)?;
+    }
+    Ok(output)
+}
+
+/// Whether the schema has a limit other than the minimum of an unsigned integer, which the type
+/// enforces itself.
+fn has_limits(schema: &Value) -> bool {
+    match schema {
+        Value::Object(keywords) => keywords.iter().any(|(keyword, value)| {
+            let is_limit = value.is_number()
+                && ["min", "max", "exclusive"]
+                    .iter()
+                    .any(|prefix| keyword.starts_with(prefix));
+            let is_unsigned = keyword == "minimum"
+                && *value == 0
+                && schema["format"]
+                    .as_str()
+                    .is_some_and(|format| format.starts_with("uint"));
+            (is_limit && !is_unsigned) || has_limits(value)
+        }),
+        Value::Array(items) => items.iter().any(has_limits),
+        _ => false,
     }
 }
 
@@ -148,4 +175,50 @@ fn may_fit(value: &Value, schema: &Value) -> bool {
 
 fn definition<'a>(schema: &Value, root: &'a Value) -> Option<&'a Value> {
     root.pointer(schema["$ref"].as_str()?.strip_prefix('#')?)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(JsonSchema)]
+    #[expect(dead_code, reason = "only its schema is used")]
+    struct Person {
+        name: String,
+        age: u32,
+        height: Option<f64>,
+        pet: Pet,
+        children: Vec<Person>,
+    }
+
+    #[derive(JsonSchema)]
+    #[serde(tag = "kind")]
+    #[expect(dead_code, reason = "only its schema is used")]
+    enum Pet {
+        Cat { lives: u64 },
+        Fish { minimum: i32 },
+    }
+
+    #[derive(JsonSchema)]
+    #[expect(dead_code, reason = "only its schema is used")]
+    struct Crew {
+        people: Vec<Person>,
+        ship: Option<Box<Ship>>,
+    }
+
+    #[derive(JsonSchema)]
+    #[expect(dead_code, reason = "only its schema is used")]
+    struct Ship {
+        #[schemars(range(max = 5))]
+        masts: u32,
+    }
+
+    #[test]
+    fn the_minimum_of_an_unsigned_integer_needs_no_check() {
+        let person = SchemaGenerator::default().into_root_schema_for::<Person>();
+        let crew = SchemaGenerator::default().into_root_schema_for::<Crew>();
+
+        assert!(!has_limits(person.as_value()));
+        assert!(has_limits(crew.as_value()));
+    }
 }

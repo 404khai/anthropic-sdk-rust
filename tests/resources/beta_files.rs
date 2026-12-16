@@ -1,18 +1,15 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use anthropic::{
-    Upload,
-    types::beta::{
-        AnthropicBeta,
-        files::{
-            FileDeleteParams, FileDownloadParams, FileListParams, FileRetrieveMetadataParams,
-            FileUploadParams,
-        },
+use anthropic::types::beta::{
+    AnthropicBeta,
+    files::{
+        FileDeleteParams, FileDownloadParams, FileListParams, FileRetrieveMetadataParams,
+        FileUploadParams,
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_has_bytes, assert_refuses_empty, mock_client, route, test_client};
 
 #[tokio::test]
 async fn list() {
@@ -174,7 +171,7 @@ async fn upload() {
     client
         .beta()
         .files()
-        .upload(FileUploadParams::new(Upload::from_bytes(
+        .upload(FileUploadParams::new(anthropic::Upload::from_bytes(
             "Example data",
             "file.txt",
         )))
@@ -190,7 +187,7 @@ async fn upload_with_all_params() {
         .beta()
         .files()
         .upload(
-            FileUploadParams::new(Upload::from_bytes("Example data", "file.txt"))
+            FileUploadParams::new(anthropic::Upload::from_bytes("Example data", "file.txt"))
                 .expires_in_seconds(3600)
                 .betas([AnthropicBeta::ComputerUse2024_10_22])
                 .workspace_id("wrkspc_011CZkZaBF1tNoB5wlCeusgy"),

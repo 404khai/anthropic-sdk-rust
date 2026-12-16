@@ -39,6 +39,21 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::bedrock::agents::BetaManagedAgentsBedrockModelParams;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsBudget;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsListOrder;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsMountMode;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsSessionStatus;
+
 /// Params and responses of `anthropic::resources::beta::bedrock::Bedrock::new(client.clone()).sessions().events()`.
 ///
 /// - [`list`](crate::resources::beta::bedrock::sessions::events::Events::list) takes [`BedrockEventListParams`](crate::types::beta::bedrock::sessions::events::BedrockEventListParams) and returns pages of [`BetaManagedAgentsBedrockSessionEvent`](crate::types::beta::bedrock::sessions::events::BetaManagedAgentsBedrockSessionEvent).
@@ -59,18 +74,3 @@ mod managed;
 
 pub use bedrock::*;
 pub use managed::*;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsBudget;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsListOrder;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsSessionStatus;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsMountMode;
-
-#[doc(no_inline)]
-pub use crate::types::beta::bedrock::agents::BetaManagedAgentsBedrockModelParams;

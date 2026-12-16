@@ -3,7 +3,7 @@
 
 use std::{borrow::Cow, marker::PhantomData};
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 use wire_derive::{Object, StringEnum, Union};
 
 use crate::{
@@ -37,7 +37,6 @@ mod browser_toolset;
 mod cache;
 mod citation;
 mod code;
-mod compaction;
 mod computer;
 mod container;
 mod content;
@@ -81,7 +80,6 @@ pub use browser_toolset::*;
 pub use cache::*;
 pub use citation::*;
 pub use code::*;
-pub use compaction::*;
 pub use computer::*;
 pub use container::*;
 pub use content::*;
@@ -281,26 +279,6 @@ impl From<Message> for AssistantMessageParam {
             ),
             rest: value.rest.convert_known(Message::SHAPE, Self::SHAPE),
         })
-    }
-}
-
-/// The tools available after a message exceed a limit on their number or their size.
-///
-/// On the wire: a JSON object with `"error_code": "available_tools_limit_exceeded"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "available_tools_limit_exceeded"))]
-#[non_exhaustive]
-pub struct AvailableToolsLimitExceededErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl AvailableToolsLimitExceededErrorDetails {
-    /// Returns the `error_code` field. It is normally `available_tools_limit_exceeded`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
     }
 }
 

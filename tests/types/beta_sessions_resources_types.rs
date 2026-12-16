@@ -1,10 +1,12 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+use anthropic::types::beta::sessions::resources::ResourceUpdateParams;
+
 secret_params!(
     resource_update_params_secret_params,
     anthropic::types::beta::sessions::resources::ResourceUpdateParams,
-    anthropic::types::beta::sessions::resources::ResourceUpdateParams::builder()
+    ResourceUpdateParams::builder()
         .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
         .resource_id("sesrsc_011CZkZBJq5dWxk9fVLNcPht")
         .authorization_token("hunter2")

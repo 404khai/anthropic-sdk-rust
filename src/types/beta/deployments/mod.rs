@@ -29,6 +29,24 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsBudget;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsMountMode;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsRepositoryCheckout;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsSessionResourceParams;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::events::BetaManagedAgentsRubric;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::events::BetaManagedAgentsUserContentBlock;
+
 mod deployment;
 
 pub use deployment::*;
@@ -68,7 +86,7 @@ impl BetaManagedAgentsAgentUnionParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -101,7 +119,7 @@ impl From<BetaManagedAgentsAgentParams> for BetaManagedAgentsAgentUnionParams {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsAgentUnionParams {
+impl TryFrom<Value> for BetaManagedAgentsAgentUnionParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -109,7 +127,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsAgentUnionParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -449,7 +467,7 @@ impl BetaManagedAgentsScheduleParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -472,7 +490,7 @@ impl From<BetaManagedAgentsCronScheduleParams> for BetaManagedAgentsSchedulePara
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsScheduleParams {
+impl TryFrom<Value> for BetaManagedAgentsScheduleParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -480,7 +498,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsScheduleParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -641,21 +659,3 @@ pub struct BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorObject {
 pub struct BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorObject {
     pub(crate) rest: Rest,
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsSessionResourceParams;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsBudget;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsRepositoryCheckout;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsMountMode;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::events::BetaManagedAgentsUserContentBlock;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::events::BetaManagedAgentsRubric;

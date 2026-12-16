@@ -5,9 +5,9 @@
 
 use serde::de::DeserializeOwned;
 
-use super::{OutputError, ParsedMessage, output, parse};
+use super::{OutputError, ParsedMessage, output, parse, read};
 #[cfg(feature = "schemars")]
-use super::{config_with_format, limits::WithinLimits};
+use super::{config_with_format, limits::read_within_limits};
 #[cfg(feature = "schemars")]
 use crate::resources::beta::messages::Messages;
 use crate::{Result, error::ParseJsonError, types::beta::messages as beta};
@@ -48,13 +48,7 @@ impl Messages {
         call.add_to_header(crate::dispatch::HELPER_HEADER, "beta.messages.parse")
             .with_reader(|reply| {
                 let message = reply.json::<beta::BetaMessage>()?;
-                let parsed_output = message.parse_output().and_then(|output| {
-                    // `T` may skip what a `Value` cannot hold, such as the number 1e999.
-                    if message.parse_output::<serde_json::Value>().is_ok() {
-                        message.parse_output::<WithinLimits<T>>()?;
-                    }
-                    Ok(output)
-                });
+                let parsed_output = message.output_with(read_within_limits);
                 Ok(ParsedMessage {
                     message,
                     parsed_output,
@@ -71,11 +65,18 @@ impl beta::BetaMessage {
     /// Fails in the same cases as
     /// [`Message::parse_output`](crate::types::messages::Message::parse_output).
     pub fn parse_output<T: DeserializeOwned>(&self) -> Result<T, BetaOutputError> {
+        self.output_with(read)
+    }
+
+    fn output_with<T>(
+        &self,
+        read: fn(&str) -> serde_json::Result<T>,
+    ) -> Result<T, BetaOutputError> {
         let texts = self.last_attempt().iter().map(|block| match block {
             beta::BetaContentBlock::Text(block) => Some(block.text.as_str()),
             _ => None,
         });
-        output(texts, self.stop_reason.as_ref(), self.request_id())
+        output(texts, self.stop_reason.as_ref(), self.request_id(), read)
     }
 
     /// The blocks after the last `fallback` block, or all blocks if there is none.
@@ -92,7 +93,7 @@ impl beta::BetaTextBlock {
     ///
     /// Returns a [`ParseJsonError`] if the text does not match `T`.
     pub fn parse_output<T: DeserializeOwned>(&self) -> Result<T, ParseJsonError> {
-        parse(&self.text, None)
+        parse(&self.text, None, read)
     }
 }
 

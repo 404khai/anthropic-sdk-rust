@@ -920,15 +920,3 @@ impl InviteDeleteParams {
         ))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::shared::AlreadyMemberErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::CannotInviteEmailsWithUnverifiedDomainsErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::EmailDomainNotAllowedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::InviteAlreadyExistsErrorDetails;

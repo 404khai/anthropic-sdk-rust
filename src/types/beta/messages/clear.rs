@@ -63,7 +63,7 @@ impl BetaClearThinking20251015EditKeep {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -95,7 +95,7 @@ impl From<BetaAllThinkingTurns> for BetaClearThinking20251015EditKeep {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaClearThinking20251015EditKeep {
+impl TryFrom<Value> for BetaClearThinking20251015EditKeep {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -103,7 +103,7 @@ impl TryFrom<serde_json::Value> for BetaClearThinking20251015EditKeep {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -233,7 +233,7 @@ impl BetaClearToolUses20250919EditClearToolInputs {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -252,7 +252,7 @@ impl From<Vec<String>> for BetaClearToolUses20250919EditClearToolInputs {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaClearToolUses20250919EditClearToolInputs {
+impl TryFrom<Value> for BetaClearToolUses20250919EditClearToolInputs {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -260,7 +260,7 @@ impl TryFrom<serde_json::Value> for BetaClearToolUses20250919EditClearToolInputs
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -308,7 +308,7 @@ impl BetaClearToolUses20250919EditKeep {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -331,7 +331,7 @@ impl From<BetaToolUsesKeep> for BetaClearToolUses20250919EditKeep {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaClearToolUses20250919EditKeep {
+impl TryFrom<Value> for BetaClearToolUses20250919EditKeep {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -339,7 +339,7 @@ impl TryFrom<serde_json::Value> for BetaClearToolUses20250919EditKeep {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -383,7 +383,7 @@ impl BetaClearToolUses20250919EditTrigger {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -427,7 +427,7 @@ impl From<BetaToolUsesTrigger> for BetaClearToolUses20250919EditTrigger {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaClearToolUses20250919EditTrigger {
+impl TryFrom<Value> for BetaClearToolUses20250919EditTrigger {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -435,7 +435,7 @@ impl TryFrom<serde_json::Value> for BetaClearToolUses20250919EditTrigger {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

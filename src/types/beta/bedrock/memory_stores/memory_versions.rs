@@ -14,8 +14,9 @@ use crate::{
         beta::{
             AnthropicBeta,
             bedrock::agents::{
-                BetaManagedAgentsCallerIdentity, BetaManagedAgentsPersonActor,
-                BetaManagedAgentsRoleActor,
+                BetaManagedAgentsCallerIdentity, BetaManagedAgentsIamUserActor,
+                BetaManagedAgentsPersonActor, BetaManagedAgentsRoleActor,
+                BetaManagedAgentsRootUserActor,
             },
             memory_stores::{
                 memories::BetaManagedAgentsMemoryView,
@@ -51,6 +52,18 @@ pub enum BetaManagedAgentsBedrockMemoryActor {
     #[doc(alias = "role_actor")]
     #[wire("role_actor")]
     Role(BetaManagedAgentsRoleActor),
+    /// An IAM user.
+    ///
+    /// `"type": "iam_user_actor"`
+    #[doc(alias = "iam_user_actor")]
+    #[wire("iam_user_actor")]
+    IamUser(BetaManagedAgentsIamUserActor),
+    /// The root user of an AWS account.
+    ///
+    /// `"type": "root_user_actor"`
+    #[doc(alias = "root_user_actor")]
+    #[wire("root_user_actor")]
+    RootUser(BetaManagedAgentsRootUserActor),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -66,7 +79,24 @@ impl BetaManagedAgentsBedrockMemoryActor {
             Self::Session(_) => "session_actor",
             Self::Person(_) => "person_actor",
             Self::Role(_) => "role_actor",
+            Self::IamUser(_) => "iam_user_actor",
+            Self::RootUser(_) => "root_user_actor",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+
+    /// Returns the variant's `arn` field, or `None` if there is none.
+    ///
+    /// This works for `Unknown` too.
+    #[must_use]
+    #[inline]
+    pub fn arn(&self) -> Option<&str> {
+        match self {
+            Self::Role(value) => Some(value.arn.as_str()),
+            Self::IamUser(value) => Some(value.arn.as_str()),
+            Self::RootUser(value) => Some(value.arn.as_str()),
+            Self::Unknown(value) => value.as_json()["arn"].as_str(),
+            _ => None,
         }
     }
 }
@@ -89,6 +119,20 @@ impl From<BetaManagedAgentsRoleActor> for BetaManagedAgentsBedrockMemoryActor {
     #[inline]
     fn from(value: BetaManagedAgentsRoleActor) -> Self {
         Self::Role(value)
+    }
+}
+
+impl From<BetaManagedAgentsIamUserActor> for BetaManagedAgentsBedrockMemoryActor {
+    #[inline]
+    fn from(value: BetaManagedAgentsIamUserActor) -> Self {
+        Self::IamUser(value)
+    }
+}
+
+impl From<BetaManagedAgentsRootUserActor> for BetaManagedAgentsBedrockMemoryActor {
+    #[inline]
+    fn from(value: BetaManagedAgentsRootUserActor) -> Self {
+        Self::RootUser(value)
     }
 }
 

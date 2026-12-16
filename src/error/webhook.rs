@@ -103,17 +103,15 @@ impl SignatureError {
 pub enum WebhookKeyError {
     /// No signing key was set on the client or passed to the `key` method of the webhooks
     /// [resource](crate::resources).
-    #[error("{}", concat!(
-    "no webhook signing key is configured; set ",
-    "ANTHROPIC_WEBHOOK_SIGNING_KEY (read by Client::from_env), ",
-    "call ClientBuilder::webhook_key or pass one to key() on the ",
-    "webhooks resource",
-))]
+    #[error(
+        "{}",
+        "no webhook signing key is configured; set ANTHROPIC_WEBHOOK_SIGNING_KEY (read by Client::from_env), call ClientBuilder::webhook_key or pass one to key() on the webhooks resource"
+    )]
     Missing,
     /// The signing key is empty or malformed.
-    #[error("{}", concat!(
-    "the webhook signing key is malformed: expected the secret ",
-    "as issued (padded base64 after an optional whsec_ prefix)",
-))]
+    #[error(
+        "{}",
+        "the webhook signing key is malformed: expected the secret as issued (padded base64 after an optional whsec_ prefix)"
+    )]
     Invalid,
 }

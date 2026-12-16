@@ -8,6 +8,8 @@ kinds!(
     r#"{"type":"session_actor","session_id":"x","session_thread_id":"x","tool_use_id":"x"}"#,
     r#"{"type":"person_actor","issuer":"x","subject":"x"}"#,
     r#"{"type":"role_actor","arn":"x","role_id":"x"}"#,
+    r#"{"type":"iam_user_actor","arn":"x","iam_user_id":"x"}"#,
+    r#"{"type":"root_user_actor","arn":"x"}"#,
 );
 reply!(
     beta_managed_agents_bedrock_memory_version_reply,

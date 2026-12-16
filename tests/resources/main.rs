@@ -145,6 +145,8 @@ mod organization_service_accounts;
 mod organization_service_accounts_workspaces;
 mod organization_spend_limits_effective;
 mod organization_spend_limits_increase_requests;
+mod organization_telemetry_destinations;
+mod organization_telemetry_destinations_workspaces;
 mod organization_users;
 mod organization_workspaces;
 mod organization_workspaces_members;

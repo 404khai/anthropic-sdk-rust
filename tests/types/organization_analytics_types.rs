@@ -126,7 +126,7 @@ words!(
 reply!(
     analytics_plugin_activity_reply,
     anthropic::types::organization::analytics::AnalyticsPluginActivity,
-    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"plugin_id":"x","plugin_name":"x"}"#,
+    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"organization_plugin_id":"x","plugin_id":"x","plugin_name":"x","qualified_plugin_name":"x"}"#,
 );
 reply!(
     analytics_plugin_chat_cowork_unified_metrics_reply,
@@ -241,5 +241,5 @@ reply!(
 );
 words!(
     analytics_user_group_by_words,
-    anthropic::types::organization::analytics::AnalyticsUserGroupBy
+    anthropic::types::organization::analytics::AnalyticsUserGroupBy,
 );

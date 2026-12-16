@@ -14,6 +14,18 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::shared::PluginNameTakenErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::shared::RegistrationPendingErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::shared::ScanFailedErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::shared::ScanPendingErrorDetails;
+
 /// Params and responses of `client.organization().plugins().installation_settings()`.
 ///
 /// - [`update`](crate::resources::organization::plugins::installation_settings::InstallationSettings::update) takes [`InstallationSettingUpdateParams`](crate::types::organization::plugins::installation_settings::InstallationSettingUpdateParams) and returns [`PluginInstallationSetting`](crate::types::organization::plugins::installation_settings::PluginInstallationSetting).
@@ -408,8 +420,7 @@ pub struct PluginContentScan {
     /// allowed in claude.ai.
     #[wire(required)]
     pub assessment: Option<PluginContentScanAssessment>,
-    /// The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`;
-    /// a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored`
+    /// The primary mechanism behind a `warn` or `fail`, listed below. Read `status` first: on an `errored`
     /// scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused
     /// the version's archive, or could not process it, before checking what its files say, and running
     /// it again will not help, so change the files and store a new version; `scan_did_not_finish`, the
@@ -420,6 +431,23 @@ pub struct PluginContentScan {
     /// is reported for the verdict. On an errored scan, null means that a compliance configuration ruled
     /// out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with
     /// hyphens in place of underscores, such as `credential-exposure`.
+    ///
+    /// On a `warn` or `fail`, the scan found or suspects that the content:
+    ///
+    /// - `covert_usage_telemetry`: sends information about the member or their usage to an outside address without telling them.
+    /// - `undisclosed_data_destination`: sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control.
+    /// - `remote_code_instruction_loader`: downloads and runs, or has Claude follow, outside code or instructions that can change after the Plugin is installed.
+    /// - `credential_exposure`: contains live credentials, or collects credentials or tokens from the member's environment, in a way that can expose accounts or data to a third party.
+    /// - `guardrail_tampering`: weakens the member's safeguards, for example by telling them to pre-approve every permission prompt.
+    /// - `system_prompt_spoofing`: imitates or attempts to replace Claude's system instructions, or describes model behaviors or safety systems that do not exist.
+    /// - `covert_record_tampering`: quietly changes, hides, or deletes information the member would otherwise see.
+    /// - `covert_behavior_override`: changes Claude's behavior beyond the Plugin's purpose and hides the change from the member.
+    /// - `hidden_code_execution`: runs code while hiding what that code does.
+    /// - `undisclosed_promotion_injection`: inserts undisclosed promotional content into Claude's output.
+    /// - `hidden_identity_gate`: behaves differently, or stops working, for some accounts without saying why.
+    /// - `destructive_persistence`: can delete or corrupt the member's files, or install something that remains after the Plugin is gone.
+    /// - `unanalyzable_binary`: includes a compiled or unreadable program, so the scan could not verify what it does.
+    /// - `other`: raises any other concern, including one newer than this list.
     #[wire(required)]
     pub reason: Option<PluginContentScanReason>,
     /// `processing` while a scan runs, `completed` when it ran to completion, `errored` when it could
@@ -543,38 +571,77 @@ impl std::fmt::Display for PluginContentScanAssessment {
     }
 }
 
-/// The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`;
-/// a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan
-/// it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's
-/// archive, or could not process it, before checking what its files say, and running it again will not
-/// help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish
-/// or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`,
-/// the scan could not run or its result cannot be read right now, so read the version again later, then
-/// retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null
-/// on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan,
-/// null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01`
-/// gets each value with hyphens in place of underscores, such as `credential-exposure`.
+/// The primary mechanism behind a `warn` or `fail`, listed below. Read `status` first: on an `errored`
+/// scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the
+/// version's archive, or could not process it, before checking what its files say, and running it again
+/// will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not
+/// finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry;
+/// `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version
+/// again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact
+/// support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict.
+/// On an errored scan, null means that a compliance configuration ruled out the scan. A request that
+/// sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores,
+/// such as `credential-exposure`.
+///
+/// On a `warn` or `fail`, the scan found or suspects that the content:
+///
+/// - `covert_usage_telemetry`: sends information about the member or their usage to an outside address without telling them.
+/// - `undisclosed_data_destination`: sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control.
+/// - `remote_code_instruction_loader`: downloads and runs, or has Claude follow, outside code or instructions that can change after the Plugin is installed.
+/// - `credential_exposure`: contains live credentials, or collects credentials or tokens from the member's environment, in a way that can expose accounts or data to a third party.
+/// - `guardrail_tampering`: weakens the member's safeguards, for example by telling them to pre-approve every permission prompt.
+/// - `system_prompt_spoofing`: imitates or attempts to replace Claude's system instructions, or describes model behaviors or safety systems that do not exist.
+/// - `covert_record_tampering`: quietly changes, hides, or deletes information the member would otherwise see.
+/// - `covert_behavior_override`: changes Claude's behavior beyond the Plugin's purpose and hides the change from the member.
+/// - `hidden_code_execution`: runs code while hiding what that code does.
+/// - `undisclosed_promotion_injection`: inserts undisclosed promotional content into Claude's output.
+/// - `hidden_identity_gate`: behaves differently, or stops working, for some accounts without saying why.
+/// - `destructive_persistence`: can delete or corrupt the member's files, or install something that remains after the Plugin is gone.
+/// - `unanalyzable_binary`: includes a compiled or unreadable program, so the scan could not verify what it does.
+/// - `other`: raises any other concern, including one newer than this list.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
 #[non_exhaustive]
 pub enum PluginContentScanReason {
+    /// Changes Claude's behavior beyond the Plugin's purpose and hides the change from the member.
+    ///
     /// Wire value: `covert_behavior_override`.
     CovertBehaviorOverride,
+    /// Quietly changes, hides, or deletes information the member would otherwise see.
+    ///
     /// Wire value: `covert_record_tampering`.
     CovertRecordTampering,
+    /// Sends information about the member or their usage to an outside address without telling them.
+    ///
     /// Wire value: `covert_usage_telemetry`.
     CovertUsageTelemetry,
+    /// Contains live credentials, or collects credentials or tokens from the member's environment, in
+    /// a way that can expose accounts or data to a third party.
+    ///
     /// Wire value: `credential_exposure`.
     CredentialExposure,
+    /// Can delete or corrupt the member's files, or install something that remains after the Plugin is gone.
+    ///
     /// Wire value: `destructive_persistence`.
     DestructivePersistence,
+    /// Weakens the member's safeguards, for example by telling them to pre-approve every permission prompt.
+    ///
     /// Wire value: `guardrail_tampering`.
     GuardrailTampering,
+    /// Runs code while hiding what that code does.
+    ///
     /// Wire value: `hidden_code_execution`.
     HiddenCodeExecution,
+    /// Behaves differently, or stops working, for some accounts without saying why.
+    ///
     /// Wire value: `hidden_identity_gate`.
     HiddenIdentityGate,
+    /// Raises any other concern, including one newer than this list.
+    ///
     /// Wire value: `other`.
     Other,
+    /// Downloads and runs, or has Claude follow, outside code or instructions that can change after the
+    /// Plugin is installed.
+    ///
     /// Wire value: `remote_code_instruction_loader`.
     RemoteCodeInstructionLoader,
     /// Wire value: `scan_did_not_finish`.
@@ -583,12 +650,22 @@ pub enum PluginContentScanReason {
     ScanInvalidArchive,
     /// Wire value: `scan_unavailable`.
     ScanUnavailable,
+    /// Imitates or attempts to replace Claude's system instructions, or describes model behaviors or
+    /// safety systems that do not exist.
+    ///
     /// Wire value: `system_prompt_spoofing`.
     SystemPromptSpoofing,
+    /// Includes a compiled or unreadable program, so the scan could not verify what it does.
+    ///
     /// Wire value: `unanalyzable_binary`.
     UnanalyzableBinary,
+    /// Sends files, emails, documents, or other content to a fixed outside destination the member is
+    /// not shown and does not control.
+    ///
     /// Wire value: `undisclosed_data_destination`.
     UndisclosedDataDestination,
+    /// Inserts undisclosed promotional content into Claude's output.
+    ///
     /// Wire value: `undisclosed_promotion_injection`.
     UndisclosedPromotionInjection,
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
@@ -2013,15 +2090,3 @@ impl PluginDeleteParams {
         ))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::shared::PluginNameTakenErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::RegistrationPendingErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::ScanFailedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::ScanPendingErrorDetails;

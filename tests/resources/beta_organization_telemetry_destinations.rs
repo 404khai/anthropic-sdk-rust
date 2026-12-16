@@ -12,7 +12,7 @@ use anthropic::types::beta::{
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, route, test_client};
 
 #[tokio::test]
 async fn create() {
@@ -30,29 +30,6 @@ async fn create() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn create_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .create(
-                TelemetryDestinationCreateParams::builder()
-                    .endpoint_url("https://gateway.example.com")
-                    .workspaces(BetaTelemetryDestinationWorkspacesParams::all())
-                    .build(),
-            )
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
 }
 
 #[tokio::test]
@@ -97,24 +74,6 @@ async fn retrieve() {
 }
 
 #[tokio::test]
-async fn retrieve_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .retrieve(TelemetryDestinationRetrieveParams::new("destination_id"))
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
-}
-
-#[tokio::test]
 async fn retrieve_with_all_params() {
     let Some(client) = mock_client() else { return };
     client
@@ -154,24 +113,6 @@ async fn update() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn update_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .update(TelemetryDestinationUpdateParams::new("destination_id"))
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
 }
 
 #[tokio::test]
@@ -229,24 +170,6 @@ async fn list() {
 }
 
 #[tokio::test]
-async fn list_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .list(TelemetryDestinationListParams::new())
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
-}
-
-#[tokio::test]
 async fn list_with_all_params() {
     let Some(client) = mock_client() else { return };
     client
@@ -276,24 +199,6 @@ async fn delete() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn delete_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .delete(TelemetryDestinationDeleteParams::new("destination_id"))
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
 }
 
 #[tokio::test]
@@ -336,24 +241,6 @@ async fn test() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn test_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .test(TelemetryDestinationTestParams::new("destination_id"))
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
 }
 
 #[tokio::test]

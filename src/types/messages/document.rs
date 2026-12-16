@@ -239,7 +239,7 @@ impl DocumentBlockParamSource {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -308,7 +308,7 @@ impl From<FileDocumentSource> for DocumentBlockParamSource {
     }
 }
 
-impl TryFrom<serde_json::Value> for DocumentBlockParamSource {
+impl TryFrom<Value> for DocumentBlockParamSource {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -316,7 +316,7 @@ impl TryFrom<serde_json::Value> for DocumentBlockParamSource {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -331,26 +331,5 @@ impl From<DocumentBlockSource> for DocumentBlockParamSource {
             DocumentBlockSource::Text(value) => Self::Text(value),
             DocumentBlockSource::Unknown(value) => crate::wire::from_value(value.as_json().clone()),
         }
-    }
-}
-
-/// The request's PDFs hold too much text, or its cited documents and web search results could be split
-/// into too many sentences. Send less text.
-///
-/// On the wire: a JSON object with `"error_code": "document_text_limit_exceeded"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "document_text_limit_exceeded"))]
-#[non_exhaustive]
-pub struct DocumentTextLimitExceededErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl DocumentTextLimitExceededErrorDetails {
-    /// Returns the `error_code` field. It is normally `document_text_limit_exceeded`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
     }
 }

@@ -57,7 +57,7 @@ pub enum BetaContentBlock {
     /// `"type": "container_upload"`
     #[wire("container_upload")]
     ContainerUpload(BetaContainerUploadBlock),
-    /// A compaction block returned when autocompact is triggered.
+    /// A summary that stands in for the messages it summarizes.
     ///
     /// `"type": "compaction"`
     #[wire("compaction")]
@@ -628,7 +628,7 @@ impl BetaContentBlockParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1048,7 +1048,7 @@ impl From<BetaFallbackBlockParam> for BetaContentBlockParam {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaContentBlockParam {
+impl TryFrom<Value> for BetaContentBlockParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1056,7 +1056,7 @@ impl TryFrom<serde_json::Value> for BetaContentBlockParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1154,7 +1154,7 @@ impl BetaContentBlockSourceContentUnion {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1192,7 +1192,7 @@ impl From<&String> for BetaContentBlockSourceContentUnion {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaContentBlockSourceContentUnion {
+impl TryFrom<Value> for BetaContentBlockSourceContentUnion {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1200,7 +1200,7 @@ impl TryFrom<serde_json::Value> for BetaContentBlockSourceContentUnion {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1265,7 +1265,7 @@ impl BetaContentBlockSourceContent {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1335,7 +1335,7 @@ impl From<BetaImageBlockParam> for BetaContentBlockSourceContent {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaContentBlockSourceContent {
+impl TryFrom<Value> for BetaContentBlockSourceContent {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1343,7 +1343,7 @@ impl TryFrom<serde_json::Value> for BetaContentBlockSourceContent {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1535,7 +1535,7 @@ pub enum BetaContentBlockStartEventContentBlock {
     /// `"type": "container_upload"`
     #[wire("container_upload")]
     ContainerUpload(BetaContainerUploadBlock),
-    /// A compaction block returned when autocompact is triggered.
+    /// A summary that stands in for the messages it summarizes.
     ///
     /// `"type": "compaction"`
     #[wire("compaction")]

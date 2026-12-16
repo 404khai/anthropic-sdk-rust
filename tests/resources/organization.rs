@@ -3,7 +3,7 @@
 
 use anthropic::types::organization::OrganizationRetrieveParams;
 
-use crate::support::*;
+use crate::support::mock_client;
 
 #[tokio::test]
 async fn retrieve() {

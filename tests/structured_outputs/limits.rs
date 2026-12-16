@@ -60,19 +60,58 @@ enum Wrapped {
     Wrapped(Box<Wrapped>),
 }
 
-/// Parses the output with the stable and the beta method, which have to agree.
+/// A list of objects, whose only limits are behind a reference.
+#[derive(Debug, PartialEq, Deserialize, JsonSchema)]
+struct Route(Vec<Leg>);
+
+#[derive(Debug, PartialEq, Deserialize, JsonSchema)]
+struct Leg {
+    #[serde(flatten)]
+    place: Place,
+    next: Option<Box<Leg>>,
+}
+
+#[derive(Debug, PartialEq, Deserialize, JsonSchema)]
+struct Place {
+    #[schemars(length(max = 4))]
+    name: String,
+}
+
+#[derive(Debug, PartialEq, Deserialize, JsonSchema)]
+struct Ranged {
+    #[schemars(range(min = 0))]
+    cents: i64,
+}
+
+#[derive(Debug, PartialEq, Deserialize, JsonSchema)]
+struct Unsigned {
+    #[schemars(with = "u32")]
+    cents: i64,
+}
+
+/// Parses an output that matches its type, apart from the limits.
 async fn parse<T>(output: impl Display) -> Result<T, String>
 where
     T: DeserializeOwned + JsonSchema + Debug + PartialEq,
 {
+    let output = output.to_string();
+    let message = message("end_turn", [text_block(&output)]);
+    assert!(message.parse_output::<T>().is_ok());
+    parse_stopped("end_turn", &output).await
+}
+
+/// Parses the output with the stable and the beta method, which have to agree.
+async fn parse_stopped<T>(stop_reason: &str, output: &str) -> Result<T, String>
+where
+    T: DeserializeOwned + JsonSchema + Debug + PartialEq,
+{
     let mock = MockHttpClient::new();
-    let reply = reply("msg_1", "end_turn", [text_block(&output.to_string())]);
+    let reply = reply("msg_1", stop_reason, [text_block(output)]);
     mock.push_json(200, reply.clone()).push_json(200, reply);
     let stable = mock.client().messages().parse::<T>(params()).await.unwrap();
     let beta = mock.client().beta().messages();
     let beta = beta.parse::<T>(beta_params()).await.unwrap();
 
-    assert!(stable.message.parse_output::<T>().is_ok());
     let output = stable.parsed_output.map_err(|error| error.to_string());
     assert_eq!(
         beta.parsed_output.map_err(|error| error.to_string()),
@@ -137,6 +176,28 @@ async fn an_output_that_breaks_a_limit_is_an_error() {
 }
 
 #[tokio::test]
+async fn a_refusal_or_an_unfinished_answer_is_not_checked() {
+    for (stop_reason, expected) in [
+        ("refusal", "the model refused to answer"),
+        (
+            "max_tokens",
+            "the model stopped without a complete output (stop reason: max_tokens)",
+        ),
+    ] {
+        let trip = parse_stopped::<Trip>(stop_reason, r#"{"nights": 31}"#).await;
+        assert_eq!(trip, Err(expected.into()));
+    }
+}
+
+#[tokio::test]
+async fn with_a_new_stop_reason_an_output_that_breaks_a_limit_is_unfinished() {
+    let trip = parse_stopped::<Trip>("added_later", r#"{"nights": 30}"#).await;
+    assert_eq!(trip.unwrap().nights, Some(30));
+    let trip = parse_stopped::<Trip>("added_later", r#"{"nights": 31}"#).await;
+    assert!(trip.unwrap_err().ends_with("(stop reason: added_later)"));
+}
+
+#[tokio::test]
 async fn an_output_within_the_limits_is_accepted() {
     let city = json!({ "kind": "City", "hours": 99, "trip": { "nights": 1 } });
     for output in [
@@ -151,6 +212,21 @@ async fn an_output_within_the_limits_is_accepted() {
         let trip = parse::<Trip>(&output).await;
         assert!(trip.is_ok(), "{output}: {trip:?}");
     }
+}
+
+#[tokio::test]
+async fn a_limit_behind_a_reference_is_checked() {
+    let route = json!([{ "name": "Rome", "next": { "name": "Paris" } }]);
+    let error = parse::<Route>(&route).await.unwrap_err();
+    assert!(error.ends_with("`[0].next.name` must have a length of at most 4, not 5"));
+}
+
+#[tokio::test]
+async fn a_minimum_of_0_is_checked_unless_the_schema_is_unsigned() {
+    let output = json!({ "cents": -5 });
+    let error = parse::<Ranged>(&output).await.unwrap_err();
+    assert!(error.ends_with("`cents` must be at least 0, not -5"));
+    assert_eq!(parse(&output).await, Ok(Unsigned { cents: -5 }));
 }
 
 #[tokio::test]

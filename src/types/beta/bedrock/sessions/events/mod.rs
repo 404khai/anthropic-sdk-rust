@@ -74,6 +74,24 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsListOrder;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::BetaManagedAgentsToolResultContentBlock;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::events::BetaManagedAgentsRetryStatus;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::events::BetaManagedAgentsRubric;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::events::BetaManagedAgentsUserContentBlock;
+
+#[doc(no_inline)]
+pub use crate::types::beta::sessions::events::BetaManagedAgentsUserToolConfirmationResult;
+
 mod bedrock;
 mod managed_agents;
 mod managed_agents_bedrock;
@@ -83,21 +101,3 @@ pub use bedrock::*;
 pub use managed_agents::*;
 pub use managed_agents_bedrock::*;
 pub use managed_agents_stream::*;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsListOrder;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::BetaManagedAgentsToolResultContentBlock;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::events::BetaManagedAgentsUserContentBlock;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::events::BetaManagedAgentsUserToolConfirmationResult;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::events::BetaManagedAgentsRetryStatus;
-
-#[doc(no_inline)]
-pub use crate::types::beta::sessions::events::BetaManagedAgentsRubric;

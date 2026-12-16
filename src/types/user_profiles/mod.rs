@@ -258,27 +258,6 @@ impl<T: Into<UserProfileAccessType>> From<T> for Nullable<UserProfileAccessType>
 
 crate::optional::values!(UserProfileAccessType);
 
-/// The customer that the request's user profile represents has not authorized the caller to bill them,
-/// or the authorization that the request's credential uses has ended. The response does not say which applies.
-///
-/// On the wire: a JSON object with `"error_code": "user_profile_billing_not_authorized"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "user_profile_billing_not_authorized"))]
-#[non_exhaustive]
-pub struct UserProfileBillingNotAuthorizedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl UserProfileBillingNotAuthorizedErrorDetails {
-    /// Returns the `error_code` field. It is normally `user_profile_billing_not_authorized`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
 /// A user profile's standing in the Cyber Verification Program, which relaxes cyber safeguards for requests
 /// that name the profile.
 #[derive(Clone, Object)]
@@ -1720,49 +1699,6 @@ impl std::fmt::Display for UserProfileListOrderBy {
 
 crate::optional::values!(UserProfileListOrderBy);
 
-/// The request's user profile cannot be billed. The response gives no more specific error code and does
-/// not say what the reason is.
-///
-/// On the wire: a JSON object with `"error_code": "user_profile_not_billable"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "user_profile_not_billable"))]
-#[non_exhaustive]
-pub struct UserProfileNotBillableErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl UserProfileNotBillableErrorDetails {
-    /// Returns the `error_code` field. It is normally `user_profile_not_billable`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The request depends on a user profile that does not exist in the organization or is no longer active.
-/// The request either names this user profile by ID, or names a resource, such as an External Key, that
-/// is bound to it.
-///
-/// On the wire: a JSON object with `"error_code": "user_profile_not_found"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "user_profile_not_found"))]
-#[non_exhaustive]
-pub struct UserProfileNotFoundErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl UserProfileNotFoundErrorDetails {
-    /// Returns the `error_code` field. It is normally `user_profile_not_found`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
 /// A user profile's status in a program. Each program's `status` field says what the values mean there.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
 #[non_exhaustive]
@@ -1900,27 +1836,6 @@ pub struct UserProfilePrograms {
     #[wire(required, lazy)]
     pub efs: Option<UserProfileEfsProgram>,
     pub(crate) rest: Rest,
-}
-
-/// The request sets `billing_policy.bill_to` to `"user_profile"` but names no user profile. Name the
-/// profile to bill in the `anthropic-user-profile-id` header.
-///
-/// On the wire: a JSON object with `"error_code": "user_profile_required"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "user_profile_required"))]
-#[non_exhaustive]
-pub struct UserProfileRequiredErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl UserProfileRequiredErrorDetails {
-    /// Returns the `error_code` field. It is normally `user_profile_required`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
 }
 
 /// Parameters for [`UserProfiles::create`](crate::resources::user_profiles::UserProfiles::create).

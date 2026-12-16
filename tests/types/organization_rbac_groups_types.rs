@@ -18,5 +18,5 @@ reply!(
 );
 words!(
     rbac_group_source_type_words,
-    anthropic::types::organization::rbac_groups::RbacGroupSourceType
+    anthropic::types::organization::rbac_groups::RbacGroupSourceType,
 );

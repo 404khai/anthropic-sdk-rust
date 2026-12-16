@@ -29,7 +29,7 @@ pub struct BetaManagedAgentsBedrockAgentWithOverridesParams {
     /// omit to preserve it.
     pub system: Nullable<String>,
     /// Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send
-    /// an empty array or null to clear; omit to preserve the agent's tools. Maximum 128\. `web_fetch`
+    /// an empty array or null to clear; omit to preserve the agent's tools. Maximum 256\. `web_fetch`
     /// and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails
     /// with a 400 error.
     pub tools: Nullable<Vec<BetaManagedAgentsBedrockAgentToolParams>>,
@@ -80,7 +80,7 @@ impl BetaManagedAgentsBedrockAgentWithOverridesParams {
     /// Appends to [`tools`](field@Self::tools) in this request.
     ///
     /// Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send
-    /// an empty array or null to clear; omit to preserve the agent's tools. Maximum 128\. `web_fetch`
+    /// an empty array or null to clear; omit to preserve the agent's tools. Maximum 256\. `web_fetch`
     /// and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails
     /// with a 400 error.
     #[must_use]
@@ -140,7 +140,7 @@ impl BetaManagedAgentsBedrockAgentWithOverridesParams {
     }
 
     /// Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send
-    /// an empty array or null to clear; omit to preserve the agent's tools. Maximum 128\. `web_fetch`
+    /// an empty array or null to clear; omit to preserve the agent's tools. Maximum 256\. `web_fetch`
     /// and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails
     /// with a 400 error.
     ///
@@ -543,7 +543,7 @@ impl BetaManagedAgentsBedrockSessionInitialEventParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -568,7 +568,7 @@ impl From<BetaManagedAgentsBedrockUserMessageEventParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockSessionInitialEventParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockSessionInitialEventParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -576,7 +576,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockSessionInitialEventP
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -972,8 +972,8 @@ pub enum BetaManagedAgentsBedrockSessionResourceParams {
     #[wire("memory_store")]
     MemoryStore(BetaManagedAgentsMemoryStoreResourceParam),
     /// An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts.
-    /// S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session
-    /// request fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime
+    /// If S3 folders and files are not turned on for your account, the create-session request fails with
+    /// a 400 error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime
     /// on platform version V2, or an endpoint of one, and that runtime's image must be able to mount
     /// S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise
     /// the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`.
@@ -985,14 +985,14 @@ pub enum BetaManagedAgentsBedrockSessionResourceParams {
     /// One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts,
     /// and again at a later start only if the copy is gone. To keep a changed file, have the agent save
     /// it in an `s3_mount` folder mounted `read_write`. An object can be up to 100 MB, and the objects
-    /// of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. S3 folders and files must
-    /// be turned on for your account (ask your AWS contact), or the create-session request fails with
-    /// a 400 error. The session's `environment_id` must name an AgentCore Runtime on platform version
-    /// V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude
+    /// of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. If S3 folders and files are
+    /// not turned on for your account, the create-session request fails with a 400 error: ask your AWS
+    /// contact. The session's `environment_id` must name an AgentCore Runtime on platform version V2,
+    /// or an endpoint of one, and that runtime's image must support S3 folders and files (the Claude
     /// Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session
     /// request fails with a 400 error, or every start of the sandbox fails with `s3_copy_error`. The
-    /// session's agent must have the `read` tool enabled. The runtime's execution role must be able
-    /// to read the object. That role is not the one in `execution_identity`.
+    /// session's agent must have the `read` tool enabled. The sandbox's execution role must be able to
+    /// read the object. That role is not the one in `execution_identity`.
     ///
     /// `"type": "s3_object"`
     #[wire("s3_object")]
@@ -1034,7 +1034,7 @@ impl BetaManagedAgentsBedrockSessionResourceParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1181,7 +1181,7 @@ impl From<BetaManagedAgentsSandboxPathResourceParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockSessionResourceParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockSessionResourceParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1189,7 +1189,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockSessionResourceParam
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1346,7 +1346,7 @@ impl BetaManagedAgentsCreateBedrockSessionAgentParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1431,7 +1431,7 @@ impl From<BetaManagedAgentsBedrockAgentWithOverridesParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsCreateBedrockSessionAgentParams {
+impl TryFrom<Value> for BetaManagedAgentsCreateBedrockSessionAgentParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1439,7 +1439,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsCreateBedrockSessionAgentPa
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1583,11 +1583,11 @@ impl std::fmt::Display for BetaManagedAgentsS3MountResourceMountAs {
     }
 }
 
-/// An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. S3
-/// folders and files must be turned on for your account (ask your AWS contact), or the create-session
-/// request fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime on
-/// platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders
-/// (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session
+/// An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. If
+/// S3 folders and files are not turned on for your account, the create-session request fails with a 400
+/// error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime on platform
+/// version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the
+/// Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session
 /// request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's
 /// agent must have the `read` tool enabled.
 ///
@@ -1985,13 +1985,13 @@ pub struct BetaManagedAgentsS3ObjectResource {
 /// One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts, and
 /// again at a later start only if the copy is gone. To keep a changed file, have the agent save it in
 /// an `s3_mount` folder mounted `read_write`. An object can be up to 100 MB, and the objects of one
-/// session up to 250 MB in all, where 1 MB is 1,000,000 bytes. S3 folders and files must be turned on
-/// for your account (ask your AWS contact), or the create-session request fails with a 400 error. The
+/// session up to 250 MB in all, where 1 MB is 1,000,000 bytes. If S3 folders and files are not turned
+/// on for your account, the create-session request fails with a 400 error: ask your AWS contact. The
 /// session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint
-/// of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for
+/// of one, and that runtime's image must support S3 folders and files (the Claude Managed Agents for
 /// Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400
 /// error, or every start of the sandbox fails with `s3_copy_error`. The session's agent must have the
-/// `read` tool enabled. The runtime's execution role must be able to read the object. That role is not
+/// `read` tool enabled. The sandbox's execution role must be able to read the object. That role is not
 /// the one in `execution_identity`.
 ///
 /// On the wire: a JSON object with `"type": "s3_object"`.
@@ -2017,19 +2017,14 @@ pub struct BetaManagedAgentsS3ObjectResourceParams {
     /// Each folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits,
     /// `.`, `_` and `-`.
     ///
-    /// The object's own name can hold spaces and letters of any script, as in `Q3 report.xlsx`. It cannot
-    /// hold a control character, a double quote, a backtick, a backslash, braces, square or angle brackets,
-    /// or any of `#`, `$`, `%`, `*`, `?`, `^`, `|` and `~`. It cannot begin with `-`, begin or end with
-    /// a space, or be `.` or `..`. Some invisible or unassigned characters also fail with a 400 error.
-    /// Write the name as S3 stores it: a space stays a space, not `%20`.
+    /// The object's own name is accepted if it follows the same rule. Other names can fail with a 400
+    /// error, as `Q3 report.xlsx` does, and a retry does not help. Copy the object to a name that follows
+    /// the rule, and send that name. For more on object names, see the Claude Managed Agents for Amazon
+    /// Bedrock guide.
     ///
-    /// If the service does not support spaces or other such characters in the object's name, the request
-    /// fails with a 400 error, and a retry does not help. Copy the object to a name that begins with
-    /// an ASCII letter or digit and holds only ASCII letters, digits, `.`, `_` and `-`, and send that name.
-    ///
-    /// Any name after the bucket can be exactly the template variable `{session_id}`, with no other text
-    /// in that name. Send those characters as written: the service replaces them with the session's ID
-    /// when the session is created.
+    /// Any name after the bucket can instead be exactly the template variable `{session_id}`, with no
+    /// other text in that name. Send those characters as written: the service replaces them with the
+    /// session's ID when the session is created.
     pub s3_uri: String,
     /// What the file holds. Given to the model as context. Up to 1024 characters.
     pub description: Nullable<String>,

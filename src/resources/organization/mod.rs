@@ -12,7 +12,8 @@ use crate::{
         external_keys::ExternalKeys, federation::Federation, invites::Invites,
         plugin_marketplaces::PluginMarketplaces, plugins::Plugins, rate_limits::RateLimits,
         rbac_groups::RbacGroups, rbac_roles::RbacRoles, service_accounts::ServiceAccounts,
-        spend_limits::SpendLimits, users::Users, workspaces::Workspaces,
+        spend_limits::SpendLimits, telemetry_destinations::TelemetryDestinations, users::Users,
+        workspaces::Workspaces,
     },
     types::organization::{OrganizationInfo, OrganizationRetrieveParams},
 };
@@ -43,6 +44,8 @@ pub mod rbac_roles;
 pub mod service_accounts;
 /// The `organization.spend_limits` resource.
 pub mod spend_limits;
+/// The `organization.telemetry_destinations` resource.
+pub mod telemetry_destinations;
 /// The `organization.users` resource.
 pub mod users;
 /// The `organization.workspaces` resource.
@@ -165,6 +168,13 @@ impl Organization {
     #[inline]
     pub fn plugin_marketplaces(&self) -> PluginMarketplaces {
         PluginMarketplaces::new(self.client.clone())
+    }
+
+    /// Returns a handle to the `organization.telemetry_destinations` resource.
+    #[must_use]
+    #[inline]
+    pub fn telemetry_destinations(&self) -> TelemetryDestinations {
+        TelemetryDestinations::new(self.client.clone())
     }
 
     /// Retrieves information about the organization associated with the authenticated API key.

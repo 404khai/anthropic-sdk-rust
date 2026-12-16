@@ -10,7 +10,7 @@ kinds!(
 );
 words!(
     environment_create_scope_words,
-    anthropic::types::beta::environments::EnvironmentCreateScope
+    anthropic::types::beta::environments::EnvironmentCreateScope,
 );
 request!(
     environment_create_params_request,
@@ -26,7 +26,7 @@ kinds!(
 );
 words!(
     environment_update_scope_words,
-    anthropic::types::beta::environments::EnvironmentUpdateScope
+    anthropic::types::beta::environments::EnvironmentUpdateScope,
 );
 reply!(
     beta_cloud_config_reply,

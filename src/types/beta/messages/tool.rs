@@ -349,7 +349,7 @@ impl BetaToolInputSchema {
     pub fn from_raw(schema: Value) -> Self {
         let mut keys = match schema {
             Value::Object(keys) => keys,
-            other => serde_json::Map::from_iter([("type".to_owned(), other)]),
+            other => Map::from_iter([("type".to_owned(), other)]),
         };
         keys.entry("type").or_insert_with(|| "object".into());
         crate::wire::from_value(keys.into())

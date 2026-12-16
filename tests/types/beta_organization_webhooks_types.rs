@@ -1,6 +1,10 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+use anthropic::types::beta::organization::webhooks::{
+    WebhookCreateEnabledEvent, WebhookCreateParams, WebhookUpdateParams,
+};
+
 words!(
     webhook_create_enabled_event_words,
     anthropic::types::beta::organization::webhooks::WebhookCreateEnabledEvent,
@@ -13,10 +17,11 @@ request!(
 secret_params!(
     webhook_create_params_secret_params,
     anthropic::types::beta::organization::webhooks::WebhookCreateParams,
-    anthropic::types::beta::organization::webhooks::WebhookCreateParams::builder()
-        .enabled_events(
-            [anthropic::types::beta::organization::webhooks::WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened, anthropic::types::beta::organization::webhooks::WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved],
-        )
+    WebhookCreateParams::builder()
+        .enabled_events([
+            WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened,
+            WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved
+        ],)
         .url("hunter2")
         .build(),
 );
@@ -26,13 +31,12 @@ words!(
 );
 words!(
     webhook_update_state_words,
-    anthropic::types::beta::organization::webhooks::WebhookUpdateState
+    anthropic::types::beta::organization::webhooks::WebhookUpdateState,
 );
 secret_params!(
     webhook_update_params_secret_params,
     anthropic::types::beta::organization::webhooks::WebhookUpdateParams,
-    anthropic::types::beta::organization::webhooks::WebhookUpdateParams::new("webhook_endpoint_id")
-        .url("hunter2"),
+    WebhookUpdateParams::new("webhook_endpoint_id").url("hunter2"),
 );
 words!(
     webhook_list_order_words,

@@ -180,11 +180,9 @@ pub struct BetaManagedAgentsBedrockAgent {
     pub version: i32,
     /// The IAM role that a session of this agent can take when its create-session request names no role
     /// (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`.
-    /// It is set when the agent is created and never changes, so every version returns the same value.
-    /// A different role needs a new agent. This field does not limit the roles of the agent's sessions:
-    /// a create-session request can name another role. It is not the execution role of the session's
-    /// sandbox. This field is null only for an agent that was stored with no role, which no request
-    /// can create.
+    /// This field does not limit the roles of the agent's sessions: a create-session request can name
+    /// another role. It is not the execution role of the session's sandbox. This field is null only for
+    /// an agent that was stored with no role, which no request can create.
     #[wire(lazy)]
     pub execution_identity: Option<BetaManagedAgentsBedrockExecutionIdentity>,
     pub(crate) rest: Rest,
@@ -422,7 +420,7 @@ impl BetaManagedAgentsBedrockAgentToolParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -496,7 +494,7 @@ impl From<BetaManagedAgentsMemoryToolset20261030Params>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockAgentToolParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockAgentToolParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -504,7 +502,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockAgentToolParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -576,7 +574,7 @@ impl BetaManagedAgentsBedrockExecutionIdentityParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -601,7 +599,7 @@ impl From<BetaManagedAgentsAwsRoleExecutionIdentityParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockExecutionIdentityParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockExecutionIdentityParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -609,7 +607,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockExecutionIdentityPar
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -683,7 +681,7 @@ impl BetaManagedAgentsBedrockModelParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -716,7 +714,7 @@ impl From<BetaManagedAgentsBedrockModelConfigParams> for BetaManagedAgentsBedroc
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockModelParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockModelParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -724,7 +722,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockModelParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -856,7 +854,7 @@ impl BetaManagedAgentsBedrockMultiagentParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -881,7 +879,7 @@ impl From<BetaManagedAgentsBedrockMultiagentCoordinatorParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockMultiagentParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockMultiagentParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -889,7 +887,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockMultiagentParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -962,7 +960,7 @@ impl BetaManagedAgentsBedrockMultiagentRosterEntryParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1017,7 +1015,7 @@ impl From<BetaManagedAgentsMultiagentSelfParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockMultiagentRosterEntryParams {
+impl TryFrom<Value> for BetaManagedAgentsBedrockMultiagentRosterEntryParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1025,12 +1023,13 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBedrockMultiagentRosterEntr
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
 
-/// The caller that made a request: a person or an IAM role.
+/// The caller that made a request: a person, an IAM role, an IAM user or an AWS account's root user.
+/// Treat a `type` you don't know as an unknown caller.
 #[derive(Clone, Debug, PartialEq, Union)]
 #[wire(reply, by = "type")]
 #[non_exhaustive]
@@ -1045,6 +1044,16 @@ pub enum BetaManagedAgentsCallerIdentity {
     /// `"type": "role_actor"`
     #[wire("role_actor")]
     RoleActor(BetaManagedAgentsRoleActor),
+    /// An IAM user.
+    ///
+    /// `"type": "iam_user_actor"`
+    #[wire("iam_user_actor")]
+    IamUserActor(BetaManagedAgentsIamUserActor),
+    /// The root user of an AWS account.
+    ///
+    /// `"type": "root_user_actor"`
+    #[wire("root_user_actor")]
+    RootUserActor(BetaManagedAgentsRootUserActor),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -1059,7 +1068,24 @@ impl BetaManagedAgentsCallerIdentity {
         match self {
             Self::PersonActor(_) => "person_actor",
             Self::RoleActor(_) => "role_actor",
+            Self::IamUserActor(_) => "iam_user_actor",
+            Self::RootUserActor(_) => "root_user_actor",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+
+    /// Returns the variant's `arn` field, or `None` if there is none.
+    ///
+    /// This works for `Unknown` too.
+    #[must_use]
+    #[inline]
+    pub fn arn(&self) -> Option<&str> {
+        match self {
+            Self::RoleActor(value) => Some(value.arn.as_str()),
+            Self::IamUserActor(value) => Some(value.arn.as_str()),
+            Self::RootUserActor(value) => Some(value.arn.as_str()),
+            Self::Unknown(value) => value.as_json()["arn"].as_str(),
+            _ => None,
         }
     }
 }
@@ -1075,6 +1101,20 @@ impl From<BetaManagedAgentsRoleActor> for BetaManagedAgentsCallerIdentity {
     #[inline]
     fn from(value: BetaManagedAgentsRoleActor) -> Self {
         Self::RoleActor(value)
+    }
+}
+
+impl From<BetaManagedAgentsIamUserActor> for BetaManagedAgentsCallerIdentity {
+    #[inline]
+    fn from(value: BetaManagedAgentsIamUserActor) -> Self {
+        Self::IamUserActor(value)
+    }
+}
+
+impl From<BetaManagedAgentsRootUserActor> for BetaManagedAgentsCallerIdentity {
+    #[inline]
+    fn from(value: BetaManagedAgentsRootUserActor) -> Self {
+        Self::RootUserActor(value)
     }
 }
 
@@ -1135,7 +1175,7 @@ impl BetaManagedAgentsGatewayMcpServerParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1160,7 +1200,7 @@ impl From<BetaManagedAgentsAwsAgentCoreGatewayMcpServerParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsGatewayMcpServerParams {
+impl TryFrom<Value> for BetaManagedAgentsGatewayMcpServerParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1168,9 +1208,23 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsGatewayMcpServerParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
+}
+
+/// An IAM user.
+///
+/// On the wire: a JSON object with `"type": "iam_user_actor"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "iam_user_actor")]
+#[non_exhaustive]
+pub struct BetaManagedAgentsIamUserActor {
+    /// The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+    pub arn: String,
+    /// The IAM user's unique ID.
+    pub iam_user_id: String,
+    pub(crate) rest: Rest,
 }
 
 /// Configuration for a specific memory tool, with every default filled in.
@@ -1492,6 +1546,18 @@ pub struct BetaManagedAgentsRoleActor {
     pub(crate) rest: Rest,
 }
 
+/// The root user of an AWS account.
+///
+/// On the wire: a JSON object with `"type": "root_user_actor"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "root_user_actor")]
+#[non_exhaustive]
+pub struct BetaManagedAgentsRootUserActor {
+    /// The root user's ARN.
+    pub arn: String,
+    pub(crate) rest: Rest,
+}
+
 /// An S3 folder that contains skills, as returned in API responses.
 ///
 /// On the wire: a JSON object with `"type": "s3_mount"`.
@@ -1509,12 +1575,12 @@ pub struct BetaManagedAgentsS3MountSkill {
 }
 
 /// An S3 folder that contains skills. It is mounted read-only at `mount_path` each time the session's
-/// sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or
-/// any request that names this entry fails with a 400 error. The session's `environment_id` must name
+/// sandbox starts. If S3 folders and files are not turned on for your account, any request that names
+/// this entry fails with a 400 error: ask your AWS contact. The session's `environment_id` must name
 /// an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must
 /// be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build
 /// one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails
-/// with `s3_mount_error`. The session's agent must have the `read` tool enabled. The runtime's execution
+/// with `s3_mount_error`. The session's agent must have the `read` tool enabled. The sandbox's execution
 /// role must be able to list and read the folder. That role is not the one in `execution_identity`.
 ///
 /// On the wire: a JSON object with `"type": "s3_mount"`.
@@ -1747,12 +1813,11 @@ impl From<BetaManagedAgentsS3MountSkill> for BetaManagedAgentsSandboxSkill {
 /// A folder of skills for the session's sandbox. If the folder holds a `SKILL.md` file, it is one skill.
 /// Otherwise, each direct subfolder that holds a `SKILL.md` file is a skill. The model gets a list of
 /// the skills only if the session's agent has the `bash` tool enabled. The service runs a fixed command
-/// in the sandbox to make the list, and it never asks the client to confirm that command. If the `bash`
-/// tool's permission policy is `auto`, the list can be missing. Only the settings on the session's agent
-/// count, and they apply to every agent in that agent's `multiagent` roster. The list can also be missing
-/// when the sandbox is slow to start, or when those settings change to allow it only after the session's
-/// first model request. Without the list of skills, the model gets only the folder's path, and it must
-/// find the skills itself.
+/// in the sandbox to make the list, and it never asks the client to confirm that command. Only the `bash`
+/// settings on the session's agent count, and they apply to every agent in that agent's `multiagent`
+/// roster. The list can be missing when the sandbox is slow to start, or when those settings change to
+/// allow it only after the session's first model request. Without the list of skills, the model gets
+/// only the folder's path, and it must find the skills itself.
 #[derive(Clone, Debug, PartialEq, Union)]
 #[wire(request, by = "type")]
 #[non_exhaustive]
@@ -1764,13 +1829,13 @@ pub enum BetaManagedAgentsSandboxSkillParams {
     #[wire("sandbox_path")]
     SandboxPath(BetaManagedAgentsSandboxPathSkillParams),
     /// An S3 folder that contains skills. It is mounted read-only at `mount_path` each time the session's
-    /// sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact),
-    /// or any request that names this entry fails with a 400 error. The session's `environment_id` must
-    /// name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image
+    /// sandbox starts. If S3 folders and files are not turned on for your account, any request that names
+    /// this entry fails with a 400 error: ask your AWS contact. The session's `environment_id` must name
+    /// an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image
     /// must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how
     /// to build one). Otherwise the create-session request fails with a 400 error, or every start of
     /// the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled.
-    /// The runtime's execution role must be able to list and read the folder. That role is not the one
+    /// The sandbox's execution role must be able to list and read the folder. That role is not the one
     /// in `execution_identity`.
     ///
     /// `"type": "s3_mount"`
@@ -1797,7 +1862,7 @@ impl BetaManagedAgentsSandboxSkillParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1828,7 +1893,7 @@ impl From<BetaManagedAgentsS3MountSkillParams> for BetaManagedAgentsSandboxSkill
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsSandboxSkillParams {
+impl TryFrom<Value> for BetaManagedAgentsSandboxSkillParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1836,7 +1901,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsSandboxSkillParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

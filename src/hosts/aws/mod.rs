@@ -353,8 +353,8 @@ impl Beta {
     ///
     /// Only the methods that Claude Platform on AWS supports are available.
     #[must_use]
-    pub fn user_profiles(&self) -> beta::UserProfiles {
-        beta::UserProfiles(self.0.user_profiles())
+    pub fn user_profiles(&self) -> crate::hosts::aws::beta::UserProfiles {
+        crate::hosts::aws::beta::UserProfiles(self.0.user_profiles())
     }
 
     /// Returns a handle to the `beta.dreams` resource.

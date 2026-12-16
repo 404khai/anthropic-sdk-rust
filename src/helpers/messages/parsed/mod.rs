@@ -186,13 +186,7 @@ impl Messages {
         call.add_to_header(crate::dispatch::HELPER_HEADER, "messages.parse")
             .with_reader(|reply| {
                 let message = reply.json::<stable::Message>()?;
-                let parsed_output = message.parse_output().and_then(|output| {
-                    // `T` may skip what a `Value` cannot hold, such as the number 1e999.
-                    if message.parse_output::<serde_json::Value>().is_ok() {
-                        message.parse_output::<limits::WithinLimits<T>>()?;
-                    }
-                    Ok(output)
-                });
+                let parsed_output = message.output_with(limits::read_within_limits);
                 Ok(ParsedMessage {
                     message,
                     parsed_output,
@@ -226,11 +220,15 @@ impl stable::Message {
     /// This method does not check the ranges and lengths in the schema of `T`.
     /// [`Messages::parse`](crate::resources::messages::Messages::parse) does.
     pub fn parse_output<T: DeserializeOwned>(&self) -> Result<T, OutputError> {
+        self.output_with(read)
+    }
+
+    fn output_with<T>(&self, read: fn(&str) -> serde_json::Result<T>) -> Result<T, OutputError> {
         let texts = self.last_attempt().iter().map(|block| match block {
             stable::ContentBlock::Text(block) => Some(block.text.as_str()),
             _ => None,
         });
-        output(texts, self.stop_reason.as_ref(), self.request_id())
+        output(texts, self.stop_reason.as_ref(), self.request_id(), read)
     }
 
     /// The blocks after the last `fallback` block, or all blocks if there is none.
@@ -247,7 +245,7 @@ impl stable::TextBlock {
     ///
     /// Returns a [`ParseJsonError`] if the text does not match `T`.
     pub fn parse_output<T: DeserializeOwned>(&self) -> Result<T, ParseJsonError> {
-        parse(&self.text, None)
+        parse(&self.text, None, read)
     }
 }
 
@@ -288,10 +286,11 @@ fn config_with_format<F: serde::Serialize>(
 }
 
 /// Finds and parses the output. `texts` has the text of each block, or `None` if it is no text block.
-fn output<'a, T: DeserializeOwned, R: AsRef<str> + Clone>(
+fn output<'a, T, R: AsRef<str> + Clone>(
     texts: impl DoubleEndedIterator<Item = Option<&'a str>>,
     stop_reason: Option<&R>,
     request_id: Option<&str>,
+    read: fn(&str) -> serde_json::Result<T>,
 ) -> Result<T, OutputError<R>> {
     use BetaStopReason::{
         Compaction, EndTurn, MaxTokens, ModelContextWindowExceeded, PauseTurn, Refusal,
@@ -304,7 +303,7 @@ fn output<'a, T: DeserializeOwned, R: AsRef<str> + Clone>(
         let text = (texts.next().flatten())
             .filter(|text| !may_be_cut(text))
             .ok_or(OutputError::Incomplete {})?;
-        return parse(text, request_id).map_err(OutputError::Mismatch);
+        return parse(text, request_id, read).map_err(OutputError::Mismatch);
     };
     let mut texts = texts.filter(|text| !text.is_some_and(|text| text.trim().is_empty()));
     let id = request_id.map(str::to_owned);
@@ -319,13 +318,13 @@ fn output<'a, T: DeserializeOwned, R: AsRef<str> + Clone>(
                 .flatten()
                 .next()
                 .ok_or(OutputError::NoText { request_id: id })?;
-            parse(text, request_id).map_err(OutputError::Mismatch)
+            parse(text, request_id, read).map_err(OutputError::Mismatch)
         }
         Refusal => Err(RefusalError { request_id: id }.into()),
         MaxTokens | ToolUse | PauseTurn | ModelContextWindowExceeded | Compaction => Err(stopped()),
         _ => (texts.next().flatten())
             .filter(|text| !text.ends_with(|c: char| c.is_ascii_digit()))
-            .and_then(|text| parse(text, None).ok())
+            .and_then(|text| parse(text, None, read).ok())
             .ok_or_else(stopped),
     }
 }
@@ -338,7 +337,16 @@ fn may_be_cut(text: &str) -> bool {
     }
 }
 
-fn parse<T: DeserializeOwned>(text: &str, request_id: Option<&str>) -> Result<T, ParseJsonError> {
+fn parse<T>(
+    text: &str,
+    request_id: Option<&str>,
+    read: fn(&str) -> serde_json::Result<T>,
+) -> Result<T, ParseJsonError> {
+    read(text)
+        .map_err(|source| ParseJsonError::new("the structured output", source, text, request_id))
+}
+
+fn read<T: DeserializeOwned>(text: &str) -> serde_json::Result<T> {
     crate::wire::with_lone_surrogates_replaced(text, |text| {
         crate::wire::refuse_reserved_in(text)?;
         let mut json = serde_json::Deserializer::from_str(text);
@@ -346,5 +354,4 @@ fn parse<T: DeserializeOwned>(text: &str, request_id: Option<&str>) -> Result<T,
         json.end()?;
         Ok(output)
     })
-    .map_err(|source| ParseJsonError::new("the structured output", source, text, request_id))
 }

@@ -127,17 +127,19 @@ fn details_with_a_known_code_have_their_variant() {
     let known = api(
         Some(400),
         &[],
-        "{\"error\":{\"details\":{\"error_code\":\"available_tools_limit_exceeded\"}}}",
+        "{\"error\":{\"details\":{\"error_code\":\"image_dimensions_too_large\",\"max_side_length_pixels\":1,\"paths\":[]}}}",
     );
     assert!(
         known
             .error_code()
-            .is_some_and(|code| code == "available_tools_limit_exceeded")
+            .is_some_and(|code| code == "image_dimensions_too_large")
     );
     assert!(
         matches!(
             known.details(),
-            Some(crate::types::shared::ErrorDetails::AvailableToolsLimitExceeded(_))
+            Some(crate::types::shared::ErrorDetails::ImageDimensionsTooLarge(
+                _
+            ))
         ),
         "{:?}",
         known.details()

@@ -3,6 +3,7 @@
 
 use anthropic::{
     Timestamp,
+    resources::beta::bedrock::Bedrock,
     types::beta::{
         AnthropicBeta,
         bedrock::memory_stores::memory_versions::{
@@ -16,12 +17,12 @@ use anthropic::{
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, headers_of, mock_client, route, test_client};
 
 #[tokio::test]
 async fn retrieve() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .retrieve(
@@ -39,7 +40,7 @@ async fn retrieve() {
 async fn retrieve_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memory_versions()
             .retrieve(
@@ -57,7 +58,7 @@ async fn retrieve_sends_its_default_headers() {
 #[tokio::test]
 async fn retrieve_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .retrieve(
@@ -76,7 +77,7 @@ async fn retrieve_with_all_params() {
 #[tokio::test]
 async fn retrieve_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .retrieve(
@@ -93,7 +94,7 @@ async fn retrieve_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn retrieve_rejects_empty_memory_version_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .retrieve(
@@ -110,7 +111,7 @@ async fn retrieve_rejects_empty_memory_version_id() {
 #[tokio::test]
 async fn list() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .list(BedrockMemoryVersionListParams::new(
@@ -125,7 +126,7 @@ async fn list() {
 async fn list_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memory_versions()
             .list(BedrockMemoryVersionListParams::new(
@@ -140,7 +141,7 @@ async fn list_sends_its_default_headers() {
 #[tokio::test]
 async fn list_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .list(
@@ -166,7 +167,7 @@ async fn list_with_all_params() {
 #[tokio::test]
 async fn list_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .list("")
@@ -178,7 +179,7 @@ async fn list_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn redact() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .redact(
@@ -196,7 +197,7 @@ async fn redact() {
 async fn redact_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .memory_versions()
             .redact(
@@ -214,7 +215,7 @@ async fn redact_sends_its_default_headers() {
 #[tokio::test]
 async fn redact_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .redact(
@@ -232,7 +233,7 @@ async fn redact_with_all_params() {
 #[tokio::test]
 async fn redact_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .redact(
@@ -249,7 +250,7 @@ async fn redact_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn redact_rejects_empty_memory_version_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .memory_versions()
         .redact(

@@ -419,7 +419,7 @@ impl ContentBlockParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -718,7 +718,7 @@ impl From<ContainerUploadBlockParam> for ContentBlockParam {
     }
 }
 
-impl TryFrom<serde_json::Value> for ContentBlockParam {
+impl TryFrom<Value> for ContentBlockParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -726,7 +726,7 @@ impl TryFrom<serde_json::Value> for ContentBlockParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -816,7 +816,7 @@ impl ContentBlockSourceContentUnion {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -854,7 +854,7 @@ impl From<&String> for ContentBlockSourceContentUnion {
     }
 }
 
-impl TryFrom<serde_json::Value> for ContentBlockSourceContentUnion {
+impl TryFrom<Value> for ContentBlockSourceContentUnion {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -862,7 +862,7 @@ impl TryFrom<serde_json::Value> for ContentBlockSourceContentUnion {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -925,7 +925,7 @@ impl ContentBlockSourceContent {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -995,7 +995,7 @@ impl From<ImageBlockParam> for ContentBlockSourceContent {
     }
 }
 
-impl TryFrom<serde_json::Value> for ContentBlockSourceContent {
+impl TryFrom<Value> for ContentBlockSourceContent {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1003,7 +1003,7 @@ impl TryFrom<serde_json::Value> for ContentBlockSourceContent {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

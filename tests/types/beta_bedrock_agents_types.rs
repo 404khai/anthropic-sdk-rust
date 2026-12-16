@@ -113,6 +113,8 @@ kinds!(
     "type",
     r#"{"type":"person_actor","issuer":"x","subject":"x"}"#,
     r#"{"type":"role_actor","arn":"x","role_id":"x"}"#,
+    r#"{"type":"iam_user_actor","arn":"x","iam_user_id":"x"}"#,
+    r#"{"type":"root_user_actor","arn":"x"}"#,
 );
 kinds!(
     beta_managed_agents_gateway_mcp_server_kinds,
@@ -125,6 +127,11 @@ kinds!(
     anthropic::types::beta::bedrock::agents::BetaManagedAgentsGatewayMcpServerParams,
     "type",
     r#"{"type":"aws_agentcore_gateway","gateway_arn":"x","name":"x"}"#,
+);
+reply!(
+    beta_managed_agents_iam_user_actor_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsIamUserActor,
+    r#"{"type":"iam_user_actor","arn":"x","iam_user_id":"x"}"#,
 );
 reply!(
     beta_managed_agents_memory_tool_config_reply,
@@ -159,6 +166,11 @@ reply!(
     beta_managed_agents_role_actor_reply,
     anthropic::types::beta::bedrock::agents::BetaManagedAgentsRoleActor,
     r#"{"type":"role_actor","arn":"x","role_id":"x"}"#,
+);
+reply!(
+    beta_managed_agents_root_user_actor_reply,
+    anthropic::types::beta::bedrock::agents::BetaManagedAgentsRootUserActor,
+    r#"{"type":"root_user_actor","arn":"x"}"#,
 );
 reply!(
     beta_managed_agents_s3_mount_skill_reply,

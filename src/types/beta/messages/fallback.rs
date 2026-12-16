@@ -183,7 +183,7 @@ impl From<BetaFallbackBlock> for BetaFallbackBlockParam {
         crate::wire::promote_unknown_fields(Self {
             from: value.from.into(),
             to: value.to.into(),
-            trigger: has_trigger.then(|| crate::wire::Wire::view(&value.trigger).to_value()),
+            trigger: has_trigger.then(|| Wire::view(&value.trigger).to_value()),
             rest: value.rest.convert(BetaFallbackBlock::SHAPE, Self::SHAPE),
         })
     }
@@ -867,7 +867,7 @@ impl BetaFallbackParamThinking {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -952,7 +952,7 @@ impl From<BetaThinkingConfigAdaptive> for BetaFallbackParamThinking {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaFallbackParamThinking {
+impl TryFrom<Value> for BetaFallbackParamThinking {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -960,7 +960,7 @@ impl TryFrom<serde_json::Value> for BetaFallbackParamThinking {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1013,12 +1013,12 @@ impl BetaFallbacksParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaFallbacksParam {
+impl TryFrom<Value> for BetaFallbacksParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1026,7 +1026,7 @@ impl TryFrom<serde_json::Value> for BetaFallbacksParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

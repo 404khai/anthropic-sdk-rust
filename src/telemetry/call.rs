@@ -162,7 +162,10 @@ impl CallSpan {
             content.reply(body);
         }
         let table = Table::of(call.operation);
-        if call.operation.created_id.is_some() || !table.response.is_empty() {
+        if call.operation.created_id.is_some()
+            || !table.response.is_empty()
+            || table.response_sums.is_some()
+        {
             let body = crate::wire::fields(body, |name| {
                 attributes::reads_reply_field(call.operation, name)
             });

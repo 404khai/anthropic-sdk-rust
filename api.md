@@ -343,6 +343,25 @@ Every client method. Awaiting the call returns the listed type.
 | `validate_archive(PluginMarketplaceValidateArchiveParams)`       | `POST /v1/organizations/plugin_marketplaces/validate_archive`    | `PluginMarketplaceValidationReport` |
 | `validate_repository(PluginMarketplaceValidateRepositoryParams)` | `POST /v1/organizations/plugin_marketplaces/validate_repository` | `PluginMarketplaceValidationReport` |
 
+## [`client.organization().telemetry_destinations()`](src/resources/organization/telemetry_destinations/mod.rs)
+
+| Method                                         | Endpoint                                                              | Returns                            |
+| ---------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------- |
+| `create(TelemetryDestinationCreateParams)`     | `POST /v1/organizations/telemetry_destinations`                       | `TelemetryDestination`             |
+| `retrieve(TelemetryDestinationRetrieveParams)` | `GET /v1/organizations/telemetry_destinations/{destination_id}`       | `TelemetryDestination`             |
+| `update(TelemetryDestinationUpdateParams)`     | `POST /v1/organizations/telemetry_destinations/{destination_id}`      | `TelemetryDestination`             |
+| `list(TelemetryDestinationListParams)`         | `GET /v1/organizations/telemetry_destinations`                        | `Page<TelemetryDestination>`       |
+| `delete(TelemetryDestinationDeleteParams)`     | `DELETE /v1/organizations/telemetry_destinations/{destination_id}`    | `DeletedTelemetryDestination`      |
+| `test(TelemetryDestinationTestParams)`         | `POST /v1/organizations/telemetry_destinations/{destination_id}/test` | `TelemetryDestinationTestResponse` |
+
+## [`client.organization().telemetry_destinations().workspaces()`](src/resources/organization/telemetry_destinations/workspaces.rs)
+
+| Method                          | Endpoint                                                                                     | Returns                                |
+| ------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `list(WorkspaceListParams)`     | `GET /v1/organizations/telemetry_destinations/{destination_id}/workspaces`                   | `Page<TelemetryDestinationWorkspace>`  |
+| `add(WorkspaceAddParams)`       | `POST /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}`   | `TelemetryDestinationWorkspace`        |
+| `remove(WorkspaceRemoveParams)` | `DELETE /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}` | `DeletedTelemetryDestinationWorkspace` |
+
 ## [`client.beta().models()`](src/resources/beta/models.rs)
 
 | Method                          | Endpoint                    | Returns               |

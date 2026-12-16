@@ -14,6 +14,15 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::BetaHeartbeatPreconditionFailedErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaWorkLeaseState;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaWorkLeaseStateState;
+
 /// Work resource representing a unit of work in a self-hosted environment.
 ///
 /// Work items are queued when sessions are created or when long-dormant sessions receive new messages.
@@ -645,7 +654,7 @@ impl WorkUpdateParams {
     ) -> Self {
         self.metadata = value
             .into_iter()
-            .map(|(key, value)| (key.into(), value.into_option()))
+            .map(|(key, item)| (key.into(), item.into_option()))
             .collect();
         self.rest.reset(Self::SHAPE, "metadata");
         self
@@ -1744,12 +1753,3 @@ impl WorkStopParams {
         .json(self))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaHeartbeatPreconditionFailedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaWorkLeaseState;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaWorkLeaseStateState;

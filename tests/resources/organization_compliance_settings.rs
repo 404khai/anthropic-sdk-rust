@@ -5,7 +5,7 @@ use anthropic::types::organization::compliance_settings::{
     ComplianceSettingRetrieveParams, ComplianceSettingUpdateParams, ComplianceSettingsStateParam,
 };
 
-use crate::support::*;
+use crate::support::mock_client;
 
 #[tokio::test]
 async fn retrieve() {

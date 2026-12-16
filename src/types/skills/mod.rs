@@ -121,26 +121,6 @@ impl Skill {
     }
 }
 
-/// A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
-///
-/// On the wire: a JSON object with `"error_code": "skill_read_blocked_undecryptable"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "skill_read_blocked_undecryptable"))]
-#[non_exhaustive]
-pub struct SkillReadBlockedUndecryptableErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl SkillReadBlockedUndecryptableErrorDetails {
-    /// Returns the `error_code` field. It is normally `skill_read_blocked_undecryptable`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
 /// The type of the [`Skill::source`] field.
 ///
 /// [`Skill::source`]: field@crate::types::skills::Skill::source

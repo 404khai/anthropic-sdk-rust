@@ -39,7 +39,7 @@ reply!(
 );
 words!(
     api_key_created_by_type_words,
-    anthropic::types::organization::api_keys::ApiKeyCreatedByType
+    anthropic::types::organization::api_keys::ApiKeyCreatedByType,
 );
 reply!(
     api_key_organization_scope_reply,

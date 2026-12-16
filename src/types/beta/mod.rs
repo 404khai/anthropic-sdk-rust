@@ -148,19 +148,444 @@ pub mod vaults;
 /// Params and responses of `client.beta().webhooks()`.
 pub mod webhooks;
 
-mod anthropic;
-mod connector;
-mod error;
-mod external;
-mod ip;
-mod storage;
+/// Beta names you can send in the `anthropic-beta` header.
+///
+/// See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and
+/// where to find the name a feature needs.
+///
+/// Any string converts into this type, so you can send values that are newer than this version of the SDK.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
+#[non_exhaustive]
+pub enum AnthropicBeta {
+    /// Wire value: `computer-use-2024-10-22`.
+    ComputerUse2024_10_22,
+    /// Wire value: `computer-use-2025-01-24`.
+    ComputerUse2025_01_24,
+    /// Wire value: `output-128k-2025-02-19`.
+    Output128k2025_02_19,
+    /// Wire value: `mcp-client-2025-04-04`.
+    McpClient2025_04_04,
+    /// Wire value: `mcp-client-2025-11-20`.
+    McpClient2025_11_20,
+    /// Wire value: `dev-full-thinking-2025-05-14`.
+    DevFullThinking2025_05_14,
+    /// Wire value: `interleaved-thinking-2025-05-14`.
+    InterleavedThinking2025_05_14,
+    /// Wire value: `code-execution-2025-05-22`.
+    CodeExecution2025_05_22,
+    /// Wire value: `context-1m-2025-08-07`.
+    Context1m2025_08_07,
+    /// Wire value: `context-management-2025-06-27`.
+    ContextManagement2025_06_27,
+    /// Wire value: `model-context-window-exceeded-2025-08-26`.
+    ModelContextWindowExceeded2025_08_26,
+    /// Wire value: `fast-mode-2026-02-01`.
+    FastMode2026_02_01,
+    /// Wire value: `output-300k-2026-03-24`.
+    Output300k2026_03_24,
+    /// Wire value: `user-profiles-2026-03-24`.
+    UserProfiles2026_03_24,
+    /// Wire value: `user-profiles-2026-08-18`.
+    UserProfiles2026_08_18,
+    /// Wire value: `user-profiles-2026-09-04`.
+    UserProfiles2026_09_04,
+    /// Wire value: `advisor-tool-2026-03-01`.
+    AdvisorTool2026_03_01,
+    /// Wire value: `managed-agents-2026-04-01`.
+    ManagedAgents2026_04_01,
+    /// Wire value: `dreaming-2026-04-21`.
+    Dreaming2026_04_21,
+    /// Wire value: `thinking-token-count-2026-05-13`.
+    ThinkingTokenCount2026_05_13,
+    /// Wire value: `server-side-fallback-2026-06-01`.
+    ServerSideFallback2026_06_01,
+    /// Wire value: `server-side-fallback-2026-07-01`.
+    ServerSideFallback2026_07_01,
+    /// Wire value: `fallback-credit-2026-06-01`.
+    FallbackCredit2026_06_01,
+    /// Wire value: `fallback-credit-2026-07-01`.
+    FallbackCredit2026_07_01,
+    /// Wire value: `agent-memory-2026-07-22`.
+    AgentMemory2026_07_22,
+    /// Wire value: `mid-conversation-tool-changes-2026-07-01`.
+    MidConversationToolChanges2026_07_01,
+    /// Wire value: `compact-2026-01-12`.
+    Compact2026_01_12,
+    /// Wire value: `computer-use-2025-11-24`.
+    ComputerUse2025_11_24,
+    /// Wire value: `mcp-tunnels-2026-06-22`.
+    McpTunnels2026_06_22,
+    /// Wire value: `structured-outputs-2025-11-13`.
+    StructuredOutputs2025_11_13,
+    /// Wire value: `task-budgets-2026-03-13`.
+    TaskBudgets2026_03_13,
+    /// Wire value: `thinking-display-updates-2026-08-18`.
+    ThinkingDisplayUpdates2026_08_18,
+    /// Wire value: `mid-conversation-output-config-2026-07-01`.
+    MidConversationOutputConfig2026_07_01,
+    /// Wire value: `thinking-binding-controls-2026-08-01`.
+    ThinkingBindingControls2026_08_01,
+    /// Wire value: `mid-conversation-system-clear-at-2026-08-21`.
+    MidConversationSystemClearAt2026_08_21,
+    /// Wire value: `compact-2026-09-04`.
+    Compact2026_09_04,
+    /// Wire value: `inline-tools-2026-09-15`.
+    InlineTools2026_09_15,
+    /// Wire value: `mcp-client-2026-09-15`.
+    McpClient2026_09_15,
+    /// Wire value: `ce-plugins-2026-09-01`.
+    CePlugins2026_09_01,
+    /// Wire value: `spend-limit-reads-2026-09-26`.
+    SpendLimitReads2026_09_26,
+    /// Wire value: `telemetry-destinations-2026-08-11`.
+    TelemetryDestinations2026_08_11,
+    /// Wire value: `webhooks-2026-10-07`.
+    Webhooks2026_10_07,
+    /// Wire value: `admin-user-sign-out-2026-10-08`.
+    AdminUserSignOut2026_10_08,
+    /// Wire value: `message-threads-2026-08-12`.
+    MessageThreads2026_08_12,
+    /// Wire value: `analytics-usage-cost-2026-08-24`.
+    AnalyticsUsageCost2026_08_24,
+    /// Wire value: `experimental-claude-tag-2026-10-21`.
+    ExperimentalClaudeTag2026_10_21,
+    /// Wire value: `message-batches-2024-09-24`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    MessageBatches2024_09_24,
+    /// Wire value: `prompt-caching-2024-07-31`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    PromptCaching2024_07_31,
+    /// Wire value: `pdfs-2024-09-25`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    Pdfs2024_09_25,
+    /// Wire value: `token-counting-2024-11-01`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    TokenCounting2024_11_01,
+    /// Wire value: `token-efficient-tools-2025-02-19`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    TokenEfficientTools2025_02_19,
+    /// Wire value: `files-api-2025-04-14`.
+    #[deprecated(
+        note = "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>"
+    )]
+    FilesApi2025_04_14,
+    /// Wire value: `extended-cache-ttl-2025-04-11`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    ExtendedCacheTtl2025_04_11,
+    /// Wire value: `skills-2025-10-02`.
+    #[deprecated(
+        note = "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>"
+    )]
+    Skills2025_10_02,
+    /// Wire value: `cache-diagnosis-2026-04-07`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    CacheDiagnosis2026_04_07,
+    /// Wire value: `ce-user-management-2026-07-13`.
+    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
+    CeUserManagement2026_07_13,
+    /// Wire value: `admin-ip-allowlist-2026-10-22`.
+    AdminIpAllowlist2026_10_22,
+    /// Wire value: `ce-claude-code-managed-settings-2026-10-06`.
+    CeClaudeCodeManagedSettings2026_10_06,
+    /// Wire value: `ce-connectors-2026-09-16`.
+    CeConnectors2026_09_16,
+    /// Wire value: `ce-project-tags-2026-10-09`.
+    CeProjectTags2026_10_09,
+    /// Wire value: `efs-2026-10-01`.
+    Efs2026_10_01,
+    /// Wire value: `google-managed-data-controls-2026-09-01`.
+    GoogleManagedDataControls2026_09_01,
+    /// Wire value: `platform-efs-attestation-2026-11-05`.
+    PlatformEfsAttestation2026_11_05,
+    /// Wire value: `user-profiles-billing-2026-10-01`.
+    UserProfilesBilling2026_10_01,
+    /// A value that this type does not list. Make one with `from`. In a `match`, use `_`
+    /// instead of `Other`, because a later version may add a variant for the value.
+    Other(OtherValue),
+}
 
-pub use anthropic::*;
-pub use connector::*;
-pub use error::*;
-pub use external::*;
-pub use ip::*;
-pub use storage::*;
+impl AnthropicBeta {
+    /// Returns the string that the API uses for the value.
+    #[inline]
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::ComputerUse2024_10_22 => "computer-use-2024-10-22",
+            Self::ComputerUse2025_01_24 => "computer-use-2025-01-24",
+            Self::Output128k2025_02_19 => "output-128k-2025-02-19",
+            Self::McpClient2025_04_04 => "mcp-client-2025-04-04",
+            Self::McpClient2025_11_20 => "mcp-client-2025-11-20",
+            Self::DevFullThinking2025_05_14 => "dev-full-thinking-2025-05-14",
+            Self::InterleavedThinking2025_05_14 => "interleaved-thinking-2025-05-14",
+            Self::CodeExecution2025_05_22 => "code-execution-2025-05-22",
+            Self::Context1m2025_08_07 => "context-1m-2025-08-07",
+            Self::ContextManagement2025_06_27 => "context-management-2025-06-27",
+            Self::ModelContextWindowExceeded2025_08_26 => {
+                "model-context-window-exceeded-2025-08-26"
+            }
+            Self::FastMode2026_02_01 => "fast-mode-2026-02-01",
+            Self::Output300k2026_03_24 => "output-300k-2026-03-24",
+            Self::UserProfiles2026_03_24 => "user-profiles-2026-03-24",
+            Self::UserProfiles2026_08_18 => "user-profiles-2026-08-18",
+            Self::UserProfiles2026_09_04 => "user-profiles-2026-09-04",
+            Self::AdvisorTool2026_03_01 => "advisor-tool-2026-03-01",
+            Self::ManagedAgents2026_04_01 => "managed-agents-2026-04-01",
+            Self::Dreaming2026_04_21 => "dreaming-2026-04-21",
+            Self::ThinkingTokenCount2026_05_13 => "thinking-token-count-2026-05-13",
+            Self::ServerSideFallback2026_06_01 => "server-side-fallback-2026-06-01",
+            Self::ServerSideFallback2026_07_01 => "server-side-fallback-2026-07-01",
+            Self::FallbackCredit2026_06_01 => "fallback-credit-2026-06-01",
+            Self::FallbackCredit2026_07_01 => "fallback-credit-2026-07-01",
+            Self::AgentMemory2026_07_22 => "agent-memory-2026-07-22",
+            Self::MidConversationToolChanges2026_07_01 => {
+                "mid-conversation-tool-changes-2026-07-01"
+            }
+            Self::Compact2026_01_12 => "compact-2026-01-12",
+            Self::ComputerUse2025_11_24 => "computer-use-2025-11-24",
+            Self::McpTunnels2026_06_22 => "mcp-tunnels-2026-06-22",
+            Self::StructuredOutputs2025_11_13 => "structured-outputs-2025-11-13",
+            Self::TaskBudgets2026_03_13 => "task-budgets-2026-03-13",
+            Self::ThinkingDisplayUpdates2026_08_18 => "thinking-display-updates-2026-08-18",
+            Self::MidConversationOutputConfig2026_07_01 => {
+                "mid-conversation-output-config-2026-07-01"
+            }
+            Self::ThinkingBindingControls2026_08_01 => "thinking-binding-controls-2026-08-01",
+            Self::MidConversationSystemClearAt2026_08_21 => {
+                "mid-conversation-system-clear-at-2026-08-21"
+            }
+            Self::Compact2026_09_04 => "compact-2026-09-04",
+            Self::InlineTools2026_09_15 => "inline-tools-2026-09-15",
+            Self::McpClient2026_09_15 => "mcp-client-2026-09-15",
+            Self::CePlugins2026_09_01 => "ce-plugins-2026-09-01",
+            Self::SpendLimitReads2026_09_26 => "spend-limit-reads-2026-09-26",
+            Self::TelemetryDestinations2026_08_11 => "telemetry-destinations-2026-08-11",
+            Self::Webhooks2026_10_07 => "webhooks-2026-10-07",
+            Self::AdminUserSignOut2026_10_08 => "admin-user-sign-out-2026-10-08",
+            Self::MessageThreads2026_08_12 => "message-threads-2026-08-12",
+            Self::AnalyticsUsageCost2026_08_24 => "analytics-usage-cost-2026-08-24",
+            Self::ExperimentalClaudeTag2026_10_21 => "experimental-claude-tag-2026-10-21",
+            Self::MessageBatches2024_09_24 => "message-batches-2024-09-24",
+            Self::PromptCaching2024_07_31 => "prompt-caching-2024-07-31",
+            Self::Pdfs2024_09_25 => "pdfs-2024-09-25",
+            Self::TokenCounting2024_11_01 => "token-counting-2024-11-01",
+            Self::TokenEfficientTools2025_02_19 => "token-efficient-tools-2025-02-19",
+            Self::FilesApi2025_04_14 => "files-api-2025-04-14",
+            Self::ExtendedCacheTtl2025_04_11 => "extended-cache-ttl-2025-04-11",
+            Self::Skills2025_10_02 => "skills-2025-10-02",
+            Self::CacheDiagnosis2026_04_07 => "cache-diagnosis-2026-04-07",
+            Self::CeUserManagement2026_07_13 => "ce-user-management-2026-07-13",
+            Self::AdminIpAllowlist2026_10_22 => "admin-ip-allowlist-2026-10-22",
+            Self::CeClaudeCodeManagedSettings2026_10_06 => {
+                "ce-claude-code-managed-settings-2026-10-06"
+            }
+            Self::CeConnectors2026_09_16 => "ce-connectors-2026-09-16",
+            Self::CeProjectTags2026_10_09 => "ce-project-tags-2026-10-09",
+            Self::Efs2026_10_01 => "efs-2026-10-01",
+            Self::GoogleManagedDataControls2026_09_01 => "google-managed-data-controls-2026-09-01",
+            Self::PlatformEfsAttestation2026_11_05 => "platform-efs-attestation-2026-11-05",
+            Self::UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
+            Self::Other(value) => value.0.as_str(),
+        }
+    }
+
+    /// Returns the values that this version of the SDK knows.
+    #[inline]
+    #[must_use]
+    pub const fn values() -> &'static [&'static str] {
+        &[
+            "computer-use-2024-10-22",
+            "computer-use-2025-01-24",
+            "output-128k-2025-02-19",
+            "mcp-client-2025-04-04",
+            "mcp-client-2025-11-20",
+            "dev-full-thinking-2025-05-14",
+            "interleaved-thinking-2025-05-14",
+            "code-execution-2025-05-22",
+            "context-1m-2025-08-07",
+            "context-management-2025-06-27",
+            "model-context-window-exceeded-2025-08-26",
+            "fast-mode-2026-02-01",
+            "output-300k-2026-03-24",
+            "user-profiles-2026-03-24",
+            "user-profiles-2026-08-18",
+            "user-profiles-2026-09-04",
+            "advisor-tool-2026-03-01",
+            "managed-agents-2026-04-01",
+            "dreaming-2026-04-21",
+            "thinking-token-count-2026-05-13",
+            "server-side-fallback-2026-06-01",
+            "server-side-fallback-2026-07-01",
+            "fallback-credit-2026-06-01",
+            "fallback-credit-2026-07-01",
+            "agent-memory-2026-07-22",
+            "mid-conversation-tool-changes-2026-07-01",
+            "compact-2026-01-12",
+            "computer-use-2025-11-24",
+            "mcp-tunnels-2026-06-22",
+            "structured-outputs-2025-11-13",
+            "task-budgets-2026-03-13",
+            "thinking-display-updates-2026-08-18",
+            "mid-conversation-output-config-2026-07-01",
+            "thinking-binding-controls-2026-08-01",
+            "mid-conversation-system-clear-at-2026-08-21",
+            "compact-2026-09-04",
+            "inline-tools-2026-09-15",
+            "mcp-client-2026-09-15",
+            "ce-plugins-2026-09-01",
+            "spend-limit-reads-2026-09-26",
+            "telemetry-destinations-2026-08-11",
+            "webhooks-2026-10-07",
+            "admin-user-sign-out-2026-10-08",
+            "message-threads-2026-08-12",
+            "analytics-usage-cost-2026-08-24",
+            "experimental-claude-tag-2026-10-21",
+            "message-batches-2024-09-24",
+            "prompt-caching-2024-07-31",
+            "pdfs-2024-09-25",
+            "token-counting-2024-11-01",
+            "token-efficient-tools-2025-02-19",
+            "files-api-2025-04-14",
+            "extended-cache-ttl-2025-04-11",
+            "skills-2025-10-02",
+            "cache-diagnosis-2026-04-07",
+            "ce-user-management-2026-07-13",
+            "admin-ip-allowlist-2026-10-22",
+            "ce-claude-code-managed-settings-2026-10-06",
+            "ce-connectors-2026-09-16",
+            "ce-project-tags-2026-10-09",
+            "efs-2026-10-01",
+            "google-managed-data-controls-2026-09-01",
+            "platform-efs-attestation-2026-11-05",
+            "user-profiles-billing-2026-10-01",
+        ]
+    }
+
+    #[inline]
+    fn known(text: &str) -> Option<Self> {
+        match text {
+            "computer-use-2024-10-22" => Some(Self::ComputerUse2024_10_22),
+            "computer-use-2025-01-24" => Some(Self::ComputerUse2025_01_24),
+            "output-128k-2025-02-19" => Some(Self::Output128k2025_02_19),
+            "mcp-client-2025-04-04" => Some(Self::McpClient2025_04_04),
+            "mcp-client-2025-11-20" => Some(Self::McpClient2025_11_20),
+            "dev-full-thinking-2025-05-14" => Some(Self::DevFullThinking2025_05_14),
+            "interleaved-thinking-2025-05-14" => Some(Self::InterleavedThinking2025_05_14),
+            "code-execution-2025-05-22" => Some(Self::CodeExecution2025_05_22),
+            "context-1m-2025-08-07" => Some(Self::Context1m2025_08_07),
+            "context-management-2025-06-27" => Some(Self::ContextManagement2025_06_27),
+            "model-context-window-exceeded-2025-08-26" => {
+                Some(Self::ModelContextWindowExceeded2025_08_26)
+            }
+            "fast-mode-2026-02-01" => Some(Self::FastMode2026_02_01),
+            "output-300k-2026-03-24" => Some(Self::Output300k2026_03_24),
+            "user-profiles-2026-03-24" => Some(Self::UserProfiles2026_03_24),
+            "user-profiles-2026-08-18" => Some(Self::UserProfiles2026_08_18),
+            "user-profiles-2026-09-04" => Some(Self::UserProfiles2026_09_04),
+            "advisor-tool-2026-03-01" => Some(Self::AdvisorTool2026_03_01),
+            "managed-agents-2026-04-01" => Some(Self::ManagedAgents2026_04_01),
+            "dreaming-2026-04-21" => Some(Self::Dreaming2026_04_21),
+            "thinking-token-count-2026-05-13" => Some(Self::ThinkingTokenCount2026_05_13),
+            "server-side-fallback-2026-06-01" => Some(Self::ServerSideFallback2026_06_01),
+            "server-side-fallback-2026-07-01" => Some(Self::ServerSideFallback2026_07_01),
+            "fallback-credit-2026-06-01" => Some(Self::FallbackCredit2026_06_01),
+            "fallback-credit-2026-07-01" => Some(Self::FallbackCredit2026_07_01),
+            "agent-memory-2026-07-22" => Some(Self::AgentMemory2026_07_22),
+            "mid-conversation-tool-changes-2026-07-01" => {
+                Some(Self::MidConversationToolChanges2026_07_01)
+            }
+            "compact-2026-01-12" => Some(Self::Compact2026_01_12),
+            "computer-use-2025-11-24" => Some(Self::ComputerUse2025_11_24),
+            "mcp-tunnels-2026-06-22" => Some(Self::McpTunnels2026_06_22),
+            "structured-outputs-2025-11-13" => Some(Self::StructuredOutputs2025_11_13),
+            "task-budgets-2026-03-13" => Some(Self::TaskBudgets2026_03_13),
+            "thinking-display-updates-2026-08-18" => Some(Self::ThinkingDisplayUpdates2026_08_18),
+            "mid-conversation-output-config-2026-07-01" => {
+                Some(Self::MidConversationOutputConfig2026_07_01)
+            }
+            "thinking-binding-controls-2026-08-01" => Some(Self::ThinkingBindingControls2026_08_01),
+            "mid-conversation-system-clear-at-2026-08-21" => {
+                Some(Self::MidConversationSystemClearAt2026_08_21)
+            }
+            "compact-2026-09-04" => Some(Self::Compact2026_09_04),
+            "inline-tools-2026-09-15" => Some(Self::InlineTools2026_09_15),
+            "mcp-client-2026-09-15" => Some(Self::McpClient2026_09_15),
+            "ce-plugins-2026-09-01" => Some(Self::CePlugins2026_09_01),
+            "spend-limit-reads-2026-09-26" => Some(Self::SpendLimitReads2026_09_26),
+            "telemetry-destinations-2026-08-11" => Some(Self::TelemetryDestinations2026_08_11),
+            "webhooks-2026-10-07" => Some(Self::Webhooks2026_10_07),
+            "admin-user-sign-out-2026-10-08" => Some(Self::AdminUserSignOut2026_10_08),
+            "message-threads-2026-08-12" => Some(Self::MessageThreads2026_08_12),
+            "analytics-usage-cost-2026-08-24" => Some(Self::AnalyticsUsageCost2026_08_24),
+            "experimental-claude-tag-2026-10-21" => Some(Self::ExperimentalClaudeTag2026_10_21),
+            "message-batches-2024-09-24" => Some(Self::MessageBatches2024_09_24),
+            "prompt-caching-2024-07-31" => Some(Self::PromptCaching2024_07_31),
+            "pdfs-2024-09-25" => Some(Self::Pdfs2024_09_25),
+            "token-counting-2024-11-01" => Some(Self::TokenCounting2024_11_01),
+            "token-efficient-tools-2025-02-19" => Some(Self::TokenEfficientTools2025_02_19),
+            "files-api-2025-04-14" => Some(Self::FilesApi2025_04_14),
+            "extended-cache-ttl-2025-04-11" => Some(Self::ExtendedCacheTtl2025_04_11),
+            "skills-2025-10-02" => Some(Self::Skills2025_10_02),
+            "cache-diagnosis-2026-04-07" => Some(Self::CacheDiagnosis2026_04_07),
+            "ce-user-management-2026-07-13" => Some(Self::CeUserManagement2026_07_13),
+            "admin-ip-allowlist-2026-10-22" => Some(Self::AdminIpAllowlist2026_10_22),
+            "ce-claude-code-managed-settings-2026-10-06" => {
+                Some(Self::CeClaudeCodeManagedSettings2026_10_06)
+            }
+            "ce-connectors-2026-09-16" => Some(Self::CeConnectors2026_09_16),
+            "ce-project-tags-2026-10-09" => Some(Self::CeProjectTags2026_10_09),
+            "efs-2026-10-01" => Some(Self::Efs2026_10_01),
+            "google-managed-data-controls-2026-09-01" => {
+                Some(Self::GoogleManagedDataControls2026_09_01)
+            }
+            "platform-efs-attestation-2026-11-05" => Some(Self::PlatformEfsAttestation2026_11_05),
+            "user-profiles-billing-2026-10-01" => Some(Self::UserProfilesBilling2026_10_01),
+            _ => None,
+        }
+    }
+}
+
+impl From<&str> for AnthropicBeta {
+    #[inline]
+    fn from(text: &str) -> Self {
+        Self::known(text)
+            .unwrap_or_else(|| Self::Other(OtherValue(UnknownValue::new(text.to_owned()))))
+    }
+}
+
+impl From<String> for AnthropicBeta {
+    #[inline]
+    fn from(text: String) -> Self {
+        Self::known(&text).unwrap_or_else(|| Self::Other(OtherValue(UnknownValue::new(text))))
+    }
+}
+
+impl From<&String> for AnthropicBeta {
+    #[inline]
+    fn from(text: &String) -> Self {
+        text.as_str().into()
+    }
+}
+
+impl From<&Self> for AnthropicBeta {
+    #[inline]
+    fn from(value: &Self) -> Self {
+        value.clone()
+    }
+}
+
+impl AsRef<str> for AnthropicBeta {
+    #[inline]
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+
+impl std::fmt::Display for AnthropicBeta {
+    #[inline]
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.pad(self.as_str())
+    }
+}
 
 /// Carried by the [`BetaErrorObject::Api`], [`BetaDreamingErrorObject::Api`], and [`BetaManagedAgentsErrorObject::Api`] variants.
 ///
@@ -177,27 +602,6 @@ pub struct BetaApiErrorObject {
     #[wire(default = "\"Internal server error\"")]
     pub message: String,
     pub(crate) rest: Rest,
-}
-
-/// The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for
-/// a change.
-///
-/// On the wire: a JSON object with `"error_code": "api_key_scope_missing"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "api_key_scope_missing"))]
-#[non_exhaustive]
-pub struct BetaApiKeyScopeMissingErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaApiKeyScopeMissingErrorDetails {
-    /// Returns the `error_code` field. It is normally `api_key_scope_missing`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
 }
 
 /// Carried by the [`BetaErrorObject::Authentication`], [`BetaDreamingErrorObject::Authentication`], and
@@ -233,89 +637,6 @@ pub struct BetaBillingErrorObject {
     #[wire(default = "\"Billing error\"")]
     pub message: String,
     pub(crate) rest: Rest,
-}
-
-/// Anthropic has not approved customer-managed encryption keys for the organization, project or user
-/// profile this request applies to, or has paused or withdrawn its approval. If you did not expect this,
-/// contact Anthropic.
-///
-/// On the wire: a JSON object with `"error_code": "cmek_not_approved"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cmek_not_approved"))]
-#[non_exhaustive]
-pub struct BetaCmekNotApprovedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCmekNotApprovedErrorDetails {
-    /// Returns the `error_code` field. It is normally `cmek_not_approved`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The request is not supported for an organization that may use customer-managed encryption keys.
-///
-/// On the wire: a JSON object with `"error_code": "cmek_not_ruled_out"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cmek_not_ruled_out"))]
-#[non_exhaustive]
-pub struct BetaCmekNotRuledOutErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCmekNotRuledOutErrorDetails {
-    /// Returns the `error_code` field. It is normally `cmek_not_ruled_out`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The request is not supported for an organization that uses customer-managed encryption keys.
-///
-/// On the wire: a JSON object with `"error_code": "cmek_operation_unsupported"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cmek_operation_unsupported"))]
-#[non_exhaustive]
-pub struct BetaCmekOperationUnsupportedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCmekOperationUnsupportedErrorDetails {
-    /// Returns the `error_code` field. It is normally `cmek_operation_unsupported`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// This stored settings document currently cannot be read or replaced. Contact support, or, if you no
-/// longer need these settings, delete the group's settings or clear the default.
-///
-/// On the wire: a JSON object with `"error_code": "cmek_feature_unsupported"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cmek_feature_unsupported"))]
-#[non_exhaustive]
-pub struct BetaCmekFeatureUnsupportedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCmekFeatureUnsupportedErrorDetails {
-    /// Returns the `error_code` field. It is normally `cmek_feature_unsupported`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
 }
 
 /// The type of the [`BetaMonetaryAmount::currency`] field.
@@ -421,6 +742,176 @@ impl std::fmt::Display for BetaCurrency {
     }
 }
 
+/// The type of the [`BetaErrorResponse::error`] field.
+///
+/// [`BetaErrorResponse::error`]: field@crate::types::beta::BetaErrorResponse::error
+#[derive(Clone, Debug, PartialEq, Union)]
+#[wire(reply, by = "type")]
+#[non_exhaustive]
+pub enum BetaErrorObject {
+    /// `"type": "invalid_request_error"`
+    #[doc(alias = "invalid_request_error")]
+    #[wire("invalid_request_error")]
+    InvalidRequest(BetaInvalidRequestErrorObject),
+    /// `"type": "authentication_error"`
+    #[doc(alias = "authentication_error")]
+    #[wire("authentication_error")]
+    Authentication(BetaAuthenticationErrorObject),
+    /// `"type": "billing_error"`
+    #[doc(alias = "billing_error")]
+    #[wire("billing_error")]
+    Billing(BetaBillingErrorObject),
+    /// `"type": "permission_error"`
+    #[doc(alias = "permission_error")]
+    #[wire("permission_error")]
+    Permission(BetaPermissionErrorObject),
+    /// `"type": "not_found_error"`
+    #[doc(alias = "not_found_error")]
+    #[wire("not_found_error")]
+    NotFound(BetaNotFoundErrorObject),
+    /// `"type": "rate_limit_error"`
+    #[doc(alias = "rate_limit_error")]
+    #[wire("rate_limit_error")]
+    RateLimit(BetaRateLimitErrorObject),
+    /// `"type": "timeout_error"`
+    #[doc(alias = "timeout_error")]
+    #[wire("timeout_error")]
+    Timeout(BetaGatewayTimeoutErrorObject),
+    /// `"type": "api_error"`
+    #[doc(alias = "api_error")]
+    #[wire("api_error")]
+    Api(BetaApiErrorObject),
+    /// `"type": "overloaded_error"`
+    #[doc(alias = "overloaded_error")]
+    #[wire("overloaded_error")]
+    Overloaded(BetaOverloadedErrorObject),
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownVariant),
+}
+
+impl BetaErrorObject {
+    /// Returns the `type` of the variant. For `Unknown`, returns the `type` field of the JSON, or `""`
+    /// if it is missing or not a string.
+    #[inline]
+    #[must_use]
+    pub fn kind(&self) -> &str {
+        match self {
+            Self::InvalidRequest(_) => "invalid_request_error",
+            Self::Authentication(_) => "authentication_error",
+            Self::Billing(_) => "billing_error",
+            Self::Permission(_) => "permission_error",
+            Self::NotFound(_) => "not_found_error",
+            Self::RateLimit(_) => "rate_limit_error",
+            Self::Timeout(_) => "timeout_error",
+            Self::Api(_) => "api_error",
+            Self::Overloaded(_) => "overloaded_error",
+            Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+
+    /// Returns the variant's `message` field, or `None` if there is none.
+    ///
+    /// This works for `Unknown` too.
+    #[must_use]
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        match self {
+            Self::InvalidRequest(value) => Some(value.message.as_str()),
+            Self::Authentication(value) => Some(value.message.as_str()),
+            Self::Billing(value) => Some(value.message.as_str()),
+            Self::Permission(value) => Some(value.message.as_str()),
+            Self::NotFound(value) => Some(value.message.as_str()),
+            Self::RateLimit(value) => Some(value.message.as_str()),
+            Self::Timeout(value) => Some(value.message.as_str()),
+            Self::Api(value) => Some(value.message.as_str()),
+            Self::Overloaded(value) => Some(value.message.as_str()),
+            Self::Unknown(value) => value.as_json()["message"].as_str(),
+        }
+    }
+}
+
+impl From<BetaInvalidRequestErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaInvalidRequestErrorObject) -> Self {
+        Self::InvalidRequest(value)
+    }
+}
+
+impl From<BetaAuthenticationErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaAuthenticationErrorObject) -> Self {
+        Self::Authentication(value)
+    }
+}
+
+impl From<BetaBillingErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaBillingErrorObject) -> Self {
+        Self::Billing(value)
+    }
+}
+
+impl From<BetaPermissionErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaPermissionErrorObject) -> Self {
+        Self::Permission(value)
+    }
+}
+
+impl From<BetaNotFoundErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaNotFoundErrorObject) -> Self {
+        Self::NotFound(value)
+    }
+}
+
+impl From<BetaRateLimitErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaRateLimitErrorObject) -> Self {
+        Self::RateLimit(value)
+    }
+}
+
+impl From<BetaGatewayTimeoutErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaGatewayTimeoutErrorObject) -> Self {
+        Self::Timeout(value)
+    }
+}
+
+impl From<BetaApiErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaApiErrorObject) -> Self {
+        Self::Api(value)
+    }
+}
+
+impl From<BetaOverloadedErrorObject> for BetaErrorObject {
+    #[inline]
+    fn from(value: BetaOverloadedErrorObject) -> Self {
+        Self::Overloaded(value)
+    }
+}
+
+/// The type of the [`BetaMessageBatchErroredResult::error`] field.
+///
+/// On the wire: a JSON object with `"type": "error"`.
+///
+/// [`BetaMessageBatchErroredResult::error`]: field@crate::types::beta::messages::batches::BetaMessageBatchErroredResult::error
+#[derive(Clone, Object)]
+#[wire(reply, fixed_tag = "error")]
+#[non_exhaustive]
+pub struct BetaErrorResponse {
+    /// The `error` field.
+    #[wire(lazy)]
+    pub error: BetaErrorObject,
+    /// The `request_id` field.
+    #[wire(required, getter_name = "request_id_")]
+    pub request_id: Option<String>,
+    pub(crate) rest: Rest,
+}
+
 /// Carried by the [`BetaErrorObject::Timeout`], [`BetaDreamingErrorObject::Timeout`], and [`BetaManagedAgentsErrorObject::Timeout`] variants.
 ///
 /// On the wire: a JSON object with `"type": "timeout_error"`.
@@ -436,48 +927,6 @@ pub struct BetaGatewayTimeoutErrorObject {
     #[wire(default = "\"Request timeout\"")]
     pub message: String,
     pub(crate) rest: Rest,
-}
-
-/// Another organization has data controls turned on for this Google Cloud project, or turned them off
-/// recently. The message says how long to wait.
-///
-/// On the wire: a JSON object with `"error_code": "gcp_project_controlled_by_another_organization"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "gcp_project_controlled_by_another_organization"))]
-#[non_exhaustive]
-pub struct BetaGcpProjectControlledByAnotherOrganizationErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaGcpProjectControlledByAnotherOrganizationErrorDetails {
-    /// Returns the `error_code` field. It is normally `gcp_project_controlled_by_another_organization`,
-    /// but a newer version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The organization has not proved that it owns the Google Cloud project that holds the key or bucket.
-/// The message names the field.
-///
-/// On the wire: a JSON object with `"error_code": "gcp_project_not_verified"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "gcp_project_not_verified"))]
-#[non_exhaustive]
-pub struct BetaGcpProjectNotVerifiedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaGcpProjectNotVerifiedErrorDetails {
-    /// Returns the `error_code` field. It is normally `gcp_project_not_verified`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
 }
 
 /// Carried by the [`BetaErrorObject::InvalidRequest`], [`BetaDreamingErrorObject::InvalidRequest`], and
@@ -496,112 +945,6 @@ pub struct BetaInvalidRequestErrorObject {
     #[wire(default = "\"Invalid request\"")]
     pub message: String,
     pub(crate) rest: Rest,
-}
-
-/// `config.type` differs from the environment's stored type, which cannot change after creation.
-///
-/// On the wire: a JSON object with `"error_code": "invalid_config_type_change"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "invalid_config_type_change"))]
-#[non_exhaustive]
-pub struct BetaInvalidConfigTypeChangeErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaInvalidConfigTypeChangeErrorDetails {
-    /// Returns the `error_code` field. It is normally `invalid_config_type_change`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// `metadata` has too many keys, a key or value that is too long, or a reserved key. The message names
-/// each problem.
-///
-/// On the wire: a JSON object with `"error_code": "invalid_metadata"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "invalid_metadata"))]
-#[non_exhaustive]
-pub struct BetaInvalidMetadataErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaInvalidMetadataErrorDetails {
-    /// Returns the `error_code` field. It is normally `invalid_metadata`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// A tag value is not a string of 1 to 256 characters with no leading or trailing whitespace, no `anthropic:`
-/// prefix in any letter case, and no control, line-break, invisible or blank-looking characters. A project's
-/// tags also take `null`, which removes a key's value.
-///
-/// On the wire: a JSON object with `"error_code": "invalid_tag_value"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "invalid_tag_value"))]
-#[non_exhaustive]
-pub struct BetaInvalidTagValueErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaInvalidTagValueErrorDetails {
-    /// Returns the `error_code` field. It is normally `invalid_tag_value`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_`
-/// ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`,
-/// which responses return as its `id`.
-///
-/// On the wire: a JSON object with `"error_code": "invalid_storage_arn"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "invalid_storage_arn"))]
-#[non_exhaustive]
-pub struct BetaInvalidStorageArnErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaInvalidStorageArnErrorDetails {
-    /// Returns the `error_code` field. It is normally `invalid_storage_arn`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in
-/// an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
-///
-/// On the wire: a JSON object with `"error_code": "mcp_server_name_invalid"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "mcp_server_name_invalid"))]
-#[non_exhaustive]
-pub struct BetaMcpServerNameInvalidErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaMcpServerNameInvalidErrorDetails {
-    /// Returns the `error_code` field. It is normally `mcp_server_name_invalid`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
 }
 
 /// A monetary amount in a specific currency.
@@ -725,67 +1068,6 @@ pub struct BetaNotFoundErrorObject {
     pub(crate) rest: Rest,
 }
 
-/// The beta that the endpoint requires is not enabled for the organization. The message names the beta value.
-///
-/// On the wire: a JSON object with `"error_code": "organization_not_enrolled_in_beta"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "organization_not_enrolled_in_beta"))]
-#[non_exhaustive]
-pub struct BetaOrganizationNotEnrolledInBetaErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaOrganizationNotEnrolledInBetaErrorDetails {
-    /// Returns the `error_code` field. It is normally `organization_not_enrolled_in_beta`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The feature isn't offered to this organization. The error's `message` names the kind of organization
-/// or, when it names none, says to contact your Anthropic account team.
-///
-/// On the wire: a JSON object with `"error_code": "organization_not_eligible"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "organization_not_eligible"))]
-#[non_exhaustive]
-pub struct BetaOrganizationNotEligibleErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaOrganizationNotEligibleErrorDetails {
-    /// Returns the `error_code` field. It is normally `organization_not_eligible`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The credential is not a scoped API key that is bound at the organization level.
-///
-/// On the wire: a JSON object with `"error_code": "organization_level_scoped_api_key_required"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "organization_level_scoped_api_key_required"))]
-#[non_exhaustive]
-pub struct BetaOrganizationLevelScopedApiKeyRequiredErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaOrganizationLevelScopedApiKeyRequiredErrorDetails {
-    /// Returns the `error_code` field. It is normally `organization_level_scoped_api_key_required`,
-    /// but a newer version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
 /// Carried by the [`BetaErrorObject::Overloaded`], [`BetaDreamingErrorObject::Overloaded`], and [`BetaManagedAgentsErrorObject::Overloaded`] variants.
 ///
 /// On the wire: a JSON object with `"type": "overloaded_error"`.
@@ -835,149 +1117,6 @@ pub struct BetaRateLimitErrorObject {
     #[wire(default = "\"Rate limited\"")]
     pub message: String,
     pub(crate) rest: Rest,
-}
-
-/// The request names a region code that the control does not take from this organization. The message
-/// names the field.
-///
-/// On the wire: a JSON object with `"error_code": "region_not_supported"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "region_not_supported"))]
-#[non_exhaustive]
-pub struct BetaRegionNotSupportedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaRegionNotSupportedErrorDetails {
-    /// Returns the `error_code` field. It is normally `region_not_supported`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// Remote sessions are not enabled for the organization.
-///
-/// On the wire: a JSON object with `"error_code": "remote_sessions_not_enabled"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "remote_sessions_not_enabled"))]
-#[non_exhaustive]
-pub struct BetaRemoteSessionsNotEnabledErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaRemoteSessionsNotEnabledErrorDetails {
-    /// Returns the `error_code` field. It is normally `remote_sessions_not_enabled`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send
-/// it over a faster connection.
-///
-/// On the wire: a JSON object with `"error_code": "request_body_timeout"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "request_body_timeout"))]
-#[non_exhaustive]
-pub struct BetaRequestBodyTimeoutErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaRequestBodyTimeoutErrorDetails {
-    /// Returns the `error_code` field. It is normally `request_body_timeout`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The environment is archived, so it cannot be updated.
-///
-/// On the wire: a JSON object with `"error_code": "environment_archived"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "environment_archived"))]
-#[non_exhaustive]
-pub struct BetaEnvironmentArchivedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaEnvironmentArchivedErrorDetails {
-    /// Returns the `error_code` field. It is normally `environment_archived`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// Anthropic has turned off creating environments for this organization. Existing environments still work.
-///
-/// On the wire: a JSON object with `"error_code": "environment_create_disabled"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "environment_create_disabled"))]
-#[non_exhaustive]
-pub struct BetaEnvironmentCreateDisabledErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaEnvironmentCreateDisabledErrorDetails {
-    /// Returns the `error_code` field. It is normally `environment_create_disabled`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// `settings.environment_id` names no Environment within the organization's reach.
-///
-/// On the wire: a JSON object with `"error_code": "environment_not_found"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "environment_not_found"))]
-#[non_exhaustive]
-pub struct BetaEnvironmentNotFoundErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaEnvironmentNotFoundErrorDetails {
-    /// Returns the `error_code` field. It is normally `environment_not_found`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// Anthropic has turned off updating environments for this organization. Existing environments still
-/// work as they are.
-///
-/// On the wire: a JSON object with `"error_code": "environment_update_disabled"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "environment_update_disabled"))]
-#[non_exhaustive]
-pub struct BetaEnvironmentUpdateDisabledErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaEnvironmentUpdateDisabledErrorDetails {
-    /// Returns the `error_code` field. It is normally `environment_update_disabled`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
 }
 
 /// `expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
@@ -1161,40 +1300,453 @@ impl BetaApprovalRequiredErrorDetails {
     }
 }
 
-/// One of the organization's approvals from Anthropic could not be read right now, so nothing was done.
-/// Retry, after the `Retry-After` delay if the response gives one.
-///
-/// On the wire: a JSON object with `"error_code": "authorization_check_unavailable"`.
+/// One check that an External Storage's verification failed.
 #[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "authorization_check_unavailable"))]
+#[wire(reply)]
 #[non_exhaustive]
-pub struct BetaAuthorizationCheckUnavailableErrorDetails {
+pub struct BetaExternalStorageFailedCheck {
+    /// Name of the check that failed, such as `versioning`, for code to branch on. New names may be
+    /// added; `other` is a check this API does not name. The value is a name with no data of its own.
+    pub check: BetaExternalStorageFailedCheckCheck,
+    /// What failed and how to fix it, in plain words.
+    pub message: String,
+    /// The part of your access grant that the check is about, such as `ingest`: on AWS, one of the IAM
+    /// roles your setup created; on Google Cloud, the grant to one of Anthropic's service accounts. `null`
+    /// when the check is not about one. New names may be added. The value is a name with no data of its own.
+    #[wire(required)]
+    pub role: Option<BetaExternalStorageFailedCheckRole>,
     pub(crate) rest: Rest,
 }
 
-impl BetaAuthorizationCheckUnavailableErrorDetails {
-    /// Returns the `error_code` field. It is normally `authorization_check_unavailable`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
+/// Name of the check that failed, such as `versioning`, for code to branch on. New names may be added;
+/// `other` is a check this API does not name. The value is a name with no data of its own.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
+#[non_exhaustive]
+pub enum BetaExternalStorageFailedCheckCheck {
+    /// Wire value: `already_registered`.
+    AlreadyRegistered,
+    /// Wire value: `assume_role`.
+    AssumeRole,
+    /// Wire value: `bucket_empty`.
+    BucketEmpty,
+    /// Wire value: `bucket_not_confirmed`.
+    BucketNotConfirmed,
+    /// Wire value: `bucket_policy`.
+    BucketPolicy,
+    /// Wire value: `bucket_settings`.
+    BucketSettings,
+    /// Wire value: `default_encryption`.
+    DefaultEncryption,
+    /// Wire value: `deletion_policy`.
+    DeletionPolicy,
+    /// Wire value: `encryption`.
+    Encryption,
+    /// Wire value: `grant_mismatch`.
+    GrantMismatch,
+    /// Wire value: `key_usable`.
+    KeyUsable,
+    /// Wire value: `kms_key_refused`.
+    KmsKeyRefused,
+    /// Wire value: `lifecycle_no_archive`.
+    LifecycleNoArchive,
+    /// Wire value: `lifecycle_rules`.
+    LifecycleRules,
+    /// Wire value: `lifecycle_template`.
+    LifecycleTemplate,
+    /// Wire value: `location_mismatch`.
+    LocationMismatch,
+    /// Wire value: `object_lock`.
+    ObjectLock,
+    /// Wire value: `other`.
+    Other,
+    /// Wire value: `ownership_enforced`.
+    OwnershipEnforced,
+    /// Wire value: `probe_failed`.
+    ProbeFailed,
+    /// Wire value: `probe_object`.
+    ProbeObject,
+    /// Wire value: `probe_storage_class`.
+    ProbeStorageClass,
+    /// Wire value: `public_access_block`.
+    PublicAccessBlock,
+    /// Wire value: `region`.
+    Region,
+    /// Wire value: `replication`.
+    Replication,
+    /// Wire value: `request_metrics`.
+    RequestMetrics,
+    /// Wire value: `request_payment`.
+    RequestPayment,
+    /// Wire value: `transcripts_support`.
+    TranscriptsSupport,
+    /// Wire value: `trust_ingest_role`.
+    TrustIngestRole,
+    /// Wire value: `trust_maintenance_role`.
+    TrustMaintenanceRole,
+    /// Wire value: `trust_media_erasure_role`.
+    TrustMediaErasureRole,
+    /// Wire value: `trust_read_role`.
+    TrustReadRole,
+    /// Wire value: `trust_transcripts_role`.
+    TrustTranscriptsRole,
+    /// Wire value: `trust_transcripts_verify_role`.
+    TrustTranscriptsVerifyRole,
+    /// Wire value: `trust_verify_role`.
+    TrustVerifyRole,
+    /// Wire value: `versioning`.
+    Versioning,
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownValue),
+}
+
+impl BetaExternalStorageFailedCheckCheck {
+    /// Returns the string that the API uses for the value.
     #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::AlreadyRegistered => "already_registered",
+            Self::AssumeRole => "assume_role",
+            Self::BucketEmpty => "bucket_empty",
+            Self::BucketNotConfirmed => "bucket_not_confirmed",
+            Self::BucketPolicy => "bucket_policy",
+            Self::BucketSettings => "bucket_settings",
+            Self::DefaultEncryption => "default_encryption",
+            Self::DeletionPolicy => "deletion_policy",
+            Self::Encryption => "encryption",
+            Self::GrantMismatch => "grant_mismatch",
+            Self::KeyUsable => "key_usable",
+            Self::KmsKeyRefused => "kms_key_refused",
+            Self::LifecycleNoArchive => "lifecycle_no_archive",
+            Self::LifecycleRules => "lifecycle_rules",
+            Self::LifecycleTemplate => "lifecycle_template",
+            Self::LocationMismatch => "location_mismatch",
+            Self::ObjectLock => "object_lock",
+            Self::Other => "other",
+            Self::OwnershipEnforced => "ownership_enforced",
+            Self::ProbeFailed => "probe_failed",
+            Self::ProbeObject => "probe_object",
+            Self::ProbeStorageClass => "probe_storage_class",
+            Self::PublicAccessBlock => "public_access_block",
+            Self::Region => "region",
+            Self::Replication => "replication",
+            Self::RequestMetrics => "request_metrics",
+            Self::RequestPayment => "request_payment",
+            Self::TranscriptsSupport => "transcripts_support",
+            Self::TrustIngestRole => "trust_ingest_role",
+            Self::TrustMaintenanceRole => "trust_maintenance_role",
+            Self::TrustMediaErasureRole => "trust_media_erasure_role",
+            Self::TrustReadRole => "trust_read_role",
+            Self::TrustTranscriptsRole => "trust_transcripts_role",
+            Self::TrustTranscriptsVerifyRole => "trust_transcripts_verify_role",
+            Self::TrustVerifyRole => "trust_verify_role",
+            Self::Versioning => "versioning",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
+
+    /// Returns the values that this version of the SDK knows.
+    #[inline]
+    #[must_use]
+    pub const fn values() -> &'static [&'static str] {
+        &[
+            "already_registered",
+            "assume_role",
+            "bucket_empty",
+            "bucket_not_confirmed",
+            "bucket_policy",
+            "bucket_settings",
+            "default_encryption",
+            "deletion_policy",
+            "encryption",
+            "grant_mismatch",
+            "key_usable",
+            "kms_key_refused",
+            "lifecycle_no_archive",
+            "lifecycle_rules",
+            "lifecycle_template",
+            "location_mismatch",
+            "object_lock",
+            "other",
+            "ownership_enforced",
+            "probe_failed",
+            "probe_object",
+            "probe_storage_class",
+            "public_access_block",
+            "region",
+            "replication",
+            "request_metrics",
+            "request_payment",
+            "transcripts_support",
+            "trust_ingest_role",
+            "trust_maintenance_role",
+            "trust_media_erasure_role",
+            "trust_read_role",
+            "trust_transcripts_role",
+            "trust_transcripts_verify_role",
+            "trust_verify_role",
+            "versioning",
+        ]
+    }
+
+    /// Converts any string. One that is not among the [`values`](Self::values), such as a value
+    /// that is newer than this version of the SDK, becomes `Unknown` and serializes unchanged.
+    #[inline]
+    #[must_use]
+    pub fn from_raw(text: impl AsRef<str>) -> Self {
+        let text = text.as_ref();
+        Self::known(text).unwrap_or_else(|| Self::Unknown(UnknownValue::new(text.to_owned())))
+    }
+
+    #[inline]
+    fn known(text: &str) -> Option<Self> {
+        match text {
+            "already_registered" => Some(Self::AlreadyRegistered),
+            "assume_role" => Some(Self::AssumeRole),
+            "bucket_empty" => Some(Self::BucketEmpty),
+            "bucket_not_confirmed" => Some(Self::BucketNotConfirmed),
+            "bucket_policy" => Some(Self::BucketPolicy),
+            "bucket_settings" => Some(Self::BucketSettings),
+            "default_encryption" => Some(Self::DefaultEncryption),
+            "deletion_policy" => Some(Self::DeletionPolicy),
+            "encryption" => Some(Self::Encryption),
+            "grant_mismatch" => Some(Self::GrantMismatch),
+            "key_usable" => Some(Self::KeyUsable),
+            "kms_key_refused" => Some(Self::KmsKeyRefused),
+            "lifecycle_no_archive" => Some(Self::LifecycleNoArchive),
+            "lifecycle_rules" => Some(Self::LifecycleRules),
+            "lifecycle_template" => Some(Self::LifecycleTemplate),
+            "location_mismatch" => Some(Self::LocationMismatch),
+            "object_lock" => Some(Self::ObjectLock),
+            "other" => Some(Self::Other),
+            "ownership_enforced" => Some(Self::OwnershipEnforced),
+            "probe_failed" => Some(Self::ProbeFailed),
+            "probe_object" => Some(Self::ProbeObject),
+            "probe_storage_class" => Some(Self::ProbeStorageClass),
+            "public_access_block" => Some(Self::PublicAccessBlock),
+            "region" => Some(Self::Region),
+            "replication" => Some(Self::Replication),
+            "request_metrics" => Some(Self::RequestMetrics),
+            "request_payment" => Some(Self::RequestPayment),
+            "transcripts_support" => Some(Self::TranscriptsSupport),
+            "trust_ingest_role" => Some(Self::TrustIngestRole),
+            "trust_maintenance_role" => Some(Self::TrustMaintenanceRole),
+            "trust_media_erasure_role" => Some(Self::TrustMediaErasureRole),
+            "trust_read_role" => Some(Self::TrustReadRole),
+            "trust_transcripts_role" => Some(Self::TrustTranscriptsRole),
+            "trust_transcripts_verify_role" => Some(Self::TrustTranscriptsVerifyRole),
+            "trust_verify_role" => Some(Self::TrustVerifyRole),
+            "versioning" => Some(Self::Versioning),
+            _ => None,
+        }
     }
 }
 
-/// Human review can't be set as requested on this Workspace, so the request changed nothing. The error's
-/// `message` says what to do instead.
-///
-/// On the wire: a JSON object with `"error_code": "human_review_not_available"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "human_review_not_available"))]
+impl TryFrom<&str> for BetaExternalStorageFailedCheckCheck {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: &str) -> Result<Self, crate::error::ParseEnumError> {
+        Self::known(text).ok_or_else(|| crate::error::ParseEnumError::new(text, Self::values()))
+    }
+}
+
+impl TryFrom<String> for BetaExternalStorageFailedCheckCheck {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: String) -> Result<Self, crate::error::ParseEnumError> {
+        text.as_str().try_into()
+    }
+}
+
+impl TryFrom<&String> for BetaExternalStorageFailedCheckCheck {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: &String) -> Result<Self, crate::error::ParseEnumError> {
+        text.as_str().try_into()
+    }
+}
+
+impl From<&Self> for BetaExternalStorageFailedCheckCheck {
+    #[inline]
+    fn from(value: &Self) -> Self {
+        value.clone()
+    }
+}
+
+impl AsRef<str> for BetaExternalStorageFailedCheckCheck {
+    #[inline]
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+
+impl std::fmt::Display for BetaExternalStorageFailedCheckCheck {
+    #[inline]
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.pad(self.as_str())
+    }
+}
+
+/// The part of your access grant that the check is about, such as `ingest`: on AWS, one of the IAM roles
+/// your setup created; on Google Cloud, the grant to one of Anthropic's service accounts. `null` when
+/// the check is not about one. New names may be added. The value is a name with no data of its own.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
 #[non_exhaustive]
-pub struct BetaHumanReviewNotAvailableErrorDetails {
+pub enum BetaExternalStorageFailedCheckRole {
+    /// Wire value: `ingest`.
+    Ingest,
+    /// Wire value: `maintenance`.
+    Maintenance,
+    /// Wire value: `media_erasure`.
+    MediaErasure,
+    /// Wire value: `read`.
+    Read,
+    /// Wire value: `transcripts`.
+    Transcripts,
+    /// Wire value: `transcripts_verify`.
+    TranscriptsVerify,
+    /// Wire value: `verify`.
+    Verify,
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownValue),
+}
+
+impl BetaExternalStorageFailedCheckRole {
+    /// Returns the string that the API uses for the value.
+    #[inline]
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Ingest => "ingest",
+            Self::Maintenance => "maintenance",
+            Self::MediaErasure => "media_erasure",
+            Self::Read => "read",
+            Self::Transcripts => "transcripts",
+            Self::TranscriptsVerify => "transcripts_verify",
+            Self::Verify => "verify",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
+
+    /// Returns the values that this version of the SDK knows.
+    #[inline]
+    #[must_use]
+    pub const fn values() -> &'static [&'static str] {
+        &[
+            "ingest",
+            "maintenance",
+            "media_erasure",
+            "read",
+            "transcripts",
+            "transcripts_verify",
+            "verify",
+        ]
+    }
+
+    /// Converts any string. One that is not among the [`values`](Self::values), such as a value
+    /// that is newer than this version of the SDK, becomes `Unknown` and serializes unchanged.
+    #[inline]
+    #[must_use]
+    pub fn from_raw(text: impl AsRef<str>) -> Self {
+        let text = text.as_ref();
+        Self::known(text).unwrap_or_else(|| Self::Unknown(UnknownValue::new(text.to_owned())))
+    }
+
+    #[inline]
+    fn known(text: &str) -> Option<Self> {
+        match text {
+            "ingest" => Some(Self::Ingest),
+            "maintenance" => Some(Self::Maintenance),
+            "media_erasure" => Some(Self::MediaErasure),
+            "read" => Some(Self::Read),
+            "transcripts" => Some(Self::Transcripts),
+            "transcripts_verify" => Some(Self::TranscriptsVerify),
+            "verify" => Some(Self::Verify),
+            _ => None,
+        }
+    }
+}
+
+impl TryFrom<&str> for BetaExternalStorageFailedCheckRole {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: &str) -> Result<Self, crate::error::ParseEnumError> {
+        Self::known(text).ok_or_else(|| crate::error::ParseEnumError::new(text, Self::values()))
+    }
+}
+
+impl TryFrom<String> for BetaExternalStorageFailedCheckRole {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: String) -> Result<Self, crate::error::ParseEnumError> {
+        text.as_str().try_into()
+    }
+}
+
+impl TryFrom<&String> for BetaExternalStorageFailedCheckRole {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: &String) -> Result<Self, crate::error::ParseEnumError> {
+        text.as_str().try_into()
+    }
+}
+
+impl From<&Self> for BetaExternalStorageFailedCheckRole {
+    #[inline]
+    fn from(value: &Self) -> Self {
+        value.clone()
+    }
+}
+
+impl AsRef<str> for BetaExternalStorageFailedCheckRole {
+    #[inline]
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+
+impl std::fmt::Display for BetaExternalStorageFailedCheckRole {
+    #[inline]
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.pad(self.as_str())
+    }
+}
+
+/// Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+///
+/// On the wire: a JSON object with `"error_code": "storage_capacity_reached"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "storage_capacity_reached"))]
+#[non_exhaustive]
+pub struct BetaStorageCapacityReachedErrorDetails {
+    /// The request field at fault.
+    #[wire(getter_name = "field_")]
+    pub field: String,
     pub(crate) rest: Rest,
 }
 
-impl BetaHumanReviewNotAvailableErrorDetails {
-    /// Returns the `error_code` field. It is normally `human_review_not_available`, but a newer version
+impl BetaStorageCapacityReachedErrorDetails {
+    /// Returns the `error_code` field. It is normally `storage_capacity_reached`, but a newer version
     /// of the API may send another value.
     #[must_use]
     #[inline]
@@ -1203,42 +1755,22 @@ impl BetaHumanReviewNotAvailableErrorDetails {
     }
 }
 
-/// The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External
-/// Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of
-/// data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
+/// Another request changed this storage setting while this one was running, so this request left it
+/// as it is. Read the Workspace and send the request again if you still want the change.
 ///
-/// On the wire: a JSON object with `"error_code": "human_review_on_with_external_storage"`.
+/// On the wire: a JSON object with `"error_code": "storage_changed_concurrently"`.
 #[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "human_review_on_with_external_storage"))]
+#[wire(reply, constant("error_code" = "storage_changed_concurrently"))]
 #[non_exhaustive]
-pub struct BetaHumanReviewOnWithExternalStorageErrorDetails {
+pub struct BetaStorageChangedConcurrentlyErrorDetails {
+    /// The storage setting that changed.
+    #[wire(getter_name = "field_")]
+    pub field: String,
     pub(crate) rest: Rest,
 }
 
-impl BetaHumanReviewOnWithExternalStorageErrorDetails {
-    /// Returns the `error_code` field. It is normally `human_review_on_with_external_storage`, but a
-    /// newer version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The organization must accept legal terms each time it enables a connector, which only a signed-in
-/// owner can do, so the connector cannot be enabled through this API. An owner who enables it in claude.ai
-/// approves the Connector Request.
-///
-/// On the wire: a JSON object with `"error_code": "legal_attestation_required"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "legal_attestation_required"))]
-#[non_exhaustive]
-pub struct BetaLegalAttestationRequiredErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaLegalAttestationRequiredErrorDetails {
-    /// Returns the `error_code` field. It is normally `legal_attestation_required`, but a newer version
+impl BetaStorageChangedConcurrentlyErrorDetails {
+    /// Returns the `error_code` field. It is normally `storage_changed_concurrently`, but a newer version
     /// of the API may send another value.
     #[must_use]
     #[inline]
@@ -1247,40 +1779,21 @@ impl BetaLegalAttestationRequiredErrorDetails {
     }
 }
 
-/// The requested page of the report has more usage than one page can hold. Send a lower `limit` and page
-/// through the rest.
+/// This External Storage can't be attached to the setting named in `field`. The error's `message` says why.
 ///
-/// On the wire: a JSON object with `"error_code": "report_page_too_large"`.
+/// On the wire: a JSON object with `"error_code": "storage_not_attachable"`.
 #[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "report_page_too_large"))]
+#[wire(reply, constant("error_code" = "storage_not_attachable"))]
 #[non_exhaustive]
-pub struct BetaReportPageTooLargeErrorDetails {
+pub struct BetaStorageNotAttachableErrorDetails {
+    /// The request field at fault.
+    #[wire(getter_name = "field_")]
+    pub field: String,
     pub(crate) rest: Rest,
 }
 
-impl BetaReportPageTooLargeErrorDetails {
-    /// Returns the `error_code` field. It is normally `report_page_too_large`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// A day in the report has usage in more groups than the report can return. The error message names the
-/// endpoint to use instead.
-///
-/// On the wire: a JSON object with `"error_code": "too_many_report_groups"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "too_many_report_groups"))]
-#[non_exhaustive]
-pub struct BetaTooManyReportGroupsErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTooManyReportGroupsErrorDetails {
-    /// Returns the `error_code` field. It is normally `too_many_report_groups`, but a newer version
+impl BetaStorageNotAttachableErrorDetails {
+    /// Returns the `error_code` field. It is normally `storage_not_attachable`, but a newer version
     /// of the API may send another value.
     #[must_use]
     #[inline]
@@ -1289,292 +1802,25 @@ impl BetaTooManyReportGroupsErrorDetails {
     }
 }
 
-/// The organization has more connectors than this endpoint can list or, with the `enabled` filter, more
-/// connector tool restrictions than it can filter by, and retrying will not help. The message says whether
-/// listing without `enabled` will.
+/// The External Storage failed verification, so the request changed nothing. `failed_checks` lists what
+/// to fix.
 ///
-/// On the wire: a JSON object with `"error_code": "too_many_connectors"`.
+/// On the wire: a JSON object with `"error_code": "storage_verification_failed"`.
 #[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "too_many_connectors"))]
+#[wire(reply, constant("error_code" = "storage_verification_failed"))]
 #[non_exhaustive]
-pub struct BetaTooManyConnectorsErrorDetails {
+pub struct BetaStorageVerificationFailedErrorDetails {
+    /// One entry for each check that failed.
+    #[wire(lazy)]
+    pub failed_checks: Vec<BetaExternalStorageFailedCheck>,
+    /// The request field at fault. Sent when the refused request is a Workspace's create or update.
+    #[wire(getter_name = "field_")]
+    pub field: Option<String>,
     pub(crate) rest: Rest,
 }
 
-impl BetaTooManyConnectorsErrorDetails {
-    /// Returns the `error_code` field. It is normally `too_many_connectors`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// There are more connector requests than this endpoint can read in one call, and retrying will not help.
-/// The message says which filter, if any, narrows the call.
-///
-/// On the wire: a JSON object with `"error_code": "too_many_connector_requests"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "too_many_connector_requests"))]
-#[non_exhaustive]
-pub struct BetaTooManyConnectorRequestsErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTooManyConnectorRequestsErrorDetails {
-    /// Returns the `error_code` field. It is normally `too_many_connector_requests`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The tag key already has the maximum number of active values on its list. Archive values in claude.ai's
-/// settings first.
-///
-/// On the wire: a JSON object with `"error_code": "too_many_listed_tag_values"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "too_many_listed_tag_values"))]
-#[non_exhaustive]
-pub struct BetaTooManyListedTagValuesErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTooManyListedTagValuesErrorDetails {
-    /// Returns the `error_code` field. It is normally `too_many_listed_tag_values`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The tag key accepts any value and has reached its limit of different values that are not on its list.
-/// Use a value it has had before, use another tag key, or have an owner switch it to a list in claude.ai's
-/// settings and add the value to the list.
-///
-/// On the wire: a JSON object with `"error_code": "too_many_unlisted_tag_values"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "too_many_unlisted_tag_values"))]
-#[non_exhaustive]
-pub struct BetaTooManyUnlistedTagValuesErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTooManyUnlistedTagValuesErrorDetails {
-    /// Returns the `error_code` field. It is normally `too_many_unlisted_tag_values`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// Anthropic has not approved External Storage for the organization, for the Workspace or, for storage
-/// bound to a user profile, for that user profile. Contact your Anthropic account team.
-///
-/// On the wire: a JSON object with `"error_code": "grant_required"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "grant_required"))]
-#[non_exhaustive]
-pub struct BetaGrantRequiredErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaGrantRequiredErrorDetails {
-    /// Returns the `error_code` field. It is normally `grant_required`, but a newer version of the API
-    /// may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The request can't use External Storage on this cloud provider. The error's message says why.
-///
-/// On the wire: a JSON object with `"error_code": "provider_not_allowed"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "provider_not_allowed"))]
-#[non_exhaustive]
-pub struct BetaProviderNotAllowedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaProviderNotAllowedErrorDetails {
-    /// Returns the `error_code` field. It is normally `provider_not_allowed`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// `provider_config.region` is not a region where External Storage is available.
-///
-/// On the wire: a JSON object with `"error_code": "unsupported_region"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "unsupported_region"))]
-#[non_exhaustive]
-pub struct BetaUnsupportedRegionErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaUnsupportedRegionErrorDetails {
-    /// Returns the `error_code` field. It is normally `unsupported_region`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The member has the `managed` role, and this API key or token cannot sign them out. The error message
-/// says which keys and tokens can.
-///
-/// On the wire: a JSON object with `"error_code": "cannot_sign_out_managed_member"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cannot_sign_out_managed_member"))]
-#[non_exhaustive]
-pub struct BetaCannotSignOutManagedMemberErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCannotSignOutManagedMemberErrorDetails {
-    /// Returns the `error_code` field. It is normally `cannot_sign_out_managed_member`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The member is a membership admin, and the person the API key or token belongs to is not allowed to
-/// sign out membership admins.
-///
-/// On the wire: a JSON object with `"error_code": "cannot_sign_out_membership_admin"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cannot_sign_out_membership_admin"))]
-#[non_exhaustive]
-pub struct BetaCannotSignOutMembershipAdminErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCannotSignOutMembershipAdminErrorDetails {
-    /// Returns the `error_code` field. It is normally `cannot_sign_out_membership_admin`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The member is an owner or has owner permissions, and this API key or token cannot sign them out. In
-/// a Claude Enterprise organization, an API key with the `write:members` scope can.
-///
-/// On the wire: a JSON object with `"error_code": "cannot_sign_out_owner"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cannot_sign_out_owner"))]
-#[non_exhaustive]
-pub struct BetaCannotSignOutOwnerErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCannotSignOutOwnerErrorDetails {
-    /// Returns the `error_code` field. It is normally `cannot_sign_out_owner`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The member is the organization's primary owner, whom no API key or token can sign out.
-///
-/// On the wire: a JSON object with `"error_code": "cannot_sign_out_primary_owner"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cannot_sign_out_primary_owner"))]
-#[non_exhaustive]
-pub struct BetaCannotSignOutPrimaryOwnerErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCannotSignOutPrimaryOwnerErrorDetails {
-    /// Returns the `error_code` field. It is normally `cannot_sign_out_primary_owner`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// This OAuth token cannot sign out a membership admin or a member whose roles grant owner, user management,
-/// or identity and access management.
-///
-/// On the wire: a JSON object with `"error_code": "cannot_sign_out_privileged_member"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cannot_sign_out_privileged_member"))]
-#[non_exhaustive]
-pub struct BetaCannotSignOutPrivilegedMemberErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCannotSignOutPrivilegedMemberErrorDetails {
-    /// Returns the `error_code` field. It is normally `cannot_sign_out_privileged_member`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The member is the user the API key or token belongs to.
-///
-/// On the wire: a JSON object with `"error_code": "cannot_sign_out_self"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "cannot_sign_out_self"))]
-#[non_exhaustive]
-pub struct BetaCannotSignOutSelfErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaCannotSignOutSelfErrorDetails {
-    /// Returns the `error_code` field. It is normally `cannot_sign_out_self`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// In an organization managed through AWS or Google Cloud, the request would leave the Workspace with
-/// `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not
-/// set to External Storage. With human review disabled, the organization reviews its own flagged requests,
-/// and it receives them only in that storage.
-///
-/// On the wire: a JSON object with `"error_code": "transcripts_storage_required"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "transcripts_storage_required"))]
-#[non_exhaustive]
-pub struct BetaTranscriptsStorageRequiredErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTranscriptsStorageRequiredErrorDetails {
-    /// Returns the `error_code` field. It is normally `transcripts_storage_required`, but a newer version
+impl BetaStorageVerificationFailedErrorDetails {
+    /// Returns the `error_code` field. It is normally `storage_verification_failed`, but a newer version
     /// of the API may send another value.
     #[must_use]
     #[inline]
@@ -1712,331 +1958,20 @@ impl std::fmt::Display for BetaWorkspaceChangedConcurrentlyField {
     }
 }
 
-/// The organization cannot retrieve, set or delete spend limits with an Admin API credential.
+/// Two elements of `ip_ranges` are the same network.
 ///
-/// On the wire: a JSON object with `"error_code": "spend_limits_admin_api_writes_not_enabled"`.
+/// On the wire: a JSON object with `"error_code": "ip_allowlist_duplicate_range"`.
 #[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "spend_limits_admin_api_writes_not_enabled"))]
+#[wire(reply, constant("error_code" = "ip_allowlist_duplicate_range"))]
 #[non_exhaustive]
-pub struct BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails {
+pub struct BetaIpAllowlistDuplicateRangeErrorDetails {
+    /// The network, normalized.
+    pub ip_range: String,
     pub(crate) rest: Rest,
 }
 
-impl BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails {
-    /// Returns the `error_code` field. It is normally `spend_limits_admin_api_writes_not_enabled`, but
-    /// a newer version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The RBAC Group is not one of the organization's groups.
-///
-/// On the wire: a JSON object with `"error_code": "rbac_group_not_found"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "rbac_group_not_found"))]
-#[non_exhaustive]
-pub struct BetaRbacGroupNotFoundErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaRbacGroupNotFoundErrorDetails {
-    /// Returns the `error_code` field. It is normally `rbac_group_not_found`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// This RBAC Group has no Claude Code managed settings.
-///
-/// On the wire: a JSON object with `"error_code": "rbac_group_managed_settings_not_found"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "rbac_group_managed_settings_not_found"))]
-#[non_exhaustive]
-pub struct BetaRbacGroupManagedSettingsNotFoundErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaRbacGroupManagedSettingsNotFoundErrorDetails {
-    /// Returns the `error_code` field. It is normally `rbac_group_managed_settings_not_found`, but a
-    /// newer version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The RBAC Group order already has the most groups allowed. Delete another group's settings first.
-///
-/// On the wire: a JSON object with `"error_code": "rbac_group_order_limit_exceeded"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "rbac_group_order_limit_exceeded"))]
-#[non_exhaustive]
-pub struct BetaRbacGroupOrderLimitExceededErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaRbacGroupOrderLimitExceededErrorDetails {
-    /// Returns the `error_code` field. It is normally `rbac_group_order_limit_exceeded`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The members waiting on the connector were denied, but the Connector Request Block could not be recorded.
-/// Repeat the request to finish.
-///
-/// On the wire: a JSON object with `"error_code": "block_not_recorded"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "block_not_recorded"))]
-#[non_exhaustive]
-pub struct BetaBlockNotRecordedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaBlockNotRecordedErrorDetails {
-    /// Returns the `error_code` field. It is normally `block_not_recorded`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The connector was enabled and the Connector Request approved, but its Connector Request Block could
-/// not be removed. Repeat the request, or delete the block, to finish.
-///
-/// On the wire: a JSON object with `"error_code": "block_not_removed"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "block_not_removed"))]
-#[non_exhaustive]
-pub struct BetaBlockNotRemovedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaBlockNotRemovedErrorDetails {
-    /// Returns the `error_code` field. It is normally `block_not_removed`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The tag key is archived. Values cannot be added to it, and a project's value for it can only be removed
-/// or sent back unchanged.
-///
-/// On the wire: a JSON object with `"error_code": "tag_key_archived"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "tag_key_archived"))]
-#[non_exhaustive]
-pub struct BetaTagKeyArchivedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTagKeyArchivedErrorDetails {
-    /// Returns the `error_code` field. It is normally `tag_key_archived`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The tag key accepts any value, so this API does not list its values or add values to it. An owner
-/// can switch it to a list in claude.ai's settings.
-///
-/// On the wire: a JSON object with `"error_code": "tag_key_not_list"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "tag_key_not_list"))]
-#[non_exhaustive]
-pub struct BetaTagKeyNotListErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTagKeyNotListErrorDetails {
-    /// Returns the `error_code` field. It is normally `tag_key_not_list`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The tag key accepts any value except the archived values on its list, and this is one of them, so
-/// only a project that already has it can keep it. Use another value.
-///
-/// On the wire: a JSON object with `"error_code": "tag_value_archived"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "tag_value_archived"))]
-#[non_exhaustive]
-pub struct BetaTagValueArchivedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTagValueArchivedErrorDetails {
-    /// Returns the `error_code` field. It is normally `tag_value_archived`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The tag key accepts only its active listed values, or the value the project already has. Add the
-/// value to the list first; an archived value must be made active again in claude.ai's settings.
-///
-/// On the wire: a JSON object with `"error_code": "tag_value_not_on_list"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "tag_value_not_on_list"))]
-#[non_exhaustive]
-pub struct BetaTagValueNotOnListErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaTagValueNotOnListErrorDetails {
-    /// Returns the `error_code` field. It is normally `tag_value_not_on_list`, but a newer version of
-    /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// A key in `tags` does not exactly match the name of one of the organization's tag keys (case-sensitive).
-///
-/// On the wire: a JSON object with `"error_code": "unknown_tag_key"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "unknown_tag_key"))]
-#[non_exhaustive]
-pub struct BetaUnknownTagKeyErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaUnknownTagKeyErrorDetails {
-    /// Returns the `error_code` field. It is normally `unknown_tag_key`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The organization has reached its limit of settings documents, counting unused ones. An owner can remove
-/// unused documents in claude.ai. Deleting a group's settings or clearing the default settings also
-/// frees a document, if nothing else uses it. None of these works once the organization has also reached
-/// its settings history limit.
-///
-/// On the wire: a JSON object with `"error_code": "settings_document_limit_exceeded"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "settings_document_limit_exceeded"))]
-#[non_exhaustive]
-pub struct BetaSettingsDocumentLimitExceededErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaSettingsDocumentLimitExceededErrorDetails {
-    /// Returns the `error_code` field. It is normally `settings_document_limit_exceeded`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The organization has reached its settings history limit, a cap on stored versions of its settings
-/// documents. Nothing in the API or claude.ai lowers the count, so contact support. Creating or deleting
-/// group settings, creating or clearing the default settings, and reordering are refused. Changing the
-/// mode still works, unless it would copy the organization settings into a new default.
-///
-/// On the wire: a JSON object with `"error_code": "settings_history_limit_exceeded"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "settings_history_limit_exceeded"))]
-#[non_exhaustive]
-pub struct BetaSettingsHistoryLimitExceededErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaSettingsHistoryLimitExceededErrorDetails {
-    /// Returns the `error_code` field. It is normally `settings_history_limit_exceeded`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The Bundle has an attachment this API does not support editing, so the Bundle can be changed only
-/// in claude.ai.
-///
-/// On the wire: a JSON object with `"error_code": "bundle_attachment_not_supported"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "bundle_attachment_not_supported"))]
-#[non_exhaustive]
-pub struct BetaBundleAttachmentNotSupportedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaBundleAttachmentNotSupportedErrorDetails {
-    /// Returns the `error_code` field. It is normally `bundle_attachment_not_supported`, but a newer
-    /// version of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// This Bundle is managed in claude.ai and can't be changed through the API.
-///
-/// On the wire: a JSON object with `"error_code": "bundle_on_call"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "bundle_on_call"))]
-#[non_exhaustive]
-pub struct BetaBundleOnCallErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaBundleOnCallErrorDetails {
-    /// Returns the `error_code` field. It is normally `bundle_on_call`, but a newer version of the API
-    /// may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// Changes through the Claude Tag API are not enabled for the organization.
-///
-/// On the wire: a JSON object with `"error_code": "claude_tag_writes_not_enabled"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "claude_tag_writes_not_enabled"))]
-#[non_exhaustive]
-pub struct BetaClaudeTagWritesNotEnabledErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaClaudeTagWritesNotEnabledErrorDetails {
-    /// Returns the `error_code` field. It is normally `claude_tag_writes_not_enabled`, but a newer version
+impl BetaIpAllowlistDuplicateRangeErrorDetails {
+    /// Returns the `error_code` field. It is normally `ip_allowlist_duplicate_range`, but a newer version
     /// of the API may send another value.
     #[must_use]
     #[inline]
@@ -2045,19 +1980,23 @@ impl BetaClaudeTagWritesNotEnabledErrorDetails {
     }
 }
 
-/// The organization's compliance configuration does not let Claude Tag store anything new.
+/// A range the request adds is broader than the API accepts.
 ///
-/// On the wire: a JSON object with `"error_code": "compliance_configuration_restricted"`.
+/// On the wire: a JSON object with `"error_code": "ip_allowlist_range_too_broad"`.
 #[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "compliance_configuration_restricted"))]
+#[wire(reply, constant("error_code" = "ip_allowlist_range_too_broad"))]
 #[non_exhaustive]
-pub struct BetaComplianceConfigurationRestrictedErrorDetails {
+pub struct BetaIpAllowlistRangeTooBroadErrorDetails {
+    /// The range, normalized.
+    pub ip_range: String,
+    /// The shortest prefix accepted for the range's IP version.
+    pub min_prefix_length: i64,
     pub(crate) rest: Rest,
 }
 
-impl BetaComplianceConfigurationRestrictedErrorDetails {
-    /// Returns the `error_code` field. It is normally `compliance_configuration_restricted`, but a newer
-    /// version of the API may send another value.
+impl BetaIpAllowlistRangeTooBroadErrorDetails {
+    /// Returns the `error_code` field. It is normally `ip_allowlist_range_too_broad`, but a newer version
+    /// of the API may send another value.
     #[must_use]
     #[inline]
     pub fn error_code(&self) -> &str {
@@ -2065,23 +2004,232 @@ impl BetaComplianceConfigurationRestrictedErrorDetails {
     }
 }
 
-/// The update adds an entry, and the list would hold more distinct entries than the limit.
+/// The request adds and removes more ranges than one request can. Make the change over several requests.
 ///
-/// On the wire: a JSON object with `"error_code": "plugin_limit_exceeded"`.
+/// On the wire: a JSON object with `"error_code": "ip_allowlist_too_many_changes"`.
 #[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "plugin_limit_exceeded"))]
+#[wire(reply, constant("error_code" = "ip_allowlist_too_many_changes"))]
 #[non_exhaustive]
-pub struct BetaPluginLimitExceededErrorDetails {
+pub struct BetaIpAllowlistTooManyChangesErrorDetails {
+    /// The number of ranges the request adds.
+    pub added: i64,
+    /// The most changes one request can make.
+    pub max_changes: i64,
+    /// The number of ranges the request removes.
+    pub removed: i64,
     pub(crate) rest: Rest,
 }
 
-impl BetaPluginLimitExceededErrorDetails {
-    /// Returns the `error_code` field. It is normally `plugin_limit_exceeded`, but a newer version of
-    /// the API may send another value.
+impl BetaIpAllowlistTooManyChangesErrorDetails {
+    /// Returns the `error_code` field. It is normally `ip_allowlist_too_many_changes`, but a newer version
+    /// of the API may send another value.
     #[must_use]
     #[inline]
     pub fn error_code(&self) -> &str {
         self.rest.constant(Self::SHAPE, "error_code")
+    }
+}
+
+/// The list would grow past the most ranges it can hold.
+///
+/// On the wire: a JSON object with `"error_code": "ip_allowlist_too_many_ranges"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "ip_allowlist_too_many_ranges"))]
+#[non_exhaustive]
+pub struct BetaIpAllowlistTooManyRangesErrorDetails {
+    /// The most ranges the list can hold.
+    pub max_ranges: i64,
+    pub(crate) rest: Rest,
+}
+
+impl BetaIpAllowlistTooManyRangesErrorDetails {
+    /// Returns the `error_code` field. It is normally `ip_allowlist_too_many_ranges`, but a newer version
+    /// of the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
+    }
+}
+
+/// The list is enforced, and the new list leaves out the address the request came from.
+///
+/// On the wire: a JSON object with `"error_code": "ip_allowlist_would_lock_out"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "ip_allowlist_would_lock_out"))]
+#[non_exhaustive]
+pub struct BetaIpAllowlistWouldLockOutErrorDetails {
+    /// The address the request came from.
+    pub current_ip: String,
+    pub(crate) rest: Rest,
+}
+
+impl BetaIpAllowlistWouldLockOutErrorDetails {
+    /// Returns the `error_code` field. It is normally `ip_allowlist_would_lock_out`, but a newer version
+    /// of the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
+    }
+}
+
+/// Enabling the connector needs input that only claude.ai's settings can take, so it cannot be enabled
+/// through this API. An owner who enables it in claude.ai approves the Connector Request.
+///
+/// On the wire: a JSON object with `"error_code": "connector_requires_setup"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "connector_requires_setup"))]
+#[non_exhaustive]
+pub struct BetaConnectorRequiresSetupErrorDetails {
+    /// The input the connector needs: `url_choice`, a choice of URL; `organization_url`, an organization-specific
+    /// URL; `oauth_client`, the organization's own OAuth client; `install_settings`, a choice of sign-in
+    /// method or other install settings; `publisher_confirmation`, an owner's confirmation of its unverified
+    /// publisher; `owner_account`, a signed-in owner's account. Values may be added, and any value means
+    /// that an owner must enable the connector in claude.ai.
+    pub setup: BetaConnectorRequiresSetupErrorDetailsSetup,
+    pub(crate) rest: Rest,
+}
+
+impl BetaConnectorRequiresSetupErrorDetails {
+    /// Returns the `error_code` field. It is normally `connector_requires_setup`, but a newer version
+    /// of the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
+    }
+}
+
+/// The input the connector needs: `url_choice`, a choice of URL; `organization_url`, an organization-specific
+/// URL; `oauth_client`, the organization's own OAuth client; `install_settings`, a choice of sign-in
+/// method or other install settings; `publisher_confirmation`, an owner's confirmation of its unverified
+/// publisher; `owner_account`, a signed-in owner's account. Values may be added, and any value means
+/// that an owner must enable the connector in claude.ai.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
+#[non_exhaustive]
+pub enum BetaConnectorRequiresSetupErrorDetailsSetup {
+    /// Wire value: `install_settings`.
+    InstallSettings,
+    /// Wire value: `oauth_client`.
+    OAuthClient,
+    /// Wire value: `organization_url`.
+    OrganizationUrl,
+    /// Wire value: `owner_account`.
+    OwnerAccount,
+    /// Wire value: `publisher_confirmation`.
+    PublisherConfirmation,
+    /// Wire value: `url_choice`.
+    UrlChoice,
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownValue),
+}
+
+impl BetaConnectorRequiresSetupErrorDetailsSetup {
+    /// Returns the string that the API uses for the value.
+    #[inline]
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::InstallSettings => "install_settings",
+            Self::OAuthClient => "oauth_client",
+            Self::OrganizationUrl => "organization_url",
+            Self::OwnerAccount => "owner_account",
+            Self::PublisherConfirmation => "publisher_confirmation",
+            Self::UrlChoice => "url_choice",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
+
+    /// Returns the values that this version of the SDK knows.
+    #[inline]
+    #[must_use]
+    pub const fn values() -> &'static [&'static str] {
+        &[
+            "install_settings",
+            "oauth_client",
+            "organization_url",
+            "owner_account",
+            "publisher_confirmation",
+            "url_choice",
+        ]
+    }
+
+    /// Converts any string. One that is not among the [`values`](Self::values), such as a value
+    /// that is newer than this version of the SDK, becomes `Unknown` and serializes unchanged.
+    #[inline]
+    #[must_use]
+    pub fn from_raw(text: impl AsRef<str>) -> Self {
+        let text = text.as_ref();
+        Self::known(text).unwrap_or_else(|| Self::Unknown(UnknownValue::new(text.to_owned())))
+    }
+
+    #[inline]
+    fn known(text: &str) -> Option<Self> {
+        match text {
+            "install_settings" => Some(Self::InstallSettings),
+            "oauth_client" => Some(Self::OAuthClient),
+            "organization_url" => Some(Self::OrganizationUrl),
+            "owner_account" => Some(Self::OwnerAccount),
+            "publisher_confirmation" => Some(Self::PublisherConfirmation),
+            "url_choice" => Some(Self::UrlChoice),
+            _ => None,
+        }
+    }
+}
+
+impl TryFrom<&str> for BetaConnectorRequiresSetupErrorDetailsSetup {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: &str) -> Result<Self, crate::error::ParseEnumError> {
+        Self::known(text).ok_or_else(|| crate::error::ParseEnumError::new(text, Self::values()))
+    }
+}
+
+impl TryFrom<String> for BetaConnectorRequiresSetupErrorDetailsSetup {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: String) -> Result<Self, crate::error::ParseEnumError> {
+        text.as_str().try_into()
+    }
+}
+
+impl TryFrom<&String> for BetaConnectorRequiresSetupErrorDetailsSetup {
+    type Error = crate::error::ParseEnumError;
+
+    /// Fails if the string is not one of the [`values`](Self::values), so it never returns
+    /// `Unknown`. To accept any string, use [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(text: &String) -> Result<Self, crate::error::ParseEnumError> {
+        text.as_str().try_into()
+    }
+}
+
+impl From<&Self> for BetaConnectorRequiresSetupErrorDetailsSetup {
+    #[inline]
+    fn from(value: &Self) -> Self {
+        value.clone()
+    }
+}
+
+impl AsRef<str> for BetaConnectorRequiresSetupErrorDetailsSetup {
+    #[inline]
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+
+impl std::fmt::Display for BetaConnectorRequiresSetupErrorDetailsSetup {
+    #[inline]
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.pad(self.as_str())
     }
 }
 
@@ -2100,26 +2248,6 @@ pub struct BetaPluginNotAvailableErrorDetails {
 impl BetaPluginNotAvailableErrorDetails {
     /// Returns the `error_code` field. It is normally `plugin_not_available`, but a newer version of
     /// the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// The update adds an entry, and the request or the Bundle would hold more than the limit.
-///
-/// On the wire: a JSON object with `"error_code": "repository_limit_exceeded"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "repository_limit_exceeded"))]
-#[non_exhaustive]
-pub struct BetaRepositoryLimitExceededErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaRepositoryLimitExceededErrorDetails {
-    /// Returns the `error_code` field. It is normally `repository_limit_exceeded`, but a newer version
-    /// of the API may send another value.
     #[must_use]
     #[inline]
     pub fn error_code(&self) -> &str {

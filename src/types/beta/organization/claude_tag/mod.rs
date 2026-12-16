@@ -13,6 +13,30 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::BetaPluginNotAvailableErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaRepositoryNotAvailableErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaRepositoryReadOnlyErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaRepositoryRenamedErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaRepositoryWritableErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaSlackChannelSetUpSettingsConflictErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaSlackChannelSetUpSettingsRefusedErrorDetails;
+
 /// Params and responses of `client.beta().organization().claude_tag().bundles()`.
 ///
 /// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::Bundles::retrieve) takes [`BundleRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::BundleRetrieveParams) and returns [`BetaClaudeTagBundle`](crate::types::beta::organization::claude_tag::bundles::BetaClaudeTagBundle).
@@ -104,7 +128,7 @@ impl BetaClaudeTagGuestPolicy {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -143,7 +167,7 @@ impl From<BetaClaudeTagGuestPolicyChannelOnly> for BetaClaudeTagGuestPolicy {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaClaudeTagGuestPolicy {
+impl TryFrom<Value> for BetaClaudeTagGuestPolicy {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -151,7 +175,7 @@ impl TryFrom<serde_json::Value> for BetaClaudeTagGuestPolicy {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -294,7 +318,7 @@ impl BetaClaudeTagReplyMode {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -341,7 +365,7 @@ impl From<BetaClaudeTagReplyModeThread> for BetaClaudeTagReplyMode {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaClaudeTagReplyMode {
+impl TryFrom<Value> for BetaClaudeTagReplyMode {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -349,7 +373,7 @@ impl TryFrom<serde_json::Value> for BetaClaudeTagReplyMode {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1012,51 +1036,3 @@ pub struct BetaClaudeTagSlackWorkspaceSettingSource {
     pub slack_workspace_id: String,
     pub(crate) rest: Rest,
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaApiKeyScopeMissingErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaBundleAttachmentNotSupportedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaBundleOnCallErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaClaudeTagWritesNotEnabledErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaComplianceConfigurationRestrictedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaOrganizationLevelScopedApiKeyRequiredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaPluginLimitExceededErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaPluginNotAvailableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRepositoryLimitExceededErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRepositoryNotAvailableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRepositoryReadOnlyErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRepositoryRenamedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRepositoryWritableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaSlackChannelSetUpSettingsConflictErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaSlackChannelSetUpSettingsRefusedErrorDetails;

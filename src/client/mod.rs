@@ -8,9 +8,12 @@ mod env;
 #[allow(
     clippy::doc_lazy_continuation,
     clippy::doc_overindented_list_items,
+    clippy::fn_params_excessive_bools,
+    clippy::needless_update,
     clippy::struct_excessive_bools,
     clippy::struct_field_names,
-    clippy::too_many_arguments
+    clippy::too_many_arguments,
+    clippy::unused_self
 )]
 mod options;
 #[allow(clippy::doc_lazy_continuation, clippy::doc_overindented_list_items)] // docs from the spec
@@ -172,16 +175,16 @@ impl Client {
     pub const API_VERSION: &str = "2026-10-21";
 
     /// The default timeout of each attempt to send a request (10 minutes).
-    pub const DEFAULT_TIMEOUT: Duration = std::time::Duration::from_secs(600);
+    pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(600);
 
     /// The default maximum number of retries.
     pub const DEFAULT_MAX_RETRIES: u32 = 2;
 
     /// The default delay before the first retry (0.5s).
-    pub const DEFAULT_INITIAL_RETRY_DELAY: Duration = std::time::Duration::from_millis(500);
+    pub const DEFAULT_INITIAL_RETRY_DELAY: Duration = Duration::from_millis(500);
 
     /// The default maximum delay before a retry (8s).
-    pub const DEFAULT_MAX_RETRY_DELAY: Duration = std::time::Duration::from_secs(8);
+    pub const DEFAULT_MAX_RETRY_DELAY: Duration = Duration::from_secs(8);
 
     /// The default maximum number of redirects.
     pub const DEFAULT_MAX_REDIRECTS: u32 = 10;

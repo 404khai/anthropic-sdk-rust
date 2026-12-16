@@ -72,6 +72,15 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsAgentTool;
+
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsMcpServer;
+
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsSkill;
+
 /// Params and responses of `client.beta().sessions().threads().events()`.
 ///
 /// - [`list`](crate::resources::beta::sessions::threads::events::Events::list) takes [`EventListParams`](crate::types::beta::sessions::threads::events::EventListParams) and returns pages of [`BetaManagedAgentsSessionEvent`](crate::types::beta::sessions::events::BetaManagedAgentsSessionEvent).
@@ -2388,12 +2397,3 @@ impl ThreadArchiveParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsAgentTool;
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsMcpServer;
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsSkill;

@@ -21,6 +21,18 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::messages::CacheControl;
+
+#[doc(no_inline)]
+pub use crate::types::messages::MessageCreateServiceTier;
+
+#[doc(no_inline)]
+pub use crate::types::messages::MessageCreateSystem;
+
+#[doc(no_inline)]
+pub use crate::types::messages::Speed;
+
 /// Returned by [`Batches::delete`].
 ///
 /// On the wire: a JSON object with `"type": "message_batch_deleted"`.
@@ -1691,15 +1703,3 @@ impl BatchResultsParams {
         .header("anthropic-workspace-id", &self.workspace_id))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::messages::Speed;
-
-#[doc(no_inline)]
-pub use crate::types::messages::CacheControl;
-
-#[doc(no_inline)]
-pub use crate::types::messages::MessageCreateServiceTier;
-
-#[doc(no_inline)]
-pub use crate::types::messages::MessageCreateSystem;

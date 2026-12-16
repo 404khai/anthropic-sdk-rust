@@ -3,7 +3,7 @@
 
 use anthropic::types::organization::rate_limits::{RateLimitListGroupType, RateLimitListParams};
 
-use crate::support::*;
+use crate::support::mock_client;
 
 #[tokio::test]
 async fn list() {

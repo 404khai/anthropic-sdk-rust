@@ -55,8 +55,8 @@ impl<O> super::api::Report<O> {
 }
 
 impl ApiError {
-    /// Returns the details (`error.details`), as an enum with a variant for each known
-    /// [`error_code`](Self::error_code).
+    /// Returns the details (`error.details`), as an enum with a variant for each
+    /// [`error_code`](Self::error_code) that comes with data. For the others it is `Unknown`.
     ///
     /// A required field that the API left out or sent with another type is empty, such as zero or
     /// `""`.

@@ -112,7 +112,7 @@ pub struct WorkspaceListParams {
     ///
     /// Sent as the `page` query parameter.
     pub page: Option<String>,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     pub betas: Option<Vec<AnthropicBeta>>,
@@ -144,7 +144,7 @@ impl WorkspaceListParams {
         self
     }
 
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -188,14 +188,14 @@ pub struct WorkspaceAddParams {
     pub destination_id: String,
     /// ID of the workspace to add (`wrkspc_...`).
     pub workspace_id: String,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     pub betas: Option<Vec<AnthropicBeta>>,
 }
 
 impl WorkspaceAddParams {
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -279,7 +279,7 @@ impl<_S1, _S2> WorkspaceAddParamsBuilder<(_S1, _S2)> {
 }
 
 impl<_S> WorkspaceAddParamsBuilder<_S> {
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[inline]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.0 = self.0.betas(value);
@@ -317,14 +317,14 @@ pub struct WorkspaceRemoveParams {
     pub destination_id: String,
     /// ID of the workspace to remove (`wrkspc_...`).
     pub workspace_id: String,
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     ///
     /// Sent in the `anthropic-beta` header.
     pub betas: Option<Vec<AnthropicBeta>>,
 }
 
 impl WorkspaceRemoveParams {
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[must_use]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.betas = value.into_option();
@@ -408,7 +408,7 @@ impl<_S1, _S2> WorkspaceRemoveParamsBuilder<(_S1, _S2)> {
 }
 
 impl<_S> WorkspaceRemoveParamsBuilder<_S> {
-    /// Additional values for the `anthropic-beta` header. The SDK always adds `telemetry-destinations-2026-08-11`.
+    /// Optional header to specify the beta version(s) you want to use.
     #[inline]
     pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
         self.0 = self.0.betas(value);
@@ -459,11 +459,7 @@ impl WorkspaceListParams {
         )
         .query("limit", &self.limit)
         .query("page", &self.page)
-        .list_header(
-            "anthropic-beta",
-            &self.betas,
-            "telemetry-destinations-2026-08-11",
-        )
+        .header("anthropic-beta", &self.betas)
         .qualifiers(&[("beta", "true")]))
     }
 }
@@ -477,7 +473,7 @@ impl WorkspaceAddParams {
             crate::dispatch::path_segment("workspace_id", &self.workspace_id)?
         );
         Ok(RequestParts::for_operation(&const { crate::telemetry::Operation::new("anthropic.organization.telemetry_destinations.workspaces.add", "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}").path_ids(&["anthropic.organization.telemetry_destination.id", "anthropic.organization.telemetry_destination.workspace.id"]) }, http::Method::POST, path)
-            .list_header("anthropic-beta", &self.betas, "telemetry-destinations-2026-08-11")
+            .header("anthropic-beta", &self.betas)
             .qualifiers(&[("beta", "true")]))
     }
 }
@@ -491,7 +487,7 @@ impl WorkspaceRemoveParams {
             crate::dispatch::path_segment("workspace_id", &self.workspace_id)?
         );
         Ok(RequestParts::for_operation(&const { crate::telemetry::Operation::new("anthropic.organization.telemetry_destinations.workspaces.remove", "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}").path_ids(&["anthropic.organization.telemetry_destination.id", "anthropic.organization.telemetry_destination.workspace.id"]) }, http::Method::DELETE, path)
-            .list_header("anthropic-beta", &self.betas, "telemetry-destinations-2026-08-11")
+            .header("anthropic-beta", &self.betas)
             .qualifiers(&[("beta", "true")]))
     }
 }

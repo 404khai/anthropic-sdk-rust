@@ -1,7 +1,7 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use super::{Client, ClientBuilder, env::non_blank};
+use crate::client::{Builder, Client, ClientBuilder, Platform, env::non_blank};
 
 impl Client {
     /// Creates a client with the default settings.
@@ -100,7 +100,7 @@ impl ClientBuilder {
     }
 }
 
-impl<P: super::Platform> super::Builder<P> {
+impl<P: Platform> Builder<P> {
     /// Sets the webhook signing key, which is the secret of your webhook endpoint.
     ///
     /// The method `client.beta().webhooks().verify(…)` uses the key to verify the signature of an incoming
@@ -138,14 +138,17 @@ pub(crate) struct Keys {
 
 impl Keys {
     pub(super) fn fmt_fields(&self, debug: &mut std::fmt::DebugStruct<'_, '_>) {
-        debug.field("api_key", &super::debug::redacted(self.api_key.as_ref()));
+        debug.field(
+            "api_key",
+            &crate::client::debug::redacted(self.api_key.as_ref()),
+        );
         debug.field(
             "auth_token",
-            &super::debug::redacted(self.auth_token.as_ref()),
+            &crate::client::debug::redacted(self.auth_token.as_ref()),
         );
         debug.field(
             "webhook_key",
-            &super::debug::redacted(self.webhook_key.as_ref()),
+            &crate::client::debug::redacted(self.webhook_key.as_ref()),
         );
     }
 
@@ -166,7 +169,6 @@ impl Keys {
     }
 
     /// Moves the mutually exclusive credentials out of `self`.
-    #[allow(clippy::needless_update)]
     pub(super) fn take_credentials(&mut self) -> Self {
         Self {
             api_key: self.api_key.take(),

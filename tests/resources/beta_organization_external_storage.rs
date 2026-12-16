@@ -10,7 +10,7 @@ use anthropic::types::beta::{
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, headers_of, mock_client, route, test_client};
 
 #[tokio::test]
 async fn create() {
@@ -23,7 +23,7 @@ async fn create() {
             BetaAwsExternalStorageConfigParam::builder()
                 .account_id("111122223333")
                 .bucket_name("acme-safety-retention")
-                .region("us-east-2")
+                .region("us-east-1")
                 .build(),
         ))
         .options(route(&[("beta", "true")]))
@@ -43,7 +43,7 @@ async fn create_sends_its_default_headers() {
                 BetaAwsExternalStorageConfigParam::builder()
                     .account_id("111122223333")
                     .bucket_name("acme-safety-retention")
-                    .region("us-east-2")
+                    .region("us-east-1")
                     .build(),
             ))
             .options(route(&[("beta", "true")])),
@@ -64,7 +64,7 @@ async fn create_with_all_params() {
                 BetaAwsExternalStorageConfigParam::builder()
                     .account_id("111122223333")
                     .bucket_name("acme-safety-retention")
-                    .region("us-east-2")
+                    .region("us-east-1")
                     .build(),
             )
             .display_name("x")

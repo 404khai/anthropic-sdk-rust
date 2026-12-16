@@ -1,0 +1,193 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+use anthropic::types::organization::telemetry_destinations::{
+    TelemetryDestinationCreateParams, TelemetryDestinationUpdateParams,
+    TelemetryDestinationWorkspacesParams,
+};
+
+request!(
+    telemetry_destination_create_params_request,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationCreateParams,
+    r#"{"endpoint_url":"x","workspaces":{"type":"all"},"display_name":"x","headers":{},"traces":{}}"#,
+);
+secret_params!(
+    telemetry_destination_create_params_secret_params,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationCreateParams,
+    TelemetryDestinationCreateParams::builder()
+        .endpoint_url("https://gateway.example.com")
+        .workspaces(TelemetryDestinationWorkspacesParams::all())
+        .headers([("key".to_string(), "hunter2".to_string())])
+        .build(),
+);
+secret_params!(
+    telemetry_destination_update_params_secret_params,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationUpdateParams,
+    TelemetryDestinationUpdateParams::new("destination_id")
+        .headers([("key".to_string(), Some("hunter2".to_string()))]),
+);
+reply!(
+    deleted_telemetry_destination_reply,
+    anthropic::types::organization::telemetry_destinations::DeletedTelemetryDestination,
+    r#"{"type":"telemetry_destination_deleted","telemetry_destination_id":"x"}"#,
+);
+reply!(
+    telemetry_destination_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestination,
+    r#"{"type":"telemetry_destination","id":"x","created_at":"2026-01-01T00:00:00Z","delivery_health":{"traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}},"display_name":"x","endpoint_url":"x","header_names":[],"state":{"type":"enabled"},"traces":{"content_mode":"metadata_only","enabled":true,"endpoint_url":"x","max_content_bytes":1},"updated_at":"2026-01-01T00:00:00Z","workspaces":{"type":"all"}}"#,
+);
+words!(
+    telemetry_destination_content_mode_words,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationContentMode,
+);
+reply!(
+    telemetry_destination_delivery_health_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationDeliveryHealth,
+    r#"{"traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}}"#,
+);
+kinds!(
+    telemetry_destination_disabled_reason_kinds,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationDisabledReason,
+    "type",
+    r#"{"type":"caller"}"#,
+    r#"{"type":"sustained_failure"}"#,
+    r#"{"type":"invalid_address"}"#,
+    r#"{"type":"redirect"}"#,
+);
+reply!(
+    telemetry_destination_disabled_reason_caller_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationDisabledReasonCaller,
+    r#"{"type":"caller"}"#,
+);
+reply!(
+    telemetry_destination_disabled_reason_invalid_address_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationDisabledReasonInvalidAddress,
+    r#"{"type":"invalid_address"}"#,
+);
+reply!(
+    telemetry_destination_disabled_reason_redirect_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationDisabledReasonRedirect,
+    r#"{"type":"redirect"}"#,
+);
+reply!(
+    telemetry_destination_disabled_reason_sustained_failure_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationDisabledReasonSustainedFailure,
+    r#"{"type":"sustained_failure"}"#,
+);
+reply!(
+    telemetry_destination_signal_delivery_health_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationSignalDeliveryHealth,
+    r#"{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    telemetry_destination_state_kinds,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationState,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled","reason":{"type":"caller"}}"#,
+);
+reply!(
+    telemetry_destination_state_disabled_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationStateDisabled,
+    r#"{"type":"disabled","reason":{"type":"caller"}}"#,
+);
+request!(
+    telemetry_destination_state_disabled_params_request,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationStateDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    telemetry_destination_state_enabled_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationStateEnabled,
+    r#"{"type":"enabled"}"#,
+);
+request!(
+    telemetry_destination_state_enabled_params_request,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationStateEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+kinds!(
+    telemetry_destination_state_params_kinds,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationStateParams,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    telemetry_destination_test_failure_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationTestFailure,
+    r#"{"type":"failure","error":"x"}"#,
+);
+reply!(
+    telemetry_destination_test_response_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationTestResponse,
+    r#"{"type":"telemetry_destination_test","result":{"type":"success"}}"#,
+);
+kinds!(
+    telemetry_destination_test_result_kinds,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationTestResult,
+    "type",
+    r#"{"type":"success"}"#,
+    r#"{"type":"failure","error":"x"}"#,
+);
+reply!(
+    telemetry_destination_test_success_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationTestSuccess,
+    r#"{"type":"success"}"#,
+);
+reply!(
+    telemetry_destination_traces_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationTraces,
+    r#"{"content_mode":"metadata_only","enabled":true,"endpoint_url":"x","max_content_bytes":1}"#,
+);
+request!(
+    telemetry_destination_traces_params_request,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationTracesParams,
+    r#"{}"#,
+);
+kinds!(
+    telemetry_destination_workspaces_kinds,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspaces,
+    "type",
+    r#"{"type":"all"}"#,
+    r#"{"type":"include"}"#,
+    r#"{"type":"exclude"}"#,
+);
+reply!(
+    telemetry_destination_workspaces_all_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspacesAll,
+    r#"{"type":"all"}"#,
+);
+request!(
+    telemetry_destination_workspaces_all_params_request,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspacesAllParams,
+    r#"{"type":"all"}"#,
+);
+reply!(
+    telemetry_destination_workspaces_exclude_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspacesExclude,
+    r#"{"type":"exclude"}"#,
+);
+request!(
+    telemetry_destination_workspaces_exclude_params_request,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspacesExcludeParams,
+    r#"{"type":"exclude"}"#,
+);
+reply!(
+    telemetry_destination_workspaces_include_reply,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspacesInclude,
+    r#"{"type":"include"}"#,
+);
+request!(
+    telemetry_destination_workspaces_include_params_request,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspacesIncludeParams,
+    r#"{"type":"include"}"#,
+);
+kinds!(
+    telemetry_destination_workspaces_params_kinds,
+    anthropic::types::organization::telemetry_destinations::TelemetryDestinationWorkspacesParams,
+    "type",
+    r#"{"type":"all"}"#,
+    r#"{"type":"include"}"#,
+    r#"{"type":"exclude"}"#,
+);

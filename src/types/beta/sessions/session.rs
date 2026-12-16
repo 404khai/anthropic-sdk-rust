@@ -342,7 +342,7 @@ impl BetaManagedAgentsSessionAsyncToolsParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -377,7 +377,7 @@ impl From<BetaManagedAgentsSessionAsyncToolsDisabledParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsSessionAsyncToolsParams {
+impl TryFrom<Value> for BetaManagedAgentsSessionAsyncToolsParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -385,7 +385,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsSessionAsyncToolsParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -447,7 +447,7 @@ impl BetaManagedAgentsSessionInitialEventParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -480,7 +480,7 @@ impl From<BetaManagedAgentsUserDefineOutcomeEventParams>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsSessionInitialEventParams {
+impl TryFrom<Value> for BetaManagedAgentsSessionInitialEventParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -488,7 +488,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsSessionInitialEventParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -768,7 +768,7 @@ impl BetaManagedAgentsSessionResourceParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -825,7 +825,7 @@ impl From<BetaManagedAgentsMemoryStoreResourceParam> for BetaManagedAgentsSessio
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsSessionResourceParams {
+impl TryFrom<Value> for BetaManagedAgentsSessionResourceParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -833,7 +833,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsSessionResourceParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

@@ -8,7 +8,7 @@ request!(
 );
 words!(
     allowed_inference_geo_words,
-    anthropic::types::organization::workspaces::AllowedInferenceGeo
+    anthropic::types::organization::workspaces::AllowedInferenceGeo,
 );
 reply!(
     data_residency_reply,

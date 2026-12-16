@@ -45,7 +45,8 @@ pub struct BetaAnalyticsCostBucketedResult {
     pub list_amount: String,
     /// Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts
     /// (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null
-    /// on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+    /// on grouped rows whose usage or cost is not attributed to a specific model, such as code execution
+    /// or some flat fees.
     #[wire(required)]
     pub model: Option<String>,
     /// Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can
@@ -377,7 +378,8 @@ pub struct BetaAnalyticsCostUsersItem {
     pub list_amount: String,
     /// Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts
     /// (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null
-    /// on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+    /// on grouped rows whose usage or cost is not attributed to a specific model, such as code execution
+    /// or some flat fees.
     #[wire(required)]
     pub model: Option<String>,
     /// Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can

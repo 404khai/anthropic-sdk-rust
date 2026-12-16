@@ -8,7 +8,7 @@ words!(
 reply!(
     capability_support_reply,
     anthropic::types::models::CapabilitySupport,
-    r#"{"supported":true}"#
+    r#"{"supported":true}"#,
 );
 reply!(
     context_management_capability_reply,

@@ -45,21 +45,6 @@ defaults!(
         r#"{"type":"billing_error","message":"Billing error"}"#
     ),
 );
-reply!(
-    beta_cmek_not_approved_error_details_reply,
-    anthropic::types::beta::BetaCmekNotApprovedErrorDetails,
-    r#"{"error_code":"cmek_not_approved"}"#,
-);
-reply!(
-    beta_cmek_not_ruled_out_error_details_reply,
-    anthropic::types::beta::BetaCmekNotRuledOutErrorDetails,
-    r#"{"error_code":"cmek_not_ruled_out"}"#,
-);
-reply!(
-    beta_cmek_operation_unsupported_error_details_reply,
-    anthropic::types::beta::BetaCmekOperationUnsupportedErrorDetails,
-    r#"{"error_code":"cmek_operation_unsupported"}"#,
-);
 words!(beta_currency_words, anthropic::types::beta::BetaCurrency);
 kinds!(
     beta_error_object_kinds,
@@ -81,16 +66,6 @@ reply!(
     r#"{"type":"error","error":{"type":"invalid_request_error","message":"x"},"request_id":"x"}"#,
 );
 reply!(
-    beta_external_key_not_found_error_details_reply,
-    anthropic::types::beta::BetaExternalKeyNotFoundErrorDetails,
-    r#"{"error_code":"external_key_not_found"}"#,
-);
-reply!(
-    beta_external_key_provider_mismatch_error_details_reply,
-    anthropic::types::beta::BetaExternalKeyProviderMismatchErrorDetails,
-    r#"{"error_code":"external_key_provider_mismatch"}"#,
-);
-reply!(
     beta_gateway_timeout_error_object_reply,
     anthropic::types::beta::BetaGatewayTimeoutErrorObject,
     r#"{"type":"timeout_error","message":"x"}"#,
@@ -104,16 +79,6 @@ defaults!(
     ),
 );
 reply!(
-    beta_gcp_project_controlled_by_another_organization_error_details_reply,
-    anthropic::types::beta::BetaGcpProjectControlledByAnotherOrganizationErrorDetails,
-    r#"{"error_code":"gcp_project_controlled_by_another_organization"}"#,
-);
-reply!(
-    beta_gcp_project_not_verified_error_details_reply,
-    anthropic::types::beta::BetaGcpProjectNotVerifiedErrorDetails,
-    r#"{"error_code":"gcp_project_not_verified"}"#,
-);
-reply!(
     beta_invalid_request_error_object_reply,
     anthropic::types::beta::BetaInvalidRequestErrorObject,
     r#"{"type":"invalid_request_error","message":"x"}"#,
@@ -125,16 +90,6 @@ defaults!(
         r#"{"type":"invalid_request_error"}"#,
         r#"{"type":"invalid_request_error","message":"Invalid request"}"#,
     ),
-);
-reply!(
-    beta_ip_not_in_allowed_range_error_details_reply,
-    anthropic::types::beta::BetaIpNotInAllowedRangeErrorDetails,
-    r#"{"error_code":"ip_not_in_allowed_range"}"#,
-);
-reply!(
-    beta_mcp_server_name_invalid_error_details_reply,
-    anthropic::types::beta::BetaMcpServerNameInvalidErrorDetails,
-    r#"{"error_code":"mcp_server_name_invalid"}"#,
 );
 reply!(
     beta_monetary_amount_reply,
@@ -153,11 +108,6 @@ defaults!(
         r#"{"type":"not_found_error"}"#,
         r#"{"type":"not_found_error","message":"Not found"}"#
     ),
-);
-reply!(
-    beta_organization_not_enrolled_in_beta_error_details_reply,
-    anthropic::types::beta::BetaOrganizationNotEnrolledInBetaErrorDetails,
-    r#"{"error_code":"organization_not_enrolled_in_beta"}"#,
 );
 reply!(
     beta_overloaded_error_object_reply,
@@ -199,61 +149,6 @@ defaults!(
     ),
 );
 reply!(
-    beta_region_not_supported_error_details_reply,
-    anthropic::types::beta::BetaRegionNotSupportedErrorDetails,
-    r#"{"error_code":"region_not_supported"}"#,
-);
-reply!(
-    beta_remote_sessions_not_enabled_error_details_reply,
-    anthropic::types::beta::BetaRemoteSessionsNotEnabledErrorDetails,
-    r#"{"error_code":"remote_sessions_not_enabled"}"#,
-);
-reply!(
-    beta_request_body_timeout_error_details_reply,
-    anthropic::types::beta::BetaRequestBodyTimeoutErrorDetails,
-    r#"{"error_code":"request_body_timeout"}"#,
-);
-reply!(
-    beta_storage_in_use_error_details_reply,
-    anthropic::types::beta::BetaStorageInUseErrorDetails,
-    r#"{"error_code":"storage_in_use"}"#,
-);
-reply!(
-    beta_storage_not_approved_error_details_reply,
-    anthropic::types::beta::BetaStorageNotApprovedErrorDetails,
-    r#"{"error_code":"storage_not_approved"}"#,
-);
-reply!(
-    beta_environment_archived_error_details_reply,
-    anthropic::types::beta::BetaEnvironmentArchivedErrorDetails,
-    r#"{"error_code":"environment_archived"}"#,
-);
-reply!(
-    beta_environment_create_disabled_error_details_reply,
-    anthropic::types::beta::BetaEnvironmentCreateDisabledErrorDetails,
-    r#"{"error_code":"environment_create_disabled"}"#,
-);
-reply!(
-    beta_environment_not_found_error_details_reply,
-    anthropic::types::beta::BetaEnvironmentNotFoundErrorDetails,
-    r#"{"error_code":"environment_not_found"}"#,
-);
-reply!(
-    beta_environment_update_disabled_error_details_reply,
-    anthropic::types::beta::BetaEnvironmentUpdateDisabledErrorDetails,
-    r#"{"error_code":"environment_update_disabled"}"#,
-);
-reply!(
-    beta_invalid_config_type_change_error_details_reply,
-    anthropic::types::beta::BetaInvalidConfigTypeChangeErrorDetails,
-    r#"{"error_code":"invalid_config_type_change"}"#,
-);
-reply!(
-    beta_invalid_metadata_error_details_reply,
-    anthropic::types::beta::BetaInvalidMetadataErrorDetails,
-    r#"{"error_code":"invalid_metadata"}"#,
-);
-reply!(
     beta_heartbeat_precondition_failed_error_details_reply,
     anthropic::types::beta::BetaHeartbeatPreconditionFailedErrorDetails,
     r#"{"error_code":"heartbeat_precondition_failed","current_state":{"last_heartbeat":"x","lease_extended":true,"state":"queued","ttl_seconds":1}}"#,
@@ -273,41 +168,6 @@ reply!(
     r#"{"error_code":"approval_required","field":"x"}"#,
 );
 reply!(
-    beta_authorization_check_unavailable_error_details_reply,
-    anthropic::types::beta::BetaAuthorizationCheckUnavailableErrorDetails,
-    r#"{"error_code":"authorization_check_unavailable"}"#,
-);
-reply!(
-    beta_human_review_not_available_error_details_reply,
-    anthropic::types::beta::BetaHumanReviewNotAvailableErrorDetails,
-    r#"{"error_code":"human_review_not_available"}"#,
-);
-reply!(
-    beta_invalid_tag_value_error_details_reply,
-    anthropic::types::beta::BetaInvalidTagValueErrorDetails,
-    r#"{"error_code":"invalid_tag_value"}"#,
-);
-reply!(
-    beta_legal_attestation_required_error_details_reply,
-    anthropic::types::beta::BetaLegalAttestationRequiredErrorDetails,
-    r#"{"error_code":"legal_attestation_required"}"#,
-);
-reply!(
-    beta_organization_not_eligible_error_details_reply,
-    anthropic::types::beta::BetaOrganizationNotEligibleErrorDetails,
-    r#"{"error_code":"organization_not_eligible"}"#,
-);
-reply!(
-    beta_report_page_too_large_error_details_reply,
-    anthropic::types::beta::BetaReportPageTooLargeErrorDetails,
-    r#"{"error_code":"report_page_too_large"}"#,
-);
-reply!(
-    beta_too_many_report_groups_error_details_reply,
-    anthropic::types::beta::BetaTooManyReportGroupsErrorDetails,
-    r#"{"error_code":"too_many_report_groups"}"#,
-);
-reply!(
     beta_external_storage_failed_check_reply,
     anthropic::types::beta::BetaExternalStorageFailedCheck,
     r#"{"check":"already_registered","message":"x","role":"ingest"}"#,
@@ -319,46 +179,6 @@ words!(
 words!(
     beta_external_storage_failed_check_role_words,
     anthropic::types::beta::BetaExternalStorageFailedCheckRole,
-);
-reply!(
-    beta_external_storage_in_use_error_details_reply,
-    anthropic::types::beta::BetaExternalStorageInUseErrorDetails,
-    r#"{"error_code":"external_storage_in_use"}"#,
-);
-reply!(
-    beta_external_storage_in_workspace_policy_error_details_reply,
-    anthropic::types::beta::BetaExternalStorageInWorkspacePolicyErrorDetails,
-    r#"{"error_code":"external_storage_in_workspace_policy"}"#,
-);
-reply!(
-    beta_external_storage_not_available_error_details_reply,
-    anthropic::types::beta::BetaExternalStorageNotAvailableErrorDetails,
-    r#"{"error_code":"external_storage_not_available"}"#,
-);
-reply!(
-    beta_grant_required_error_details_reply,
-    anthropic::types::beta::BetaGrantRequiredErrorDetails,
-    r#"{"error_code":"grant_required"}"#,
-);
-reply!(
-    beta_invalid_storage_arn_error_details_reply,
-    anthropic::types::beta::BetaInvalidStorageArnErrorDetails,
-    r#"{"error_code":"invalid_storage_arn"}"#,
-);
-reply!(
-    beta_provider_not_allowed_error_details_reply,
-    anthropic::types::beta::BetaProviderNotAllowedErrorDetails,
-    r#"{"error_code":"provider_not_allowed"}"#,
-);
-reply!(
-    beta_storage_already_registered_error_details_reply,
-    anthropic::types::beta::BetaStorageAlreadyRegisteredErrorDetails,
-    r#"{"error_code":"storage_already_registered"}"#,
-);
-reply!(
-    beta_storage_attach_limit_reached_error_details_reply,
-    anthropic::types::beta::BetaStorageAttachLimitReachedErrorDetails,
-    r#"{"error_code":"storage_attach_limit_reached"}"#,
 );
 reply!(
     beta_storage_capacity_reached_error_details_reply,
@@ -376,59 +196,9 @@ reply!(
     r#"{"error_code":"storage_not_attachable","field":"x"}"#,
 );
 reply!(
-    beta_storage_profile_still_required_error_details_reply,
-    anthropic::types::beta::BetaStorageProfileStillRequiredErrorDetails,
-    r#"{"error_code":"storage_profile_still_required"}"#,
-);
-reply!(
     beta_storage_verification_failed_error_details_reply,
     anthropic::types::beta::BetaStorageVerificationFailedErrorDetails,
     r#"{"error_code":"storage_verification_failed","failed_checks":[]}"#,
-);
-reply!(
-    beta_unsupported_region_error_details_reply,
-    anthropic::types::beta::BetaUnsupportedRegionErrorDetails,
-    r#"{"error_code":"unsupported_region"}"#,
-);
-reply!(
-    beta_cannot_sign_out_managed_member_error_details_reply,
-    anthropic::types::beta::BetaCannotSignOutManagedMemberErrorDetails,
-    r#"{"error_code":"cannot_sign_out_managed_member"}"#,
-);
-reply!(
-    beta_cannot_sign_out_membership_admin_error_details_reply,
-    anthropic::types::beta::BetaCannotSignOutMembershipAdminErrorDetails,
-    r#"{"error_code":"cannot_sign_out_membership_admin"}"#,
-);
-reply!(
-    beta_cannot_sign_out_owner_error_details_reply,
-    anthropic::types::beta::BetaCannotSignOutOwnerErrorDetails,
-    r#"{"error_code":"cannot_sign_out_owner"}"#,
-);
-reply!(
-    beta_cannot_sign_out_primary_owner_error_details_reply,
-    anthropic::types::beta::BetaCannotSignOutPrimaryOwnerErrorDetails,
-    r#"{"error_code":"cannot_sign_out_primary_owner"}"#,
-);
-reply!(
-    beta_cannot_sign_out_privileged_member_error_details_reply,
-    anthropic::types::beta::BetaCannotSignOutPrivilegedMemberErrorDetails,
-    r#"{"error_code":"cannot_sign_out_privileged_member"}"#,
-);
-reply!(
-    beta_cannot_sign_out_self_error_details_reply,
-    anthropic::types::beta::BetaCannotSignOutSelfErrorDetails,
-    r#"{"error_code":"cannot_sign_out_self"}"#,
-);
-reply!(
-    beta_human_review_on_with_external_storage_error_details_reply,
-    anthropic::types::beta::BetaHumanReviewOnWithExternalStorageErrorDetails,
-    r#"{"error_code":"human_review_on_with_external_storage"}"#,
-);
-reply!(
-    beta_transcripts_storage_required_error_details_reply,
-    anthropic::types::beta::BetaTranscriptsStorageRequiredErrorDetails,
-    r#"{"error_code":"transcripts_storage_required"}"#,
 );
 reply!(
     beta_workspace_changed_concurrently_error_details_reply,
@@ -438,21 +208,6 @@ reply!(
 words!(
     beta_workspace_changed_concurrently_field_words,
     anthropic::types::beta::BetaWorkspaceChangedConcurrentlyField,
-);
-reply!(
-    beta_ip_allowlist_busy_error_details_reply,
-    anthropic::types::beta::BetaIpAllowlistBusyErrorDetails,
-    r#"{"error_code":"ip_allowlist_busy"}"#,
-);
-reply!(
-    beta_ip_allowlist_cannot_remove_last_range_error_details_reply,
-    anthropic::types::beta::BetaIpAllowlistCannotRemoveLastRangeErrorDetails,
-    r#"{"error_code":"ip_allowlist_cannot_remove_last_range"}"#,
-);
-reply!(
-    beta_ip_allowlist_changes_disabled_error_details_reply,
-    anthropic::types::beta::BetaIpAllowlistChangesDisabledErrorDetails,
-    r#"{"error_code":"ip_allowlist_changes_disabled"}"#,
 );
 reply!(
     beta_ip_allowlist_duplicate_range_error_details_reply,
@@ -475,29 +230,9 @@ reply!(
     r#"{"error_code":"ip_allowlist_too_many_ranges","max_ranges":1}"#,
 );
 reply!(
-    beta_ip_allowlist_version_mismatch_error_details_reply,
-    anthropic::types::beta::BetaIpAllowlistVersionMismatchErrorDetails,
-    r#"{"error_code":"ip_allowlist_version_mismatch"}"#,
-);
-reply!(
     beta_ip_allowlist_would_lock_out_error_details_reply,
     anthropic::types::beta::BetaIpAllowlistWouldLockOutErrorDetails,
     r#"{"error_code":"ip_allowlist_would_lock_out","current_ip":"x"}"#,
-);
-reply!(
-    beta_spend_limits_admin_api_writes_not_enabled_error_details_reply,
-    anthropic::types::beta::BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails,
-    r#"{"error_code":"spend_limits_admin_api_writes_not_enabled"}"#,
-);
-reply!(
-    beta_rbac_group_not_found_error_details_reply,
-    anthropic::types::beta::BetaRbacGroupNotFoundErrorDetails,
-    r#"{"error_code":"rbac_group_not_found"}"#,
-);
-reply!(
-    beta_connector_previously_removed_error_details_reply,
-    anthropic::types::beta::BetaConnectorPreviouslyRemovedErrorDetails,
-    r#"{"error_code":"connector_previously_removed"}"#,
 );
 reply!(
     beta_connector_requires_setup_error_details_reply,
@@ -509,144 +244,9 @@ words!(
     anthropic::types::beta::BetaConnectorRequiresSetupErrorDetailsSetup,
 );
 reply!(
-    beta_connector_unavailable_error_details_reply,
-    anthropic::types::beta::BetaConnectorUnavailableErrorDetails,
-    r#"{"error_code":"connector_unavailable"}"#,
-);
-reply!(
-    beta_too_many_connectors_error_details_reply,
-    anthropic::types::beta::BetaTooManyConnectorsErrorDetails,
-    r#"{"error_code":"too_many_connectors"}"#,
-);
-reply!(
-    beta_connector_request_approved_error_details_reply,
-    anthropic::types::beta::BetaConnectorRequestApprovedErrorDetails,
-    r#"{"error_code":"connector_request_approved"}"#,
-);
-reply!(
-    beta_connector_request_denied_error_details_reply,
-    anthropic::types::beta::BetaConnectorRequestDeniedErrorDetails,
-    r#"{"error_code":"connector_request_denied"}"#,
-);
-reply!(
-    beta_too_many_connector_requests_error_details_reply,
-    anthropic::types::beta::BetaTooManyConnectorRequestsErrorDetails,
-    r#"{"error_code":"too_many_connector_requests"}"#,
-);
-reply!(
-    beta_block_not_recorded_error_details_reply,
-    anthropic::types::beta::BetaBlockNotRecordedErrorDetails,
-    r#"{"error_code":"block_not_recorded"}"#,
-);
-reply!(
-    beta_block_not_removed_error_details_reply,
-    anthropic::types::beta::BetaBlockNotRemovedErrorDetails,
-    r#"{"error_code":"block_not_removed"}"#,
-);
-reply!(
-    beta_tag_key_archived_error_details_reply,
-    anthropic::types::beta::BetaTagKeyArchivedErrorDetails,
-    r#"{"error_code":"tag_key_archived"}"#,
-);
-reply!(
-    beta_tag_key_not_list_error_details_reply,
-    anthropic::types::beta::BetaTagKeyNotListErrorDetails,
-    r#"{"error_code":"tag_key_not_list"}"#,
-);
-reply!(
-    beta_tag_value_archived_error_details_reply,
-    anthropic::types::beta::BetaTagValueArchivedErrorDetails,
-    r#"{"error_code":"tag_value_archived"}"#,
-);
-reply!(
-    beta_tag_value_not_on_list_error_details_reply,
-    anthropic::types::beta::BetaTagValueNotOnListErrorDetails,
-    r#"{"error_code":"tag_value_not_on_list"}"#,
-);
-reply!(
-    beta_too_many_listed_tag_values_error_details_reply,
-    anthropic::types::beta::BetaTooManyListedTagValuesErrorDetails,
-    r#"{"error_code":"too_many_listed_tag_values"}"#,
-);
-reply!(
-    beta_too_many_unlisted_tag_values_error_details_reply,
-    anthropic::types::beta::BetaTooManyUnlistedTagValuesErrorDetails,
-    r#"{"error_code":"too_many_unlisted_tag_values"}"#,
-);
-reply!(
-    beta_unknown_tag_key_error_details_reply,
-    anthropic::types::beta::BetaUnknownTagKeyErrorDetails,
-    r#"{"error_code":"unknown_tag_key"}"#,
-);
-reply!(
-    beta_cmek_feature_unsupported_error_details_reply,
-    anthropic::types::beta::BetaCmekFeatureUnsupportedErrorDetails,
-    r#"{"error_code":"cmek_feature_unsupported"}"#,
-);
-reply!(
-    beta_rbac_group_managed_settings_not_found_error_details_reply,
-    anthropic::types::beta::BetaRbacGroupManagedSettingsNotFoundErrorDetails,
-    r#"{"error_code":"rbac_group_managed_settings_not_found"}"#,
-);
-reply!(
-    beta_rbac_group_order_limit_exceeded_error_details_reply,
-    anthropic::types::beta::BetaRbacGroupOrderLimitExceededErrorDetails,
-    r#"{"error_code":"rbac_group_order_limit_exceeded"}"#,
-);
-reply!(
-    beta_settings_document_limit_exceeded_error_details_reply,
-    anthropic::types::beta::BetaSettingsDocumentLimitExceededErrorDetails,
-    r#"{"error_code":"settings_document_limit_exceeded"}"#,
-);
-reply!(
-    beta_settings_history_limit_exceeded_error_details_reply,
-    anthropic::types::beta::BetaSettingsHistoryLimitExceededErrorDetails,
-    r#"{"error_code":"settings_history_limit_exceeded"}"#,
-);
-reply!(
-    beta_api_key_scope_missing_error_details_reply,
-    anthropic::types::beta::BetaApiKeyScopeMissingErrorDetails,
-    r#"{"error_code":"api_key_scope_missing"}"#,
-);
-reply!(
-    beta_bundle_attachment_not_supported_error_details_reply,
-    anthropic::types::beta::BetaBundleAttachmentNotSupportedErrorDetails,
-    r#"{"error_code":"bundle_attachment_not_supported"}"#,
-);
-reply!(
-    beta_bundle_on_call_error_details_reply,
-    anthropic::types::beta::BetaBundleOnCallErrorDetails,
-    r#"{"error_code":"bundle_on_call"}"#,
-);
-reply!(
-    beta_claude_tag_writes_not_enabled_error_details_reply,
-    anthropic::types::beta::BetaClaudeTagWritesNotEnabledErrorDetails,
-    r#"{"error_code":"claude_tag_writes_not_enabled"}"#,
-);
-reply!(
-    beta_compliance_configuration_restricted_error_details_reply,
-    anthropic::types::beta::BetaComplianceConfigurationRestrictedErrorDetails,
-    r#"{"error_code":"compliance_configuration_restricted"}"#,
-);
-reply!(
-    beta_organization_level_scoped_api_key_required_error_details_reply,
-    anthropic::types::beta::BetaOrganizationLevelScopedApiKeyRequiredErrorDetails,
-    r#"{"error_code":"organization_level_scoped_api_key_required"}"#,
-);
-reply!(
-    beta_plugin_limit_exceeded_error_details_reply,
-    anthropic::types::beta::BetaPluginLimitExceededErrorDetails,
-    r#"{"error_code":"plugin_limit_exceeded"}"#,
-);
-reply!(
     beta_plugin_not_available_error_details_reply,
     anthropic::types::beta::BetaPluginNotAvailableErrorDetails,
     r#"{"error_code":"plugin_not_available","plugin_ids":[]}"#,
-);
-reply!(
-    beta_repository_limit_exceeded_error_details_reply,
-    anthropic::types::beta::BetaRepositoryLimitExceededErrorDetails,
-    r#"{"error_code":"repository_limit_exceeded"}"#,
 );
 reply!(
     beta_repository_not_available_error_details_reply,
