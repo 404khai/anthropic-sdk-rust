@@ -26,7 +26,7 @@ async fn non_2xx_maps_to_a_typed_api_error_with_a_complete_message() {
     let path = api.path();
     assert_eq!(
         err.to_string(),
-        format!("400 wire test boom ({id}path: {path})")
+        format!("400 wire test boom ({id}path: {path}, type: invalid_request_error)")
     );
     // It prints what the ApiError prints, and so does not chain it.
     assert_eq!(err.to_string(), api.to_string());

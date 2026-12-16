@@ -183,17 +183,20 @@ fn fields_are_extracted_from_partial_or_foreign_bodies_without_failing() {
 fn display_omits_a_missing_status_body_or_request_id() {
     assert_eq!(
         api(Some(400), &[], &typed_body("invalid_request_error")).to_string(),
-        "400 it broke (request_id: req_unit)"
+        "400 it broke (request_id: req_unit, type: invalid_request_error)"
     );
     assert_eq!(
         api(Some(500), &[], "").to_string(),
         "500 status code (no body) (request_id: req_unit)"
     );
     let in_stream = event(&typed_body("overloaded_error"));
-    assert_eq!(in_stream.to_string(), "it broke");
+    assert_eq!(in_stream.to_string(), "it broke (type: overloaded_error)");
     // A success status is not printed.
     let in_stream = api(None, &[], &typed_body("overloaded_error"));
-    assert_eq!(in_stream.to_string(), "it broke (request_id: req_unit)");
+    assert_eq!(
+        in_stream.to_string(),
+        "it broke (request_id: req_unit, type: overloaded_error)"
+    );
     let no_id = made(
         Sent::default(),
         Some(::http::StatusCode::NOT_FOUND),

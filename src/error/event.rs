@@ -5,7 +5,10 @@ use std::{fmt, sync::Arc, time::Duration};
 
 use http::HeaderMap;
 
-use super::{ApiErrorKind, Sent, api::Report};
+use super::{
+    ApiErrorKind, Sent,
+    api::{Report, written},
+};
 use crate::{dispatch::Target, types::shared::ErrorType};
 
 /// An error that the API reported inside a successful response, such as an error event in a
@@ -92,17 +95,25 @@ impl ErrorEvent {
     }
 }
 
-impl fmt::Display for ErrorEvent {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+impl ErrorEvent {
+    fn write_headline(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let path = self.0.origin.as_deref().map(Target::path);
         self.0.write(f, None, path, "the Debug output")
+    }
+}
+
+impl fmt::Display for ErrorEvent {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.write_headline(f)?;
+        self.0.write_details(f)
     }
 }
 
 impl fmt::Debug for ErrorEvent {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let target = self.0.origin.as_deref();
-        self.0.debug(f, "ErrorEvent", &self.to_string(), target)
+        let headline = written(|f| self.write_headline(f));
+        self.0.debug(f, "ErrorEvent", &headline, target)
     }
 }
 
