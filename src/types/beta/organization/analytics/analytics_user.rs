@@ -25,6 +25,13 @@ pub struct BetaAnalyticsUserActivity {
     /// Claude.ai activity metrics for a single user on a given day.
     #[wire(lazy)]
     pub chat_metrics: BetaAnalyticsChatMetrics,
+    /// Number of the user's requests to Claude models that ran under a tag, across all products. A request
+    /// in a project counts if the project has a tag. Any other request counts if its chat or session
+    /// has one. A recent day's count can still grow. Null if tags aren't available to the organization,
+    /// the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`,
+    /// or the counts can't be read.
+    #[wire(required)]
+    pub claude_apps_tagged_request_count: Option<i64>,
     /// Claude Code activity metrics for a single user on a given day.
     #[wire(lazy)]
     pub claude_code_metrics: BetaAnalyticsClaudeCodeMetrics,
