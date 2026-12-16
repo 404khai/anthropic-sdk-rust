@@ -249,40 +249,6 @@ pub enum AnthropicBeta {
     AnalyticsUsageCost2026_08_24,
     /// Wire value: `experimental-claude-tag-2026-10-21`.
     ExperimentalClaudeTag2026_10_21,
-    /// Wire value: `message-batches-2024-09-24`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    MessageBatches2024_09_24,
-    /// Wire value: `prompt-caching-2024-07-31`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    PromptCaching2024_07_31,
-    /// Wire value: `pdfs-2024-09-25`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    Pdfs2024_09_25,
-    /// Wire value: `token-counting-2024-11-01`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    TokenCounting2024_11_01,
-    /// Wire value: `token-efficient-tools-2025-02-19`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    TokenEfficientTools2025_02_19,
-    /// Wire value: `files-api-2025-04-14`.
-    #[deprecated(
-        note = "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>"
-    )]
-    FilesApi2025_04_14,
-    /// Wire value: `extended-cache-ttl-2025-04-11`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    ExtendedCacheTtl2025_04_11,
-    /// Wire value: `skills-2025-10-02`.
-    #[deprecated(
-        note = "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>"
-    )]
-    Skills2025_10_02,
-    /// Wire value: `cache-diagnosis-2026-04-07`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    CacheDiagnosis2026_04_07,
-    /// Wire value: `ce-user-management-2026-07-13`.
-    #[deprecated(note = "This value is no longer needed. Remove it from your requests.")]
-    CeUserManagement2026_07_13,
     /// Wire value: `admin-ip-allowlist-2026-10-22`.
     AdminIpAllowlist2026_10_22,
     /// Wire value: `ce-claude-code-managed-settings-2026-10-06`.
@@ -364,16 +330,6 @@ impl AnthropicBeta {
             Self::MessageThreads2026_08_12 => "message-threads-2026-08-12",
             Self::AnalyticsUsageCost2026_08_24 => "analytics-usage-cost-2026-08-24",
             Self::ExperimentalClaudeTag2026_10_21 => "experimental-claude-tag-2026-10-21",
-            Self::MessageBatches2024_09_24 => "message-batches-2024-09-24",
-            Self::PromptCaching2024_07_31 => "prompt-caching-2024-07-31",
-            Self::Pdfs2024_09_25 => "pdfs-2024-09-25",
-            Self::TokenCounting2024_11_01 => "token-counting-2024-11-01",
-            Self::TokenEfficientTools2025_02_19 => "token-efficient-tools-2025-02-19",
-            Self::FilesApi2025_04_14 => "files-api-2025-04-14",
-            Self::ExtendedCacheTtl2025_04_11 => "extended-cache-ttl-2025-04-11",
-            Self::Skills2025_10_02 => "skills-2025-10-02",
-            Self::CacheDiagnosis2026_04_07 => "cache-diagnosis-2026-04-07",
-            Self::CeUserManagement2026_07_13 => "ce-user-management-2026-07-13",
             Self::AdminIpAllowlist2026_10_22 => "admin-ip-allowlist-2026-10-22",
             Self::CeClaudeCodeManagedSettings2026_10_06 => {
                 "ce-claude-code-managed-settings-2026-10-06"
@@ -439,16 +395,6 @@ impl AnthropicBeta {
             "message-threads-2026-08-12",
             "analytics-usage-cost-2026-08-24",
             "experimental-claude-tag-2026-10-21",
-            "message-batches-2024-09-24",
-            "prompt-caching-2024-07-31",
-            "pdfs-2024-09-25",
-            "token-counting-2024-11-01",
-            "token-efficient-tools-2025-02-19",
-            "files-api-2025-04-14",
-            "extended-cache-ttl-2025-04-11",
-            "skills-2025-10-02",
-            "cache-diagnosis-2026-04-07",
-            "ce-user-management-2026-07-13",
             "admin-ip-allowlist-2026-10-22",
             "ce-claude-code-managed-settings-2026-10-06",
             "ce-connectors-2026-09-16",
@@ -517,16 +463,6 @@ impl AnthropicBeta {
             "message-threads-2026-08-12" => Some(Self::MessageThreads2026_08_12),
             "analytics-usage-cost-2026-08-24" => Some(Self::AnalyticsUsageCost2026_08_24),
             "experimental-claude-tag-2026-10-21" => Some(Self::ExperimentalClaudeTag2026_10_21),
-            "message-batches-2024-09-24" => Some(Self::MessageBatches2024_09_24),
-            "prompt-caching-2024-07-31" => Some(Self::PromptCaching2024_07_31),
-            "pdfs-2024-09-25" => Some(Self::Pdfs2024_09_25),
-            "token-counting-2024-11-01" => Some(Self::TokenCounting2024_11_01),
-            "token-efficient-tools-2025-02-19" => Some(Self::TokenEfficientTools2025_02_19),
-            "files-api-2025-04-14" => Some(Self::FilesApi2025_04_14),
-            "extended-cache-ttl-2025-04-11" => Some(Self::ExtendedCacheTtl2025_04_11),
-            "skills-2025-10-02" => Some(Self::Skills2025_10_02),
-            "cache-diagnosis-2026-04-07" => Some(Self::CacheDiagnosis2026_04_07),
-            "ce-user-management-2026-07-13" => Some(Self::CeUserManagement2026_07_13),
             "admin-ip-allowlist-2026-10-22" => Some(Self::AdminIpAllowlist2026_10_22),
             "ce-claude-code-managed-settings-2026-10-06" => {
                 Some(Self::CeClaudeCodeManagedSettings2026_10_06)
