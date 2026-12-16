@@ -1,6 +1,11 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+use anthropic::types::beta::organization::telemetry_destinations::{
+    BetaTelemetryDestinationWorkspacesParams, TelemetryDestinationCreateParams,
+    TelemetryDestinationUpdateParams,
+};
+
 request!(
     telemetry_destination_create_params_request,
     anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationCreateParams,
@@ -9,31 +14,27 @@ request!(
 secret_params!(
     telemetry_destination_create_params_secret_params,
     anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationCreateParams,
-    anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationCreateParams::builder()
+    TelemetryDestinationCreateParams::builder()
         .endpoint_url("https://gateway.example.com")
-        .workspaces(
-            anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationWorkspacesParams::all(),
-        )
+        .workspaces(BetaTelemetryDestinationWorkspacesParams::all())
         .headers([("key".to_string(), "hunter2".to_string())])
         .build(),
 );
 secret_params!(
     telemetry_destination_update_params_secret_params,
     anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationUpdateParams,
-    anthropic::types::beta::organization::telemetry_destinations::TelemetryDestinationUpdateParams::new(
-        "destination_id",
-    )
+    TelemetryDestinationUpdateParams::new("destination_id")
         .headers([("key".to_string(), Some("hunter2".to_string()))]),
 );
 reply!(
     beta_deleted_telemetry_destination_reply,
     anthropic::types::beta::organization::telemetry_destinations::BetaDeletedTelemetryDestination,
-    r#"{"type":"telemetry_destination_deleted","id":"x","telemetry_destination_id":"x"}"#,
+    r#"{"type":"telemetry_destination_deleted","telemetry_destination_id":"x"}"#,
 );
 reply!(
     beta_telemetry_destination_reply,
     anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestination,
-    r#"{"type":"telemetry_destination","id":"x","created_at":"2026-01-01T00:00:00Z","delivery_health":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z","traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}},"display_name":"x","endpoint_url":"x","header_names":[],"state":{"type":"enabled"},"traces":{"content_mode":"metadata_only","enabled":true,"endpoint_url":"x","max_content_bytes":1},"updated_at":"2026-01-01T00:00:00Z","workspaces":{"type":"all"}}"#,
+    r#"{"type":"telemetry_destination","id":"x","created_at":"2026-01-01T00:00:00Z","delivery_health":{"traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}},"display_name":"x","endpoint_url":"x","header_names":[],"state":{"type":"enabled"},"traces":{"content_mode":"metadata_only","enabled":true,"endpoint_url":"x","max_content_bytes":1},"updated_at":"2026-01-01T00:00:00Z","workspaces":{"type":"all"}}"#,
 );
 words!(
     beta_telemetry_destination_content_mode_words,
@@ -42,7 +43,7 @@ words!(
 reply!(
     beta_telemetry_destination_delivery_health_reply,
     anthropic::types::beta::organization::telemetry_destinations::BetaTelemetryDestinationDeliveryHealth,
-    r#"{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z","traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}}"#,
+    r#"{"traces":{"last_error":"x","last_error_at":"2026-01-01T00:00:00Z","last_success_at":"2026-01-01T00:00:00Z"}}"#,
 );
 kinds!(
     beta_telemetry_destination_disabled_reason_kinds,

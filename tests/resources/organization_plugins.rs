@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anthropic::{
-    Timestamp, Upload,
+    Timestamp,
     types::organization::plugins::{
         PluginCreateParams, PluginDeleteParams, PluginListParams, PluginOwnerType,
         PluginRetrieveParams, PluginUpdateParams,
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, test_client};
 
 #[tokio::test]
 async fn create() {
@@ -17,7 +17,7 @@ async fn create() {
     client
         .organization()
         .plugins()
-        .create(PluginCreateParams::new([Upload::from_bytes(
+        .create(PluginCreateParams::new([anthropic::Upload::from_bytes(
             "Example data",
             "file.txt",
         )]))
@@ -32,7 +32,7 @@ async fn create_with_all_params() {
         .organization()
         .plugins()
         .create(
-            PluginCreateParams::new([Upload::from_bytes("Example data", "file.txt")])
+            PluginCreateParams::new([anthropic::Upload::from_bytes("Example data", "file.txt")])
                 .marketplace_id("marketplace_id")
                 .release_notes("release_notes"),
         )

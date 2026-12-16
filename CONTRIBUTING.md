@@ -47,6 +47,8 @@ Open an issue on GitHub. When reporting a bug, include steps to reproduce, expec
 5. Run the test suite and confirm all tests pass.
 6. Open a pull request with a clear description of the change and its motivation.
 
+Add a changelog entry: a new file in `.changelog/`, such as `.changelog/close-socket.md`, with a line such as `fix(client): close the socket on timeout`.
+
 ## Code style
 
 We use rustfmt for formatting and Clippy for linting. Run `./scripts/format` and `./scripts/lint` before submitting.

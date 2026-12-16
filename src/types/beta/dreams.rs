@@ -22,6 +22,9 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::messages::BetaSpeed;
+
 /// An asynchronous job that reads a memory store and past sessions, then writes a reorganized version
 /// of that memory store.
 ///
@@ -189,7 +192,7 @@ impl BetaDreamInput {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -220,7 +223,7 @@ impl From<BetaDreamSessionsInput> for BetaDreamInput {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaDreamInput {
+impl TryFrom<Value> for BetaDreamInput {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -228,7 +231,7 @@ impl TryFrom<serde_json::Value> for BetaDreamInput {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -359,7 +362,7 @@ impl BetaDreamModelParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -392,7 +395,7 @@ impl From<BetaDreamModelConfigParam> for BetaDreamModelParams {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaDreamModelParams {
+impl TryFrom<Value> for BetaDreamModelParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -400,7 +403,7 @@ impl TryFrom<serde_json::Value> for BetaDreamModelParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -845,7 +848,7 @@ impl BetaOutputBehavior {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -876,7 +879,7 @@ impl From<BetaOutputBehaviorUpdateExisting> for BetaOutputBehavior {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaOutputBehavior {
+impl TryFrom<Value> for BetaOutputBehavior {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -884,7 +887,7 @@ impl TryFrom<serde_json::Value> for BetaOutputBehavior {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1697,6 +1700,3 @@ impl DreamCancelParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::messages::BetaSpeed;

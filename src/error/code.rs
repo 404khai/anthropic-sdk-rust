@@ -499,6 +499,16 @@ pub enum ErrorCode {
     ///
     /// Status 403, code `organization_level_scoped_api_key_required`.
     OrganizationLevelScopedApiKeyRequired,
+    /// An admin of the organization has turned off MCP servers in the Console, so the request cannot
+    /// use `mcp_servers`.
+    ///
+    /// Status 400, code `organization_mcp_servers_disabled`.
+    OrganizationMcpServersDisabled,
+    /// An admin of the organization has turned off URL sources in the Console, so the request cannot
+    /// give an image or document by URL.
+    ///
+    /// Status 400, code `organization_media_urls_disabled`.
+    OrganizationMediaUrlsDisabled,
     /// The feature isn't offered to this organization. The error's `message` names the kind of organization
     /// or, when it names none, says to contact your Anthropic account team.
     ///
@@ -848,10 +858,10 @@ pub enum ErrorCode {
     ///
     /// Status 400, code `tool_reference_unresolved`.
     ToolReferenceUnresolved,
-    /// In an organization managed through AWS or Google Cloud, the request would leave the Workspace
-    /// with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage`
-    /// not set to External Storage. With human review disabled, the organization reviews its own flagged
-    /// requests, and it receives them only in that storage.
+    /// The request would leave the Workspace with `inference_data_privacy.human_review` disabled and
+    /// `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled,
+    /// the organization reviews its own flagged requests, and for this Workspace it can receive them
+    /// only in that storage.
     ///
     /// Status 400, code `transcripts_storage_required`.
     TranscriptsStorageRequired,
@@ -1045,6 +1055,8 @@ impl ErrorCode {
             Self::OrganizationLevelScopedApiKeyRequired => {
                 "organization_level_scoped_api_key_required"
             }
+            Self::OrganizationMcpServersDisabled => "organization_mcp_servers_disabled",
+            Self::OrganizationMediaUrlsDisabled => "organization_media_urls_disabled",
             Self::OrganizationNotEligible => "organization_not_eligible",
             Self::OrganizationNotEnrolledInBeta => "organization_not_enrolled_in_beta",
             Self::OrganizationOnHold => "organization_on_hold",
@@ -1247,6 +1259,8 @@ impl ErrorCode {
             "org_api_key_limit_exceeded",
             "org_member_limit_exceeded",
             "organization_level_scoped_api_key_required",
+            "organization_mcp_servers_disabled",
+            "organization_media_urls_disabled",
             "organization_not_eligible",
             "organization_not_enrolled_in_beta",
             "organization_on_hold",
@@ -1461,6 +1475,8 @@ impl ErrorCode {
             "organization_level_scoped_api_key_required" => {
                 Some(Self::OrganizationLevelScopedApiKeyRequired)
             }
+            "organization_mcp_servers_disabled" => Some(Self::OrganizationMcpServersDisabled),
+            "organization_media_urls_disabled" => Some(Self::OrganizationMediaUrlsDisabled),
             "organization_not_eligible" => Some(Self::OrganizationNotEligible),
             "organization_not_enrolled_in_beta" => Some(Self::OrganizationNotEnrolledInBeta),
             "organization_on_hold" => Some(Self::OrganizationOnHold),
@@ -1685,6 +1701,8 @@ impl ErrorCode {
             | Self::MediaProcessingFailed
             | Self::OrgApiKeyLimitExceeded
             | Self::OrgMemberLimitExceeded
+            | Self::OrganizationMcpServersDisabled
+            | Self::OrganizationMediaUrlsDisabled
             | Self::OrganizationNotEligible
             | Self::OrganizationNotEnrolledInBeta
             | Self::OrganizationOnHold

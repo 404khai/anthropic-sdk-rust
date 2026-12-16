@@ -65,46 +65,6 @@ pub struct BetaEligibilityListFile {
     pub(crate) rest: Rest,
 }
 
-/// The version's file has been retired. List the versions again and download the newest.
-///
-/// On the wire: a JSON object with `"error_code": "eligibility_list_file_retired"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "eligibility_list_file_retired"))]
-#[non_exhaustive]
-pub struct BetaEligibilityListFileRetiredErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaEligibilityListFileRetiredErrorDetails {
-    /// Returns the `error_code` field. It is normally `eligibility_list_file_retired`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
-/// No version of an eligibility list that the organization can read has this ID.
-///
-/// On the wire: a JSON object with `"error_code": "eligibility_list_not_found"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "eligibility_list_not_found"))]
-#[non_exhaustive]
-pub struct BetaEligibilityListNotFoundErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl BetaEligibilityListNotFoundErrorDetails {
-    /// Returns the `error_code` field. It is normally `eligibility_list_not_found`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
 /// Parameters for [`EligibilityLists::retrieve`](crate::resources::beta::user_profiles::eligibility_lists::EligibilityLists::retrieve).
 ///
 /// `eligibility_list_id` is the only required value, so the method also accepts it alone: `retrieve("…")`.

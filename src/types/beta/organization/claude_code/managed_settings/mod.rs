@@ -18,18 +18,3 @@ pub mod rbac_group_default;
 /// - [`delete`](crate::resources::beta::organization::claude_code::managed_settings::rbac_groups::RbacGroups::delete) takes [`RbacGroupDeleteParams`](crate::types::beta::organization::claude_code::managed_settings::rbac_groups::RbacGroupDeleteParams) and returns [`BetaDeletedClaudeCodeRbacGroupManagedSettings`](crate::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaDeletedClaudeCodeRbacGroupManagedSettings).
 /// - [`set`](crate::resources::beta::organization::claude_code::managed_settings::rbac_groups::RbacGroups::set) takes [`RbacGroupSetParams`](crate::types::beta::organization::claude_code::managed_settings::rbac_groups::RbacGroupSetParams) and returns [`BetaClaudeCodeRbacGroupManagedSettings`](crate::types::beta::organization::claude_code::managed_settings::rbac_groups::BetaClaudeCodeRbacGroupManagedSettings).
 pub mod rbac_groups;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaCmekFeatureUnsupportedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRbacGroupManagedSettingsNotFoundErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRbacGroupOrderLimitExceededErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaSettingsDocumentLimitExceededErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaSettingsHistoryLimitExceededErrorDetails;

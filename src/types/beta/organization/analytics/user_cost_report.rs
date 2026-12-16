@@ -19,6 +19,9 @@ use crate::{
     wire::Wire,
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::organization::analytics::user_usage_report::BetaAnalyticsSortOrder;
+
 /// The `order_by` parameter of [`UserCostReportListParams`].
 ///
 /// [`UserCostReportListParams`]: crate::types::beta::organization::analytics::user_cost_report::UserCostReportListParams
@@ -1266,6 +1269,3 @@ impl UserCostReportListParams {
         .qualifiers(&[("beta", "true")])
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::organization::analytics::user_usage_report::BetaAnalyticsSortOrder;

@@ -1,19 +1,22 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use anthropic::types::beta::{
-    AnthropicBeta,
-    bedrock::sessions::threads::{
-        BedrockThreadArchiveParams, BedrockThreadListParams, BedrockThreadRetrieveParams,
+use anthropic::{
+    resources::beta::bedrock::Bedrock,
+    types::beta::{
+        AnthropicBeta,
+        bedrock::sessions::threads::{
+            BedrockThreadArchiveParams, BedrockThreadListParams, BedrockThreadRetrieveParams,
+        },
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, headers_of, mock_client, route, test_client};
 
 #[tokio::test]
 async fn retrieve() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .sessions()
         .threads()
         .retrieve(
@@ -31,7 +34,7 @@ async fn retrieve() {
 async fn retrieve_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .sessions()
             .threads()
             .retrieve(
@@ -49,7 +52,7 @@ async fn retrieve_sends_its_default_headers() {
 #[tokio::test]
 async fn retrieve_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .sessions()
         .threads()
         .retrieve(
@@ -67,7 +70,7 @@ async fn retrieve_with_all_params() {
 #[tokio::test]
 async fn retrieve_rejects_empty_session_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .sessions()
         .threads()
         .retrieve(
@@ -84,7 +87,7 @@ async fn retrieve_rejects_empty_session_id() {
 #[tokio::test]
 async fn retrieve_rejects_empty_thread_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .sessions()
         .threads()
         .retrieve(
@@ -101,7 +104,7 @@ async fn retrieve_rejects_empty_thread_id() {
 #[tokio::test]
 async fn list() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .sessions()
         .threads()
         .list(BedrockThreadListParams::new(
@@ -116,7 +119,7 @@ async fn list() {
 async fn list_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .sessions()
             .threads()
             .list(BedrockThreadListParams::new(
@@ -131,7 +134,7 @@ async fn list_sends_its_default_headers() {
 #[tokio::test]
 async fn list_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .sessions()
         .threads()
         .list(
@@ -148,7 +151,7 @@ async fn list_with_all_params() {
 #[tokio::test]
 async fn list_rejects_empty_session_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .sessions()
         .threads()
         .list("")
@@ -160,7 +163,7 @@ async fn list_rejects_empty_session_id() {
 #[tokio::test]
 async fn archive() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .sessions()
         .threads()
         .archive(
@@ -178,7 +181,7 @@ async fn archive() {
 async fn archive_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .sessions()
             .threads()
             .archive(
@@ -196,7 +199,7 @@ async fn archive_sends_its_default_headers() {
 #[tokio::test]
 async fn archive_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .sessions()
         .threads()
         .archive(
@@ -214,7 +217,7 @@ async fn archive_with_all_params() {
 #[tokio::test]
 async fn archive_rejects_empty_session_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .sessions()
         .threads()
         .archive(
@@ -231,7 +234,7 @@ async fn archive_rejects_empty_session_id() {
 #[tokio::test]
 async fn archive_rejects_empty_thread_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .sessions()
         .threads()
         .archive(

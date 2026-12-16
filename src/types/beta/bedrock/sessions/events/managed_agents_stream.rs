@@ -102,7 +102,10 @@ pub enum BetaManagedAgentsStreamBedrockSessionEvents {
     #[doc(alias = "agent.tool_use")]
     #[wire("agent.tool_use")]
     AgentToolUse(BetaManagedAgentsAgentToolUseEvent),
-    /// Event representing the result of an agent tool execution.
+    /// The result of a tool call that the service ran or ended itself, such as a memory tool call, or
+    /// a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally
+    /// gets a `user.tool_result` event instead, even when the sandbox does not start or stops answering.
+    /// Clients cannot send either event.
     ///
     /// `"type": "agent.tool_result"`
     #[doc(alias = "agent.tool_result")]

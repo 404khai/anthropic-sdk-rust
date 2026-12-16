@@ -40,6 +40,12 @@
 //!   it has passed through all middleware. Middleware therefore does not see what the conversion
 //!   adds, such as a signature or, in most cases, the credential.
 //! - If a middleware changes the URL, the credential is sent to the new URL.
+//! - After a 401 response, the client replaces its access token as
+//!   [`credentials`](crate::ClientBuilder::credentials) describes, even if a middleware moved or
+//!   removed the token or changed the URL. It does not after a redirect to another origin. To send
+//!   no token, remove its header with [`Call::remove_header`](crate::Call::remove_header).
+//! - A token that a middleware moves to another header is sent along when a redirect leads to
+//!   another origin. To prevent that, set [`max_redirects`](crate::Call::max_redirects) to 0.
 //! - [`Next::run`] follows redirects and returns once the response headers have arrived, whatever
 //!   the status. The client converts an error status into a [`CallError`] only after the outermost
 //!   middleware has returned.

@@ -3,7 +3,7 @@
 
 words!(
     api_key_update_status_words,
-    anthropic::types::beta::organization::api_keys::ApiKeyUpdateStatus
+    anthropic::types::beta::organization::api_keys::ApiKeyUpdateStatus,
 );
 words!(
     api_key_list_status_words,

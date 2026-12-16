@@ -238,12 +238,12 @@ reply!(
 );
 words!(
     beta_analytics_order_words,
-    anthropic::types::beta::organization::analytics::BetaAnalyticsOrder
+    anthropic::types::beta::organization::analytics::BetaAnalyticsOrder,
 );
 reply!(
     beta_analytics_plugin_activity_reply,
     anthropic::types::beta::organization::analytics::BetaAnalyticsPluginActivity,
-    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"plugin_id":"x","plugin_name":"x"}"#,
+    r#"{"claude_code_metrics":{"distinct_session_plugin_used_count":1},"cowork_metrics":{"distinct_session_plugin_used_count":1},"distinct_user_count":1,"install_count":1,"invocation_count":1,"organization_plugin_id":"x","plugin_id":"x","plugin_name":"x","qualified_plugin_name":"x"}"#,
 );
 reply!(
     beta_analytics_plugin_chat_cowork_unified_metrics_reply,
@@ -379,7 +379,7 @@ reply!(
 );
 words!(
     beta_analytics_speed_words,
-    anthropic::types::beta::organization::analytics::BetaAnalyticsSpeed
+    anthropic::types::beta::organization::analytics::BetaAnalyticsSpeed,
 );
 words!(
     beta_analytics_time_bucket_width_words,
@@ -448,7 +448,7 @@ reply!(
 reply!(
     beta_analytics_user_activity_reply,
     anthropic::types::beta::organization::analytics::BetaAnalyticsUserActivity,
-    r#"{"chat_metrics":{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1},"claude_code_metrics":{"core_metrics":{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1},"tool_actions":{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}},"cowork_metrics":{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1},"design_metrics":{"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_session_count":1,"message_count":1},"distinct_user_count":1,"office_metrics":{"excel":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"outlook":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"powerpoint":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"word":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}},"science_metrics":{"delegation_count":1,"distinct_session_count":1,"message_count":1,"remote_compute_job_count":1,"skills_used_count":1},"user":{"type":"user","id":"x","email_address":"x"},"web_search_count":1}"#,
+    r#"{"chat_metrics":{"connectors_used_count":1,"distinct_artifacts_created_count":1,"distinct_connectors_used_count":1,"distinct_conversation_count":1,"distinct_files_uploaded_count":1,"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_shared_artifacts_viewed_count":1,"distinct_skills_used_count":1,"message_count":1,"shared_conversations_viewed_count":1,"thinking_message_count":1},"claude_apps_tagged_request_count":1,"claude_code_metrics":{"core_metrics":{"artifacts_created_count":1,"commit_count":1,"distinct_session_count":1,"lines_of_code":{"added_count":1,"removed_count":1},"pull_request_count":1},"tool_actions":{"edit_tool":{"accepted_count":1,"rejected_count":1},"multi_edit_tool":{"accepted_count":1,"rejected_count":1},"notebook_edit_tool":{"accepted_count":1,"rejected_count":1},"write_tool":{"accepted_count":1,"rejected_count":1}}},"cowork_metrics":{"action_count":1,"artifacts_created_count":1,"connectors_used_count":1,"dispatch_turn_count":1,"distinct_connectors_used_count":1,"distinct_plugins_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"edit_tool_count":1,"file_edit_count":1,"message_count":1,"multi_edit_tool_count":1,"notebook_edit_tool_count":1,"plugins_used_count":1,"sessions_with_file_edits_count":1,"skills_used_count":1,"write_tool_count":1},"design_metrics":{"distinct_projects_created_count":1,"distinct_projects_used_count":1,"distinct_session_count":1,"message_count":1},"distinct_user_count":1,"office_metrics":{"excel":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"outlook":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"powerpoint":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1},"word":{"connectors_used_count":1,"distinct_connectors_used_count":1,"distinct_session_count":1,"distinct_skills_used_count":1,"message_count":1,"skills_used_count":1}},"science_metrics":{"delegation_count":1,"distinct_session_count":1,"message_count":1,"remote_compute_job_count":1,"skills_used_count":1},"user":{"type":"user","id":"x","email_address":"x"},"web_search_count":1}"#,
 );
 reply!(
     beta_analytics_user_actor_reply,

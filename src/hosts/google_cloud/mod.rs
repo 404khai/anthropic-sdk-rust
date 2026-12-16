@@ -365,8 +365,8 @@ impl Beta {
     ///
     /// Only the methods that Google Cloud supports are available.
     #[must_use]
-    pub fn user_profiles(&self) -> beta::UserProfiles {
-        beta::UserProfiles(self.0.user_profiles())
+    pub fn user_profiles(&self) -> crate::hosts::google_cloud::beta::UserProfiles {
+        crate::hosts::google_cloud::beta::UserProfiles(self.0.user_profiles())
     }
 
     /// Returns a handle to the `beta.dreams` resource.

@@ -1,18 +1,15 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use anthropic::{
-    Upload,
-    types::beta::{
-        AnthropicBeta,
-        skills::versions::{
-            VersionCreateParams, VersionDeleteParams, VersionDownloadParams, VersionListParams,
-            VersionRetrieveParams,
-        },
+use anthropic::types::beta::{
+    AnthropicBeta,
+    skills::versions::{
+        VersionCreateParams, VersionDeleteParams, VersionDownloadParams, VersionListParams,
+        VersionRetrieveParams,
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_has_bytes, assert_refuses_empty, mock_client, route, test_client};
 
 #[tokio::test]
 async fn create() {
@@ -24,7 +21,7 @@ async fn create() {
         .create(
             VersionCreateParams::builder()
                 .skill_id("skill_id")
-                .files([Upload::from_bytes("Example data", "file.txt")])
+                .files([anthropic::Upload::from_bytes("Example data", "file.txt")])
                 .build(),
         )
         .options(route(&[("beta", "true")]))
@@ -42,7 +39,7 @@ async fn create_with_all_params() {
         .create(
             VersionCreateParams::builder()
                 .skill_id("skill_id")
-                .files([Upload::from_bytes("Example data", "file.txt")])
+                .files([anthropic::Upload::from_bytes("Example data", "file.txt")])
                 .betas([AnthropicBeta::ComputerUse2024_10_22])
                 .workspace_id("wrkspc_011CZkZaBF1tNoB5wlCeusgy")
                 .build(),
@@ -62,7 +59,7 @@ async fn create_rejects_empty_skill_id() {
         .create(
             VersionCreateParams::builder()
                 .skill_id("")
-                .files([Upload::from_bytes("Example data", "file.txt")])
+                .files([anthropic::Upload::from_bytes("Example data", "file.txt")])
                 .build(),
         )
         .options(route(&[("beta", "true")]))

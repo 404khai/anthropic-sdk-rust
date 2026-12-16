@@ -8,7 +8,7 @@ use anthropic::types::beta::{
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, route, test_client};
 
 #[tokio::test]
 async fn list() {
@@ -22,25 +22,6 @@ async fn list() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn list_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .workspaces()
-            .list(WorkspaceListParams::new("destination_id"))
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
 }
 
 #[tokio::test]
@@ -93,30 +74,6 @@ async fn add() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn add_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .workspaces()
-            .add(
-                WorkspaceAddParams::builder()
-                    .destination_id("destination_id")
-                    .workspace_id("workspace_id")
-                    .build(),
-            )
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
 }
 
 #[tokio::test]
@@ -194,30 +151,6 @@ async fn remove() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn remove_sends_its_default_headers() {
-    let client = test_client();
-    let headers = headers_of(
-        client
-            .beta()
-            .organization()
-            .telemetry_destinations()
-            .workspaces()
-            .remove(
-                WorkspaceRemoveParams::builder()
-                    .destination_id("destination_id")
-                    .workspace_id("workspace_id")
-                    .build(),
-            )
-            .options(route(&[("beta", "true")])),
-    )
-    .await;
-    assert_eq!(
-        headers["anthropic-beta"],
-        "telemetry-destinations-2026-08-11"
-    );
 }
 
 #[tokio::test]

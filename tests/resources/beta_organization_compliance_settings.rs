@@ -9,7 +9,7 @@ use anthropic::types::beta::{
     },
 };
 
-use crate::support::*;
+use crate::support::{mock_client, route};
 
 #[tokio::test]
 async fn retrieve() {

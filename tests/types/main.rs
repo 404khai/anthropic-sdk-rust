@@ -130,6 +130,8 @@ mod organization_service_accounts_types;
 mod organization_service_accounts_workspaces_types;
 mod organization_spend_limits_increase_requests_types;
 mod organization_spend_limits_types;
+mod organization_telemetry_destinations_types;
+mod organization_telemetry_destinations_workspaces_types;
 mod organization_types;
 mod organization_users_types;
 mod organization_workspaces_members_types;

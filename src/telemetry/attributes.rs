@@ -34,6 +34,7 @@ pub(crate) struct Table {
     /// The name of the attribute that is set to `true` for a streaming call.
     stream: Option<&'static str>,
     pub(crate) response: &'static [Field],
+    pub(super) response_sums: Option<ResponseSums>,
 }
 
 impl Table {
@@ -43,6 +44,7 @@ impl Table {
         request_headers: &[],
         stream: None,
         response: &[],
+        response_sums: None,
     };
 
     #[allow(clippy::match_same_arms, clippy::too_many_lines)] // a table
@@ -96,34 +98,9 @@ impl Table {
                             Field::new("gen_ai.response.id", &["id"], Kind::String),
                             Field::new("gen_ai.response.model", &["model"], Kind::String),
                             Field::new(
-                                "gen_ai.usage.cache_write.input_tokens",
-                                &["usage", "cache_creation_input_tokens"],
-                                Kind::Integer,
-                            ),
-                            Field::new(
-                                "gen_ai.usage.cache_read.input_tokens",
-                                &["usage", "cache_read_input_tokens"],
-                                Kind::Integer,
-                            ),
-                            Field::new(
-                                "anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
-                                &["usage", "cache_creation", "ephemeral_5m_input_tokens"],
-                                Kind::Integer,
-                            ),
-                            Field::new(
-                                "anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
-                                &["usage", "cache_creation", "ephemeral_1h_input_tokens"],
-                                Kind::Integer,
-                            ),
-                            Field::new(
                                 "anthropic.response.service_tier",
                                 &["usage", "service_tier"],
                                 Kind::String,
-                            ),
-                            Field::new(
-                                "gen_ai.usage.output_tokens",
-                                &["usage", "output_tokens"],
-                                Kind::Integer,
                             ),
                             Field::new(
                                 "gen_ai.usage.reasoning.output_tokens",
@@ -141,6 +118,38 @@ impl Table {
                                 Kind::String,
                             ),
                         ],
+                        response_sums: Some(ResponseSums {
+                            over: &["usage", "iterations"],
+                            types: &["message", "fallback_message"],
+                            otherwise: &["usage"],
+                            attributes: &[
+                                (
+                                    "gen_ai.usage.input_tokens",
+                                    &[
+                                        &["input_tokens"],
+                                        &["cache_read_input_tokens"],
+                                        &["cache_creation_input_tokens"],
+                                    ],
+                                ),
+                                ("gen_ai.usage.output_tokens", &[&["output_tokens"]]),
+                                (
+                                    "gen_ai.usage.cache_read.input_tokens",
+                                    &[&["cache_read_input_tokens"]],
+                                ),
+                                (
+                                    "gen_ai.usage.cache_write.input_tokens",
+                                    &[&["cache_creation_input_tokens"]],
+                                ),
+                                (
+                                    "anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+                                    &[&["cache_creation", "ephemeral_5m_input_tokens"]],
+                                ),
+                                (
+                                    "anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+                                    &[&["cache_creation", "ephemeral_1h_input_tokens"]],
+                                ),
+                            ],
+                        }),
                     }
                 }
             }
@@ -156,6 +165,7 @@ impl Table {
                             &["input_tokens"],
                             Kind::Integer,
                         )],
+                        response_sums: None,
                     }
                 }
             }
@@ -183,6 +193,7 @@ impl Table {
                                 Kind::String,
                             ),
                         ],
+                        response_sums: None,
                     }
                 }
             }
@@ -196,6 +207,17 @@ pub(crate) struct Field {
     pub(super) path: &'static [&'static str],
     kind: Kind,
 }
+
+/// Attributes that are sums over the entries of the list at `over` whose `type` is in `types`. If
+/// there is no such entry, the object at `otherwise` is the only entry.
+pub(super) struct ResponseSums {
+    over: Path,
+    types: &'static [&'static str],
+    otherwise: Path,
+    attributes: &'static [(&'static str, &'static [Path])],
+}
+
+type Path = &'static [&'static str];
 
 struct Header {
     key: &'static str,
@@ -302,9 +324,15 @@ pub(super) fn of_head(status: http::StatusCode, headers: &http::HeaderMap) -> Ve
 }
 
 pub(crate) fn of_reply(operation: &Operation, body: &Value) -> Vec<KeyValue> {
-    let mut attributes: Vec<_> = fields(Table::of(operation).response, body).collect();
+    let table = Table::of(operation);
+    let mut attributes: Vec<_> = fields(table.response, body).collect();
+    if let Some(sums) = &table.response_sums {
+        attributes.extend(sums.read(body));
+    }
     if operation.reply == Reply::Message {
-        attributes.extend(token_sums(&body["usage"]));
+        // `response_sums` already has the input tokens.
+        let sums = token_sums(&body["usage"]).into_iter();
+        attributes.extend(sums.filter(|sum| sum.key.as_str() != "gen_ai.usage.input_tokens"));
     }
     attributes
 }
@@ -327,6 +355,10 @@ pub(super) fn reads_reply_field(operation: &Operation, name: &str) -> bool {
             .response
             .iter()
             .any(|field| field.is_in(name))
+        || Table::of(operation)
+            .response_sums
+            .as_ref()
+            .is_some_and(|sums| sums.is_in(name))
 }
 
 pub(super) fn error_type(error: &CallError) -> Cow<'static, str> {
@@ -385,6 +417,10 @@ fn fields<'a>(fields: &'static [Field], body: &'a Value) -> impl Iterator<Item =
     fields.iter().filter_map(|field| field.read(body))
 }
 
+fn value_at<'a>(value: &'a Value, path: &[&str]) -> Option<&'a Value> {
+    path.iter().try_fold(value, |value, name| value.get(name))
+}
+
 impl Field {
     const fn new(key: &'static str, path: &'static [&'static str], kind: Kind) -> Self {
         Self { key, path, kind }
@@ -396,11 +432,34 @@ impl Field {
     }
 
     fn read(&self, body: &Value) -> Option<KeyValue> {
-        let value = self
-            .path
-            .iter()
-            .try_fold(body, |value, name| value.get(name))?;
+        let value = value_at(body, self.path)?;
         Some(KeyValue::new(self.key, self.kind.read(value)?))
+    }
+}
+
+impl ResponseSums {
+    fn is_in(&self, name: &str) -> bool {
+        self.over.first() == Some(&name) || self.otherwise.first() == Some(&name)
+    }
+
+    fn read(&self, body: &Value) -> impl Iterator<Item = KeyValue> {
+        let mut entries: Vec<_> = value_at(body, self.over)
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|entry| self.types.iter().any(|&name| entry["type"] == name))
+            .collect();
+        if entries.is_empty() {
+            entries.extend(value_at(body, self.otherwise));
+        }
+        self.attributes.iter().filter_map(move |&(key, paths)| {
+            let sum = entries
+                .iter()
+                .flat_map(|entry| paths.iter().filter_map(|path| value_at(entry, path)))
+                .filter_map(Value::as_i64)
+                .reduce(i64::saturating_add)?;
+            Some(KeyValue::new(key, sum))
+        })
     }
 }
 

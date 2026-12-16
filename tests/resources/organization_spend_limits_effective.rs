@@ -5,7 +5,7 @@ use anthropic::types::organization::spend_limits::{
     SpendLimitPeriod, effective::EffectiveListParams,
 };
 
-use crate::support::*;
+use crate::support::mock_client;
 
 #[tokio::test]
 async fn list() {

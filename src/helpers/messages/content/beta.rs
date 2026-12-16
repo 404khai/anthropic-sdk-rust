@@ -55,6 +55,8 @@ impl BetaMessage {
 impl BetaToolUseBlock {
     /// Deserializes the input of this tool call into `T`.
     ///
+    /// An empty input (`{}`) also deserializes into `()` or a unit struct.
+    ///
     /// # Errors
     ///
     /// Returns a [`ParseJsonError`] if the input does not match `T` or is not a JSON object, for
@@ -95,6 +97,8 @@ impl BetaToolUseBlock {
 impl BetaServerToolUseBlock {
     /// Deserializes the input of this tool call into `T`.
     ///
+    /// An empty input (`{}`) also deserializes into `()` or a unit struct.
+    ///
     /// # Errors
     ///
     /// Returns a [`ParseJsonError`] if the input does not match `T` or is not a JSON object, for
@@ -110,6 +114,8 @@ impl BetaServerToolUseBlock {
 
 impl BetaMcpToolUseBlock {
     /// Deserializes the input of this tool call into `T`.
+    ///
+    /// An empty input (`{}`) also deserializes into `()` or a unit struct.
     ///
     /// # Errors
     ///

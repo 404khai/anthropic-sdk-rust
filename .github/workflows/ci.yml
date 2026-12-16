@@ -112,6 +112,11 @@ jobs:
           rustup toolchain install ${{ matrix.rust }} --profile minimal --no-self-update
           rustup default ${{ matrix.rust }}
 
+      - name: Download the dependencies with Homebrew's curl, which reads the TLS settings
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: DYLD_LIBRARY_PATH=/opt/homebrew/opt/curl/lib "$(rustup which cargo)" fetch --locked
+
       - name: Run the tests that need no mock server
         run: cargo test --locked --all-features --no-fail-fast
         env:

@@ -35,11 +35,6 @@ converts!(
         r#"{"role":"assistant","content":[{"type":"text","text":"x","citations":[],"field_added_later":{"n":1}}]}"#,
     ),
 );
-reply!(
-    available_tools_limit_exceeded_error_details_reply,
-    anthropic::types::messages::AvailableToolsLimitExceededErrorDetails,
-    r#"{"error_code":"available_tools_limit_exceeded"}"#,
-);
 request!(
     base64_image_source_request,
     anthropic::types::messages::Base64ImageSource,
@@ -47,7 +42,7 @@ request!(
 );
 words!(
     base64_image_source_media_type_words,
-    anthropic::types::messages::Base64ImageSourceMediaType
+    anthropic::types::messages::Base64ImageSourceMediaType,
 );
 reply!(
     base64_pdf_source_reply,
@@ -170,7 +165,7 @@ kinds!(
 request!(
     browser_close_tab_config_request,
     anthropic::types::messages::BrowserCloseTabConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_close_tab_input_reply,
@@ -302,7 +297,7 @@ request!(
 reply!(
     browser_get_page_text_input_reply,
     anthropic::types::messages::BrowserGetPageTextInput,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_get_page_text_tool_use_block_reply,
@@ -320,7 +315,7 @@ defaults!(
 request!(
     browser_hold_key_config_request,
     anthropic::types::messages::BrowserHoldKeyConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_hold_key_input_reply,
@@ -504,7 +499,7 @@ defaults!(
 request!(
     browser_list_tabs_config_request,
     anthropic::types::messages::BrowserListTabsConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_list_tabs_input_reply,
@@ -573,7 +568,7 @@ defaults!(
 request!(
     browser_navigate_config_request,
     anthropic::types::messages::BrowserNavigateConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_navigate_input_reply,
@@ -624,7 +619,7 @@ request!(
 reply!(
     browser_read_console_input_reply,
     anthropic::types::messages::BrowserReadConsoleInput,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_read_console_tool_use_block_reply,
@@ -647,7 +642,7 @@ request!(
 reply!(
     browser_read_network_input_reply,
     anthropic::types::messages::BrowserReadNetworkInput,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_read_network_tool_use_block_reply,
@@ -665,7 +660,7 @@ defaults!(
 request!(
     browser_read_page_config_request,
     anthropic::types::messages::BrowserReadPageConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 words!(
     browser_read_page_filter_words,
@@ -757,7 +752,7 @@ reply!(
 request!(
     browser_scroll_to_config_request,
     anthropic::types::messages::BrowserScrollToConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     browser_scroll_to_input_reply,
@@ -896,7 +891,7 @@ request!(
 request!(
     browser_toolset_configs_request,
     anthropic::types::messages::BrowserToolsetConfigs,
-    r#"{}"#
+    r#"{}"#,
 );
 request!(
     browser_triple_click_config_request,
@@ -952,7 +947,7 @@ request!(
 reply!(
     browser_wait_input_reply,
     anthropic::types::messages::BrowserWaitInput,
-    r#"{"duration":1.5}"#
+    r#"{"duration":1.5}"#,
 );
 reply!(
     browser_wait_tool_use_block_reply,
@@ -1330,51 +1325,6 @@ converts!(
         r#"{"type":"code_execution_tool_result_error","error_code":"invalid_tool_input","field_added_later":{"n":1}}"#,
     ),
 );
-reply!(
-    compaction_block_ambiguous_error_details_reply,
-    anthropic::types::messages::CompactionBlockAmbiguousErrorDetails,
-    r#"{"error_code":"compaction_block_ambiguous"}"#,
-);
-reply!(
-    compaction_block_misplaced_error_details_reply,
-    anthropic::types::messages::CompactionBlockMisplacedErrorDetails,
-    r#"{"error_code":"compaction_block_misplaced"}"#,
-);
-reply!(
-    compaction_content_mismatch_error_details_reply,
-    anthropic::types::messages::CompactionContentMismatchErrorDetails,
-    r#"{"error_code":"compaction_content_mismatch"}"#,
-);
-reply!(
-    compaction_incomplete_turn_error_details_reply,
-    anthropic::types::messages::CompactionIncompleteTurnErrorDetails,
-    r#"{"error_code":"compaction_incomplete_turn"}"#,
-);
-reply!(
-    compaction_nothing_to_summarize_error_details_reply,
-    anthropic::types::messages::CompactionNothingToSummarizeErrorDetails,
-    r#"{"error_code":"compaction_nothing_to_summarize"}"#,
-);
-reply!(
-    compaction_signature_invalid_error_details_reply,
-    anthropic::types::messages::CompactionSignatureInvalidErrorDetails,
-    r#"{"error_code":"compaction_signature_invalid"}"#,
-);
-reply!(
-    compaction_too_many_tool_references_error_details_reply,
-    anthropic::types::messages::CompactionTooManyToolReferencesErrorDetails,
-    r#"{"error_code":"compaction_too_many_tool_references"}"#,
-);
-reply!(
-    compaction_tool_changes_mismatch_error_details_reply,
-    anthropic::types::messages::CompactionToolChangesMismatchErrorDetails,
-    r#"{"error_code":"compaction_tool_changes_mismatch"}"#,
-);
-reply!(
-    compaction_unavailable_error_details_reply,
-    anthropic::types::messages::CompactionUnavailableErrorDetails,
-    r#"{"error_code":"compaction_unavailable"}"#,
-);
 request!(
     computer_cursor_position_config_request,
     anthropic::types::messages::ComputerCursorPositionConfig,
@@ -1424,7 +1374,7 @@ defaults!(
 request!(
     computer_hold_key_config_request,
     anthropic::types::messages::ComputerHoldKeyConfig,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     computer_hold_key_input_reply,
@@ -1498,7 +1448,7 @@ defaults!(
 reply!(
     computer_left_click_input_reply,
     anthropic::types::messages::ComputerLeftClickInput,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     computer_left_click_tool_use_block_reply,
@@ -1613,7 +1563,7 @@ request!(
 reply!(
     computer_right_click_input_reply,
     anthropic::types::messages::ComputerRightClickInput,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     computer_right_click_tool_use_block_reply,
@@ -1636,7 +1586,7 @@ request!(
 reply!(
     computer_screenshot_input_reply,
     anthropic::types::messages::ComputerScreenshotInput,
-    r#"{}"#
+    r#"{}"#,
 );
 reply!(
     computer_screenshot_tool_use_block_reply,
@@ -1708,7 +1658,7 @@ request!(
 request!(
     computer_toolset_configs_request,
     anthropic::types::messages::ComputerToolsetConfigs,
-    r#"{}"#
+    r#"{}"#,
 );
 request!(
     computer_triple_click_config_request,
@@ -1764,7 +1714,7 @@ request!(
 reply!(
     computer_wait_input_reply,
     anthropic::types::messages::ComputerWaitInput,
-    r#"{"duration":1}"#
+    r#"{"duration":1}"#,
 );
 reply!(
     computer_wait_tool_use_block_reply,
@@ -1787,7 +1737,7 @@ request!(
 reply!(
     computer_zoom_input_reply,
     anthropic::types::messages::ComputerZoomInput,
-    r#"{"region":[]}"#
+    r#"{"region":[]}"#,
 );
 reply!(
     computer_zoom_tool_use_block_reply,
@@ -2034,11 +1984,6 @@ converts!(
         r#"{"type":"variant_added_later","detail":{"n":1}}"#,
         r#"{"type":"variant_added_later","detail":{"n":1}}"#,
     ),
-);
-reply!(
-    document_text_limit_exceeded_error_details_reply,
-    anthropic::types::messages::DocumentTextLimitExceededErrorDetails,
-    r#"{"error_code":"document_text_limit_exceeded"}"#,
 );
 words!(effort_level_words, anthropic::types::messages::EffortLevel);
 reply!(
@@ -2402,7 +2347,7 @@ converts!(
 );
 words!(
     server_tool_use_block_param_name_words,
-    anthropic::types::messages::ServerToolUseBlockParamName
+    anthropic::types::messages::ServerToolUseBlockParamName,
 );
 kinds!(
     server_tool_use_block_param_caller_kinds,
@@ -2551,7 +2496,7 @@ converts!(
 reply!(
     text_delta_reply,
     anthropic::types::messages::TextDelta,
-    r#"{"type":"text_delta","text":"x"}"#
+    r#"{"type":"text_delta","text":"x"}"#,
 );
 reply!(
     text_editor_code_execution_create_result_block_reply,
@@ -2757,29 +2702,9 @@ words!(
     thinking_display_mode_words,
     anthropic::types::messages::ThinkingDisplayMode
 );
-reply!(
-    thread_already_continued_error_details_reply,
-    anthropic::types::messages::ThreadAlreadyContinuedErrorDetails,
-    r#"{"error_code":"thread_already_continued"}"#,
-);
-reply!(
-    thread_continue_in_flight_error_details_reply,
-    anthropic::types::messages::ThreadContinueInFlightErrorDetails,
-    r#"{"error_code":"thread_continue_in_flight"}"#,
-);
-reply!(
-    thread_fingerprint_mismatch_error_details_reply,
-    anthropic::types::messages::ThreadFingerprintMismatchErrorDetails,
-    r#"{"error_code":"thread_fingerprint_mismatch"}"#,
-);
-reply!(
-    thread_not_found_error_details_reply,
-    anthropic::types::messages::ThreadNotFoundErrorDetails,
-    r#"{"error_code":"thread_not_found"}"#,
-);
 words!(
     thread_unsupported_feature_name_words,
-    anthropic::types::messages::ThreadUnsupportedFeatureName
+    anthropic::types::messages::ThreadUnsupportedFeatureName,
 );
 reply!(
     thread_unsupported_request_error_details_reply,
@@ -2818,22 +2743,17 @@ request!(
 request!(
     tool_choice_auto_request,
     anthropic::types::messages::ToolChoiceAuto,
-    r#"{"type":"auto"}"#
+    r#"{"type":"auto"}"#,
 );
 request!(
     tool_choice_none_request,
     anthropic::types::messages::ToolChoiceNone,
-    r#"{"type":"none"}"#
+    r#"{"type":"none"}"#,
 );
 request!(
     tool_choice_tool_request,
     anthropic::types::messages::ToolChoiceTool,
     r#"{"type":"tool","name":"x"}"#,
-);
-reply!(
-    tool_name_conflict_error_details_reply,
-    anthropic::types::messages::ToolNameConflictErrorDetails,
-    r#"{"error_code":"tool_name_conflict"}"#,
 );
 reply!(
     tool_reference_block_reply,
@@ -2853,11 +2773,6 @@ converts!(
         r#"{"type":"tool_reference","tool_name":"x","field_added_later":{"n":1}}"#,
         r#"{"type":"tool_reference","tool_name":"x","field_added_later":{"n":1}}"#,
     ),
-);
-reply!(
-    tool_reference_unresolved_error_details_reply,
-    anthropic::types::messages::ToolReferenceUnresolvedErrorDetails,
-    r#"{"error_code":"tool_reference_unresolved"}"#,
 );
 request!(
     tool_result_block_param_request,
@@ -2883,7 +2798,7 @@ kinds!(
 );
 words!(
     tool_result_block_param_status_words,
-    anthropic::types::messages::ToolResultBlockParamStatus
+    anthropic::types::messages::ToolResultBlockParamStatus,
 );
 request!(
     tool_search_tool_bm25_20251119_request,
@@ -3135,7 +3050,7 @@ words!(
 request!(
     user_location_request,
     anthropic::types::messages::UserLocation,
-    r#"{"type":"approximate"}"#
+    r#"{"type":"approximate"}"#,
 );
 request!(
     user_message_param_request,
@@ -3304,7 +3219,7 @@ converts!(
 );
 words!(
     web_fetch_tool_result_error_code_words,
-    anthropic::types::messages::WebFetchToolResultErrorCode
+    anthropic::types::messages::WebFetchToolResultErrorCode,
 );
 request!(
     web_fetch_url_source_all_request,

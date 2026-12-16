@@ -497,7 +497,7 @@ impl Client {
 /// Returns the longest wait for more data from a streamed body.
 fn read_timeout(parts: &RequestParts) -> Duration {
     let default = match parts.streaming {
-        Some(StreamKind::Sse | StreamKind::Jsonl) => std::time::Duration::from_secs(300),
+        Some(StreamKind::Sse | StreamKind::Jsonl) => Duration::from_secs(300),
         _ => Client::DEFAULT_TIMEOUT,
     };
     let options = &parts.options;

@@ -3,6 +3,7 @@
 
 use std::{borrow::Borrow, collections::BTreeMap};
 
+use serde_json::Value;
 use wire_derive::{Object, StringEnum, Union};
 
 use crate::{
@@ -181,7 +182,7 @@ impl BetaCloudConfigParamsNetworking {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -212,7 +213,7 @@ impl From<BetaLimitedNetworkParams> for BetaCloudConfigParamsNetworking {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaCloudConfigParamsNetworking {
+impl TryFrom<Value> for BetaCloudConfigParamsNetworking {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -220,7 +221,7 @@ impl TryFrom<serde_json::Value> for BetaCloudConfigParamsNetworking {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -769,7 +770,7 @@ impl EnvironmentCreateConfig {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -800,7 +801,7 @@ impl From<BetaSelfHostedConfigParams> for EnvironmentCreateConfig {
     }
 }
 
-impl TryFrom<serde_json::Value> for EnvironmentCreateConfig {
+impl TryFrom<Value> for EnvironmentCreateConfig {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -808,7 +809,7 @@ impl TryFrom<serde_json::Value> for EnvironmentCreateConfig {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1176,7 +1177,7 @@ impl EnvironmentUpdateConfig {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1207,7 +1208,7 @@ impl From<BetaSelfHostedConfigParams> for EnvironmentUpdateConfig {
     }
 }
 
-impl TryFrom<serde_json::Value> for EnvironmentUpdateConfig {
+impl TryFrom<Value> for EnvironmentUpdateConfig {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1215,7 +1216,7 @@ impl TryFrom<serde_json::Value> for EnvironmentUpdateConfig {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1422,7 +1423,7 @@ impl EnvironmentUpdateParams {
         self.metadata = Some(
             value
                 .into_iter()
-                .map(|(key, value)| (key.into(), value.into_option()))
+                .map(|(key, item)| (key.into(), item.into_option()))
                 .collect(),
         );
         self
@@ -1868,21 +1869,3 @@ impl EnvironmentArchiveParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaEnvironmentArchivedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaEnvironmentCreateDisabledErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaEnvironmentNotFoundErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaEnvironmentUpdateDisabledErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaInvalidConfigTypeChangeErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaInvalidMetadataErrorDetails;

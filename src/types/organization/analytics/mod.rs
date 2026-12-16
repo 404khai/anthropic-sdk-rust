@@ -1066,12 +1066,18 @@ pub struct AnalyticsPluginActivity {
     pub install_count: Option<i64>,
     /// Number of plugin invocations on the requested day
     pub invocation_count: i64,
-    /// Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party
-    /// Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+    /// ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and
+    /// if the ID isn't known. A future API version will return it as `plugin_id` instead.
+    #[wire(required)]
+    pub organization_plugin_id: Option<String>,
+    /// Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
     #[wire(required)]
     pub plugin_id: Option<String>,
     /// Name of the plugin
     pub plugin_name: String,
+    /// Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
+    #[wire(required)]
+    pub qualified_plugin_name: Option<String>,
     /// Plugin use recorded while members had Chat and Cowork unified (Cowork's features inside claude.ai
     /// chat) turned on. A count is null in date-range mode where it cannot be computed. Omitted from
     /// the response where Chat and Cowork unified is not available.
@@ -1616,17 +1622,8 @@ pub struct AnalyticsSkillActivity {
     /// Office Agent activity metrics for a single skill on a given day, broken out by Office product.
     #[wire(lazy)]
     pub office_metrics: AnalyticsSkillOfficeMetrics,
-    /// ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`):
-    /// the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that
-    /// a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and
-    /// `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is
-    /// the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name
-    /// rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for
-    /// skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization.
-    /// One skill's usage can be split between a row keyed by its id and a row keyed by its name, so
-    /// a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted,
-    /// so a lookup of the ID can return 404\. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`,
-    /// which is a `name@marketplace` identifier.
+    /// ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known,
+    /// and for Anthropic's plugins.
     #[wire(required)]
     pub plugin_id: Option<String>,
     /// Skill share status (claude.ai only): one of `private`, `organization`, or `public`. Null for skills
@@ -2075,6 +2072,13 @@ pub struct AnalyticsUserActivity {
     /// Claude.ai activity metrics for a single user on a given day.
     #[wire(lazy)]
     pub chat_metrics: AnalyticsChatMetrics,
+    /// Number of the user's requests to Claude models that ran under a tag, across all products. A request
+    /// in a project counts if the project has a tag. Any other request counts if its chat or session
+    /// has one. A recent day's count can still grow. Null if tags aren't available to the organization,
+    /// the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`,
+    /// or the counts can't be read.
+    #[wire(required)]
+    pub claude_apps_tagged_request_count: Option<i64>,
     /// Claude Code activity metrics for a single user on a given day.
     #[wire(lazy)]
     pub claude_code_metrics: AnalyticsClaudeCodeMetrics,

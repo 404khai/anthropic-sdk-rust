@@ -1,14 +1,11 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use anthropic::{
-    Upload,
-    types::organization::plugins::versions::{
-        VersionCreateParams, VersionDownloadParams, VersionListParams, VersionRetrieveParams,
-    },
+use anthropic::types::organization::plugins::versions::{
+    VersionCreateParams, VersionDownloadParams, VersionListParams, VersionRetrieveParams,
 };
 
-use crate::support::*;
+use crate::support::{assert_has_bytes, assert_refuses_empty, mock_client, test_client};
 
 #[tokio::test]
 async fn create() {
@@ -20,7 +17,7 @@ async fn create() {
         .create(
             VersionCreateParams::builder()
                 .plugin_id("plugin_id")
-                .files([Upload::from_bytes("Example data", "file.txt")])
+                .files([anthropic::Upload::from_bytes("Example data", "file.txt")])
                 .build(),
         )
         .await
@@ -37,7 +34,7 @@ async fn create_with_all_params() {
         .create(
             VersionCreateParams::builder()
                 .plugin_id("plugin_id")
-                .files([Upload::from_bytes("Example data", "file.txt")])
+                .files([anthropic::Upload::from_bytes("Example data", "file.txt")])
                 .release_notes("release_notes")
                 .build(),
         )
@@ -55,7 +52,7 @@ async fn create_rejects_empty_plugin_id() {
         .create(
             VersionCreateParams::builder()
                 .plugin_id("")
-                .files([Upload::from_bytes("Example data", "file.txt")])
+                .files([anthropic::Upload::from_bytes("Example data", "file.txt")])
                 .build(),
         )
         .await;

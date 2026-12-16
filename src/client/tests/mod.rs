@@ -19,14 +19,15 @@ impl ClientBuilder {
 
 #[test]
 fn debug_redacts_credentials() {
-    let builder = Client::builder()
+    let builder = Client::builder();
+    let builder = builder
+        .api_key("option-secret")
+        .auth_token("option-secret")
+        .webhook_key("option-secret")
         // Userinfo and a gateway `?key=` pair in the base URL
         // are credentials too: only scheme, host, port and
         // path print.
         .base_url("https://url-user:url-pass@example.test/v1?key=url-key#url-frag")
-        .api_key("option-secret")
-        .auth_token("option-secret")
-        .webhook_key("option-secret")
         // Gateway credentials ride in default headers and
         // query pairs; their names print, their values never.
         .default_header("x-gateway-token", "gw-secret")

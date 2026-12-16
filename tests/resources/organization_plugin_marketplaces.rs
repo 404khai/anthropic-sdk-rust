@@ -1,19 +1,16 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use anthropic::{
-    Upload,
-    types::organization::{
-        plugin_marketplaces::{
-            PluginMarketplaceListParams, PluginMarketplaceRetrieveParams, PluginMarketplaceSource,
-            PluginMarketplaceUpdateParams, PluginMarketplaceValidateArchiveParams,
-            PluginMarketplaceValidateRepositoryParams,
-        },
-        plugins::{PluginInstallationPreference, PluginOwnerType},
+use anthropic::types::organization::{
+    plugin_marketplaces::{
+        PluginMarketplaceListParams, PluginMarketplaceRetrieveParams, PluginMarketplaceSource,
+        PluginMarketplaceUpdateParams, PluginMarketplaceValidateArchiveParams,
+        PluginMarketplaceValidateRepositoryParams,
     },
+    plugins::{PluginInstallationPreference, PluginOwnerType},
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, test_client};
 
 #[tokio::test]
 async fn retrieve() {
@@ -119,7 +116,7 @@ async fn validate_archive() {
         .organization()
         .plugin_marketplaces()
         .validate_archive(PluginMarketplaceValidateArchiveParams::new(
-            Upload::from_bytes("Example data", "file.txt"),
+            anthropic::Upload::from_bytes("Example data", "file.txt"),
         ))
         .await
         .unwrap();

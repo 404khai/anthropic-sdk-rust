@@ -608,6 +608,3 @@ impl UserRemoveParams {
         ))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::shared::CannotRemoveLastMemberErrorDetails;

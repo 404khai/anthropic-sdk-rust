@@ -88,7 +88,7 @@ request!(
 );
 words!(
     beta_inference_geo_words,
-    anthropic::types::beta::organization::workspaces::BetaInferenceGeo
+    anthropic::types::beta::organization::workspaces::BetaInferenceGeo,
 );
 reply!(
     beta_internal_storage_reply,
@@ -125,7 +125,7 @@ reply!(
 );
 words!(
     beta_workspace_geo_words,
-    anthropic::types::beta::organization::workspaces::BetaWorkspaceGeo
+    anthropic::types::beta::organization::workspaces::BetaWorkspaceGeo,
 );
 reply!(
     beta_workspace_member_reply,
@@ -134,5 +134,5 @@ reply!(
 );
 words!(
     beta_workspace_role_words,
-    anthropic::types::beta::organization::workspaces::BetaWorkspaceRole
+    anthropic::types::beta::organization::workspaces::BetaWorkspaceRole,
 );

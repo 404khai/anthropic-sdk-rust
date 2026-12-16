@@ -42,6 +42,24 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsAgentTool;
+
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsAgentToolParams;
+
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsMcpServer;
+
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsMcpServerParams;
+
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsModelParams;
+
+#[doc(no_inline)]
+pub use crate::types::beta::agents::BetaManagedAgentsSkill;
+
 /// Params and responses of `client.beta().sessions().events()`.
 ///
 /// - [`list`](crate::resources::beta::sessions::events::Events::list) takes [`EventListParams`](crate::types::beta::sessions::events::EventListParams) and returns pages of [`BetaManagedAgentsSessionEvent`](crate::types::beta::sessions::events::BetaManagedAgentsSessionEvent).
@@ -156,7 +174,7 @@ impl BetaManagedAgentsBudget {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -179,7 +197,7 @@ impl From<BetaManagedAgentsBudgetLimit> for BetaManagedAgentsBudget {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsBudget {
+impl TryFrom<Value> for BetaManagedAgentsBudget {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -187,7 +205,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsBudget {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -289,7 +307,7 @@ impl BetaManagedAgentsCreateSessionAgentParams {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -372,7 +390,7 @@ impl From<BetaManagedAgentsAgentWithOverridesParams> for BetaManagedAgentsCreate
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsCreateSessionAgentParams {
+impl TryFrom<Value> for BetaManagedAgentsCreateSessionAgentParams {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -380,7 +398,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsCreateSessionAgentParams {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -892,7 +910,7 @@ impl BetaManagedAgentsRepositoryCheckout {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -923,7 +941,7 @@ impl From<BetaManagedAgentsCommitCheckout> for BetaManagedAgentsRepositoryChecko
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsRepositoryCheckout {
+impl TryFrom<Value> for BetaManagedAgentsRepositoryCheckout {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -931,7 +949,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsRepositoryCheckout {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1066,7 +1084,7 @@ impl BetaManagedAgentsSystemContentBlock {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1110,7 +1128,7 @@ impl From<BetaManagedAgentsTextBlock> for BetaManagedAgentsSystemContentBlock {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsSystemContentBlock {
+impl TryFrom<Value> for BetaManagedAgentsSystemContentBlock {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1118,7 +1136,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsSystemContentBlock {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1169,21 +1187,3 @@ pub struct BetaManagedAgentsUserToolResultEvent {
     pub session_thread_id: Option<String>,
     pub(crate) rest: Rest,
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsModelParams;
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsAgentToolParams;
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsMcpServerParams;
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsAgentTool;
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsMcpServer;
-
-#[doc(no_inline)]
-pub use crate::types::beta::agents::BetaManagedAgentsSkill;

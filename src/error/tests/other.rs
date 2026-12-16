@@ -9,7 +9,10 @@ use crate::{error::excerpt::EXCERPT_CHARS, unvalidated::Head};
 #[test]
 fn the_error_enum_prints_its_value_and_does_not_chain_it() {
     let error = CallError::Api(api(Some(429), &[], &typed_body("rate_limit_error")));
-    assert_eq!(error.to_string(), "429 it broke (request_id: req_unit)");
+    assert_eq!(
+        error.to_string(),
+        "429 it broke (request_id: req_unit, type: rate_limit_error)"
+    );
     assert!(
         error.source().is_none(),
         "the message is complete; nothing to chain"
@@ -404,6 +407,7 @@ fn refusals_name_what_is_wrong() {
     #[cfg(feature = "reqwest")]
     {
         let error = ConfigError::transport(Box::new(outer("no certificates in the root store")));
+        assert!(error.downcast_ref::<Outer>().is_some());
         assert_eq!(
             error.to_string(),
             "could not create the HTTP client: no certificates in the root store"

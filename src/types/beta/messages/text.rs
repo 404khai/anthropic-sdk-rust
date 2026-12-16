@@ -349,7 +349,7 @@ impl BetaTextCitationParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -492,7 +492,7 @@ impl From<BetaCitationSearchResultLocationParam> for BetaTextCitationParam {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaTextCitationParam {
+impl TryFrom<Value> for BetaTextCitationParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -500,7 +500,7 @@ impl TryFrom<serde_json::Value> for BetaTextCitationParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1059,7 +1059,7 @@ impl BetaTextEditorCodeExecutionToolResultBlockParamContent {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1114,7 +1114,7 @@ impl From<BetaTextEditorCodeExecutionStrReplaceResultBlockParam>
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaTextEditorCodeExecutionToolResultBlockParamContent {
+impl TryFrom<Value> for BetaTextEditorCodeExecutionToolResultBlockParamContent {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1122,7 +1122,7 @@ impl TryFrom<serde_json::Value> for BetaTextEditorCodeExecutionToolResultBlockPa
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

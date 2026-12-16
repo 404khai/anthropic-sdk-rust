@@ -725,12 +725,3 @@ impl ConnectorRequestDenyParams {
         .json(self))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaConnectorRequestApprovedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaConnectorRequestDeniedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTooManyConnectorRequestsErrorDetails;

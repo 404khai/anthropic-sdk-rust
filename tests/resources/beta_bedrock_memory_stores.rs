@@ -3,6 +3,7 @@
 
 use anthropic::{
     Timestamp,
+    resources::beta::bedrock::Bedrock,
     types::beta::{
         AnthropicBeta,
         bedrock::memory_stores::{
@@ -14,12 +15,12 @@ use anthropic::{
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, headers_of, mock_client, route, test_client};
 
 #[tokio::test]
 async fn create() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .create(BedrockMemoryStoreCreateParams::new("User Preferences"))
         .options(route(&[("beta", "true"), ("bedrock", "true")]))
@@ -31,7 +32,7 @@ async fn create() {
 async fn create_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .create(BedrockMemoryStoreCreateParams::new("User Preferences"))
             .options(route(&[("beta", "true"), ("bedrock", "true")])),
@@ -43,7 +44,7 @@ async fn create_sends_its_default_headers() {
 #[tokio::test]
 async fn create_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .create(
             BedrockMemoryStoreCreateParams::new("User Preferences")
@@ -60,7 +61,7 @@ async fn create_with_all_params() {
 #[tokio::test]
 async fn retrieve() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .retrieve(BedrockMemoryStoreRetrieveParams::new(
             "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -74,7 +75,7 @@ async fn retrieve() {
 async fn retrieve_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .retrieve(BedrockMemoryStoreRetrieveParams::new(
                 "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -88,7 +89,7 @@ async fn retrieve_sends_its_default_headers() {
 #[tokio::test]
 async fn retrieve_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .retrieve(
             BedrockMemoryStoreRetrieveParams::new("memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd")
@@ -102,7 +103,7 @@ async fn retrieve_with_all_params() {
 #[tokio::test]
 async fn retrieve_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .retrieve("")
         .options(route(&[("beta", "true"), ("bedrock", "true")]))
@@ -113,7 +114,7 @@ async fn retrieve_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn update() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .update(BedrockMemoryStoreUpdateParams::new(
             "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -127,7 +128,7 @@ async fn update() {
 async fn update_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .update(BedrockMemoryStoreUpdateParams::new(
                 "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -141,7 +142,7 @@ async fn update_sends_its_default_headers() {
 #[tokio::test]
 async fn update_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .update(
             BedrockMemoryStoreUpdateParams::new("memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd")
@@ -158,7 +159,7 @@ async fn update_with_all_params() {
 #[tokio::test]
 async fn update_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .update("")
         .options(route(&[("beta", "true"), ("bedrock", "true")]))
@@ -169,7 +170,7 @@ async fn update_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn list() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .list(BedrockMemoryStoreListParams::new())
         .options(route(&[("beta", "true"), ("bedrock", "true")]))
@@ -181,7 +182,7 @@ async fn list() {
 async fn list_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .list(BedrockMemoryStoreListParams::new())
             .options(route(&[("beta", "true"), ("bedrock", "true")])),
@@ -193,7 +194,7 @@ async fn list_sends_its_default_headers() {
 #[tokio::test]
 async fn list_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .list(
             BedrockMemoryStoreListParams::new()
@@ -213,7 +214,7 @@ async fn list_with_all_params() {
 #[tokio::test]
 async fn delete() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .delete(BedrockMemoryStoreDeleteParams::new(
             "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -227,7 +228,7 @@ async fn delete() {
 async fn delete_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .delete(BedrockMemoryStoreDeleteParams::new(
                 "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -241,7 +242,7 @@ async fn delete_sends_its_default_headers() {
 #[tokio::test]
 async fn delete_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .delete(
             BedrockMemoryStoreDeleteParams::new("memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd")
@@ -255,7 +256,7 @@ async fn delete_with_all_params() {
 #[tokio::test]
 async fn delete_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .delete("")
         .options(route(&[("beta", "true"), ("bedrock", "true")]))
@@ -266,7 +267,7 @@ async fn delete_rejects_empty_memory_store_id() {
 #[tokio::test]
 async fn archive() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .archive(BedrockMemoryStoreArchiveParams::new(
             "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -280,7 +281,7 @@ async fn archive() {
 async fn archive_sends_its_default_headers() {
     let client = test_client();
     let headers = headers_of(
-        anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+        Bedrock::new(client.clone())
             .memory_stores()
             .archive(BedrockMemoryStoreArchiveParams::new(
                 "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
@@ -294,7 +295,7 @@ async fn archive_sends_its_default_headers() {
 #[tokio::test]
 async fn archive_with_all_params() {
     let Some(client) = mock_client() else { return };
-    anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    Bedrock::new(client.clone())
         .memory_stores()
         .archive(
             BedrockMemoryStoreArchiveParams::new("memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd")
@@ -308,7 +309,7 @@ async fn archive_with_all_params() {
 #[tokio::test]
 async fn archive_rejects_empty_memory_store_id() {
     let client = test_client();
-    let result = anthropic::resources::beta::bedrock::Bedrock::new(client.clone())
+    let result = Bedrock::new(client.clone())
         .memory_stores()
         .archive("")
         .options(route(&[("beta", "true"), ("bedrock", "true")]))

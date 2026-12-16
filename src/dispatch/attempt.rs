@@ -57,9 +57,8 @@ pub(crate) struct Sender {
     /// middleware can call several times. `send` counts a request when it starts, and takes it back
     /// after a 4xx status or a failure to connect, unless `Outgoing::may_be_applied` is set.
     maybe_applied: AtomicU32,
-    /// Whether the last response was a 401 to a request that had the token header (see
-    /// `tokens::has_token_header`). It is read when a middleware returns a response that it built
-    /// itself.
+    /// Whether the last response was a 401 and no redirect led to another origin. It is read when a
+    /// middleware returns a response that it built itself.
     was_refused: AtomicBool,
     /// Whether the transport failed the last request with an API error. Such an error is retried,
     /// as it is without middleware.
@@ -106,7 +105,7 @@ impl Sender {
                 let sent = out.sent(&out.target());
                 let is_refused = head.status == http::StatusCode::UNAUTHORIZED;
                 self.was_refused
-                    .store(is_refused && sent.has_token, Ordering::Relaxed);
+                    .store(is_refused && sent.stayed_on_origin, Ordering::Relaxed);
                 let streams = self.options.expect_stream && head.status.is_success();
                 if !streams && body.is_streaming() {
                     let host = sent.host().to_owned();
@@ -346,6 +345,7 @@ impl Outgoing {
         self.may_be_applied = true;
         if strip_credentials {
             strip_for_other_origin(&mut self.headers);
+            self.left_origin = true;
         }
         if becomes_get {
             self.method = http::Method::GET;
@@ -404,7 +404,7 @@ impl Client {
         let (mut head, body) = response.into_parts();
         // A response that a middleware built gets the details of the original request.
         let mut sent = head.extensions.remove().unwrap_or(Sent {
-            has_token: sender.was_refused.load(Ordering::Relaxed),
+            stayed_on_origin: sender.was_refused.load(Ordering::Relaxed),
             ..sent
         });
         // A middleware may have changed the status, or sent the request again after this response.

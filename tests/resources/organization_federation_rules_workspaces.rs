@@ -5,7 +5,7 @@ use anthropic::types::organization::federation::rules::workspaces::{
     WorkspaceAddParams, WorkspaceListParams, WorkspaceRemoveParams,
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, test_client};
 
 #[tokio::test]
 async fn list() {

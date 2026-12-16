@@ -12,6 +12,12 @@ use crate::{
     wire::Rest,
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::BetaConnectorRequiresSetupErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaConnectorRequiresSetupErrorDetailsSetup;
+
 /// Params and responses of `client.beta().organization().connectors().rbac_roles()`.
 ///
 /// - [`list`](crate::resources::beta::organization::connectors::rbac_roles::RbacRoles::list) takes [`RbacRoleListParams`](crate::types::beta::organization::connectors::rbac_roles::RbacRoleListParams) and returns pages of [`BetaConnectorRbacRole`](crate::types::beta::organization::connectors::rbac_roles::BetaConnectorRbacRole).
@@ -933,18 +939,3 @@ impl ConnectorListParams {
         .qualifiers(&[("beta", "true")])
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaConnectorPreviouslyRemovedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaConnectorRequiresSetupErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaConnectorRequiresSetupErrorDetailsSetup;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaConnectorUnavailableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTooManyConnectorsErrorDetails;

@@ -3,7 +3,7 @@
 
 use std::{borrow::Cow, collections::BTreeMap, marker::PhantomData};
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 use wire_derive::{Object, StringEnum, Union};
 
 use crate::{

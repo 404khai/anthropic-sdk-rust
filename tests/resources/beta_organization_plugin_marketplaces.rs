@@ -1,22 +1,19 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use anthropic::{
-    Upload,
-    types::beta::{
-        AnthropicBeta,
-        organization::{
-            plugin_marketplaces::{
-                BetaPluginMarketplaceSource, PluginMarketplaceListParams,
-                PluginMarketplaceRetrieveParams, PluginMarketplaceUpdateParams,
-                PluginMarketplaceValidateArchiveParams, PluginMarketplaceValidateRepositoryParams,
-            },
-            plugins::{BetaPluginInstallationPreference, BetaPluginOwnerType},
+use anthropic::types::beta::{
+    AnthropicBeta,
+    organization::{
+        plugin_marketplaces::{
+            BetaPluginMarketplaceSource, PluginMarketplaceListParams,
+            PluginMarketplaceRetrieveParams, PluginMarketplaceUpdateParams,
+            PluginMarketplaceValidateArchiveParams, PluginMarketplaceValidateRepositoryParams,
         },
+        plugins::{BetaPluginInstallationPreference, BetaPluginOwnerType},
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, route, test_client};
 
 #[tokio::test]
 async fn retrieve() {
@@ -158,7 +155,7 @@ async fn validate_archive() {
         .organization()
         .plugin_marketplaces()
         .validate_archive(PluginMarketplaceValidateArchiveParams::new(
-            Upload::from_bytes("Example data", "file.txt"),
+            anthropic::Upload::from_bytes("Example data", "file.txt"),
         ))
         .options(route(&[("beta", "true")]))
         .await
@@ -173,7 +170,7 @@ async fn validate_archive_with_all_params() {
         .organization()
         .plugin_marketplaces()
         .validate_archive(
-            PluginMarketplaceValidateArchiveParams::new(Upload::from_bytes(
+            PluginMarketplaceValidateArchiveParams::new(anthropic::Upload::from_bytes(
                 "Example data",
                 "file.txt",
             ))

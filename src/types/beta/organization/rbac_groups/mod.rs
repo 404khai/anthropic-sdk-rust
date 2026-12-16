@@ -541,6 +541,3 @@ impl RbacGroupDeleteParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaRbacGroupNotFoundErrorDetails;

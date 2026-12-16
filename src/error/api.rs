@@ -15,8 +15,9 @@ use crate::{
 /// An error response from the API.
 ///
 /// It displays as the status and the error message, for example
-/// `429 Slow down (error_code: …, request_id: …, path: …)`.
+/// `429 Slow down (error_code: …, request_id: …, path: …, type: …)`.
 /// A success status is not displayed. `path` is the [path](Self::path) of the URL that answered, without the host and the query.
+/// A blank line and `error.details` as indented JSON follow, unless it is missing, null or an object with nothing but the error code.
 /// If the body has no error message, as with a proxy's HTML page, the body is displayed instead.
 /// Control characters other than line breaks and tabs are escaped, and long text is truncated.
 /// Methods such as [`message`](Self::message) and [`raw_body`](Self::raw_body) return the text
@@ -159,15 +160,16 @@ impl ApiError {
 
 impl fmt::Display for ApiError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0
-            .write(f, self.error_status(), Some(self.path()), "path()")
+        self.write_headline(f)?;
+        self.0.write_details(f)
     }
 }
 
 impl fmt::Debug for ApiError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let target = Some(&*self.0.origin.target);
-        self.0.debug(f, "ApiError", &self.to_string(), target)
+        let headline = written(|f| self.write_headline(f));
+        self.0.debug(f, "ApiError", &headline, target)
     }
 }
 
@@ -210,19 +212,29 @@ impl ApiError {
         }))
     }
 
-    /// Returns the text of the error without the path of the request.
+    fn write_headline(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.0
+            .write(f, self.error_status(), Some(self.path()), "path()")
+    }
+
+    /// Returns the text of the error without the path of the request and the details.
     #[allow(dead_code, reason = "only optional helpers use it")]
     pub(crate) fn without_path(&self) -> String {
-        struct Text<'a>(&'a ApiError);
-
-        impl fmt::Display for Text<'_> {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                self.0.0.write(f, self.0.error_status(), None, "")
-            }
-        }
-
-        Text(self).to_string()
+        written(|f| self.0.write(f, self.error_status(), None, ""))
     }
+}
+
+/// Returns what `write` writes.
+pub(super) fn written(write: impl Fn(&mut fmt::Formatter<'_>) -> fmt::Result) -> String {
+    struct Text<F>(F);
+
+    impl<F: Fn(&mut fmt::Formatter<'_>) -> fmt::Result> fmt::Display for Text<F> {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            (self.0)(f)
+        }
+    }
+
+    Text(write).to_string()
 }
 
 impl<O> Report<O> {
@@ -279,6 +291,12 @@ impl<O> Report<O> {
         dispatch::server_delay(&self.headers).or(self.delay_in_body)
     }
 
+    fn shown_message(&self) -> Option<&str> {
+        let message = self.message.as_deref();
+        message.filter(|message| !message.trim().is_empty())
+    }
+
+    /// Writes the text up to the closing bracket.
     pub(super) fn write(
         &self,
         f: &mut fmt::Formatter<'_>,
@@ -309,8 +327,7 @@ impl<O> Report<O> {
             ];
             return write_notes(f, &notes);
         }
-        let message = self.message.as_deref();
-        if let Some(message) = message.filter(|message| !message.trim().is_empty()) {
+        if let Some(message) = self.shown_message() {
             write_excerpt(f, message, message, "message()")?;
         } else if body.is_empty() {
             f.write_str(match status {
@@ -321,16 +338,40 @@ impl<O> Report<O> {
             write_excerpt(f, body, &self.raw_body, "raw_body()")?;
         }
 
+        let json: Value = crate::wire::from_str(body).unwrap_or_default();
         let notes = [
             (
                 "error_code",
-                self.error_code().map(super::ErrorCode::as_str),
+                self.error_code().map(crate::error::ErrorCode::as_str),
                 "error_code()",
             ),
             ("request_id", self.request_id(), "request_id()"),
             ("path", path, path_accessor),
+            ("type", json["error"]["type"].as_str(), "raw_body()"),
         ];
         write_notes(f, &notes)
+    }
+
+    /// Writes a blank line and the details, unless they are missing, null or an object with at most
+    /// the code, or the body is hidden or already shown.
+    pub(super) fn write_details(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.hides_text || self.shown_message().is_none() {
+            return Ok(());
+        }
+        let json: Value = crate::wire::from_str(without_bom(&self.raw_body)).unwrap_or_default();
+        let details = &json["error"]["details"];
+        let is_shown = match details {
+            Value::Null => false,
+            Value::Object(object) => object.keys().any(|name| name != "error_code"),
+            _ => true,
+        };
+        if is_shown {
+            f.write_str("\n\n")?;
+            // If the text is cut, the note counts its characters, not those of the body.
+            let details = format!("{details:#}");
+            write_excerpt(f, &details, &details, "raw_body()")?;
+        }
+        Ok(())
     }
 
     // The message comes first, because `Debug` is what users see when `main` returns the error.
@@ -415,9 +456,9 @@ pub(crate) struct Sent {
     /// middleware, a send got neither a 4xx status nor a failure to connect. Read it only for a
     /// 4xx response: without middleware, it is `false` for a 2xx or 5xx.
     pub(crate) may_be_applied: bool,
-    /// Whether the header for access tokens was sent. A redirect can strip it.
-    /// For a response that a middleware built, whether the last send got a 401 with it.
-    pub(crate) has_token: bool,
+    /// Whether every redirect stayed on the origin that the request was sent to. For a response
+    /// that a middleware built, it is `true` only if the last response received was also a 401.
+    pub(crate) stayed_on_origin: bool,
     /// Whether errors must not print text of the response, because it answers a token request.
     pub(crate) hides_text: bool,
 }

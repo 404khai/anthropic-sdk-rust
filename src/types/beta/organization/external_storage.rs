@@ -14,6 +14,27 @@ use crate::{
     wire::{Rest, Wire},
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::BetaExternalStorageFailedCheck;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaExternalStorageFailedCheckCheck;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaExternalStorageFailedCheckRole;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaStorageCapacityReachedErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaStorageChangedConcurrentlyErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaStorageNotAttachableErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaStorageVerificationFailedErrorDetails;
+
 /// At least one Workspace has the storage attached.
 ///
 /// On the wire: a JSON object with `"type": "active"`.
@@ -688,7 +709,7 @@ impl ExternalStorageCreateProviderConfig {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -745,7 +766,7 @@ impl From<BetaGcpExternalStorageConfigParam> for ExternalStorageCreateProviderCo
     }
 }
 
-impl TryFrom<serde_json::Value> for ExternalStorageCreateProviderConfig {
+impl TryFrom<Value> for ExternalStorageCreateProviderConfig {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -753,7 +774,7 @@ impl TryFrom<serde_json::Value> for ExternalStorageCreateProviderConfig {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1400,54 +1421,3 @@ impl ExternalStorageActivateParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaExternalStorageFailedCheck;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaExternalStorageFailedCheckCheck;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaExternalStorageFailedCheckRole;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaExternalStorageInUseErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaExternalStorageInWorkspacePolicyErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaExternalStorageNotAvailableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaGrantRequiredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaInvalidStorageArnErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaProviderNotAllowedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaStorageAlreadyRegisteredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaStorageAttachLimitReachedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaStorageCapacityReachedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaStorageChangedConcurrentlyErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaStorageNotAttachableErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaStorageProfileStillRequiredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaStorageVerificationFailedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaUnsupportedRegionErrorDetails;

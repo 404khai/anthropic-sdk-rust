@@ -1230,7 +1230,7 @@ impl BetaWebFetchToolResultBlockParamContent {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1261,7 +1261,7 @@ impl From<BetaWebFetchBlockParam> for BetaWebFetchToolResultBlockParamContent {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaWebFetchToolResultBlockParamContent {
+impl TryFrom<Value> for BetaWebFetchToolResultBlockParamContent {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1269,7 +1269,7 @@ impl TryFrom<serde_json::Value> for BetaWebFetchToolResultBlockParamContent {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1344,7 +1344,7 @@ impl BetaWebFetchToolResultBlockParamCaller {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1397,7 +1397,7 @@ impl From<BetaServerToolCaller20260120> for BetaWebFetchToolResultBlockParamCall
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaWebFetchToolResultBlockParamCaller {
+impl TryFrom<Value> for BetaWebFetchToolResultBlockParamCaller {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1405,7 +1405,7 @@ impl TryFrom<serde_json::Value> for BetaWebFetchToolResultBlockParamCaller {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1906,7 +1906,7 @@ impl BetaWebFetchUrlSourcesClientToolResults {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1970,7 +1970,7 @@ impl From<BetaWebFetchUrlSourceExcept> for BetaWebFetchUrlSourcesClientToolResul
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaWebFetchUrlSourcesClientToolResults {
+impl TryFrom<Value> for BetaWebFetchUrlSourcesClientToolResults {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1978,7 +1978,7 @@ impl TryFrom<serde_json::Value> for BetaWebFetchUrlSourcesClientToolResults {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -2061,7 +2061,7 @@ impl BetaWebFetchUrlSourcesServerToolResults {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -2125,7 +2125,7 @@ impl From<BetaWebFetchUrlSourceExcept> for BetaWebFetchUrlSourcesServerToolResul
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaWebFetchUrlSourcesServerToolResults {
+impl TryFrom<Value> for BetaWebFetchUrlSourcesServerToolResults {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -2133,7 +2133,7 @@ impl TryFrom<serde_json::Value> for BetaWebFetchUrlSourcesServerToolResults {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -2189,7 +2189,7 @@ impl BetaWebFetchUrlSourcesUserInput {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -2220,7 +2220,7 @@ impl From<BetaWebFetchUrlSourceNone> for BetaWebFetchUrlSourcesUserInput {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaWebFetchUrlSourcesUserInput {
+impl TryFrom<Value> for BetaWebFetchUrlSourcesUserInput {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -2228,7 +2228,7 @@ impl TryFrom<serde_json::Value> for BetaWebFetchUrlSourcesUserInput {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

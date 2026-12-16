@@ -7,7 +7,7 @@ use anthropic::types::beta::organization::external_keys::{
     ExternalKeyUpdateParams, ExternalKeyValidateParams,
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, route, test_client};
 
 #[tokio::test]
 async fn create() {
@@ -93,16 +93,16 @@ async fn update() {
 async fn update_with_all_params() {
     let Some(client) = mock_client() else { return };
     client.beta().organization().external_keys().update(
-      ExternalKeyUpdateParams::new("external_key_id")
-        .display_name("x")
-        .geo("us")
-        .provider_config(
-          BetaAwsExternalKeyConfig::new(
-            "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
-          )
-            .region("us-east-1")
-            .role_arn("arn:aws:iam::111122223333:role/anthropic-cmek"),
-        ),
+        ExternalKeyUpdateParams::new("external_key_id")
+            .display_name("x")
+            .geo("us")
+            .provider_config(
+                BetaAwsExternalKeyConfig::new(
+                    "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+                )
+                    .region("us-east-1")
+                    .role_arn("arn:aws:iam::111122223333:role/anthropic-cmek"),
+            ),
     ).options(route(&[("beta", "true")])).await.unwrap();
 }
 

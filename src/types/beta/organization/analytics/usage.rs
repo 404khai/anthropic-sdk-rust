@@ -3,6 +3,7 @@
 
 use std::{collections::BTreeMap, marker::PhantomData};
 
+use serde_json::Value;
 use wire_derive::{Object, StringEnum, Union};
 
 use crate::{
@@ -98,7 +99,8 @@ pub struct BetaAnalyticsUsageGroup {
     pub inference_geo: Option<BetaAnalyticsUsageCostInferenceGeo>,
     /// Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts
     /// (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null
-    /// on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+    /// on grouped rows whose usage or cost is not attributed to a specific model, such as code execution
+    /// or some flat fees.
     #[wire(required)]
     pub model: Option<String>,
     /// UUID of the child organization the usage belongs to, on a parent organization's report across
@@ -571,7 +573,7 @@ impl UsageListGroupByItem {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -604,7 +606,7 @@ impl From<BetaAnalyticsUsageGroupBy> for UsageListGroupByItem {
     }
 }
 
-impl TryFrom<serde_json::Value> for UsageListGroupByItem {
+impl TryFrom<Value> for UsageListGroupByItem {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -612,7 +614,7 @@ impl TryFrom<serde_json::Value> for UsageListGroupByItem {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

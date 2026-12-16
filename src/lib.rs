@@ -106,6 +106,8 @@ mod wire;
 // Declared after `platforms`, so that rustdoc lists the platform clients' constructors first.
 mod hosts;
 
+#[doc(inline)]
+pub use crate::types::shared::ErrorType;
 #[doc(no_inline)]
 pub use ::http::{HeaderMap, Method, StatusCode, header};
 #[doc(inline)]
@@ -126,8 +128,6 @@ pub use pagination::Page;
 pub use timestamp::{Date, Timestamp};
 #[doc(inline)]
 pub use transport::BoxError;
-#[doc(inline)]
-pub use types::shared::ErrorType;
 pub use unvalidated::Unvalidated;
 
 /// The version of this crate, which is sent in the `user-agent` header.

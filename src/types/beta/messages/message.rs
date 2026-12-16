@@ -189,7 +189,7 @@ impl BetaMessageContentParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -227,7 +227,7 @@ impl From<&String> for BetaMessageContentParam {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaMessageContentParam {
+impl TryFrom<Value> for BetaMessageContentParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -235,7 +235,7 @@ impl TryFrom<serde_json::Value> for BetaMessageContentParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -470,7 +470,7 @@ impl BetaMessageParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -526,7 +526,7 @@ impl From<BetaSystemMessageParam> for BetaMessageParam {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaMessageParam {
+impl TryFrom<Value> for BetaMessageParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -534,7 +534,7 @@ impl TryFrom<serde_json::Value> for BetaMessageParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -597,7 +597,7 @@ impl BetaMessageThreadParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -628,7 +628,7 @@ impl From<BetaThreadContinueParams> for BetaMessageThreadParam {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaMessageThreadParam {
+impl TryFrom<Value> for BetaMessageThreadParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -636,7 +636,7 @@ impl TryFrom<serde_json::Value> for BetaMessageThreadParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

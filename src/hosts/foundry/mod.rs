@@ -220,8 +220,8 @@ impl Beta {
     ///
     /// Only the methods that Microsoft Foundry supports are available.
     #[must_use]
-    pub fn messages(&self) -> beta::Messages {
-        beta::Messages(self.0.messages())
+    pub fn messages(&self) -> crate::hosts::foundry::beta::Messages {
+        crate::hosts::foundry::beta::Messages(self.0.messages())
     }
 
     /// Returns a handle to the `beta.files` resource.

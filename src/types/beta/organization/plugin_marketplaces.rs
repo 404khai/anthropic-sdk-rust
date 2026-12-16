@@ -362,7 +362,10 @@ crate::optional::values!(BetaPluginMarketplaceSource);
 pub struct BetaPluginMarketplaceValidationPluginErrorObject {
     /// Why the plugin would be skipped by a synchronization.
     pub error: String,
-    /// A stable identifier for the reason — the value to branch on.
+    /// A stable identifier for the reason — the value to branch on. For these codes, try the same request
+    /// again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`,
+    /// `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`.
+    /// Any other code usually means something to fix, which `error` describes. More codes may be added.
     pub error_code: String,
     /// The plugin's name, as its entry in marketplace.json declares it.
     pub name: String,
@@ -376,7 +379,8 @@ pub struct BetaPluginMarketplaceValidationPluginErrorObject {
 #[wire(reply)]
 #[non_exhaustive]
 pub struct BetaPluginMarketplaceValidationPluginWarning {
-    /// A stable identifier for the kind of warning.
+    /// A stable identifier for the kind of warning. `message` says what to do, if anything. More codes
+    /// may be added.
     pub error_code: String,
     /// What the warning is about, such as what would be left out and why.
     pub message: String,
@@ -415,7 +419,12 @@ pub struct BetaPluginMarketplaceValidationReport {
     /// is missing, malformed or over a limit. Null otherwise.
     #[wire(required)]
     pub manifest_error: Option<String>,
-    /// A stable identifier for `manifest_error`; null when that is.
+    /// A stable identifier for `manifest_error`; null when that is. For these codes, try the same request
+    /// again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`,
+    /// `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`,
+    /// `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error`
+    /// describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin
+    /// sources outside the marketplace are too many or too large.
     #[wire(required)]
     pub manifest_error_code: Option<String>,
     /// One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json.

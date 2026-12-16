@@ -280,3 +280,29 @@ async fn an_unknown_entry_of_a_profile_is_logged_once() {
         assert!(!logged.contains("s3cret"), "{logged}");
     }
 }
+
+#[tokio::test]
+async fn an_unknown_entry_is_logged_once_for_each_profile() {
+    let files = [Files::new(), Files::new()];
+    let login = json!({ "type": "user_oauth", "client_idd": "s3cret" });
+    let profiles = [
+        (&files[0], "dev"),
+        (&files[0], "staging"),
+        (&files[1], "dev"),
+    ];
+    for (files, name) in profiles {
+        let dir = files.dir();
+        dir.save(name, &json!({ "authentication": login })).unwrap();
+        let path = files.path().join("configs").join(format!("{name}.json"));
+        // An event that nothing logs does not count as the warning.
+        for (level, expected) in [(Level::ERROR, 0), (Level::WARN, 1), (Level::WARN, 0)] {
+            let builder = Client::builder().profile_config(dir.load(name).unwrap());
+            let built = async { build(builder, &MockHttpClient::new()) };
+            let (_, logged) = logged(level, built).await;
+            assert_eq!(logged.matches("client_idd").count(), expected, "{logged}");
+            let path = path.display().to_string();
+            assert_eq!(logged.matches(&path).count(), expected, "{logged}");
+            assert!(!logged.contains("s3cret"), "{logged}");
+        }
+    }
+}

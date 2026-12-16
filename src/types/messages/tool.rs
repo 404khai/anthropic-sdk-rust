@@ -321,7 +321,7 @@ impl ToolInputSchema {
     pub fn from_raw(schema: Value) -> Self {
         let mut keys = match schema {
             Value::Object(keys) => keys,
-            other => serde_json::Map::from_iter([("type".to_owned(), other)]),
+            other => Map::from_iter([("type".to_owned(), other)]),
         };
         keys.entry("type").or_insert_with(|| "object".into());
         crate::wire::from_value(keys.into())
@@ -413,27 +413,6 @@ impl ToolBash20250124 {
     }
 }
 
-/// A tool made available in `messages` takes a name that an available tool of another kind, or of another
-/// MCP server, already holds.
-///
-/// On the wire: a JSON object with `"error_code": "tool_name_conflict"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "tool_name_conflict"))]
-#[non_exhaustive]
-pub struct ToolNameConflictErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl ToolNameConflictErrorDetails {
-    /// Returns the `error_code` field. It is normally `tool_name_conflict`, but a newer version of the
-    /// API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
-    }
-}
-
 /// The element type of the [`ToolSearchToolSearchResultBlock::tool_references`] field.
 ///
 /// On the wire: a JSON object with `"type": "tool_reference"`.
@@ -492,26 +471,5 @@ impl From<ToolReferenceBlock> for ToolReferenceBlockParam {
             cache_control: Nullable::Unset,
             rest: value.rest.convert(ToolReferenceBlock::SHAPE, Self::SHAPE),
         })
-    }
-}
-
-/// A tool change or MCP tool listing references a tool or MCP server that is not defined at that position
-/// in the conversation.
-///
-/// On the wire: a JSON object with `"error_code": "tool_reference_unresolved"`.
-#[derive(Clone, Object)]
-#[wire(reply, constant("error_code" = "tool_reference_unresolved"))]
-#[non_exhaustive]
-pub struct ToolReferenceUnresolvedErrorDetails {
-    pub(crate) rest: Rest,
-}
-
-impl ToolReferenceUnresolvedErrorDetails {
-    /// Returns the `error_code` field. It is normally `tool_reference_unresolved`, but a newer version
-    /// of the API may send another value.
-    #[must_use]
-    #[inline]
-    pub fn error_code(&self) -> &str {
-        self.rest.constant(Self::SHAPE, "error_code")
     }
 }

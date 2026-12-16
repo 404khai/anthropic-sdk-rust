@@ -208,8 +208,8 @@ impl Beta {
     ///
     /// Only the methods that Bedrock Mantle supports are available.
     #[must_use]
-    pub fn messages(&self) -> beta::Messages {
-        beta::Messages(self.0.messages())
+    pub fn messages(&self) -> crate::hosts::bedrock_mantle::beta::Messages {
+        crate::hosts::bedrock_mantle::beta::Messages(self.0.messages())
     }
 }
 

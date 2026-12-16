@@ -21,11 +21,6 @@ words!(
     anthropic::types::user_profiles::UserProfileAccessType
 );
 reply!(
-    user_profile_billing_not_authorized_error_details_reply,
-    anthropic::types::user_profiles::UserProfileBillingNotAuthorizedErrorDetails,
-    r#"{"error_code":"user_profile_billing_not_authorized"}"#,
-);
-reply!(
     user_profile_cyber_program_reply,
     anthropic::types::user_profiles::UserProfileCyberProgram,
     r#"{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}}"#,
@@ -113,27 +108,12 @@ words!(
     user_profile_list_order_by_words,
     anthropic::types::user_profiles::UserProfileListOrderBy
 );
-reply!(
-    user_profile_not_billable_error_details_reply,
-    anthropic::types::user_profiles::UserProfileNotBillableErrorDetails,
-    r#"{"error_code":"user_profile_not_billable"}"#,
-);
-reply!(
-    user_profile_not_found_error_details_reply,
-    anthropic::types::user_profiles::UserProfileNotFoundErrorDetails,
-    r#"{"error_code":"user_profile_not_found"}"#,
-);
 words!(
     user_profile_program_status_words,
-    anthropic::types::user_profiles::UserProfileProgramStatus
+    anthropic::types::user_profiles::UserProfileProgramStatus,
 );
 reply!(
     user_profile_programs_reply,
     anthropic::types::user_profiles::UserProfilePrograms,
     r#"{"cyber":{"requirements":{"data_retention":true,"human_review":true},"status":"active","tiers":{}},"efs":{"features":{},"status":"active"}}"#,
-);
-reply!(
-    user_profile_required_error_details_reply,
-    anthropic::types::user_profiles::UserProfileRequiredErrorDetails,
-    r#"{"error_code":"user_profile_required"}"#,
 );

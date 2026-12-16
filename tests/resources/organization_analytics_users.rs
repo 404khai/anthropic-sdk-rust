@@ -6,7 +6,7 @@ use anthropic::{
     types::organization::analytics::{AnalyticsOrder, AnalyticsUserGroupBy, users::UserListParams},
 };
 
-use crate::support::*;
+use crate::support::mock_client;
 
 #[tokio::test]
 async fn list() {

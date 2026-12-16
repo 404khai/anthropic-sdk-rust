@@ -241,24 +241,3 @@ impl ProjectTagKeyListParams {
         .qualifiers(&[("beta", "true")])
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTagKeyArchivedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTagKeyNotListErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTagValueArchivedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTagValueNotOnListErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTooManyListedTagValuesErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTooManyUnlistedTagValuesErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaUnknownTagKeyErrorDetails;

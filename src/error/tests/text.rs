@@ -12,8 +12,8 @@ fn display_shows_status_message_code_request_id_and_path() {
         (
             "message",
             &[("request-id", "example_request_id_in_header")],
-            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"example_error_code_in_body\"}},\"request_id\":\"example_request_id_in_body\"}",
-            "400 Something went wrong. (error_code: example_error_code_in_body, request_id: example_request_id_in_header, path: /x)",
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"example_error_code_in_body\",\"retry_after\":3},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"}",
+            "400 Something went wrong. (error_code: example_error_code_in_body, request_id: example_request_id_in_header, path: /x, type: example_type_in_body)\n\n{\n  \"error_code\": \"example_error_code_in_body\",\n  \"retry_after\": 3\n}",
         ),
         (
             "message alone",
@@ -24,8 +24,8 @@ fn display_shows_status_message_code_request_id_and_path() {
         (
             "message with values only in the body",
             &[],
-            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"example_error_code_in_body\"}},\"request_id\":\"example_request_id_in_body\"}",
-            "400 Something went wrong. (error_code: example_error_code_in_body, request_id: example_request_id_in_body, path: /x)",
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"example_error_code_in_body\"},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"}",
+            "400 Something went wrong. (error_code: example_error_code_in_body, request_id: example_request_id_in_body, path: /x, type: example_type_in_body)",
         ),
         (
             "message with values only in headers",
@@ -36,26 +36,68 @@ fn display_shows_status_message_code_request_id_and_path() {
         (
             "message with values that are numbers",
             &[],
-            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":5}},\"request_id\":5}",
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":5},\"type\":5},\"request_id\":5}",
             "400 Something went wrong. (path: /x)",
         ),
         (
             "message with empty values",
             &[],
-            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"\"}},\"request_id\":\"\"}",
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"\"},\"type\":\"\"},\"request_id\":\"\"}",
             "400 Something went wrong. (path: /x)",
         ),
         (
             "message that is a number",
             &[("request-id", "example_request_id_in_header")],
-            "{\"error\":{\"message\":5,\"details\":{\"error_code\":\"example_error_code_in_body\"}},\"request_id\":\"example_request_id_in_body\"}",
-            "400 {\"error\":{\"message\":5,\"details\":{\"error_code\":\"example_error_code_in_body\"}},\"request_id\":\"example_request_id_in_body\"} (error_code: example_error_code_in_body, request_id: example_request_id_in_header, path: /x)",
+            "{\"error\":{\"message\":5,\"details\":{\"error_code\":\"example_error_code_in_body\",\"retry_after\":3},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"}",
+            "400 {\"error\":{\"message\":5,\"details\":{\"error_code\":\"example_error_code_in_body\",\"retry_after\":3},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"} (error_code: example_error_code_in_body, request_id: example_request_id_in_header, path: /x, type: example_type_in_body)",
         ),
         (
             "empty message",
             &[("request-id", "example_request_id_in_header")],
-            "{\"error\":{\"message\":\"\",\"details\":{\"error_code\":\"example_error_code_in_body\"}},\"request_id\":\"example_request_id_in_body\"}",
-            "400 {\"error\":{\"message\":\"\",\"details\":{\"error_code\":\"example_error_code_in_body\"}},\"request_id\":\"example_request_id_in_body\"} (error_code: example_error_code_in_body, request_id: example_request_id_in_header, path: /x)",
+            "{\"error\":{\"message\":\"\",\"details\":{\"error_code\":\"example_error_code_in_body\"},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"}",
+            "400 {\"error\":{\"message\":\"\",\"details\":{\"error_code\":\"example_error_code_in_body\"},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"} (error_code: example_error_code_in_body, request_id: example_request_id_in_header, path: /x, type: example_type_in_body)",
+        ),
+        (
+            "details with the code last",
+            &[],
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"retry_after\":3,\"error_code\":\"example_error_code_in_body\"},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"}",
+            "400 Something went wrong. (error_code: example_error_code_in_body, request_id: example_request_id_in_body, path: /x, type: example_type_in_body)\n\n{\n  \"retry_after\": 3,\n  \"error_code\": \"example_error_code_in_body\"\n}",
+        ),
+        (
+            "details with nested values",
+            &[],
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"example_error_code_in_body\",\"docs\":\"https://example.com/docs?a=1&b=2\",\"limits\":[{\"max\":3,\"strict\":true},null]},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"}",
+            "400 Something went wrong. (error_code: example_error_code_in_body, request_id: example_request_id_in_body, path: /x, type: example_type_in_body)\n\n{\n  \"error_code\": \"example_error_code_in_body\",\n  \"docs\": \"https://example.com/docs?a=1&b=2\",\n  \"limits\": [\n    {\n      \"max\": 3,\n      \"strict\": true\n    },\n    null\n  ]\n}",
+        ),
+        (
+            "details without the code",
+            &[],
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"retry_after\":3}}}",
+            "400 Something went wrong. (path: /x)\n\n{\n  \"retry_after\": 3\n}",
+        ),
+        (
+            "empty details",
+            &[],
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":{}}}",
+            "400 Something went wrong. (path: /x)",
+        ),
+        (
+            "details that are null",
+            &[],
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":null}}",
+            "400 Something went wrong. (path: /x)",
+        ),
+        (
+            "details that are a string",
+            &[],
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":\"oops\"}}",
+            "400 Something went wrong. (path: /x)\n\n\"oops\"",
+        ),
+        (
+            "details that are an array",
+            &[],
+            "{\"error\":{\"message\":\"Something went wrong.\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"IAM_PERMISSION_DENIED\"}]}}",
+            "400 Something went wrong. (path: /x)\n\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"reason\": \"IAM_PERMISSION_DENIED\"\n  }\n]",
         ),
         (
             "array of errors",
@@ -190,9 +232,9 @@ fn a_body_that_is_not_the_json_error_envelope_is_echoed_by_display() {
         (r#"{"detail":"gone"}"#, r#"{"detail":"gone"}"#),
         (
             r#"{"type":"error","error":{"type":"e"}}"#,
-            r#"{"type":"error","error":{"type":"e"}}"#,
+            r#"{"type":"error","error":{"type":"e"}} (type: e)"#,
         ),
-        (blank_message, blank_message),
+        (blank_message, &format!("{blank_message} (type: e)")),
         // Line breaks and tabs stay.
         (
             "<p>bad\tgateway</p>\r\nnginx\n",
@@ -205,6 +247,46 @@ fn a_body_that_is_not_the_json_error_envelope_is_echoed_by_display() {
         ),
     ] {
         assert_eq!(printed(502, body), format!("502 {shown}"));
+    }
+}
+
+fn with_details(details: ::serde_json::Value) -> ApiError {
+    let mut body = ::serde_json::json!({});
+    let parts: [(&[&str], ::serde_json::Value); 2] = [
+        (&["error", "message"], "no".into()),
+        (&["error", "details"], details),
+    ];
+    for (path, value) in parts {
+        *path.iter().fold(&mut body, |at, name| &mut at[*name]) = value;
+    }
+    api(Some(400), &[], &body.to_string())
+}
+
+#[test]
+fn details_are_escaped_cut_and_kept_out_of_the_message_in_debug() {
+    let odd = with_details(::serde_json::json!({ "wait": "a\u{202e}b" }));
+    assert!(
+        odd.to_string().contains("\"wait\": \"a\\u{202e}b\""),
+        "{odd}"
+    );
+    assert!(!format!("{odd:?}").contains("\\n\\n"), "{odd:?}");
+    let long = with_details(::serde_json::json!({ "wait": "w".repeat(EXCERPT_CHARS) })).to_string();
+    assert!(long.ends_with("w… [16 more chars in raw_body()]"), "{long}");
+}
+
+#[test]
+fn details_that_are_no_object_are_shown_unless_null() {
+    use ::serde_json::json;
+
+    for (details, shown) in [
+        (json!(null), None),
+        (json!({}), None),
+        (json!([]), Some("[]")),
+        (json!(false), Some("false")),
+        (json!("why"), Some("\"why\"")),
+    ] {
+        let text = with_details(details).to_string();
+        assert_eq!(text.split_once("\n\n").map(|(_, rest)| rest), shown);
     }
 }
 
@@ -252,7 +334,7 @@ fn the_envelope_fields_and_the_request_id_are_escaped_and_cut_like_a_body_excerp
     );
     assert_eq!(
         err.to_string(),
-        "502 line\ttwo\r\nesc \\u{1b}]0;x\\u{7} iso \\u{2066}i\\u{2069}. (request_id: req_\\u{9b}1\\u{202e})"
+        "502 line\ttwo\r\nesc \\u{1b}]0;x\\u{7} iso \\u{2066}i\\u{2069}. (request_id: req_\\u{9b}1\\u{202e}, type: up\\u{1b}[2K)"
     );
     // The accessors give each as it came.
     assert!(err.error_type().is_some_and(|t| t == "up\u{1b}[2K"));
@@ -263,7 +345,7 @@ fn the_envelope_fields_and_the_request_id_are_escaped_and_cut_like_a_body_excerp
     );
     // A message is not trimmed.
     let long_message = body_with_message("e", format!(" {} ", "m".repeat(EXCERPT_CHARS)));
-    assert!(printed(502, &long_message).ends_with("m… [2 more chars in message()]"));
+    assert!(printed(502, &long_message).ends_with("m… [2 more chars in message()] (type: e)"));
     let long_id = with_id(&"i".repeat(EXCERPT_CHARS + 1), "x").to_string();
     assert!(long_id.ends_with("i… [1 more char in request_id()])"));
 }

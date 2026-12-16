@@ -1,6 +1,8 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+use std::collections::BTreeMap;
+
 use anthropic::{
     Timestamp,
     types::user_profiles::{
@@ -12,7 +14,7 @@ use anthropic::{
     },
 };
 
-use crate::support::*;
+use crate::support::{assert_refuses_empty, mock_client, test_client};
 
 #[tokio::test]
 async fn create() {
@@ -42,7 +44,7 @@ async fn create_with_all_params() {
                         .onboarded_at(Timestamp::try_from("2024-11-02T08:15:00Z").unwrap())
                         .reference_id("user_12345"),
                 )
-                .metadata(std::collections::BTreeMap::<String, String>::new())
+                .metadata(BTreeMap::<String, String>::new())
                 .name("Example User")
                 .workspace_id("wrkspc_011CZkZaBF1tNoB5wlCeusgy"),
         )

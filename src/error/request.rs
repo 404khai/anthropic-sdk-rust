@@ -359,14 +359,7 @@ impl RequestError {
     }
 
     pub(crate) fn missing_credentials() -> Self {
-        let message = [
-            concat!(
-                "the request has no credential; set ANTHROPIC_API_KEY for ",
-                "Client::from_env, or call ClientBuilder::api_key",
-            ),
-            crate::credentials::ambient::HINT,
-        ]
-        .concat();
+        let message = ["the request has no credential; set ANTHROPIC_API_KEY for Client::from_env, or call ClientBuilder::api_key", crate::credentials::ambient::HINT].concat();
         let detail = Detail::new(message);
         Self::MissingCredentials { detail }
     }

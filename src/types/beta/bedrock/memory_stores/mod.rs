@@ -3,6 +3,7 @@
 
 use std::{borrow::Borrow, collections::BTreeMap};
 
+use serde_json::Value;
 use wire_derive::{Object, Union};
 
 use crate::{
@@ -171,7 +172,7 @@ impl BetaManagedAgentsMemoryStoreBackend {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -194,7 +195,7 @@ impl From<BetaManagedAgentsManagedMemoryStoreBackend> for BetaManagedAgentsMemor
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaManagedAgentsMemoryStoreBackend {
+impl TryFrom<Value> for BetaManagedAgentsMemoryStoreBackend {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -202,7 +203,7 @@ impl TryFrom<serde_json::Value> for BetaManagedAgentsMemoryStoreBackend {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }

@@ -1616,6 +1616,7 @@ pub struct BetaWebhookMemoryStoreDeletedEventData {
 /// On the wire: a JSON object with `"type": "session.archived"`.
 ///
 /// [`BetaWebhookEventData::SessionArchived`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionArchived
+#[deprecated(note = "This event is never sent. Use `session.status_terminated` instead.")]
 #[derive(Clone, Object)]
 #[wire(reply, tag = "session.archived")]
 #[non_exhaustive]
@@ -1662,6 +1663,7 @@ pub struct BetaWebhookSessionBudgetReachedEventData {
 /// On the wire: a JSON object with `"type": "session.created"`.
 ///
 /// [`BetaWebhookEventData::SessionCreated`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionCreated
+#[deprecated(note = "This event is never sent, and nothing replaces it.")]
 #[derive(Clone, Object)]
 #[wire(reply, tag = "session.created")]
 #[non_exhaustive]
@@ -1708,6 +1710,7 @@ pub struct BetaWebhookSessionDeletedEventData {
 /// On the wire: a JSON object with `"type": "session.idled"`.
 ///
 /// [`BetaWebhookEventData::SessionIdled`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionIdled
+#[deprecated(note = "This event is never sent. Use `session.status_idled` instead.")]
 #[derive(Clone, Object)]
 #[wire(reply, tag = "session.idled")]
 #[non_exhaustive]
@@ -1754,6 +1757,7 @@ pub struct BetaWebhookSessionOutcomeEvaluationEndedEventData {
 /// On the wire: a JSON object with `"type": "session.pending"`.
 ///
 /// [`BetaWebhookEventData::SessionPending`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionPending
+#[deprecated(note = "This event is never sent, and nothing replaces it.")]
 #[derive(Clone, Object)]
 #[wire(reply, tag = "session.pending")]
 #[non_exhaustive]
@@ -1800,6 +1804,7 @@ pub struct BetaWebhookSessionRequiresActionEventData {
 /// On the wire: a JSON object with `"type": "session.running"`.
 ///
 /// [`BetaWebhookEventData::SessionRunning`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionRunning
+#[deprecated(note = "This event is never sent. Use `session.status_run_started` instead.")]
 #[derive(Clone, Object)]
 #[wire(reply, tag = "session.running")]
 #[non_exhaustive]

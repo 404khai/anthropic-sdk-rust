@@ -3,6 +3,7 @@
 
 use std::{borrow::Borrow, collections::BTreeMap};
 
+use serde_json::Value;
 use wire_derive::{Object, StringEnum, Union};
 
 use crate::{
@@ -11,6 +12,18 @@ use crate::{
     types::{UnknownValue, UnknownVariant},
     wire::Rest,
 };
+
+#[doc(no_inline)]
+pub use crate::types::shared::StorageProfileMismatchErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::shared::WorkspaceCreatedIncompleteErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::shared::WorkspacePolicyField;
+
+#[doc(no_inline)]
+pub use crate::types::shared::WorkspacePolicyViolationErrorDetails;
 
 /// Params and responses of `client.organization().workspaces().members()`.
 ///
@@ -271,7 +284,7 @@ impl DataResidencyCreateConfigAllowedInferenceGeos {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -283,7 +296,7 @@ impl From<Vec<AllowedInferenceGeo>> for DataResidencyCreateConfigAllowedInferenc
     }
 }
 
-impl TryFrom<serde_json::Value> for DataResidencyCreateConfigAllowedInferenceGeos {
+impl TryFrom<Value> for DataResidencyCreateConfigAllowedInferenceGeos {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -291,7 +304,7 @@ impl TryFrom<serde_json::Value> for DataResidencyCreateConfigAllowedInferenceGeo
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -386,7 +399,7 @@ impl DataResidencyUpdateConfigAllowedInferenceGeos {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -398,7 +411,7 @@ impl From<Vec<AllowedInferenceGeo>> for DataResidencyUpdateConfigAllowedInferenc
     }
 }
 
-impl TryFrom<serde_json::Value> for DataResidencyUpdateConfigAllowedInferenceGeos {
+impl TryFrom<Value> for DataResidencyUpdateConfigAllowedInferenceGeos {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -406,7 +419,7 @@ impl TryFrom<serde_json::Value> for DataResidencyUpdateConfigAllowedInferenceGeo
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1616,30 +1629,3 @@ impl WorkspaceArchiveParams {
         ))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::shared::BaaConfirmationRequiredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::KeyProfileMismatchErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::StorageAttachedDuringArchiveErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::StorageProfileMismatchErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::UserProfileClearedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::WorkspaceCreatedIncompleteErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::WorkspaceMemberLimitExceededErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::WorkspacePolicyField;
-
-#[doc(no_inline)]
-pub use crate::types::shared::WorkspacePolicyViolationErrorDetails;

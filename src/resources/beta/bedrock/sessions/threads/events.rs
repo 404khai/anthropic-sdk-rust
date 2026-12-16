@@ -29,7 +29,8 @@ impl Events {
         Self { client }
     }
 
-    /// Lists session thread events.
+    /// Lists the thread's events. The result of a built-in tool call can be a `user.tool_result` event
+    /// or an `agent.tool_result` event, so handle both.
     ///
     /// `GET /v1/sessions/{session_id}/threads/{thread_id}/events`
     ///
@@ -67,7 +68,8 @@ impl Events {
         )
     }
 
-    /// Streams session thread events.
+    /// Streams the thread's events. The result of a built-in tool call can be a `user.tool_result` event
+    /// or an `agent.tool_result` event, so handle both.
     ///
     /// `GET /v1/sessions/{session_id}/threads/{thread_id}/stream`
     ///

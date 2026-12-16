@@ -8,7 +8,7 @@ use crate::transport::BoxError;
 
 /// An error from building a client.
 ///
-/// It is returned by [`ClientBuilder::build`](crate::ClientBuilder::build) and
+/// It is returned, for example, by [`ClientBuilder::build`](crate::ClientBuilder::build) and
 /// [`Client::from_env`](crate::Client::from_env), and converts into [`Error`](crate::Error).
 #[derive(Clone)]
 #[non_exhaustive]
@@ -91,6 +91,13 @@ pub enum ConfigError {
 }
 
 impl ConfigError {
+    /// Returns the first cause of type `T`. See
+    /// [`CallError::downcast_ref`](crate::CallError::downcast_ref).
+    #[must_use]
+    pub fn downcast_ref<T: StdError + 'static>(&self) -> Option<&T> {
+        super::Part::Config(self).downcast_ref()
+    }
+
     /// Returns the name of the variant, and the message with the cause.
     fn parts(&self) -> (&'static str, &Detail) {
         match self {

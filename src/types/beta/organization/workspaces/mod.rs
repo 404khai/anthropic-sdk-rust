@@ -3,6 +3,7 @@
 
 use std::{borrow::Borrow, collections::BTreeMap};
 
+use serde_json::Value;
 use wire_derive::{Object, StringEnum, Union};
 
 use crate::{
@@ -11,6 +12,12 @@ use crate::{
     types::{UnknownValue, UnknownVariant, beta::AnthropicBeta},
     wire::Rest,
 };
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaWorkspaceChangedConcurrentlyErrorDetails;
+
+#[doc(no_inline)]
+pub use crate::types::beta::BetaWorkspaceChangedConcurrentlyField;
 
 /// Params and responses of `client.beta().organization().workspaces().members()`.
 ///
@@ -523,7 +530,7 @@ impl BetaDataResidencyCreateConfigAllowedInferenceGeos {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -535,7 +542,7 @@ impl From<Vec<BetaAllowedInferenceGeo>> for BetaDataResidencyCreateConfigAllowed
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaDataResidencyCreateConfigAllowedInferenceGeos {
+impl TryFrom<Value> for BetaDataResidencyCreateConfigAllowedInferenceGeos {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -543,7 +550,7 @@ impl TryFrom<serde_json::Value> for BetaDataResidencyCreateConfigAllowedInferenc
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -641,7 +648,7 @@ impl BetaDataResidencyUpdateConfigAllowedInferenceGeos {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 }
@@ -653,7 +660,7 @@ impl From<Vec<BetaAllowedInferenceGeo>> for BetaDataResidencyUpdateConfigAllowed
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaDataResidencyUpdateConfigAllowedInferenceGeos {
+impl TryFrom<Value> for BetaDataResidencyUpdateConfigAllowedInferenceGeos {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -661,7 +668,7 @@ impl TryFrom<serde_json::Value> for BetaDataResidencyUpdateConfigAllowedInferenc
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1263,7 +1270,7 @@ impl BetaStorageMemberParam {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -1294,7 +1301,7 @@ impl From<BetaExternalStorageMemberParam> for BetaStorageMemberParam {
     }
 }
 
-impl TryFrom<serde_json::Value> for BetaStorageMemberParam {
+impl TryFrom<Value> for BetaStorageMemberParam {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -1302,7 +1309,7 @@ impl TryFrom<serde_json::Value> for BetaStorageMemberParam {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -2425,15 +2432,3 @@ impl WorkspaceArchiveParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaHumanReviewOnWithExternalStorageErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaTranscriptsStorageRequiredErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaWorkspaceChangedConcurrentlyErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaWorkspaceChangedConcurrentlyField;

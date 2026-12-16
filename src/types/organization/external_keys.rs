@@ -687,7 +687,7 @@ impl ExternalKeyCreateProviderConfig {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -740,7 +740,7 @@ impl From<AzureExternalKeyConfigParam> for ExternalKeyCreateProviderConfig {
     }
 }
 
-impl TryFrom<serde_json::Value> for ExternalKeyCreateProviderConfig {
+impl TryFrom<Value> for ExternalKeyCreateProviderConfig {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -748,7 +748,7 @@ impl TryFrom<serde_json::Value> for ExternalKeyCreateProviderConfig {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -911,7 +911,7 @@ impl ExternalKeyUpdateProviderConfig {
     /// not fit reads as empty, and is sent as given until it is set.
     #[inline]
     #[must_use]
-    pub fn from_raw(json: serde_json::Value) -> Self {
+    pub fn from_raw(json: Value) -> Self {
         crate::wire::from_value(json)
     }
 
@@ -964,7 +964,7 @@ impl From<AzureExternalKeyConfigParam> for ExternalKeyUpdateProviderConfig {
     }
 }
 
-impl TryFrom<serde_json::Value> for ExternalKeyUpdateProviderConfig {
+impl TryFrom<Value> for ExternalKeyUpdateProviderConfig {
     type Error = crate::error::ParseJsonError;
 
     /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
@@ -972,7 +972,7 @@ impl TryFrom<serde_json::Value> for ExternalKeyUpdateProviderConfig {
     /// that can be `null` may be missing. To accept any JSON, use
     /// [`from_raw`](Self::from_raw).
     #[inline]
-    fn try_from(json: serde_json::Value) -> Result<Self, crate::error::ParseJsonError> {
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
         crate::wire::try_from_value(&json)
     }
 }
@@ -1313,15 +1313,3 @@ impl ExternalKeyValidateParams {
         ))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::shared::ExternalKeyChangedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::ExternalKeyInWorkspacePolicyErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::ExternalKeyValidationFailedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::shared::ExternalKeyValidationTimedOutErrorDetails;

@@ -23,11 +23,9 @@ pub struct BedrockAgentCreateParams {
     /// The IAM role, in your account, that a session of this agent can take when its create-session request
     /// names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`.
     /// This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock
-    /// refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created:
-    /// a different role needs a new agent. This field does not limit the roles of the agent's sessions:
-    /// a create-session request can name another role. It is not the execution role of the session's
-    /// sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can
-    /// create an agent.
+    /// refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session
+    /// request can name another role. It is not the execution role of the session's sandbox. Only a
+    /// caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
     pub execution_identity: BetaManagedAgentsBedrockExecutionIdentityParams,
     /// Description of what the agent does.
     pub description: Nullable<String>,
@@ -44,7 +42,7 @@ pub struct BedrockAgentCreateParams {
     pub skills: Nullable<Vec<BetaManagedAgentsSandboxSkillParams>>,
     /// System prompt for the agent.
     pub system: Nullable<String>,
-    /// Tool configurations available to the agent. Maximum 128\. Null is treated as an empty array. `web_fetch`
+    /// Tool configurations available to the agent. Maximum 256\. Null is treated as an empty array. `web_fetch`
     /// and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails
     /// with a 400 error.
     pub tools: Nullable<Vec<BetaManagedAgentsBedrockAgentToolParams>>,
@@ -80,11 +78,9 @@ impl BedrockAgentCreateParams {
     /// The IAM role, in your account, that a session of this agent can take when its create-session request
     /// names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`.
     /// This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock
-    /// refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created:
-    /// a different role needs a new agent. This field does not limit the roles of the agent's sessions:
-    /// a create-session request can name another role. It is not the execution role of the session's
-    /// sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can
-    /// create an agent.
+    /// refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session
+    /// request can name another role. It is not the execution role of the session's sandbox. Only a
+    /// caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
     #[must_use]
     pub fn execution_identity(
         mut self,
@@ -159,7 +155,7 @@ impl BedrockAgentCreateParams {
         self
     }
 
-    /// Tool configurations available to the agent. Maximum 128\. Null is treated as an empty array. `web_fetch`
+    /// Tool configurations available to the agent. Maximum 256\. Null is treated as an empty array. `web_fetch`
     /// and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails
     /// with a 400 error.
     ///
@@ -289,11 +285,9 @@ impl<_S1, _S2, _S3> BedrockAgentCreateParamsBuilder<(_S1, _S2, _S3)> {
     /// The IAM role, in your account, that a session of this agent can take when its create-session request
     /// names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`.
     /// This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock
-    /// refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created:
-    /// a different role needs a new agent. This field does not limit the roles of the agent's sessions:
-    /// a create-session request can name another role. It is not the execution role of the session's
-    /// sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can
-    /// create an agent.
+    /// refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session
+    /// request can name another role. It is not the execution role of the session's sandbox. Only a
+    /// caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
     #[inline]
     pub fn execution_identity(
         mut self,
@@ -381,7 +375,7 @@ impl<_S> BedrockAgentCreateParamsBuilder<_S> {
         self
     }
 
-    /// Tool configurations available to the agent. Maximum 128\. Null is treated as an empty array. `web_fetch`
+    /// Tool configurations available to the agent. Maximum 256\. Null is treated as an empty array. `web_fetch`
     /// and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails
     /// with a 400 error.
     ///
@@ -569,7 +563,7 @@ pub struct BedrockAgentUpdateParams {
     /// System prompt. Omit to preserve; send null to clear.
     pub system: Nullable<String>,
     /// Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array
-    /// or null to clear. Maximum 128\. `web_fetch` and `web_search` are not supported on Amazon Bedrock:
+    /// or null to clear. Maximum 256\. `web_fetch` and `web_search` are not supported on Amazon Bedrock:
     /// a `configs` entry that names either fails with a 400 error.
     pub tools: Nullable<Vec<BetaManagedAgentsBedrockAgentToolParams>>,
     /// The agent's current version, used to prevent concurrent overwrites. Obtain this value from a
@@ -701,7 +695,7 @@ impl BedrockAgentUpdateParams {
     }
 
     /// Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array
-    /// or null to clear. Maximum 128\. `web_fetch` and `web_search` are not supported on Amazon Bedrock:
+    /// or null to clear. Maximum 256\. `web_fetch` and `web_search` are not supported on Amazon Bedrock:
     /// a `configs` entry that names either fails with a 400 error.
     ///
     /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
@@ -758,7 +752,7 @@ impl BedrockAgentUpdateParams {
     /// Appends to [`tools`](field@Self::tools) in this request.
     ///
     /// Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array
-    /// or null to clear. Maximum 128\. `web_fetch` and `web_search` are not supported on Amazon Bedrock:
+    /// or null to clear. Maximum 256\. `web_fetch` and `web_search` are not supported on Amazon Bedrock:
     /// a `configs` entry that names either fails with a 400 error.
     #[must_use]
     pub fn add_tool(mut self, value: impl Into<BetaManagedAgentsBedrockAgentToolParams>) -> Self {

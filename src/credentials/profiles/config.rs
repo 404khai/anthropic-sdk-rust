@@ -42,6 +42,9 @@ pub struct ProfileConfig {
     pub organization_id: Option<String>,
     /// The workspace id.
     pub workspace_id: Option<String>,
+    /// The file that the profile was read from. Set by `ConfigDir::load`.
+    #[serde(skip)]
+    pub(super) path: Option<PathBuf>,
     /// The credentials file to use if `credentials_path` is unset. Set by `ConfigDir::load`.
     #[serde(skip)]
     pub(super) default_login_path: Option<PathBuf>,
@@ -58,6 +61,7 @@ impl ProfileConfig {
             base_url: None,
             organization_id: None,
             workspace_id: None,
+            path: None,
             default_login_path: None,
         }
     }

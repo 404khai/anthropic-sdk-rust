@@ -473,9 +473,3 @@ impl ConnectorRequestBlockSetParams {
         .qualifiers(&[("beta", "true")]))
     }
 }
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaBlockNotRecordedErrorDetails;
-
-#[doc(no_inline)]
-pub use crate::types::beta::BetaBlockNotRemovedErrorDetails;

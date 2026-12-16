@@ -165,6 +165,23 @@ fn empty_input_is_not_read_as_null() {
 }
 
 #[test]
+fn empty_input_is_read_as_a_unit_struct() {
+    #[derive(Debug, Deserialize)]
+    struct Unit;
+    #[derive(Debug, Deserialize)]
+    struct Newtype(Unit);
+
+    let empty = call(&json!({}));
+    empty.parse_input::<Unit>().unwrap();
+    let Newtype(Unit) = empty.parse_input().unwrap();
+    empty.parse_input::<()>().unwrap();
+    empty.parse_input::<Option<Unit>>().unwrap_err();
+    call(&json!({ "city": "Paris" }))
+        .parse_input::<Unit>()
+        .unwrap_err();
+}
+
+#[test]
 fn input_of_another_shape_is_an_error_that_names_the_field() {
     for (input, message) in [
         (json!({ "town": "Paris" }), "missing field `city`"),

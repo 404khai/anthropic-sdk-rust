@@ -9,6 +9,9 @@ use crate::{
     wire::Rest,
 };
 
+#[doc(no_inline)]
+pub use crate::types::beta::organization::workspaces::BetaInferenceGeo;
+
 /// Params and responses of `client.beta().organization().analytics().apps()`.
 pub mod apps;
 /// Params and responses of `client.beta().organization().analytics().artifacts()`.
@@ -93,6 +96,3 @@ pub use analytics_skill::*;
 pub use analytics_types::*;
 pub use analytics_usage::*;
 pub use analytics_user::*;
-
-#[doc(no_inline)]
-pub use crate::types::beta::organization::workspaces::BetaInferenceGeo;

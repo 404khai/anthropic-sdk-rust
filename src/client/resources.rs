@@ -1,12 +1,15 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::resources::{
-    beta::Beta, files::Files, messages::Messages, models::Models, skills::Skills,
-    user_profiles::UserProfiles,
+use crate::{
+    client::Client,
+    resources::{
+        beta::Beta, files::Files, messages::Messages, models::Models, skills::Skills,
+        user_profiles::UserProfiles,
+    },
 };
 
-impl super::Client {
+impl Client {
     /// Returns a handle to the `messages` resource.
     #[must_use]
     pub fn messages(&self) -> Messages {

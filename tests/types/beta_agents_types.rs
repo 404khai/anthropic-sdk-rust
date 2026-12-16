@@ -331,7 +331,7 @@ request!(
 words!(
     beta_managed_agents_model_words,
     anthropic::types::beta::agents::BetaManagedAgentsModel,
-    open
+    open,
 );
 reply!(
     beta_managed_agents_model_config_reply,

@@ -6,7 +6,7 @@
 use std::{
     collections::BTreeSet,
     io,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::{Arc, Mutex, PoisonError},
 };
 
@@ -86,7 +86,7 @@ pub(super) fn resolve(
     client_base_url: Option<&str>,
     default_cache_file: Option<PathBuf>,
 ) -> Result<ResolvedCredentials, SignInError> {
-    warn_of_unknown_entries(&config.authentication);
+    warn_of_unknown_entries(&config);
     let base_url_with_query = non_blank(config.base_url);
     let base_url = base_url_with_query
         .as_deref()
@@ -177,19 +177,28 @@ fn check_client(base_url: &str) -> Result<(), SignInError> {
     })
 }
 
-/// Warns once for each unknown key.
-fn warn_of_unknown_entries(authentication: &Authentication) {
-    static SEEN: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
+/// Warns once for each unknown key of each profile.
+fn warn_of_unknown_entries(config: &ProfileConfig) {
+    static WARNED: Mutex<BTreeSet<(Option<PathBuf>, String)>> = Mutex::new(BTreeSet::new());
 
-    for key in authentication.unknown_keys() {
-        let is_new = SEEN
+    for key in config.authentication.unknown_keys() {
+        let entry = (config.path.clone(), key.clone());
+        let is_new = !WARNED
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
-            .insert(key.clone());
+            .contains(&entry);
         if is_new {
             tracing::warn!(
                 target: "anthropic::credentials",
-                key,
+                path = config.path.as_deref().map(Path::display).map(tracing::field::display),
+                // `warn!` evaluates this only if the event is logged.
+                key = {
+                    WARNED
+                        .lock()
+                        .unwrap_or_else(PoisonError::into_inner)
+                        .insert(entry);
+                    key
+                },
                 "ignoring an unknown key in the authentication settings of a profile"
             );
         }

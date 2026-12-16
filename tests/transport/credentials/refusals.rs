@@ -257,6 +257,57 @@ fn a_401_that_middleware_rebuilds_replaces_the_token_if_it_was_sent() {
 }
 
 #[test]
+fn a_token_that_middleware_moves_to_another_header_is_replaced() {
+    let (mock, sleep) = (MockHttpClient::new(), InstantSleep::new());
+    let (client, asked) = client_with_tokens(&mock, &sleep, 0);
+    let moves = from_fn(|mut request, next| async move {
+        let headers = request.headers_mut();
+        let token = headers.remove(CREDENTIAL_HEADER).expect("a token");
+        headers.insert("x-forwarded-authorization", token);
+        next.run(request).await
+    });
+    mock.push_response(redirect(307, "https://elsewhere.test/x"))
+        .push_json(401, ERROR_BODY);
+    block_on(answered(call(&client).middleware(moves))).expect_err("refused elsewhere");
+    assert_eq!(asked.load(Ordering::SeqCst), 1);
+
+    mock.push_json(401, ERROR_BODY).push_json(200, OK);
+    block_on(answered(call(&client).middleware(moves))).expect("the second token is good");
+    assert_eq!(
+        mock.last_request().header("x-forwarded-authorization"),
+        Some(as_token("token-2"))
+    );
+    assert_eq!(asked.load(Ordering::SeqCst), 2);
+
+    let rebuilds = from_fn(|request, next| async move {
+        let (head, body) = next.run(request).await?.into_parts();
+        let mut response = http::Response::new(body);
+        *response.status_mut() = head.status;
+        Ok(response)
+    });
+    mock.push_json(401, ERROR_BODY).push_json(200, OK);
+    let both = call(&client).middleware(rebuilds).middleware(moves);
+    block_on(answered(both)).expect("the third token is good");
+    assert_eq!(asked.load(Ordering::SeqCst), 3);
+}
+
+#[test]
+fn a_token_that_middleware_removes_is_replaced_too() {
+    let (mock, sleep) = (MockHttpClient::new(), InstantSleep::new());
+    let (client, asked) = client_with_tokens(&mock, &sleep, 0);
+    let removes = from_fn(|mut request, next| async move {
+        request.headers_mut().remove(CREDENTIAL_HEADER);
+        next.run(request).await
+    });
+    mock.push_json(401, ERROR_BODY).push_json(401, ERROR_BODY);
+    block_on(answered(call(&client).middleware(removes))).expect_err("refused twice");
+    assert_eq!(
+        (mock.requests().len(), asked.load(Ordering::SeqCst)),
+        (2, 2)
+    );
+}
+
+#[test]
 fn a_401_whose_body_stalls_does_not_hold_up_the_next_token() {
     let (mock, sleep) = (MockHttpClient::new(), InstantSleep::new());
     let refusal = http::Response::builder().status(401);

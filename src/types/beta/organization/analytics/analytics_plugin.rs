@@ -29,12 +29,18 @@ pub struct BetaAnalyticsPluginActivity {
     pub install_count: Option<i64>,
     /// Number of plugin invocations on the requested day
     pub invocation_count: i64,
-    /// Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party
-    /// Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+    /// ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and
+    /// if the ID isn't known. A future API version will return it as `plugin_id` instead.
+    #[wire(required)]
+    pub organization_plugin_id: Option<String>,
+    /// Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
     #[wire(required)]
     pub plugin_id: Option<String>,
     /// Name of the plugin
     pub plugin_name: String,
+    /// Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
+    #[wire(required)]
+    pub qualified_plugin_name: Option<String>,
     /// Plugin use recorded while members had Chat and Cowork unified (Cowork's features inside claude.ai
     /// chat) turned on. A count is null in date-range mode where it cannot be computed. Omitted from
     /// the response where Chat and Cowork unified is not available.
