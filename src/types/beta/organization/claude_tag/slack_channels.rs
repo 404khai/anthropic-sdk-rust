@@ -28,7 +28,10 @@ use crate::{
 #[non_exhaustive]
 pub struct BetaClaudeTagDeletedSlackChannel {
     /// The removed channel's identifier.
+    #[deprecated(note = "Use `slack_channel_id` instead. It always has the same value as `id`.")]
     pub id: String,
+    /// The removed channel's identifier, starting with `slch_`.
+    pub slack_channel_id: Option<String>,
     pub(crate) rest: Rest,
 }
 
