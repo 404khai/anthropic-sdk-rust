@@ -129,10 +129,8 @@ async fn an_invalid_reply_fails_the_call_and_can_be_read_from_the_error() {
     assert_eq!(paths(error.invalid_fields()), ["n"]);
     let reply = error.unvalidated::<Required>().expect("JSON");
     assert_eq!(reply.invalid_fields(), error.invalid_fields());
-    assert_eq!(
-        (reply.as_json_str(), reply.request_id()),
-        (INVALID, REQUEST_ID)
-    );
+    assert_eq!(reply.as_json_str(), INVALID);
+    assert_eq!(error.request_id(), REQUEST_ID);
 }
 
 #[tokio::test]
@@ -144,10 +142,7 @@ async fn an_unvalidated_call_accepts_an_invalid_reply() {
     let reply = call.unvalidated().await.expect("JSON");
 
     assert_eq!(paths(&reply.invalid_fields()), ["n"]);
-    assert_eq!(
-        (reply.as_json_str(), reply.request_id()),
-        (INVALID, REQUEST_ID)
-    );
+    assert_eq!(reply.as_json_str(), INVALID);
 }
 
 #[tokio::test]
@@ -202,8 +197,8 @@ async fn an_invalid_item_of_a_stream_is_an_error_and_the_next_follows() {
         };
         assert_eq!(paths(error.invalid_fields()), ["n"]);
         let item = error.unvalidated::<Required>().expect("JSON");
-        assert_eq!(item.field("n"), Some("one".into()));
-        assert_eq!(item.request_id(), REQUEST_ID);
+        assert_eq!(serde_json::to_value(&item).expect("JSON")["n"], "one");
+        assert_eq!(error.request_id(), REQUEST_ID);
     }
 }
 
@@ -220,16 +215,8 @@ async fn an_unvalidated_stream_yields_invalid_items_too() {
     let lines: Vec<_> = lines.try_collect().await.expect("no error");
 
     for items in [events, lines] {
-        let read = items
-            .iter()
-            .map(|item| (item.field("n"), item.request_id()));
-        assert_eq!(
-            read.collect::<Vec<_>>(),
-            [
-                (Some("one".into()), REQUEST_ID),
-                (Some(1.into()), REQUEST_ID)
-            ]
-        );
+        let items = serde_json::to_value(items).expect("JSON");
+        assert_eq!((&items[0]["n"], &items[1]["n"]), (&"one".into(), &1.into()));
     }
 }
 

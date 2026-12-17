@@ -23,6 +23,11 @@ mod requests;
 mod unions;
 mod unvalidated;
 
+/// The JSON of a field, whether or not the type lists it.
+fn field(value: &impl Wire, name: &str) -> Option<Value> {
+    super::field(value.view(), name)
+}
+
 #[derive(Clone)]
 struct Reply {
     count: i64,

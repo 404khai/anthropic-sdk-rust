@@ -180,7 +180,7 @@ impl Messages {
         let params: &stable::MessageCreateParams = std::borrow::Borrow::borrow(&params);
         let mut call = self.create(params).untyped_error();
         if let Some(config) = config_with_format(
-            |name| params.field(name),
+            |name| crate::wire::field(crate::wire::view_of(params), name),
             stable::JsonOutputFormat::for_type::<T>,
         ) {
             call = call.json_body(&crate::wire::WithField(params, "output_config", config));

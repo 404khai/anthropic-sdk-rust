@@ -461,26 +461,6 @@ async fn refused_items_share_the_headers_of_their_page() {
 }
 
 #[tokio::test]
-#[allow(dead_code, unreachable_pub, reason = "the macro writes public methods")]
-async fn unvalidated_items_share_the_request_id_of_their_page() {
-    #[derive(Clone)]
-    struct Note {
-        rest: crate::wire::Rest,
-    }
-    crate::wire::object! { reply Note {} }
-    let (client, mock) = serving([]);
-    let response = http::Response::builder().header("request-id", "req_1");
-    mock.push_response(response.body(r#"{"items":[{},{}]}"#).expect("a response"));
-    let request = RequestParts::new(http::Method::GET, "/x");
-    let list: Call<Page<Note>> = Call::new_page(&client, request, &BY_ID);
-
-    let page = list.unvalidated().await.expect("a page");
-
-    let id = |index: usize| page.data[index].request_id().expect("an id");
-    assert!(std::ptr::eq(id(0), id(1)));
-}
-
-#[tokio::test]
 async fn a_custom_list_goes_on_past_a_refused_item() {
     let Scheme { items, forward, .. } = KNOWN[0];
     let cursor = forward.as_ref().expect("a cursor").field;
@@ -666,9 +646,9 @@ async fn a_page_keeps_its_fields() {
     let (client, _) = serving([json.clone(), json!([1])]);
     let page = list(&client, &BY_ID).await.expect("a page");
     assert_eq!(serde_json::to_value(&page).expect("JSON"), json);
-    assert_eq!(page.field("items"), None);
-    assert_eq!(page.field("later"), Some(json!({ "a": null })));
-    assert_eq!(page.field("more"), None);
+    assert_eq!(page.fields.get("items"), None);
+    assert_eq!(page.fields["later"], json!({ "a": null }));
+    assert_eq!(page.fields.get("more"), None);
     assert_eq!(page.status(), 200);
     assert!(format!("{page:?}").contains("later"));
     assert_ne!(page, Page::from(vec![1]));
@@ -683,7 +663,7 @@ async fn a_page_keeps_the_key_that_serde_json_reserves() {
     let odd = json!({ "$serde_json::private::RawValue": "1" });
     let (client, _) = serving([json!({ "items": [], "later": odd })]);
     let page = list(&client, &BY_ID).await.expect("a page");
-    assert_eq!(page.field("later"), Some(odd));
+    assert_eq!(page.fields["later"], odd);
 }
 
 #[tokio::test]

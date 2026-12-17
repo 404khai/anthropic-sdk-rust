@@ -51,7 +51,7 @@ fn a_known_kind_that_does_not_fit_is_refused_or_keeps_its_kind() {
     let shape: Shape = lenient(&json);
     assert!(matches!(shape, Shape::Circle(_)));
     assert_eq!(problems(&shape), problem);
-    assert_eq!(shape.field("radius"), Some(json!({ "wide": true })));
+    assert_eq!(field(&shape, "radius"), Some(json!({ "wide": true })));
     assert_eq!(written(&shape), json);
 }
 
@@ -140,7 +140,7 @@ fn an_unknown_kind_is_kept_whole() {
         let shape: Shape = lenient(&json);
         assert!(matches!(shape, Shape::Unknown(_)), "{json}");
         assert_eq!(shape.kind(), kind);
-        assert_eq!(shape.field("points"), json.get("points").cloned());
+        assert_eq!(field(&shape, "points"), json.get("points").cloned());
         assert_eq!(
             crate::wire::validate(shape.view()).is_ok(),
             !kind.is_empty()
@@ -720,9 +720,9 @@ fn a_member_may_be_null_or_any_json() {
         assert_eq!(variant::<Free>(&json), expected, "{json}");
     }
     let json = json!({ "a": 1 });
-    assert_eq!(read::<Free>(&json).field("a"), Some(json!(1)));
+    assert_eq!(field(&read::<Free>(&json), "a"), Some(json!(1)));
     assert_eq!(variant::<Open>(&json), "Object");
-    assert_eq!(read::<Open>(&json).field("a"), Some(json!(1)));
+    assert_eq!(field(&read::<Open>(&json), "a"), Some(json!(1)));
 }
 
 #[test]

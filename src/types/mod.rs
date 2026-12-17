@@ -7,7 +7,7 @@
 //!
 //! The API can change between releases of this crate, so data that the SDK does not know is preserved:
 //!
-//! - An unknown **field** is kept. On structs that mirror a JSON object and on unions (enums whose variants contain data), `field(name)` returns a field by its JSON name, whether the SDK knows it or not. Such structs also have `extra_field(name, value)` if they are used in requests, which adds a field to the JSON or replaces one.
+//! - An unknown **field** is kept, and is written when the value is serialized. To read it, call `serde_json::to_value(&value)`, or call [`unvalidated`](crate::Call::unvalidated) on the call that returns the response. To add or replace a JSON field of a request, call `extra_field(name, value)` on its struct.
 //! - An unknown **value** of a string enum, or an unknown **variant** of a union, becomes `Unknown`. To inspect it, compare a string enum with a string (`value == "new"`), call `kind()` on a union that is tagged by a field such as `type`, or serialize the value with `serde_json::to_value(&value)`. To send such a value, call `from_raw()`, which takes a string for a string enum and a [`serde_json::Value`] for a union that is used in requests. For such a union, `try_from()` checks that the JSON fits. A few unions have `From` instead, which turns the `Value` into their text variant and checks nothing.
 //! - A deserialized value serializes back unchanged, except that a timestamp is written in one form, such as `2026-11-01T12:00:00.120Z`.
 //!

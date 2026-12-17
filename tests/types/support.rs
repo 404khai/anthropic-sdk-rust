@@ -126,11 +126,10 @@ macro_rules! reply {
         fn $test() {
             use crate::support::*;
             let example = with_later_field($example);
-            let value: $type = reads_back(&example);
-            assert_eq!(value.extra_fields().keys().collect::<Vec<_>>(), [LATER]);
+            reads_back::<$type>(&example);
             for (key, other, changed) in variations(&example) {
                 if let (Some(value), Some(_)) = (checked::<$type>(&key, &changed), other) {
-                    assert!(value.field(&key).is_some(), "{changed}");
+                    assert!(written(&value).get(&key).is_some(), "{changed}");
                 }
             }
         }
@@ -145,7 +144,6 @@ macro_rules! request {
             use crate::support::*;
             let example = with_later_field($example);
             let value: $type = reads_back(&example);
-            assert_eq!(value.extra_fields().keys().collect::<Vec<_>>(), [LATER]);
             assert_eq!(written(&value.extra_field(LATER, 1))[LATER], 1);
             for (key, _, changed) in variations(&example) {
                 match serde_json::from_value::<$type>(changed.clone()) {
@@ -172,12 +170,11 @@ macro_rules! kinds {
                 let value: Union = reads_back(&example);
                 assert!(!matches!(value, Union::Unknown(_)), "{example}");
                 assert_eq!(value.kind(), example[$tag]);
-                assert_eq!(value.field(LATER).as_ref(), example.get(LATER));
             }
             let later = serde_json::json!({ $tag: LATER, "detail": { "n": 1 } });
             let value: Union = reads_back(&later);
             assert!(matches!(value, Union::Unknown(_)), "{value:?}");
-            assert_eq!((value.kind(), value.field("detail").as_ref()), (LATER, later.get("detail")));
+            assert_eq!(value.kind(), LATER);
         }
     };
 }
@@ -255,7 +252,8 @@ macro_rules! adopts {
             use crate::support::*;
             $(
                 let converted = <$type>::from(read::<$from>(&json($given)));
-                assert!(converted.extra_fields().is_empty(), "{converted:?}");
+                let shown = format!("{converted:?}");
+                assert!(!shown.contains("extra_fields: "), "{shown}");
             )*
         }
     };

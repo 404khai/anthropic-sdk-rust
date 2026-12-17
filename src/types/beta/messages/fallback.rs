@@ -21,7 +21,7 @@ pub struct BetaFallbackBlock {
     /// The model whose output ends at this point — the model that declined at this hop. When the declining
     /// hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias
     /// or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
-    #[wire(lazy, getter_name = "from_")]
+    #[wire(lazy, getter_name = "fallback_from")]
     pub from: BetaFallbackInfo,
     /// The fallback model producing the content that follows this block. Its `model` is always the canonical id.
     #[wire(lazy)]
@@ -888,7 +888,7 @@ impl BetaFallbackParamThinking {
     /// Returns the variant's `block_binding` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     ///
     /// To set the field, call the setter on the variant's struct, which converts into this enum.
     #[must_use]
@@ -907,7 +907,7 @@ impl BetaFallbackParamThinking {
     /// Returns the variant's `display` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     ///
     /// To set the field, call the setter on the variant's struct, which converts into this enum.
     #[must_use]

@@ -54,8 +54,13 @@ use crate::{
 /// tagged union `U`, `Unvalidated<U>` also has `kind()` and a method for each variant, such as
 /// `as_text()`, which returns an `Option<Unvalidated<_>>`.
 ///
-/// The getters are not listed on this page. See the fields of `T` for their names. A getter whose
-/// name collides with a method below has a trailing underscore.
+/// The getters are not listed on this page. See the fields of `T` for their names. If a method or a
+/// trait of `Unvalidated` already has a field's name, the getter starts with a word from the name of
+/// `T`, such as `order_from()` for the `from` of an `OrderResponse`.
+///
+/// To read a field that `T` does not have, or whose value has another type, convert the whole value
+/// into a `serde_json::Value`, as in `serde_json::to_value(&reply)?["status"]`. For the headers of
+/// the response, call [`with_response`](crate::Call::with_response) on the call.
 ///
 /// Every call to a getter scans the JSON text. To access many fields, call `T::try_from` once and use
 /// the result. Cloning is cheap, because clones share the text.
@@ -113,8 +118,8 @@ macro_rules! impl_reply {
 }
 pub(crate) use impl_reply;
 
-// A getter gets a trailing underscore if a method has its name, so a new method can rename a getter
-// and break callers. Start new names with to_, into_ or response_, which fields rarely use.
+// A getter gets a longer name if a method has its name, so a new method can rename a getter and
+// break callers. Start new names with to_ or into_, which fields rarely use.
 impl<T: Reply> Unvalidated<T> {
     pub(crate) fn to_checked(&self) -> Result<T, ParseJsonError> {
         let mut value = T::empty();
@@ -156,37 +161,10 @@ impl<T: Reply> Unvalidated<T> {
 }
 
 impl<T> Unvalidated<T> {
-    /// Returns a field by its JSON name, whether or not this version of the SDK knows the field.
-    #[must_use]
-    pub fn field(&self, name: &str) -> Option<Value> {
-        wire::from_str(self.json.member(name).ok()??.text()).ok()
-    }
-
     /// Returns the raw JSON.
     #[must_use]
     pub fn as_json_str(&self) -> &str {
         self.json.text()
-    }
-
-    /// Returns the first value of a response header. The name is a `&str` or a constant from
-    /// [`header`](crate::header).
-    #[must_use]
-    pub fn header(&self, name: impl ::http::header::AsHeaderName) -> Option<&str> {
-        crate::dispatch::header_str(&self.json.head()?.headers, name)
-    }
-
-    /// Returns the request id. Include it when you report a problem with a request.
-    #[must_use]
-    pub fn request_id(&self) -> Option<&str> {
-        self.json.request_id()
-    }
-
-    /// Returns the `anthropic-workspace-id` header of the response that this value came from.
-    #[doc(alias = "workspace_id")]
-    #[inline]
-    #[must_use]
-    pub fn request_workspace_id(&self) -> Option<&str> {
-        self.json.ids()?.request_workspace_id.as_deref()
     }
 }
 

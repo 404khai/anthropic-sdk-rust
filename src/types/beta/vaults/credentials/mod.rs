@@ -105,7 +105,6 @@ pub struct BetaManagedAgentsInjectionLocationResponse {
     /// Whether the placeholder is substituted in the request body.
     pub body: bool,
     /// Whether the placeholder is substituted in request header values.
-    #[wire(getter_name = "header_")]
     pub header: bool,
     pub(crate) rest: Rest,
 }

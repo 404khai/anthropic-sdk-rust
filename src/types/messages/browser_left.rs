@@ -103,7 +103,7 @@ impl<T: Into<BrowserLeftClickDragConfig>> From<T> for Nullable<BrowserLeftClickD
 #[non_exhaustive]
 pub struct BrowserLeftClickDragInput {
     /// A point in the browser viewport, in viewport pixels (the same frame as a full-viewport screenshot).
-    #[wire(lazy, getter_name = "from_")]
+    #[wire(lazy, getter_name = "drag_from")]
     pub from: BrowserCoordinateTarget,
     /// A point in the browser viewport, in viewport pixels (the same frame as a full-viewport screenshot).
     #[wire(lazy)]

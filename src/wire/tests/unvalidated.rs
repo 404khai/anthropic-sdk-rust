@@ -235,11 +235,9 @@ fn a_key_is_found_however_it_is_written() {
     let inner: Unvalidated<Inner> = text.parse().unwrap();
     assert_eq!(inner.as_json_str(), text.trim());
     assert_eq!(inner.n().unwrap(), 1);
-    assert_eq!(inner.field("later"), Some(json!([{ "n": 3 }])));
-    assert_eq!(
-        (inner.field("}"), inner.field("m")),
-        (Some(json!("n")), None)
-    );
+    let json = serde_json::to_value(&inner).unwrap();
+    assert_eq!(json["later"], json!([{ "n": 3 }]));
+    assert_eq!((&json["}"], &json["m"]), (&json!("n"), &Value::Null));
 }
 
 #[test]
@@ -264,7 +262,7 @@ fn what_is_not_an_object_has_no_fields() {
             (fault(inner.n()), fault(inner.to_checked())),
             (problem.clone(), problem)
         );
-        assert_eq!((inner.field("n"), inner.lenient().n), (None, 0));
+        assert_eq!(inner.lenient().n, 0);
     }
 }
 
@@ -298,7 +296,6 @@ fn what_is_nested_too_deeply_fails_where_it_is_read() {
     assert!((circle.radius().unwrap() - 1.0).abs() < f64::EPSILON);
     let inside = circle.inside().unwrap().unwrap();
     assert_eq!((inside.kind().as_str(), inside.as_json_str()), ("", &*deep));
-    assert_eq!(circle.field("inside"), None);
     circle.to_checked().unwrap_err();
     drop((circle.lenient(), inside.lenient()));
     serde_json::to_string(&circle).unwrap_err();
@@ -351,7 +348,6 @@ fn it_is_made_of_a_value_and_goes_through_serde() {
     let again = Unvalidated::from(&reply.lenient());
     assert_eq!(written(&again), json);
     assert_eq!(fault(again.to_checked()), fault(reply.count()));
-    assert_eq!(again.request_id(), None);
 }
 
 #[test]

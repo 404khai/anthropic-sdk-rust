@@ -1184,7 +1184,7 @@ impl BetaTelemetryDestinationWorkspacesParams {
     /// Returns the variant's `workspace_ids` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     ///
     /// To set the field, call the setter on the variant's struct, which converts into this enum.
     #[must_use]

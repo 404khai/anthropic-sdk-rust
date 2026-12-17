@@ -32,7 +32,7 @@ fn an_extra_field_wins_until_it_is_removed() {
     );
     let mut nothing = params().extra_field("limit", Value::Null);
     assert_ne!(nothing, params());
-    assert_eq!(nothing.field("limit"), Some(Value::Null));
+    assert_eq!(field(&nothing, "limit"), Some(Value::Null));
     nothing = nothing.remove_field("limit");
     assert_eq!(nothing, params());
     let mut unset = params().extra_field("limit", 1);
@@ -40,7 +40,7 @@ fn an_extra_field_wins_until_it_is_removed() {
         unset.limit = limit;
         assert_eq!(written(&unset)["limit"], 1);
     }
-    assert_eq!(unset.extra_fields()["limit"], 1);
+    assert_eq!(unset.rest.unknown_fields()["limit"], 1);
 }
 
 #[test]
@@ -115,14 +115,14 @@ fn a_nullable_field_holds_its_three_states() {
     assert_eq!(read(r#"{"name":"a","limit":1}"#).limit, Nullable::Some(1));
     let mut params = read(r#"{"name":"a","limit":null}"#);
     assert_eq!(params.limit, Nullable::Null);
-    assert_eq!(params.field("limit"), Some(Value::Null));
+    assert_eq!(field(&params, "limit"), Some(Value::Null));
     assert_ne!(params, read(r#"{"name":"a"}"#));
     let removed = params.clone().remove_field("limit");
     assert_eq!(removed.limit, Nullable::Unset);
     let null = removed.extra_field("limit", Value::Null);
-    assert_eq!(null.field("limit"), Some(Value::Null));
+    assert_eq!(field(&null, "limit"), Some(Value::Null));
     params.limit = Nullable::Unset;
-    assert_eq!(params.field("limit"), None);
+    assert_eq!(field(&params, "limit"), None);
 }
 
 #[test]
@@ -142,7 +142,7 @@ fn a_conversion_moves_a_null_into_a_nullable_field() {
         params.rest = reply.rest.convert(Reply::SHAPE, Params::SHAPE);
         let mut params = crate::wire::promote_unknown_fields(params);
         let limit = std::mem::take(&mut params.limit);
-        assert_eq!(params.field("limit"), None);
+        assert_eq!(field(&params, "limit"), None);
         limit
     };
     assert_eq!(converted(json!({ "name": "a" })), Nullable::Unset);
@@ -167,7 +167,7 @@ fn an_extra_field_takes_the_place_of_a_field_and_a_field_can_be_left_out() {
         written(&params),
         json!({ "kind": "other", "name": 5, "b": true })
     );
-    assert_eq!(params.field("name"), Some(json!(5)));
+    assert_eq!(field(&params, "name"), Some(json!(5)));
     let params = params
         .remove_field("name")
         .remove_field("b")
@@ -504,14 +504,14 @@ fn a_number_is_read_under_arbitrary_precision_too() {
     ));
     let object = r#"{"$serde_json::private::Number":"7","n":1}"#;
     let read: Inner = serde_json::from_str(object).unwrap();
-    assert_eq!((read.n, read.extra_fields().len()), (1, 1));
+    assert_eq!((read.n, read.rest.unknown_fields().len()), (1, 1));
 }
 
 #[test]
 fn a_struct_made_from_a_number_in_object_form_is_empty() {
     let number = json!({ "$serde_json::private::Number": "7" });
     let read: Inner = crate::wire::from_value(number);
-    assert_eq!((read.n, read.extra_fields().len()), (0, 0));
+    assert_eq!((read.n, read.rest.unknown_fields().len()), (0, 0));
 }
 
 #[test]

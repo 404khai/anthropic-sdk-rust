@@ -335,7 +335,7 @@ impl ErrorDetails {
     /// Returns the variant's `paths` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn paths(&self) -> Option<Cow<'_, [String]>> {
@@ -346,6 +346,26 @@ impl ErrorDetails {
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["paths"]).map(Cow::Owned)
             }
+            _ => None,
+        }
+    }
+
+    /// Returns the variant's `field` field, or `None` if there is none.
+    ///
+    /// This works for `Unknown` too.
+    #[must_use]
+    #[inline]
+    pub fn field(&self) -> Option<&str> {
+        match self {
+            Self::StorageProfileMismatch(value) => Some(value.field.as_str()),
+            Self::StorageVerificationFailed(value) => value.field.as_deref(),
+            Self::ApprovalRequired(value) => Some(value.field.as_str()),
+            Self::StorageCapacityReached(value) => Some(value.field.as_str()),
+            Self::StorageNotAttachable(value) => Some(value.field.as_str()),
+            Self::StorageChangedConcurrently(value) => Some(value.field.as_str()),
+            Self::WorkspacePolicyViolation(value) => Some(value.field.as_str()),
+            Self::WorkspaceChangedConcurrently(value) => Some(value.field.as_str()),
+            Self::Unknown(value) => value.as_json()["field"].as_str(),
             _ => None,
         }
     }
@@ -413,7 +433,7 @@ impl ErrorDetails {
     /// Returns the variant's `repositories` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn repositories(&self) -> Option<Cow<'_, [String]>> {
@@ -835,7 +855,7 @@ pub struct ErrorResponse {
     #[wire(lazy)]
     pub error: ErrorObject,
     /// The `request_id` field.
-    #[wire(required, getter_name = "request_id_")]
+    #[wire(required)]
     pub request_id: Option<String>,
     pub(crate) rest: Rest,
 }
@@ -1146,7 +1166,6 @@ impl SkillNameTakenErrorDetails {
 #[non_exhaustive]
 pub struct StorageProfileMismatchErrorDetails {
     /// The storage setting that doesn't match the Workspace's user profile.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1296,7 +1315,6 @@ impl std::fmt::Display for WorkspacePolicyField {
 #[non_exhaustive]
 pub struct WorkspacePolicyViolationErrorDetails {
     /// The request field the broken rule applies to. Other values may be returned.
-    #[wire(getter_name = "field_")]
     pub field: WorkspacePolicyField,
     pub(crate) rest: Rest,
 }

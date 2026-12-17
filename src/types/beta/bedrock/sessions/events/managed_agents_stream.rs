@@ -392,7 +392,7 @@ impl BetaManagedAgentsStreamBedrockSessionEvents {
     /// Returns the variant's `sent_by` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn sent_by(&self) -> Option<Cow<'_, BetaManagedAgentsCallerIdentity>> {
@@ -568,7 +568,7 @@ impl BetaManagedAgentsStreamBedrockSessionEvents {
     /// Returns the variant's `evaluated_permission` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn evaluated_permission(
@@ -590,7 +590,7 @@ impl BetaManagedAgentsStreamBedrockSessionEvents {
     /// Returns the variant's `evaluation` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn evaluation(&self) -> Option<Cow<'_, BetaManagedAgentsAgentToolEvaluation>> {
@@ -636,7 +636,7 @@ impl BetaManagedAgentsStreamBedrockSessionEvents {
     /// Returns the variant's `stop_details` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn stop_details(&self) -> Option<Cow<'_, BetaManagedAgentsSessionStopDetails>> {
@@ -670,7 +670,7 @@ impl BetaManagedAgentsStreamBedrockSessionEvents {
     /// Returns the variant's `budget` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn budget(&self) -> Option<Cow<'_, BetaManagedAgentsBudget>> {

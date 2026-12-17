@@ -843,7 +843,7 @@ pub struct BetaErrorResponse {
     #[wire(lazy)]
     pub error: BetaErrorObject,
     /// The `request_id` field.
-    #[wire(required, getter_name = "request_id_")]
+    #[wire(required)]
     pub request_id: Option<String>,
     pub(crate) rest: Rest,
 }
@@ -1221,7 +1221,6 @@ impl std::fmt::Display for BetaWorkLeaseStateState {
 #[non_exhaustive]
 pub struct BetaApprovalRequiredErrorDetails {
     /// The request field that needs the approval.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1676,7 +1675,6 @@ impl std::fmt::Display for BetaExternalStorageFailedCheckRole {
 #[non_exhaustive]
 pub struct BetaStorageCapacityReachedErrorDetails {
     /// The request field at fault.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1700,7 +1698,6 @@ impl BetaStorageCapacityReachedErrorDetails {
 #[non_exhaustive]
 pub struct BetaStorageChangedConcurrentlyErrorDetails {
     /// The storage setting that changed.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1723,7 +1720,6 @@ impl BetaStorageChangedConcurrentlyErrorDetails {
 #[non_exhaustive]
 pub struct BetaStorageNotAttachableErrorDetails {
     /// The request field at fault.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1750,7 +1746,6 @@ pub struct BetaStorageVerificationFailedErrorDetails {
     #[wire(lazy)]
     pub failed_checks: Vec<BetaExternalStorageFailedCheck>,
     /// The request field at fault. Sent when the refused request is a Workspace's create or update.
-    #[wire(getter_name = "field_")]
     pub field: Option<String>,
     pub(crate) rest: Rest,
 }
@@ -1776,7 +1771,6 @@ impl BetaStorageVerificationFailedErrorDetails {
 pub struct BetaWorkspaceChangedConcurrentlyErrorDetails {
     /// The request field whose change was refused. Other values may be returned. The value is a name
     /// with no data of its own.
-    #[wire(getter_name = "field_")]
     pub field: BetaWorkspaceChangedConcurrentlyField,
     pub(crate) rest: Rest,
 }

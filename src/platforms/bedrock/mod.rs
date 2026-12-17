@@ -37,8 +37,8 @@
 //! the `anthropic-version` header to `bedrock-2023-05-31` for them.
 //!
 //! If a guardrail blocks a request, Bedrock still responds with status 200, and sets the field
-//! `amazon-bedrock-guardrailAction` to `INTERVENED`. Read it with `field` on the message, or on the
-//! events of a stream.
+//! `amazon-bedrock-guardrailAction` to `INTERVENED`. To read it, convert the message or
+//! each event of a stream into JSON with `serde_json::to_value`.
 //!
 //! `Client::from_env` and `ClientBuilder::from_env` read these environment variables for the
 //! settings that you do not set on the builder:
