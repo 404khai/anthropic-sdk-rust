@@ -94,9 +94,7 @@ impl<E: MessageEvent> MessageStream<E> {
             return Err(error);
         }
         let message = self.accumulator.finish();
-        let mut message = message.map_err(|error| CallError::other(error).in_stream())?;
-        wire::set_response_ids(&mut message, || ResponseIds::of(self.events.headers()));
-        Ok(message)
+        message.map_err(|error| CallError::other(error).in_stream())
     }
 
     /// Returns the message received so far, or `None` before the first event.
@@ -167,7 +165,16 @@ impl<E: MessageEvent> Stream for MessageStream<E> {
             item => item,
         };
         match &item {
-            Some(Ok(event)) => self.accumulator.push(event),
+            Some(Ok(event)) => {
+                let this = &mut *self;
+                this.accumulator.push(event);
+                // A new message has no ids, and `message_delta` rebuilds it without them.
+                if let Some(message) = &mut this.accumulator.message
+                    && wire::response_ids(message).is_none()
+                {
+                    wire::set_response_ids(message, || ResponseIds::of(this.events.headers()));
+                }
+            }
             Some(Err(error)) => self.error = Some(copy(error, &self.events)),
             None => {}
         }

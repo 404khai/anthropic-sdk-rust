@@ -56,9 +56,12 @@ pub enum OutputError<R: AsRef<str> = stable::StopReason> {
         request_id: Option<String>,
     },
     /// The reply has no stop reason, and the output may not have arrived whole.
-    #[error("the reply ended before its output was complete")]
+    #[error("the reply ended before its output was complete{}", Suffix(.request_id))]
     #[non_exhaustive]
-    Incomplete {},
+    Incomplete {
+        /// The request id of the reply, if it has one.
+        request_id: Option<String>,
+    },
     /// The reply has no text block with more than whitespace.
     #[error("the reply has no text to parse as structured output{}", Suffix(.request_id))]
     #[non_exhaustive]
@@ -108,10 +111,9 @@ pub(crate) fn request_id<'a>(error: &'a (dyn StdError + 'static)) -> Option<&'a 
     fn of<R: AsRef<str>>(error: &OutputError<R>) -> Option<&str> {
         match error {
             OutputError::Refusal(error) => error.request_id(),
-            OutputError::Stopped { request_id, .. } | OutputError::NoText { request_id } => {
-                request_id.as_deref()
-            }
-            OutputError::Incomplete {} => None,
+            OutputError::Stopped { request_id, .. }
+            | OutputError::Incomplete { request_id }
+            | OutputError::NoText { request_id } => request_id.as_deref(),
             OutputError::Mismatch(error) => Part::ParseJson(error).request_id(),
         }
     }
@@ -298,15 +300,15 @@ fn output<'a, T, R: AsRef<str> + Clone>(
     };
 
     let mut texts = texts.rev();
+    let id = request_id.map(str::to_owned);
     let Some(reason) = stop_reason else {
         // An earlier block may be a draft, and a number may lack digits.
         let text = (texts.next().flatten())
             .filter(|text| !may_be_cut(text))
-            .ok_or(OutputError::Incomplete {})?;
+            .ok_or(OutputError::Incomplete { request_id: id })?;
         return parse(text, request_id, read).map_err(OutputError::Mismatch);
     };
     let mut texts = texts.filter(|text| !text.is_some_and(|text| text.trim().is_empty()));
-    let id = request_id.map(str::to_owned);
     let stopped = || OutputError::Stopped {
         reason: reason.clone(),
         request_id: id.clone(),

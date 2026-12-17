@@ -21,6 +21,7 @@ mod parse;
 use anthropic::{
     Error,
     error::ParseJsonError,
+    transport::mock::MockHttpClient,
     types::{
         beta::messages::{BetaMessage, BetaStopReason},
         messages::{ContentBlock, Message, OutputError},
@@ -29,7 +30,7 @@ use anthropic::{
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-use crate::common::messages::*;
+use crate::common::{events, messages::*};
 
 #[derive(Debug, PartialEq, Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -214,6 +215,38 @@ fn a_message_without_a_stop_reason_is_parsed() {
         draft.stop_reason = None;
         let draft = draft.parse_output::<Order>();
         assert!(matches!(draft, Err(OutputError::Incomplete { .. })));
+    }
+}
+
+#[tokio::test]
+async fn the_error_for_a_stream_that_breaks_off_has_the_request_id() {
+    let mock = MockHttpClient::new();
+    let reply = reply("msg_1", "end_turn", [text_block(ORDER)]);
+    for _ in 0..2 {
+        // The last event that arrives is the first word of the text.
+        let received = events::frames(&events::events_of(&reply)[..3]);
+        mock.push_response(events::event_stream(events::then_reset(received)));
+    }
+    let client = mock.client();
+    let call = client.messages().create_stream(params()).accumulate();
+    let mut stable = call.await.unwrap();
+    while let Ok(Some(_)) = stable.try_next().await {}
+    let output = stable.message_so_far().unwrap().parse_output::<Order>();
+    let stable = output.unwrap_err();
+    let beta = client.beta().messages().create_stream(beta_params());
+    let mut beta = beta.accumulate().await.unwrap();
+    while let Ok(Some(_)) = beta.try_next().await {}
+    let output = beta.message_so_far().unwrap().parse_output::<Order>();
+    let beta = output.unwrap_err();
+
+    assert!(matches!(&stable, OutputError::Incomplete { .. }));
+    assert!(matches!(&beta, OutputError::Incomplete { .. }));
+    for error in [<Error>::from(stable), beta.into()] {
+        assert_eq!(error.request_id(), Some("req_1"));
+        assert!(
+            error.to_string().ends_with("(request_id: req_1)"),
+            "{error}"
+        );
     }
 }
 

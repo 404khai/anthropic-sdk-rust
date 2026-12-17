@@ -45,7 +45,7 @@ pub(super) const INVALID_JSON: &str = "INVALID_JSON";
 /// [`parse_input`](crate::types::messages::ToolUseBlock::parse_input) fails.
 #[derive(Clone, Debug)]
 pub struct MessageAccumulator<E: MessageEvent = MessageStreamEvent> {
-    message: Option<E::Message>,
+    pub(super) message: Option<E::Message>,
     // The JSON of the tool calls that are still arriving, by the index of their block.
     inputs: BTreeMap<i64, String>,
     is_complete: bool,
