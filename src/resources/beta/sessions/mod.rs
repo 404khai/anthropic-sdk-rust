@@ -125,12 +125,12 @@ impl Sessions {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::sessions::SessionUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let session = client
-    ///     .beta()
-    ///     .sessions()
-    ///     .update("sesn_011CZkZAtmR3yMPDzynEDxu7")
-    ///     .await?;
+    /// let params =
+    ///     SessionUpdateParams::new("sesn_011CZkZAtmR3yMPDzynEDxu7").title("Order #1234 inquiry");
+    /// let session = client.beta().sessions().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```

@@ -101,13 +101,17 @@ impl Bundles {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::organization::claude_tag::bundles::BundleUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params =
+    ///     BundleUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").instructions("instructions");
     /// let claude_tag_bundle = client
     ///     .beta()
     ///     .organization()
     ///     .claude_tag()
     ///     .bundles()
-    ///     .update("capp_011CZkZjLP1cWxj5EtMmdgbq")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

@@ -106,6 +106,7 @@ impl Memories {
     /// let params = MemoryUpdateParams::builder()
     ///     .memory_store_id("memory_store_id")
     ///     .memory_id("memory_id")
+    ///     .content("content")
     ///     .build();
     /// let memory = client
     ///     .beta()

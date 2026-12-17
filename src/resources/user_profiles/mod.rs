@@ -109,11 +109,11 @@ impl UserProfiles {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::user_profiles::UserProfileUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let user_profile = client
-    ///     .user_profiles()
-    ///     .update("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-    ///     .await?;
+    /// let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9").name("name");
+    /// let user_profile = client.user_profiles().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```

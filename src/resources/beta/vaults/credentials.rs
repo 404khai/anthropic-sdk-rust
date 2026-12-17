@@ -108,6 +108,7 @@ impl Credentials {
     /// let params = CredentialUpdateParams::builder()
     ///     .vault_id("vlt_011CZkZDLs7fYzm1hXNPeRjv")
     ///     .credential_id("vcrd_011CZkZEMt8gZan2iYPQfSkw")
+    ///     .display_name("Example credential")
     ///     .build();
     /// let credential = client.beta().vaults().credentials().update(params).await?;
     /// # Ok(())

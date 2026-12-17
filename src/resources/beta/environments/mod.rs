@@ -101,12 +101,11 @@ impl Environments {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::environments::EnvironmentUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let environment = client
-    ///     .beta()
-    ///     .environments()
-    ///     .update("env_011CZkZ9X2dpNyB7HsEFoRfW")
-    ///     .await?;
+    /// let params = EnvironmentUpdateParams::new("env_011CZkZ9X2dpNyB7HsEFoRfW").name("name");
+    /// let environment = client.beta().environments().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```

@@ -113,13 +113,15 @@ impl Agents {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
-    /// use anthropic::resources::beta::bedrock::Bedrock;
+    /// use anthropic::{
+    ///     resources::beta::bedrock::Bedrock,
+    ///     types::beta::bedrock::agents::BedrockAgentUpdateParams,
+    /// };
     ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let managed_agents_bedrock_agent = Bedrock::new(client.clone())
-    ///     .agents()
-    ///     .update("agent_011CZkYpogX7uDKUyvBTophP")
-    ///     .await?;
+    /// let params = BedrockAgentUpdateParams::new("agent_011CZkYpogX7uDKUyvBTophP").name("name");
+    /// let managed_agents_bedrock_agent =
+    ///     Bedrock::new(client.clone()).agents().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```
