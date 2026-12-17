@@ -1,10 +1,13 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+use futures_util::StreamExt;
+
+use self::replies::Required;
 use super::*;
 use crate::{
-    ClientBuilder,
-    error::RequestError,
+    ClientBuilder, StreamError,
+    error::{InvalidField, RequestError},
     transport::mock::{InstantSleep, MockHttpClient},
 };
 
@@ -52,14 +55,13 @@ mod replies {
 
 #[tokio::test]
 async fn an_error_body_in_place_of_a_declared_reply_is_an_api_error() {
-    use replies::{Optional, Required, Tagged};
+    use replies::{Optional, Tagged};
 
     let body = r#"{"type":"error","error":{"type":"busy"}}"#;
     let (client, mock) = mocked();
     mock.push_json(200, body)
         .push_json(200, body)
         .push_json(200, body);
-    let request = || RequestParts::new(http::Method::GET, "/x");
     for error in [
         Call::<Required>::new_json(&client, request()).await.err(),
         Call::<Optional>::new_json(&client, request()).await.err(),
@@ -80,6 +82,171 @@ async fn an_error_body_in_place_of_a_declared_reply_is_an_api_error() {
     mock.push_json(200, r#"{"type":"error","error":"busy"}"#);
     let error = Call::<Required>::new_json(&client, request()).await.err();
     assert!(matches!(error, Some(CallError::Decode(_))), "{error:?}");
+}
+
+fn request() -> RequestParts {
+    RequestParts::new(http::Method::GET, "/x")
+}
+
+fn with_request_id(content_type: &str, body: String) -> http::Response<String> {
+    let response = http::Response::builder()
+        .header("content-type", content_type)
+        .header("request-id", "req_1");
+    response.body(body).expect("a response")
+}
+
+const REQUEST_ID: Option<&str> = Some("req_1");
+const VALID: &str = r#"{"n":1}"#;
+const INVALID: &str = r#"{"n":"one"}"#;
+
+fn paths(fields: &[InvalidField]) -> Vec<&str> {
+    fields.iter().map(InvalidField::path).collect()
+}
+
+#[tokio::test]
+async fn a_reply_equals_one_read_from_stored_json() {
+    let (client, mock) = mocked();
+    mock.push_response(with_request_id("application/json", VALID.into()));
+
+    let reply = Call::<Required>::new_json(&client, request()).await;
+
+    let reply = reply.expect("a valid reply");
+    let stored: Required = serde_json::from_str(VALID).expect("a valid reply");
+    assert_eq!(reply, stored);
+    assert_eq!(serde_json::to_string(&reply).expect("JSON"), VALID);
+}
+
+#[tokio::test]
+async fn an_invalid_reply_fails_the_call_and_can_be_read_from_the_error() {
+    let (client, mock) = mocked();
+    mock.push_response(with_request_id("application/json", INVALID.into()));
+
+    let reply = Call::<Required>::new_json(&client, request()).await;
+
+    let Err(CallError::Decode(error)) = reply else {
+        panic!("{reply:?}");
+    };
+    assert_eq!(paths(error.invalid_fields()), ["n"]);
+    let reply = error.unvalidated::<Required>().expect("JSON");
+    assert_eq!(reply.invalid_fields(), error.invalid_fields());
+    assert_eq!(
+        (reply.as_json_str(), reply.request_id()),
+        (INVALID, REQUEST_ID)
+    );
+}
+
+#[tokio::test]
+async fn an_unvalidated_call_accepts_an_invalid_reply() {
+    let (client, mock) = mocked();
+    mock.push_response(with_request_id("application/json", INVALID.into()));
+
+    let call = Call::<Required>::new_json(&client, request());
+    let reply = call.unvalidated().await.expect("JSON");
+
+    assert_eq!(paths(&reply.invalid_fields()), ["n"]);
+    assert_eq!(
+        (reply.as_json_str(), reply.request_id()),
+        (INVALID, REQUEST_ID)
+    );
+}
+
+#[tokio::test]
+async fn an_unvalidated_call_needs_json_unless_the_status_is_204() {
+    let (client, mock) = mocked();
+    let call = || Call::<Required>::new_json(&client, request()).unvalidated();
+    for body in ["one", ""] {
+        mock.push_json(200, body);
+        let reply = call().await;
+        assert!(matches!(reply, Err(CallError::Decode(_))), "{reply:?}");
+    }
+
+    mock.push_json(204, "");
+    assert_eq!(call().await.expect("no content").as_json_str(), "{}");
+}
+
+#[tokio::test]
+async fn an_unvalidated_optional_reply_is_none_if_it_is_empty_or_null() {
+    let (client, mock) = mocked();
+    for (body, read) in [("", None), (" null ", None), (INVALID, Some(INVALID))] {
+        mock.push_json(200, body);
+
+        let call = Call::<Option<Required>>::new_json(&client, request());
+        let reply = call.unvalidated().await.expect("no error");
+
+        assert_eq!(reply.as_ref().map(Unvalidated::as_json_str), read);
+    }
+}
+
+/// An invalid item and a valid one, as events and as lines.
+fn push_events_and_lines(mock: &MockHttpClient) {
+    let event = |data| format!("event: known\ndata: {data}\n\n");
+    let events = event(INVALID) + &event(VALID);
+    mock.push_response(with_request_id("text/event-stream", events));
+    let lines = format!("{INVALID}\n{VALID}\n");
+    mock.push_response(with_request_id("application/x-jsonl", lines));
+}
+
+#[tokio::test]
+async fn an_invalid_item_of_a_stream_is_an_error_and_the_next_follows() {
+    let (client, mock) = mocked();
+    push_events_and_lines(&mock);
+
+    let events = Call::<EventStream<Required>>::new_sse(&client, request()).await;
+    let events: Vec<_> = events.expect("events").collect().await;
+    let lines = Call::<JsonlStream<Required>>::new_jsonl(&client, request()).await;
+    let lines: Vec<_> = lines.expect("lines").collect().await;
+
+    for items in [events, lines] {
+        let [Err(StreamError::Decode(error)), Ok(_)] = &items[..] else {
+            panic!("{items:?}");
+        };
+        assert_eq!(paths(error.invalid_fields()), ["n"]);
+        let item = error.unvalidated::<Required>().expect("JSON");
+        assert_eq!(item.field("n"), Some("one".into()));
+        assert_eq!(item.request_id(), REQUEST_ID);
+    }
+}
+
+#[tokio::test]
+async fn an_unvalidated_stream_yields_invalid_items_too() {
+    let (client, mock) = mocked();
+    push_events_and_lines(&mock);
+
+    let events = Call::<EventStream<Required>>::new_sse(&client, request());
+    let events = events.unvalidated().await.expect("events");
+    let events: Vec<_> = events.try_collect().await.expect("no error");
+    let lines = Call::<JsonlStream<Required>>::new_jsonl(&client, request());
+    let lines = lines.unvalidated().await.expect("lines");
+    let lines: Vec<_> = lines.try_collect().await.expect("no error");
+
+    for items in [events, lines] {
+        let read = items
+            .iter()
+            .map(|item| (item.field("n"), item.request_id()));
+        assert_eq!(
+            read.collect::<Vec<_>>(),
+            [
+                (Some("one".into()), REQUEST_ID),
+                (Some(1.into()), REQUEST_ID)
+            ]
+        );
+    }
+}
+
+#[tokio::test]
+async fn an_unvalidated_stream_still_fails_on_an_error_event() {
+    let (client, mock) = mocked();
+    let event = format!(
+        "event: {}\ndata: {}\n\n",
+        "error",
+        r#"{"type":"error","error":{"type":"invalid_request_error","message":"wire test boom"}}"#
+    );
+    mock.push_response(with_request_id("text/event-stream", event));
+
+    let events = Call::<EventStream<Required>>::new_sse(&client, request());
+    let first = events.unvalidated().await.expect("events").try_next().await;
+
+    assert!(matches!(first, Err(StreamError::Event(_))), "{first:?}");
 }
 
 #[tokio::test]

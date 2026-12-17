@@ -50,7 +50,7 @@ pub enum Step {
     Stall(Duration),
     /// Close without writing a byte.
     HangUp,
-    /// Write the head and the first bytes of a body without a length, then stall.
+    /// Write the head and the first bytes of a body, then stall.
     Partial {
         status: u16,
         headers: &'static [(&'static str, &'static str)],
