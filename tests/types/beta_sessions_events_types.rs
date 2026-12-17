@@ -34,6 +34,16 @@ words!(
     anthropic::types::beta::sessions::events::BetaManagedAgentsAgentEvaluatedPermission,
 );
 reply!(
+    beta_managed_agents_agent_mcp_skill_read_event_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsAgentMcpSkillReadEvent,
+    r#"{"type":"agent.mcp_skill_read","id":"x","evaluated_permission":"allow","evaluation":{"type":"always_allow"},"mcp_server_name":"x","path":"x","session_thread_id":"x","skill_description":"x","skill_name":"x","skill_uri":"x","skill_version":"x"}"#,
+);
+reply!(
+    beta_managed_agents_agent_mcp_skill_read_result_event_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsAgentMcpSkillReadResultEvent,
+    r#"{"type":"agent.mcp_skill_read_result","id":"x","content":[],"is_error":true,"mcp_skill_read_id":"x"}"#,
+);
+reply!(
     beta_managed_agents_agent_mcp_tool_result_event_reply,
     anthropic::types::beta::sessions::events::BetaManagedAgentsAgentMcpToolResultEvent,
     r#"{"type":"agent.mcp_tool_result","id":"x","mcp_tool_use_id":"x"}"#,
@@ -82,6 +92,8 @@ kinds!(
     r#"{"type":"always_allow"}"#,
     r#"{"type":"always_ask"}"#,
     r#"{"type":"auto","evaluated_permission":{"type":"allow"}}"#,
+    r#"{"type":"previously_confirmed","confirmation_id":"x"}"#,
+    r#"{"type":"ask_once"}"#,
 );
 reply!(
     beta_managed_agents_agent_tool_evaluation_always_allow_reply,
@@ -94,9 +106,19 @@ reply!(
     r#"{"type":"always_ask"}"#,
 );
 reply!(
+    beta_managed_agents_agent_tool_evaluation_ask_once_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsAgentToolEvaluationAskOnce,
+    r#"{"type":"ask_once"}"#,
+);
+reply!(
     beta_managed_agents_agent_tool_evaluation_auto_reply,
     anthropic::types::beta::sessions::events::BetaManagedAgentsAgentToolEvaluationAuto,
     r#"{"type":"auto","evaluated_permission":{"type":"allow"}}"#,
+);
+reply!(
+    beta_managed_agents_agent_tool_evaluation_previously_confirmed_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed,
+    r#"{"type":"previously_confirmed","confirmation_id":"x"}"#,
 );
 reply!(
     beta_managed_agents_agent_tool_result_event_reply,
@@ -158,6 +180,7 @@ kinds!(
     r#"{"type":"user.define_outcome","description":"x","rubric":{"type":"file","file_id":"x"}}"#,
     r#"{"type":"user.tool_result","tool_use_id":"x"}"#,
     r#"{"type":"system.message","content":[]}"#,
+    r#"{"type":"user.mcp_skill_confirmation","decision":{"type":"allow"},"mcp_skill_read_id":"x"}"#,
 );
 reply!(
     beta_managed_agents_file_document_source_reply,
@@ -213,6 +236,7 @@ kinds!(
     r#"{"type":"user.define_outcome","id":"x","description":"x","max_iterations":1,"outcome_id":"x","rubric":{"type":"file","file_id":"x"}}"#,
     r#"{"type":"user.tool_result","id":"x","tool_use_id":"x"}"#,
     r#"{"type":"system.message","id":"x","content":[]}"#,
+    r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow"},"mcp_skill_read_id":"x","session_thread_id":"x"}"#,
 );
 reply!(
     beta_managed_agents_max_workflow_runs_workflow_run_error_object_reply,
@@ -228,6 +252,45 @@ reply!(
     beta_managed_agents_mcp_connection_failed_error_object_reply,
     anthropic::types::beta::sessions::events::BetaManagedAgentsMcpConnectionFailedErrorObject,
     r#"{"type":"mcp_connection_failed_error","mcp_server_name":"x","message":"x","retry_status":{"type":"retrying"}}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_skill_decision_kinds,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsMcpSkillDecision,
+    "type",
+    r#"{"type":"allow"}"#,
+    r#"{"type":"deny","message":"x"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_skill_decision_allow_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsMcpSkillDecisionAllow,
+    r#"{"type":"allow"}"#,
+);
+request!(
+    beta_managed_agents_mcp_skill_decision_allow_params_request,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsMcpSkillDecisionAllowParams,
+    r#"{"type":"allow"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_skill_decision_deny_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsMcpSkillDecisionDeny,
+    r#"{"type":"deny","message":"x"}"#,
+);
+request!(
+    beta_managed_agents_mcp_skill_decision_deny_params_request,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsMcpSkillDecisionDenyParams,
+    r#"{"type":"deny"}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_skill_decision_params_kinds,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsMcpSkillDecisionParams,
+    "type",
+    r#"{"type":"allow"}"#,
+    r#"{"type":"deny"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_skills_skipped_error_object_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsMcpSkillsSkippedErrorObject,
+    r#"{"type":"mcp_skills_skipped_error","mcp_server_name":"x","message":"x","retry_status":{"type":"retrying"}}"#,
 );
 reply!(
     beta_managed_agents_media_download_failed_error_object_reply,
@@ -400,6 +463,7 @@ kinds!(
     r#"{"type":"image_dimensions_too_large_error","content_index":1,"event_id":"x","message":"x","retry_status":{"type":"retrying"}}"#,
     r#"{"type":"file_not_found_error","content_index":1,"event_id":"x","message":"x","retry_status":{"type":"retrying"}}"#,
     r#"{"type":"media_rejected_error","content_index":1,"event_id":"x","message":"x","retry_status":{"type":"retrying"}}"#,
+    r#"{"type":"mcp_skills_skipped_error","mcp_server_name":"x","message":"x","retry_status":{"type":"retrying"}}"#,
 );
 kinds!(
     beta_managed_agents_session_event_kinds,
@@ -440,6 +504,9 @@ kinds!(
     r#"{"type":"session.updated","id":"x"}"#,
     r#"{"type":"system.message","id":"x","content":[]}"#,
     r#"{"type":"session.usage","id":"x","usage":{}}"#,
+    r#"{"type":"agent.mcp_skill_read","id":"x","evaluated_permission":"allow","evaluation":{"type":"always_allow"},"mcp_server_name":"x","path":"x","session_thread_id":"x","skill_description":"x","skill_name":"x","skill_uri":"x","skill_version":"x"}"#,
+    r#"{"type":"agent.mcp_skill_read_result","id":"x","content":[],"is_error":true,"mcp_skill_read_id":"x"}"#,
+    r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow"},"mcp_skill_read_id":"x","session_thread_id":"x"}"#,
     r#"{"type":"workflow_run.created","id":"x","description":"x","name":"x","phases":[],"workflow_run_id":"x"}"#,
     r#"{"type":"workflow_run.status_ended","id":"x","result":{"type":"completed"},"workflow_run_id":"x"}"#,
     r#"{"type":"workflow_run.phase_started","id":"x","workflow_run_id":"x","workflow_run_phase_id":"x"}"#,
@@ -623,6 +690,9 @@ kinds!(
     r#"{"type":"event_delta","delta":{"type":"content_delta","content":{"type":"text","text":"x"}},"event_id":"x"}"#,
     r#"{"type":"system.message","id":"x","content":[]}"#,
     r#"{"type":"session.usage","id":"x","usage":{}}"#,
+    r#"{"type":"agent.mcp_skill_read","id":"x","evaluated_permission":"allow","evaluation":{"type":"always_allow"},"mcp_server_name":"x","path":"x","session_thread_id":"x","skill_description":"x","skill_name":"x","skill_uri":"x","skill_version":"x"}"#,
+    r#"{"type":"agent.mcp_skill_read_result","id":"x","content":[],"is_error":true,"mcp_skill_read_id":"x"}"#,
+    r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow"},"mcp_skill_read_id":"x","session_thread_id":"x"}"#,
     r#"{"type":"workflow_run.created","id":"x","description":"x","name":"x","phases":[],"workflow_run_id":"x"}"#,
     r#"{"type":"workflow_run.status_ended","id":"x","result":{"type":"completed"},"workflow_run_id":"x"}"#,
     r#"{"type":"workflow_run.phase_started","id":"x","workflow_run_id":"x","workflow_run_phase_id":"x"}"#,
@@ -671,6 +741,11 @@ converts!(
     ),
     (
         anthropic::types::beta::sessions::events::BetaManagedAgentsInputEvent,
+        r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow","field_added_later":{"n":1}},"mcp_skill_read_id":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow","field_added_later":{"n":1}},"mcp_skill_read_id":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::sessions::events::BetaManagedAgentsInputEvent,
         r#"{"type":"variant_added_later","detail":{"n":1}}"#,
         r#"{"type":"variant_added_later","detail":{"n":1}}"#,
     ),
@@ -848,6 +923,21 @@ converts!(
         anthropic::types::beta::sessions::events::BetaManagedAgentsSessionEvent,
         r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
         r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::sessions::events::BetaManagedAgentsSessionEvent,
+        r#"{"type":"agent.mcp_skill_read","id":"x","evaluated_permission":"allow","evaluation":{"type":"always_allow","field_added_later":{"n":1}},"mcp_server_name":"x","path":"x","session_thread_id":"x","skill_description":"x","skill_name":"x","skill_uri":"x","skill_version":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_skill_read","id":"x","evaluated_permission":"allow","evaluation":{"type":"always_allow","field_added_later":{"n":1}},"mcp_server_name":"x","path":"x","session_thread_id":"x","skill_description":"x","skill_name":"x","skill_uri":"x","skill_version":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::sessions::events::BetaManagedAgentsSessionEvent,
+        r#"{"type":"agent.mcp_skill_read_result","id":"x","content":[],"is_error":true,"mcp_skill_read_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_skill_read_result","id":"x","content":[],"is_error":true,"mcp_skill_read_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::sessions::events::BetaManagedAgentsSessionEvent,
+        r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow","field_added_later":{"n":1}},"mcp_skill_read_id":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow","field_added_later":{"n":1}},"mcp_skill_read_id":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
     ),
     (
         anthropic::types::beta::sessions::events::BetaManagedAgentsSessionEvent,
@@ -1073,6 +1163,21 @@ converts!(
         anthropic::types::beta::sessions::threads::BetaManagedAgentsStreamSessionThreadEvents,
         r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
         r#"{"type":"session.usage","id":"x","usage":{"field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::sessions::threads::BetaManagedAgentsStreamSessionThreadEvents,
+        r#"{"type":"agent.mcp_skill_read","id":"x","evaluated_permission":"allow","evaluation":{"type":"always_allow","field_added_later":{"n":1}},"mcp_server_name":"x","path":"x","session_thread_id":"x","skill_description":"x","skill_name":"x","skill_uri":"x","skill_version":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_skill_read","id":"x","evaluated_permission":"allow","evaluation":{"type":"always_allow","field_added_later":{"n":1}},"mcp_server_name":"x","path":"x","session_thread_id":"x","skill_description":"x","skill_name":"x","skill_uri":"x","skill_version":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::sessions::threads::BetaManagedAgentsStreamSessionThreadEvents,
+        r#"{"type":"agent.mcp_skill_read_result","id":"x","content":[],"is_error":true,"mcp_skill_read_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"agent.mcp_skill_read_result","id":"x","content":[],"is_error":true,"mcp_skill_read_id":"x","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::sessions::threads::BetaManagedAgentsStreamSessionThreadEvents,
+        r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow","field_added_later":{"n":1}},"mcp_skill_read_id":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow","field_added_later":{"n":1}},"mcp_skill_read_id":"x","session_thread_id":"x","field_added_later":{"n":1}}"#,
     ),
     (
         anthropic::types::beta::sessions::threads::BetaManagedAgentsStreamSessionThreadEvents,
@@ -1208,6 +1313,16 @@ request!(
     beta_managed_agents_user_interrupt_event_params_request,
     anthropic::types::beta::sessions::events::BetaManagedAgentsUserInterruptEventParams,
     r#"{"type":"user.interrupt"}"#,
+);
+reply!(
+    beta_managed_agents_user_mcp_skill_confirmation_event_reply,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsUserMcpSkillConfirmationEvent,
+    r#"{"type":"user.mcp_skill_confirmation","id":"x","decision":{"type":"allow"},"mcp_skill_read_id":"x","session_thread_id":"x"}"#,
+);
+request!(
+    beta_managed_agents_user_mcp_skill_confirmation_event_params_request,
+    anthropic::types::beta::sessions::events::BetaManagedAgentsUserMcpSkillConfirmationEventParams,
+    r#"{"type":"user.mcp_skill_confirmation","decision":{"type":"allow"},"mcp_skill_read_id":"x"}"#,
 );
 reply!(
     beta_managed_agents_user_message_event_reply,

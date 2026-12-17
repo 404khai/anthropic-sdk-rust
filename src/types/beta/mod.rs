@@ -261,6 +261,8 @@ pub enum AnthropicBeta {
     Efs2026_10_01,
     /// Wire value: `google-managed-data-controls-2026-09-01`.
     GoogleManagedDataControls2026_09_01,
+    /// Wire value: `managed-agents-mcp-skills-2026-12-18`.
+    ManagedAgentsMcpSkills2026_12_18,
     /// Wire value: `mcp-client-2026-11-21`.
     McpClient2026_11_21,
     /// Wire value: `platform-efs-attestation-2026-11-05`.
@@ -340,6 +342,7 @@ impl AnthropicBeta {
             Self::CeProjectTags2026_10_09 => "ce-project-tags-2026-10-09",
             Self::Efs2026_10_01 => "efs-2026-10-01",
             Self::GoogleManagedDataControls2026_09_01 => "google-managed-data-controls-2026-09-01",
+            Self::ManagedAgentsMcpSkills2026_12_18 => "managed-agents-mcp-skills-2026-12-18",
             Self::McpClient2026_11_21 => "mcp-client-2026-11-21",
             Self::PlatformEfsAttestation2026_11_05 => "platform-efs-attestation-2026-11-05",
             Self::UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
@@ -404,6 +407,7 @@ impl AnthropicBeta {
             "ce-project-tags-2026-10-09",
             "efs-2026-10-01",
             "google-managed-data-controls-2026-09-01",
+            "managed-agents-mcp-skills-2026-12-18",
             "mcp-client-2026-11-21",
             "platform-efs-attestation-2026-11-05",
             "user-profiles-billing-2026-10-01",
@@ -477,6 +481,7 @@ impl AnthropicBeta {
             "google-managed-data-controls-2026-09-01" => {
                 Some(Self::GoogleManagedDataControls2026_09_01)
             }
+            "managed-agents-mcp-skills-2026-12-18" => Some(Self::ManagedAgentsMcpSkills2026_12_18),
             "mcp-client-2026-11-21" => Some(Self::McpClient2026_11_21),
             "platform-efs-attestation-2026-11-05" => Some(Self::PlatformEfsAttestation2026_11_05),
             "user-profiles-billing-2026-10-01" => Some(Self::UserProfilesBilling2026_10_01),

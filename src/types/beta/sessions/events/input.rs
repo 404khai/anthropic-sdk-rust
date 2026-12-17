@@ -54,6 +54,12 @@ pub enum BetaManagedAgentsInputEvent {
     #[doc(alias = "system.message")]
     #[wire("system.message")]
     SystemMessage(BetaManagedAgentsSystemMessageEvent),
+    /// An event that approves or denies the agent's pending request to read a skill from an MCP server.
+    ///
+    /// `"type": "user.mcp_skill_confirmation"`
+    #[doc(alias = "user.mcp_skill_confirmation")]
+    #[wire("user.mcp_skill_confirmation")]
+    UserMcpSkillConfirmation(BetaManagedAgentsUserMcpSkillConfirmationEvent),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -73,6 +79,7 @@ impl BetaManagedAgentsInputEvent {
             Self::UserDefineOutcome(_) => "user.define_outcome",
             Self::UserToolResult(_) => "user.tool_result",
             Self::SystemMessage(_) => "system.message",
+            Self::UserMcpSkillConfirmation(_) => "user.mcp_skill_confirmation",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
         }
     }
@@ -91,6 +98,7 @@ impl BetaManagedAgentsInputEvent {
             Self::UserDefineOutcome(value) => Some(value.id.as_str()),
             Self::UserToolResult(value) => Some(value.id.as_str()),
             Self::SystemMessage(value) => Some(value.id.as_str()),
+            Self::UserMcpSkillConfirmation(value) => Some(value.id.as_str()),
             Self::Unknown(value) => value.as_json()["id"].as_str(),
         }
     }
@@ -109,6 +117,7 @@ impl BetaManagedAgentsInputEvent {
             Self::UserDefineOutcome(value) => value.processed_at,
             Self::UserToolResult(value) => value.processed_at,
             Self::SystemMessage(value) => value.processed_at,
+            Self::UserMcpSkillConfirmation(value) => value.processed_at,
             Self::Unknown(value) => crate::wire::valid_value(&value.as_json()["processed_at"]),
         }
     }
@@ -124,6 +133,7 @@ impl BetaManagedAgentsInputEvent {
             Self::UserToolConfirmation(value) => value.session_thread_id.as_deref(),
             Self::UserCustomToolResult(value) => value.session_thread_id.as_deref(),
             Self::UserToolResult(value) => value.session_thread_id.as_deref(),
+            Self::UserMcpSkillConfirmation(value) => value.session_thread_id.as_deref(),
             Self::Unknown(value) => value.as_json()["session_thread_id"].as_str(),
             _ => None,
         }
@@ -204,5 +214,12 @@ impl From<BetaManagedAgentsSystemMessageEvent> for BetaManagedAgentsInputEvent {
     #[inline]
     fn from(value: BetaManagedAgentsSystemMessageEvent) -> Self {
         Self::SystemMessage(value)
+    }
+}
+
+impl From<BetaManagedAgentsUserMcpSkillConfirmationEvent> for BetaManagedAgentsInputEvent {
+    #[inline]
+    fn from(value: BetaManagedAgentsUserMcpSkillConfirmationEvent) -> Self {
+        Self::UserMcpSkillConfirmation(value)
     }
 }

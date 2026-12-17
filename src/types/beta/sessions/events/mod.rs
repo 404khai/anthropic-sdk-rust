@@ -45,6 +45,7 @@ mod base64;
 mod document;
 mod event;
 mod input;
+mod mcp;
 mod search;
 mod session;
 mod stream;
@@ -56,6 +57,7 @@ pub use base64::*;
 pub use document::*;
 pub use event::*;
 pub use input::*;
+pub use mcp::*;
 pub use search::*;
 pub use session::*;
 pub use stream::*;
@@ -376,40 +378,6 @@ impl TryFrom<Value> for BetaManagedAgentsImageSource {
 pub struct BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorObject {
     /// Short explanation written by the server. It never contains content from the run or its agents.
     pub message: String,
-    pub(crate) rest: Rest,
-}
-
-/// Authentication to an MCP server failed.
-///
-/// On the wire: a JSON object with `"type": "mcp_authentication_failed_error"`.
-#[derive(Clone, Object)]
-#[wire(reply, tag = "mcp_authentication_failed_error")]
-#[non_exhaustive]
-pub struct BetaManagedAgentsMcpAuthenticationFailedErrorObject {
-    /// Name of the MCP server that failed authentication.
-    pub mcp_server_name: String,
-    /// Human-readable error description.
-    pub message: String,
-    /// What the client should do next.
-    #[wire(lazy)]
-    pub retry_status: BetaManagedAgentsRetryStatus,
-    pub(crate) rest: Rest,
-}
-
-/// Failed to connect to an MCP server.
-///
-/// On the wire: a JSON object with `"type": "mcp_connection_failed_error"`.
-#[derive(Clone, Object)]
-#[wire(reply, tag = "mcp_connection_failed_error")]
-#[non_exhaustive]
-pub struct BetaManagedAgentsMcpConnectionFailedErrorObject {
-    /// Name of the MCP server that failed to connect.
-    pub mcp_server_name: String,
-    /// Human-readable error description.
-    pub message: String,
-    /// What the client should do next.
-    #[wire(lazy)]
-    pub retry_status: BetaManagedAgentsRetryStatus,
     pub(crate) rest: Rest,
 }
 

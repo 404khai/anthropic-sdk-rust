@@ -134,6 +134,11 @@ request!(
     r#"{"type":"anthropic","skill_id":"x"}"#,
 );
 reply!(
+    beta_managed_agents_ask_once_policy_reply,
+    anthropic::types::beta::agents::BetaManagedAgentsAskOncePolicy,
+    r#"{"type":"ask_once"}"#,
+);
+reply!(
     beta_managed_agents_auto_policy_reply,
     anthropic::types::beta::agents::BetaManagedAgentsAutoPolicy,
     r#"{"type":"auto"}"#,
@@ -297,6 +302,58 @@ secrets!(
     beta_managed_agents_mcp_server_url_definition_secrets,
     anthropic::types::beta::agents::BetaManagedAgentsMcpServerUrlDefinition,
     r#"{"type":"url","name":"x","url":"hunter2"}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_skill_permission_policy_kinds,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillPermissionPolicy,
+    "type",
+    r#"{"type":"always_allow"}"#,
+    r#"{"type":"ask_once"}"#,
+    r#"{"type":"auto"}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_skills_kinds,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkills,
+    "type",
+    r#"{"type":"enabled","default_config":{"permission_policy":{"type":"always_allow"}}}"#,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_skills_default_config_reply,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillsDefaultConfig,
+    r#"{"permission_policy":{"type":"always_allow"}}"#,
+);
+request!(
+    beta_managed_agents_mcp_skills_default_config_params_request,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillsDefaultConfigParams,
+    r#"{}"#,
+);
+reply!(
+    beta_managed_agents_mcp_skills_disabled_reply,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillsDisabled,
+    r#"{"type":"disabled"}"#,
+);
+request!(
+    beta_managed_agents_mcp_skills_disabled_params_request,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillsDisabledParams,
+    r#"{"type":"disabled"}"#,
+);
+reply!(
+    beta_managed_agents_mcp_skills_enabled_reply,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillsEnabled,
+    r#"{"type":"enabled","default_config":{"permission_policy":{"type":"always_allow"}}}"#,
+);
+request!(
+    beta_managed_agents_mcp_skills_enabled_params_request,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillsEnabledParams,
+    r#"{"type":"enabled"}"#,
+);
+kinds!(
+    beta_managed_agents_mcp_skills_params_kinds,
+    anthropic::types::beta::agents::BetaManagedAgentsMcpSkillsParams,
+    "type",
+    r#"{"type":"enabled"}"#,
+    r#"{"type":"disabled"}"#,
 );
 reply!(
     beta_managed_agents_mcp_tool_config_reply,

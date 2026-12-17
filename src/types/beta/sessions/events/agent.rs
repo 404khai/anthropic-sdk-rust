@@ -176,9 +176,8 @@ pub struct BetaManagedAgentsAgentCustomToolUseEvent {
 }
 
 /// The type of the [`BetaManagedAgentsAgentToolUseEvent::evaluated_permission`], [`BetaManagedAgentsAgentMcpToolUseEvent::evaluated_permission`],
-/// and [`BetaManagedAgentsAgentCustomToolUseEvent::evaluated_permission`] fields.
+/// and 2 other `evaluated_permission` fields.
 ///
-/// [`BetaManagedAgentsAgentCustomToolUseEvent::evaluated_permission`]: field@crate::types::beta::sessions::events::BetaManagedAgentsAgentCustomToolUseEvent::evaluated_permission
 /// [`BetaManagedAgentsAgentMcpToolUseEvent::evaluated_permission`]: field@crate::types::beta::sessions::events::BetaManagedAgentsAgentMcpToolUseEvent::evaluated_permission
 /// [`BetaManagedAgentsAgentToolUseEvent::evaluated_permission`]: field@crate::types::beta::sessions::events::BetaManagedAgentsAgentToolUseEvent::evaluated_permission
 #[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
@@ -287,6 +286,72 @@ impl std::fmt::Display for BetaManagedAgentsAgentEvaluatedPermission {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.pad(self.as_str())
     }
+}
+
+/// Event emitted when the agent asks to read one file of a skill from an MCP server.
+///
+/// On the wire: a JSON object with `"type": "agent.mcp_skill_read"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "agent.mcp_skill_read")]
+#[non_exhaustive]
+pub struct BetaManagedAgentsAgentMcpSkillReadEvent {
+    /// Unique identifier for this event.
+    pub id: String,
+    /// The result of the permission check for this read. If the result is `ask`, the agent will wait
+    /// for a `user.mcp_skill_confirmation` event.
+    pub evaluated_permission: BetaManagedAgentsAgentEvaluatedPermission,
+    /// The permission policy or earlier confirmation that produced `evaluated_permission`. Null when
+    /// the read was denied before any policy applied.
+    #[wire(required, lazy)]
+    pub evaluation: Option<BetaManagedAgentsAgentToolEvaluation>,
+    /// Name of the MCP server providing the skill.
+    pub mcp_server_name: String,
+    /// Path of the file to read, relative to the directory that contains `SKILL.md`. The file can be
+    /// `SKILL.md` itself or a supporting file.
+    pub path: String,
+    /// Timestamp when this event was processed.
+    pub processed_at: Option<Timestamp>,
+    /// The subagent's thread, when this event was cross-posted to the primary thread's stream to ask
+    /// for confirmation. Null on a thread's own events.
+    #[wire(required)]
+    pub session_thread_id: Option<String>,
+    /// Skill description provided by the MCP server. This field is null if the server hasn't listed
+    /// the skill.
+    #[wire(required)]
+    pub skill_description: Option<String>,
+    /// Skill name provided by the MCP server. Multiple skills can have the same name. This field is null
+    /// if the server hasn't listed the skill.
+    #[wire(required)]
+    pub skill_name: Option<String>,
+    /// URI of the skill's `SKILL.md`, which identifies the skill on its server.
+    pub skill_uri: String,
+    /// Opaque value that changes when any file in the skill changes. The agent will only receive content
+    /// from this version. This field is null if the version isn't known yet, such as when the MCP server
+    /// hasn't listed the skill.
+    #[wire(required)]
+    pub skill_version: Option<String>,
+    pub(crate) rest: Rest,
+}
+
+/// Event representing the result of reading one file of a skill from an MCP server.
+///
+/// On the wire: a JSON object with `"type": "agent.mcp_skill_read_result"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "agent.mcp_skill_read_result")]
+#[non_exhaustive]
+pub struct BetaManagedAgentsAgentMcpSkillReadResultEvent {
+    /// Unique identifier for this event.
+    pub id: String,
+    /// What the model received from the read, or why the read failed or was denied.
+    #[wire(lazy)]
+    pub content: Vec<BetaManagedAgentsToolResultContentBlock>,
+    /// True if the read failed or was denied.
+    pub is_error: bool,
+    /// The id of the `agent.mcp_skill_read` event this result corresponds to.
+    pub mcp_skill_read_id: String,
+    /// Timestamp when this event was processed.
+    pub processed_at: Option<Timestamp>,
+    pub(crate) rest: Rest,
 }
 
 /// Event representing the result of an MCP tool execution.
@@ -499,6 +564,18 @@ pub enum BetaManagedAgentsAgentToolEvaluation {
     /// `"type": "auto"`
     #[wire("auto")]
     Auto(BetaManagedAgentsAgentToolEvaluationAuto),
+    /// The client already approved this version of the MCP skill in this session. The agent can read
+    /// the skill, and evaluated_permission is "allow".
+    ///
+    /// `"type": "previously_confirmed"`
+    #[wire("previously_confirmed")]
+    PreviouslyConfirmed(BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed),
+    /// This version of the MCP skill has no current approval in this session. The skill's permission_policy
+    /// is ask_once, so evaluated_permission is "ask".
+    ///
+    /// `"type": "ask_once"`
+    #[wire("ask_once")]
+    AskOnce(BetaManagedAgentsAgentToolEvaluationAskOnce),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -514,6 +591,8 @@ impl BetaManagedAgentsAgentToolEvaluation {
             Self::AlwaysAllow(_) => "always_allow",
             Self::AlwaysAsk(_) => "always_ask",
             Self::Auto(_) => "auto",
+            Self::PreviouslyConfirmed(_) => "previously_confirmed",
+            Self::AskOnce(_) => "ask_once",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
         }
     }
@@ -542,6 +621,22 @@ impl From<BetaManagedAgentsAgentToolEvaluationAuto> for BetaManagedAgentsAgentTo
     }
 }
 
+impl From<BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed>
+    for BetaManagedAgentsAgentToolEvaluation
+{
+    #[inline]
+    fn from(value: BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed) -> Self {
+        Self::PreviouslyConfirmed(value)
+    }
+}
+
+impl From<BetaManagedAgentsAgentToolEvaluationAskOnce> for BetaManagedAgentsAgentToolEvaluation {
+    #[inline]
+    fn from(value: BetaManagedAgentsAgentToolEvaluationAskOnce) -> Self {
+        Self::AskOnce(value)
+    }
+}
+
 /// The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
 ///
 /// On the wire: a JSON object with `"type": "always_allow"`.
@@ -562,6 +657,17 @@ pub struct BetaManagedAgentsAgentToolEvaluationAlwaysAsk {
     pub(crate) rest: Rest,
 }
 
+/// This version of the MCP skill has no current approval in this session. The skill's permission_policy
+/// is ask_once, so evaluated_permission is "ask".
+///
+/// On the wire: a JSON object with `"type": "ask_once"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "ask_once")]
+#[non_exhaustive]
+pub struct BetaManagedAgentsAgentToolEvaluationAskOnce {
+    pub(crate) rest: Rest,
+}
+
 /// The resolved permission_policy was auto: the server judged this invocation individually.
 ///
 /// On the wire: a JSON object with `"type": "auto"`.
@@ -572,6 +678,19 @@ pub struct BetaManagedAgentsAgentToolEvaluationAuto {
     /// The server's judgement for this invocation.
     #[wire(lazy)]
     pub evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission,
+    pub(crate) rest: Rest,
+}
+
+/// The client already approved this version of the MCP skill in this session. The agent can read the
+/// skill, and evaluated_permission is "allow".
+///
+/// On the wire: a JSON object with `"type": "previously_confirmed"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "previously_confirmed")]
+#[non_exhaustive]
+pub struct BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed {
+    /// The id of the `user.mcp_skill_confirmation` event that gave the approval.
+    pub confirmation_id: String,
     pub(crate) rest: Rest,
 }
 

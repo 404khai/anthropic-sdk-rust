@@ -10,6 +10,8 @@ use anthropic::{
             BetaManagedAgentsAgentToolset20260401Params,
             BetaManagedAgentsAgentToolsetDefaultConfigParams,
             BetaManagedAgentsBashToolConfigParams, BetaManagedAgentsMcpServerParams,
+            BetaManagedAgentsMcpSkillPermissionPolicy,
+            BetaManagedAgentsMcpSkillsDefaultConfigParams, BetaManagedAgentsMcpSkillsEnabledParams,
             BetaManagedAgentsPermissionPolicy, BetaManagedAgentsUrlMcpServerParams,
         },
         sessions::{
@@ -191,6 +193,15 @@ async fn update_with_all_params() {
                             BetaManagedAgentsUrlMcpServerParams::builder()
                                 .name("example-mcp")
                                 .url("https://example-server.modelcontextprotocol.io/sse")
+                                .skills(
+                                    BetaManagedAgentsMcpSkillsEnabledParams::new().default_config(
+                                        BetaManagedAgentsMcpSkillsDefaultConfigParams::new()
+                                            .permission_policy(
+                                            BetaManagedAgentsMcpSkillPermissionPolicy::always_allow(
+                                            ),
+                                        ),
+                                    ),
+                                )
                                 .build(),
                         )])
                         .tools([BetaManagedAgentsAgentToolParams::AgentToolset20260401(
