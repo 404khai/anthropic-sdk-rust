@@ -665,6 +665,11 @@ pub enum ErrorCode {
     ///
     /// Status 409, code `scan_pending`.
     ScanPending,
+    /// The request's JSON schemas can't be compiled now, usually because the organization reached its
+    /// schema compilation limit. Retry after the time in the `retry-after` header.
+    ///
+    /// Status 429, code `schema_compilation_rate_limit_exceeded`.
+    SchemaCompilationRateLimitExceeded,
     /// The organization has reached its limit of settings documents, counting unused ones. An owner
     /// can remove unused documents in claude.ai. Deleting a group's settings or clearing the default
     /// settings also frees a document, if nothing else uses it. None of these works once the organization
@@ -1091,6 +1096,7 @@ impl ErrorCode {
             Self::SandboxEgressRestricted => "sandbox_egress_restricted",
             Self::ScanFailed => "scan_failed",
             Self::ScanPending => "scan_pending",
+            Self::SchemaCompilationRateLimitExceeded => "schema_compilation_rate_limit_exceeded",
             Self::SettingsDocumentLimitExceeded => "settings_document_limit_exceeded",
             Self::SettingsHistoryLimitExceeded => "settings_history_limit_exceeded",
             Self::SkillNameTaken => "skill_name_taken",
@@ -1295,6 +1301,7 @@ impl ErrorCode {
             "sandbox_egress_restricted",
             "scan_failed",
             "scan_pending",
+            "schema_compilation_rate_limit_exceeded",
             "settings_document_limit_exceeded",
             "settings_history_limit_exceeded",
             "skill_name_taken",
@@ -1511,6 +1518,9 @@ impl ErrorCode {
             "sandbox_egress_restricted" => Some(Self::SandboxEgressRestricted),
             "scan_failed" => Some(Self::ScanFailed),
             "scan_pending" => Some(Self::ScanPending),
+            "schema_compilation_rate_limit_exceeded" => {
+                Some(Self::SchemaCompilationRateLimitExceeded)
+            }
             "settings_document_limit_exceeded" => Some(Self::SettingsDocumentLimitExceeded),
             "settings_history_limit_exceeded" => Some(Self::SettingsHistoryLimitExceeded),
             "skill_name_taken" => Some(Self::SkillNameTaken),
@@ -1813,7 +1823,8 @@ impl ErrorCode {
             Self::RequestBodyTooLargeAfterDecoding => 413,
             Self::ContractSpendLimitReached
             | Self::EnforcedSpendLimitReached
-            | Self::RampLimitExceeded => 429,
+            | Self::RampLimitExceeded
+            | Self::SchemaCompilationRateLimitExceeded => 429,
             Self::AuthorizationCheckUnavailable
             | Self::BlockNotRecorded
             | Self::BlockNotRemoved
