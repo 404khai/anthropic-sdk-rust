@@ -2082,6 +2082,22 @@ pub struct AnalyticsUserActivity {
     /// Claude Code activity metrics for a single user on a given day.
     #[wire(lazy)]
     pub claude_code_metrics: AnalyticsClaudeCodeMetrics,
+    /// Number of completed connector file downloads by the user, into any product. File content that
+    /// a connector takes or returns inside a tool call does not count, which leaves out the Google Drive,
+    /// Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is
+    /// not reported. Null if the organization has a customer-managed encryption key, on a row filtered
+    /// by project, when no covered day was measured, and when the value cannot be read for the request.
+    /// Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+    #[wire(required)]
+    pub connector_file_download_count: Option<i64>,
+    /// Number of completed connector file uploads by the user, from any product. File content that a
+    /// connector takes or returns inside a tool call does not count, which leaves out the Google Drive,
+    /// Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is
+    /// not reported. Null if the organization has a customer-managed encryption key, on a row filtered
+    /// by project, when no covered day was measured, and when the value cannot be read for the request.
+    /// Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+    #[wire(required)]
+    pub connector_file_upload_count: Option<i64>,
     /// Cowork activity metrics for a single user on a given day.
     #[wire(lazy)]
     pub cowork_metrics: AnalyticsCoworkMetrics,
