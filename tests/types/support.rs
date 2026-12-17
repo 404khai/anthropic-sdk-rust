@@ -40,7 +40,7 @@ pub(crate) fn written(value: &impl Serialize) -> Value {
 
 pub(crate) fn reads_back<T>(json: &Value) -> T
 where
-    T: DeserializeOwned + Serialize + Clone + PartialEq + Debug,
+    T: DeserializeOwned + Serialize + Clone + PartialEq + Debug + Send + Sync + 'static,
 {
     let value: T = read(json);
     assert_eq!(written(&value), *json);
@@ -243,6 +243,39 @@ macro_rules! converts {
                 let converted = <$type>::from(read::<$from>(&json($given)));
                 assert_eq!(written(&converted), json($expected), "from {}", $given);
             )*
+        }
+    };
+}
+
+/// Each JSON has fields that the type before it does not name, and that the converted value holds as its own.
+macro_rules! adopts {
+    ($test:ident, $type:ty $(, ($from:ty, $given:literal $(,)?))* $(,)?) => {
+        #[test]
+        fn $test() {
+            use crate::support::*;
+            $(
+                let converted = <$type>::from(read::<$from>(&json($given)));
+                assert!(converted.extra_fields().is_empty(), "{converted:?}");
+            )*
+        }
+    };
+}
+
+/// A union with a list of text blocks: the strings "a" and "b" become this JSON.
+macro_rules! collects {
+    ($test:ident, $type:ty, $expected:literal $(,)?) => {
+        #[test]
+        fn $test() {
+            use crate::support::*;
+            let texts = ["a", "b"];
+            let lists: [$type; 3] = [
+                texts.into(),
+                texts.to_vec().into(),
+                texts.into_iter().collect(),
+            ];
+            for list in lists {
+                assert_eq!(written(&list), json($expected));
+            }
         }
     };
 }

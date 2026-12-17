@@ -232,6 +232,12 @@ fn a_conversion_keeps_a_received_null_and_drops_an_unset_value() {
         assert_eq!(written(&sent), json);
         sent.note = None;
         assert_eq!(written(&sent), once_unset);
+
+        let mut changed: Came = read(&json);
+        changed.note = Some("y".to_owned());
+        let rest = changed.rest.convert(Came::SHAPE, Sent::SHAPE);
+        let note = changed.note;
+        assert_eq!(written(&Sent { note, rest }), json!({ "note": "y" }));
     }
 }
 
