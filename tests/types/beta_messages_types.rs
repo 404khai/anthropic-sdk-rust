@@ -287,8 +287,8 @@ converts!(
         r#"{"role":"assistant","content":[{"type":"text","text":"x","citations":[],"field_added_later":{"n":1}}]}"#,
     ),
 );
-request!(
-    beta_base64_image_source_request,
+reply!(
+    beta_base64_image_source_reply,
     anthropic::types::beta::messages::BetaBase64ImageSource,
     r#"{"type":"base64","data":"x","media_type":"image/jpeg"}"#,
 );
@@ -2438,6 +2438,97 @@ shapes!(
     anthropic::types::beta::messages::BetaMcpToolResultBlockContent,
     r#""x""#,
     r#"[]"#,
+);
+kinds!(
+    beta_mcp_tool_result_content_kinds,
+    anthropic::types::beta::messages::BetaMcpToolResultContent,
+    "type",
+    r#"{"type":"text","citations":[],"text":"x"}"#,
+    r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg"}}"#,
+);
+kinds!(
+    beta_mcp_tool_result_content_param_kinds,
+    anthropic::types::beta::messages::BetaMcpToolResultContentParam,
+    "type",
+    r#"{"type":"text","text":"x"}"#,
+    r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg"}}"#,
+);
+converts!(
+    beta_mcp_tool_result_content_param_converts,
+    anthropic::types::beta::messages::BetaMcpToolResultContentParam,
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultContent,
+        r#"{"type":"text","citations":[],"text":"x","field_added_later":{"n":1}}"#,
+        r#"{"type":"text","text":"x","citations":[],"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultContent,
+        r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultContent,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+    ),
+);
+reply!(
+    beta_mcp_tool_result_image_block_reply,
+    anthropic::types::beta::messages::BetaMcpToolResultImageBlock,
+    r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg"}}"#,
+);
+kinds!(
+    beta_mcp_tool_result_image_block_source_kinds,
+    anthropic::types::beta::messages::BetaMcpToolResultImageBlockSource,
+    "type",
+    r#"{"type":"base64","data":"x","media_type":"image/jpeg"}"#,
+);
+request!(
+    beta_mcp_tool_result_image_block_param_request,
+    anthropic::types::beta::messages::BetaMcpToolResultImageBlockParam,
+    r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg"}}"#,
+);
+converts!(
+    beta_mcp_tool_result_image_block_param_converts,
+    anthropic::types::beta::messages::BetaMcpToolResultImageBlockParam,
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultImageBlock,
+        r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+        r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}},"field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultImageBlock,
+        r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}},"field_added_later":{"n":1},"transformations":{}}"#,
+        r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}},"field_added_later":{"n":1},"transformations":{}}"#,
+    ),
+);
+adopts!(
+    beta_mcp_tool_result_image_block_param_adopts,
+    anthropic::types::beta::messages::BetaMcpToolResultImageBlockParam,
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultImageBlock,
+        r#"{"type":"image","source":{"type":"base64","data":"x","media_type":"image/jpeg"},"transformations":{}}"#,
+    ),
+);
+kinds!(
+    beta_mcp_tool_result_image_block_param_source_kinds,
+    anthropic::types::beta::messages::BetaMcpToolResultImageBlockParamSource,
+    "type",
+    r#"{"type":"base64","data":"x","media_type":"image/jpeg"}"#,
+);
+converts!(
+    beta_mcp_tool_result_image_block_param_source_converts,
+    anthropic::types::beta::messages::BetaMcpToolResultImageBlockParamSource,
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultImageBlockSource,
+        r#"{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}}"#,
+        r#"{"type":"base64","data":"x","media_type":"image/jpeg","field_added_later":{"n":1}}"#,
+    ),
+    (
+        anthropic::types::beta::messages::BetaMcpToolResultImageBlockSource,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+        r#"{"type":"variant_added_later","detail":{"n":1}}"#,
+    ),
 );
 reply!(
     beta_mcp_tool_use_block_reply,

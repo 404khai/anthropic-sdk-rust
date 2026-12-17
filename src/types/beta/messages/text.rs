@@ -3,15 +3,14 @@
 
 use super::*;
 
-/// Carried by the [`BetaContentBlock::Text`] and [`BetaContentBlockStartEventContentBlock::Text`] variants.
-///
-/// Also the element type carried by the [`BetaMcpToolResultBlockContent::Blocks`] variant.
+/// Carried by the [`BetaContentBlock::Text`], [`BetaContentBlockStartEventContentBlock::Text`], and
+/// [`BetaMcpToolResultContent::Text`] variants.
 ///
 /// On the wire: a JSON object with `"type": "text"`.
 ///
 /// [`BetaContentBlock::Text`]: variant@crate::types::beta::messages::BetaContentBlock::Text
+/// [`BetaMcpToolResultContent::Text`]: variant@crate::types::beta::messages::BetaMcpToolResultContent::Text
 /// [`BetaContentBlockStartEventContentBlock::Text`]: variant@crate::types::beta::messages::BetaContentBlockStartEventContentBlock::Text
-/// [`BetaMcpToolResultBlockContent::Blocks`]: variant@crate::types::beta::messages::BetaMcpToolResultBlockContent::Blocks
 #[derive(Clone, Object)]
 #[wire(reply, tag = "text")]
 #[non_exhaustive]
@@ -28,16 +27,15 @@ pub struct BetaTextBlock {
 }
 
 /// Carried by the [`BetaContentBlockParam::Text`], [`BetaSystemMessageParamContentBlock::Text`], and
-/// 2 other variants.
+/// 3 other variants.
 ///
-/// Also the element type carried by the [`MessageCreateSystem::Blocks`], [`MessageCountTokensSystem::Blocks`],
-/// and [`BetaRequestMcpToolResultBlockParamContent::Blocks`] variants; the element type of the [`BetaSearchResultBlockParam::content`] field.
+/// Also the element type carried by the [`MessageCreateSystem::Blocks`] and [`MessageCountTokensSystem::Blocks`]
+/// variants; the element type of the [`BetaSearchResultBlockParam::content`] field.
 ///
 /// On the wire: a JSON object with `"type": "text"`.
 ///
 /// [`BetaContentBlockParam::Text`]: variant@crate::types::beta::messages::BetaContentBlockParam::Text
 /// [`BetaSystemMessageParamContentBlock::Text`]: variant@crate::types::beta::messages::BetaSystemMessageParamContentBlock::Text
-/// [`BetaRequestMcpToolResultBlockParamContent::Blocks`]: variant@crate::types::beta::messages::BetaRequestMcpToolResultBlockParamContent::Blocks
 /// [`MessageCreateSystem::Blocks`]: variant@crate::types::beta::messages::MessageCreateSystem::Blocks
 /// [`MessageCountTokensSystem::Blocks`]: variant@crate::types::beta::messages::MessageCountTokensSystem::Blocks
 /// [`BetaSearchResultBlockParam::content`]: field@crate::types::beta::messages::BetaSearchResultBlockParam::content
