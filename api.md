@@ -361,6 +361,12 @@ Every client method. Awaiting the call returns the listed type.
 | `add(WorkspaceAddParams)`       | `POST /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}`   | `TelemetryDestinationWorkspace`        |
 | `remove(WorkspaceRemoveParams)` | `DELETE /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}` | `DeletedTelemetryDestinationWorkspace` |
 
+## [`client.organization().academy().enrollments()`](src/resources/organization/academy/enrollments.rs)
+
+| Method                       | Endpoint                                    | Returns                   |
+| ---------------------------- | ------------------------------------------- | ------------------------- |
+| `list(EnrollmentListParams)` | `GET /v1/organizations/academy/enrollments` | `Page<AcademyEnrollment>` |
+
 ## [`client.beta().models()`](src/resources/beta/models.rs)
 
 | Method                          | Endpoint                    | Returns               |
@@ -1009,6 +1015,12 @@ Every client method. Awaiting the call returns the listed type.
 | `list(PluginMarketplaceListParams)`                              | `GET /v1/organizations/plugin_marketplaces`                      | `Page<BetaPluginMarketplace>`           |
 | `validate_archive(PluginMarketplaceValidateArchiveParams)`       | `POST /v1/organizations/plugin_marketplaces/validate_archive`    | `BetaPluginMarketplaceValidationReport` |
 | `validate_repository(PluginMarketplaceValidateRepositoryParams)` | `POST /v1/organizations/plugin_marketplaces/validate_repository` | `BetaPluginMarketplaceValidationReport` |
+
+## [`client.beta().organization().academy().enrollments()`](src/resources/beta/organization/academy/enrollments.rs)
+
+| Method                       | Endpoint                                    | Returns                       |
+| ---------------------------- | ------------------------------------------- | ----------------------------- |
+| `list(EnrollmentListParams)` | `GET /v1/organizations/academy/enrollments` | `Page<BetaAcademyEnrollment>` |
 
 ## [`client.beta().organization().connectors()`](src/resources/beta/organization/connectors/mod.rs)
 

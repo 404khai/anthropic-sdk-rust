@@ -5,6 +5,8 @@ use wire_derive::{Object, StringEnum};
 
 use crate::{dispatch::RequestParts, types::UnknownValue, wire::Rest};
 
+/// Params and responses of `client.organization().academy()`.
+pub mod academy;
 /// Params and responses of `client.organization().analytics()`.
 pub mod analytics;
 /// Params and responses of `client.organization().api_keys()`.

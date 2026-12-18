@@ -8,6 +8,8 @@ use crate::{dispatch::RequestParts, types::UnknownValue, wire::Rest};
 #[doc(no_inline)]
 pub use crate::types::beta::BetaApprovalRequiredErrorDetails;
 
+/// Params and responses of `client.beta().organization().academy()`.
+pub mod academy;
 /// Params and responses of `client.beta().organization().analytics()`.
 pub mod analytics;
 /// Params and responses of `client.beta().organization().api_keys()`.
