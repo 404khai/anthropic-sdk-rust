@@ -149,25 +149,6 @@ impl BetaManagedAgentsAnthropicSkillParams {
     }
 }
 
-/// The agent asks for confirmation once for each version of a skill in a session.
-///
-/// On the wire: a JSON object with `"type": "ask_once"`.
-#[derive(Clone, Default, Object)]
-#[wire(both, tag = "ask_once")]
-#[non_exhaustive]
-pub struct BetaManagedAgentsAskOncePolicy {
-    pub(crate) rest: Rest,
-}
-
-impl BetaManagedAgentsAskOncePolicy {
-    /// Creates a value. This type has no fields to set.
-    #[must_use]
-    #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
-}
-
 /// The server decides each tool call individually: it judges, from the tool, its input, and the session
 /// content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged
 /// safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to
@@ -1181,23 +1162,7 @@ pub struct BetaManagedAgentsUrlMcpServerParams {
     /// Endpoint URL for the MCP server.
     #[wire(secret)]
     pub url: String,
-    /// Whether the agent can read this server's skills. Defaults to disabled.
-    pub skills: Nullable<BetaManagedAgentsMcpSkillsParams>,
     pub(crate) rest: Rest,
-}
-
-impl BetaManagedAgentsUrlMcpServerParams {
-    /// Whether the agent can read this server's skills. Defaults to disabled.
-    ///
-    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
-    #[must_use]
-    pub fn skills(
-        mut self,
-        value: impl crate::IntoNullable<BetaManagedAgentsMcpSkillsParams>,
-    ) -> Self {
-        self.skills = value.into();
-        self
-    }
 }
 
 /// A builder for [`BetaManagedAgentsUrlMcpServerParams`].
@@ -1230,7 +1195,6 @@ const _: () = {
             let blank = Self {
                 name: Wire::empty(),
                 url: Wire::empty(),
-                skills: Wire::empty(),
                 rest: Rest::NONE,
             };
             BetaManagedAgentsUrlMcpServerParamsBuilder(blank, PhantomData)
@@ -1272,18 +1236,6 @@ impl<_S1, _S2> BetaManagedAgentsUrlMcpServerParamsBuilder<(_S1, _S2)> {
 }
 
 impl<_S> BetaManagedAgentsUrlMcpServerParamsBuilder<_S> {
-    /// Whether the agent can read this server's skills. Defaults to disabled.
-    ///
-    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
-    #[inline]
-    pub fn skills(
-        mut self,
-        value: impl crate::IntoNullable<BetaManagedAgentsMcpSkillsParams>,
-    ) -> Self {
-        self.0 = self.0.skills(value);
-        self
-    }
-
     /// Sets a field by its JSON name, as [`BetaManagedAgentsUrlMcpServerParams::extra_field`] does.
     /// It does not count as setting a required field.
     pub fn extra_field(mut self, name: impl Into<String>, value: impl Into<Value>) -> Self {

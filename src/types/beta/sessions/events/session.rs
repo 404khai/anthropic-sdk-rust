@@ -201,12 +201,6 @@ pub enum BetaManagedAgentsSessionErrorEventError {
     #[doc(alias = "media_rejected_error")]
     #[wire("media_rejected_error")]
     MediaRejected(BetaManagedAgentsMediaRejectedErrorObject),
-    /// The agent is missing some or all of an MCP server's skills. The server's tools aren't affected.
-    ///
-    /// `"type": "mcp_skills_skipped_error"`
-    #[doc(alias = "mcp_skills_skipped_error")]
-    #[wire("mcp_skills_skipped_error")]
-    McpSkillsSkipped(BetaManagedAgentsMcpSkillsSkippedErrorObject),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -239,7 +233,6 @@ impl BetaManagedAgentsSessionErrorEventError {
             Self::ImageDimensionsTooLarge(_) => "image_dimensions_too_large_error",
             Self::FileNotFound(_) => "file_not_found_error",
             Self::MediaRejected(_) => "media_rejected_error",
-            Self::McpSkillsSkipped(_) => "mcp_skills_skipped_error",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
         }
     }
@@ -271,7 +264,6 @@ impl BetaManagedAgentsSessionErrorEventError {
             Self::ImageDimensionsTooLarge(value) => Some(value.message.as_str()),
             Self::FileNotFound(value) => Some(value.message.as_str()),
             Self::MediaRejected(value) => Some(value.message.as_str()),
-            Self::McpSkillsSkipped(value) => Some(value.message.as_str()),
             Self::Unknown(value) => value.as_json()["message"].as_str(),
         }
     }
@@ -304,7 +296,6 @@ impl BetaManagedAgentsSessionErrorEventError {
             Self::ImageDimensionsTooLarge(value) => Some(Cow::Borrowed(&value.retry_status)),
             Self::FileNotFound(value) => Some(Cow::Borrowed(&value.retry_status)),
             Self::MediaRejected(value) => Some(Cow::Borrowed(&value.retry_status)),
-            Self::McpSkillsSkipped(value) => Some(Cow::Borrowed(&value.retry_status)),
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["retry_status"]).map(Cow::Owned)
             }
@@ -320,7 +311,6 @@ impl BetaManagedAgentsSessionErrorEventError {
         match self {
             Self::McpConnectionFailed(value) => Some(value.mcp_server_name.as_str()),
             Self::McpAuthenticationFailed(value) => Some(value.mcp_server_name.as_str()),
-            Self::McpSkillsSkipped(value) => Some(value.mcp_server_name.as_str()),
             Self::Unknown(value) => value.as_json()["mcp_server_name"].as_str(),
             _ => None,
         }
@@ -543,15 +533,6 @@ impl From<BetaManagedAgentsMediaRejectedErrorObject> for BetaManagedAgentsSessio
     #[inline]
     fn from(value: BetaManagedAgentsMediaRejectedErrorObject) -> Self {
         Self::MediaRejected(value)
-    }
-}
-
-impl From<BetaManagedAgentsMcpSkillsSkippedErrorObject>
-    for BetaManagedAgentsSessionErrorEventError
-{
-    #[inline]
-    fn from(value: BetaManagedAgentsMcpSkillsSkippedErrorObject) -> Self {
-        Self::McpSkillsSkipped(value)
     }
 }
 
@@ -796,24 +777,6 @@ pub enum BetaManagedAgentsSessionEvent {
     #[doc(alias = "session.usage")]
     #[wire("session.usage")]
     SessionUsage(BetaManagedAgentsSessionUsageEvent),
-    /// Event emitted when the agent asks to read one file of a skill from an MCP server.
-    ///
-    /// `"type": "agent.mcp_skill_read"`
-    #[doc(alias = "agent.mcp_skill_read")]
-    #[wire("agent.mcp_skill_read")]
-    AgentMcpSkillRead(BetaManagedAgentsAgentMcpSkillReadEvent),
-    /// Event representing the result of reading one file of a skill from an MCP server.
-    ///
-    /// `"type": "agent.mcp_skill_read_result"`
-    #[doc(alias = "agent.mcp_skill_read_result")]
-    #[wire("agent.mcp_skill_read_result")]
-    AgentMcpSkillReadResult(BetaManagedAgentsAgentMcpSkillReadResultEvent),
-    /// An event that approves or denies the agent's pending request to read a skill from an MCP server.
-    ///
-    /// `"type": "user.mcp_skill_confirmation"`
-    #[doc(alias = "user.mcp_skill_confirmation")]
-    #[wire("user.mcp_skill_confirmation")]
-    UserMcpSkillConfirmation(BetaManagedAgentsUserMcpSkillConfirmationEvent),
     /// A workflow run was created. A workflow run is background work that the session's agent starts.
     /// Emitted once per run, before the run's other `workflow_run.*` events.
     ///
@@ -910,9 +873,6 @@ impl BetaManagedAgentsSessionEvent {
             Self::SessionUpdated(_) => "session.updated",
             Self::SystemMessage(_) => "system.message",
             Self::SessionUsage(_) => "session.usage",
-            Self::AgentMcpSkillRead(_) => "agent.mcp_skill_read",
-            Self::AgentMcpSkillReadResult(_) => "agent.mcp_skill_read_result",
-            Self::UserMcpSkillConfirmation(_) => "user.mcp_skill_confirmation",
             Self::WorkflowRunCreated(_) => "workflow_run.created",
             Self::WorkflowRunStatusEnded(_) => "workflow_run.status_ended",
             Self::WorkflowRunPhaseStarted(_) => "workflow_run.phase_started",
@@ -966,9 +926,6 @@ impl BetaManagedAgentsSessionEvent {
             Self::SessionUpdated(value) => Some(value.id.as_str()),
             Self::SystemMessage(value) => Some(value.id.as_str()),
             Self::SessionUsage(value) => Some(value.id.as_str()),
-            Self::AgentMcpSkillRead(value) => Some(value.id.as_str()),
-            Self::AgentMcpSkillReadResult(value) => Some(value.id.as_str()),
-            Self::UserMcpSkillConfirmation(value) => Some(value.id.as_str()),
             Self::WorkflowRunCreated(value) => Some(value.id.as_str()),
             Self::WorkflowRunStatusEnded(value) => Some(value.id.as_str()),
             Self::WorkflowRunPhaseStarted(value) => Some(value.id.as_str()),
@@ -1022,9 +979,6 @@ impl BetaManagedAgentsSessionEvent {
             Self::SessionUpdated(value) => value.processed_at,
             Self::SystemMessage(value) => value.processed_at,
             Self::SessionUsage(value) => value.processed_at,
-            Self::AgentMcpSkillRead(value) => value.processed_at,
-            Self::AgentMcpSkillReadResult(value) => value.processed_at,
-            Self::UserMcpSkillConfirmation(value) => value.processed_at,
             Self::WorkflowRunCreated(value) => value.processed_at,
             Self::WorkflowRunStatusEnded(value) => value.processed_at,
             Self::WorkflowRunPhaseStarted(value) => value.processed_at,
@@ -1055,8 +1009,6 @@ impl BetaManagedAgentsSessionEvent {
             Self::SessionThreadStatusTerminated(value) => Some(value.session_thread_id.as_str()),
             Self::UserToolResult(value) => value.session_thread_id.as_deref(),
             Self::SessionThreadStatusRescheduled(value) => Some(value.session_thread_id.as_str()),
-            Self::AgentMcpSkillRead(value) => value.session_thread_id.as_deref(),
-            Self::UserMcpSkillConfirmation(value) => value.session_thread_id.as_deref(),
             Self::Unknown(value) => value.as_json()["session_thread_id"].as_str(),
             _ => None,
         }
@@ -1089,7 +1041,6 @@ impl BetaManagedAgentsSessionEvent {
             Self::AgentToolResult(value) => value.is_error,
             Self::SpanModelRequestEnd(value) => value.is_error,
             Self::UserToolResult(value) => value.is_error,
-            Self::AgentMcpSkillReadResult(value) => Some(value.is_error),
             Self::Unknown(value) => crate::wire::valid_value(&value.as_json()["is_error"]),
             _ => None,
         }
@@ -1141,7 +1092,6 @@ impl BetaManagedAgentsSessionEvent {
             }
             Self::AgentMcpToolUse(value) => value.evaluated_permission.as_ref().map(Cow::Borrowed),
             Self::AgentToolUse(value) => value.evaluated_permission.as_ref().map(Cow::Borrowed),
-            Self::AgentMcpSkillRead(value) => Some(Cow::Borrowed(&value.evaluated_permission)),
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["evaluated_permission"]).map(Cow::Owned)
             }
@@ -1160,24 +1110,9 @@ impl BetaManagedAgentsSessionEvent {
             Self::AgentCustomToolUse(value) => value.evaluation.as_ref().map(Cow::Borrowed),
             Self::AgentMcpToolUse(value) => value.evaluation.as_ref().map(Cow::Borrowed),
             Self::AgentToolUse(value) => value.evaluation.as_ref().map(Cow::Borrowed),
-            Self::AgentMcpSkillRead(value) => value.evaluation.as_ref().map(Cow::Borrowed),
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["evaluation"]).map(Cow::Owned)
             }
-            _ => None,
-        }
-    }
-
-    /// Returns the variant's `mcp_server_name` field, or `None` if there is none.
-    ///
-    /// This works for `Unknown` too.
-    #[must_use]
-    #[inline]
-    pub fn mcp_server_name(&self) -> Option<&str> {
-        match self {
-            Self::AgentMcpToolUse(value) => Some(value.mcp_server_name.as_str()),
-            Self::AgentMcpSkillRead(value) => Some(value.mcp_server_name.as_str()),
-            Self::Unknown(value) => value.as_json()["mcp_server_name"].as_str(),
             _ => None,
         }
     }
@@ -1294,20 +1229,6 @@ impl BetaManagedAgentsSessionEvent {
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["budget"]).map(Cow::Owned)
             }
-            _ => None,
-        }
-    }
-
-    /// Returns the variant's `mcp_skill_read_id` field, or `None` if there is none.
-    ///
-    /// This works for `Unknown` too.
-    #[must_use]
-    #[inline]
-    pub fn mcp_skill_read_id(&self) -> Option<&str> {
-        match self {
-            Self::AgentMcpSkillReadResult(value) => Some(value.mcp_skill_read_id.as_str()),
-            Self::UserMcpSkillConfirmation(value) => Some(value.mcp_skill_read_id.as_str()),
-            Self::Unknown(value) => value.as_json()["mcp_skill_read_id"].as_str(),
             _ => None,
         }
     }
@@ -1572,27 +1493,6 @@ impl From<BetaManagedAgentsSessionUsageEvent> for BetaManagedAgentsSessionEvent 
     }
 }
 
-impl From<BetaManagedAgentsAgentMcpSkillReadEvent> for BetaManagedAgentsSessionEvent {
-    #[inline]
-    fn from(value: BetaManagedAgentsAgentMcpSkillReadEvent) -> Self {
-        Self::AgentMcpSkillRead(value)
-    }
-}
-
-impl From<BetaManagedAgentsAgentMcpSkillReadResultEvent> for BetaManagedAgentsSessionEvent {
-    #[inline]
-    fn from(value: BetaManagedAgentsAgentMcpSkillReadResultEvent) -> Self {
-        Self::AgentMcpSkillReadResult(value)
-    }
-}
-
-impl From<BetaManagedAgentsUserMcpSkillConfirmationEvent> for BetaManagedAgentsSessionEvent {
-    #[inline]
-    fn from(value: BetaManagedAgentsUserMcpSkillConfirmationEvent) -> Self {
-        Self::UserMcpSkillConfirmation(value)
-    }
-}
-
 impl From<BetaManagedAgentsWorkflowRunCreatedEvent> for BetaManagedAgentsSessionEvent {
     #[inline]
     fn from(value: BetaManagedAgentsWorkflowRunCreatedEvent) -> Self {
@@ -1728,12 +1628,6 @@ pub enum BetaManagedAgentsSessionEventType {
     WorkflowRunPhaseStarted,
     /// Wire value: `workflow_run.phase_ended`.
     WorkflowRunPhaseEnded,
-    /// Wire value: `agent.mcp_skill_read`.
-    AgentMcpSkillRead,
-    /// Wire value: `agent.mcp_skill_read_result`.
-    AgentMcpSkillReadResult,
-    /// Wire value: `user.mcp_skill_confirmation`.
-    UserMcpSkillConfirmation,
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownValue),
@@ -1786,9 +1680,6 @@ impl BetaManagedAgentsSessionEventType {
             Self::WorkflowRunError => "workflow_run.error",
             Self::WorkflowRunPhaseStarted => "workflow_run.phase_started",
             Self::WorkflowRunPhaseEnded => "workflow_run.phase_ended",
-            Self::AgentMcpSkillRead => "agent.mcp_skill_read",
-            Self::AgentMcpSkillReadResult => "agent.mcp_skill_read_result",
-            Self::UserMcpSkillConfirmation => "user.mcp_skill_confirmation",
             Self::Unknown(value) => value.as_str(),
         }
     }
@@ -1839,9 +1730,6 @@ impl BetaManagedAgentsSessionEventType {
             "workflow_run.error",
             "workflow_run.phase_started",
             "workflow_run.phase_ended",
-            "agent.mcp_skill_read",
-            "agent.mcp_skill_read_result",
-            "user.mcp_skill_confirmation",
         ]
     }
 
@@ -1898,9 +1786,6 @@ impl BetaManagedAgentsSessionEventType {
             "workflow_run.error" => Some(Self::WorkflowRunError),
             "workflow_run.phase_started" => Some(Self::WorkflowRunPhaseStarted),
             "workflow_run.phase_ended" => Some(Self::WorkflowRunPhaseEnded),
-            "agent.mcp_skill_read" => Some(Self::AgentMcpSkillRead),
-            "agent.mcp_skill_read_result" => Some(Self::AgentMcpSkillReadResult),
-            "user.mcp_skill_confirmation" => Some(Self::UserMcpSkillConfirmation),
             _ => None,
         }
     }

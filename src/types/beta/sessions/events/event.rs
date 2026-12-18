@@ -55,15 +55,6 @@ pub enum BetaManagedAgentsEventParams {
     #[doc(alias = "system.message")]
     #[wire("system.message")]
     SystemMessage(BetaManagedAgentsSystemMessageEventParams),
-    /// Parameters for approving or denying a pending request to read a skill. If that request has a `skill_version`,
-    /// the approval covers every file in that version for this session. The approval expires if the
-    /// MCP server is removed or its `url` or `skills` field changes. It can also expire once the session
-    /// has many newer approvals.
-    ///
-    /// `"type": "user.mcp_skill_confirmation"`
-    #[doc(alias = "user.mcp_skill_confirmation")]
-    #[wire("user.mcp_skill_confirmation")]
-    UserMcpSkillConfirmation(BetaManagedAgentsUserMcpSkillConfirmationEventParams),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -163,25 +154,6 @@ impl BetaManagedAgentsEventParams {
         Self::SystemMessage(BetaManagedAgentsSystemMessageEventParams::new(content))
     }
 
-    /// Creates a value whose `type` field is `user.mcp_skill_confirmation`.
-    ///
-    /// Parameters for approving or denying a pending request to read a skill. If that request has a `skill_version`,
-    /// the approval covers every file in that version for this session. The approval expires if the
-    /// MCP server is removed or its `url` or `skills` field changes. It can also expire once the session
-    /// has many newer approvals.
-    #[must_use]
-    pub fn user_mcp_skill_confirmation(
-        mcp_skill_read_id: impl Into<String>,
-        decision: impl Into<BetaManagedAgentsMcpSkillDecisionParams>,
-    ) -> Self {
-        Self::UserMcpSkillConfirmation(
-            BetaManagedAgentsUserMcpSkillConfirmationEventParams::builder()
-                .mcp_skill_read_id(mcp_skill_read_id)
-                .decision(decision)
-                .build(),
-        )
-    }
-
     /// Accepts any JSON. Use it to send a variant or field that this version of the SDK does not
     /// know. JSON of a known variant becomes that variant, and other JSON `Unknown`. If a tag
     /// such as `type` names the variant, nothing else is checked: a field that is missing or does
@@ -205,7 +177,6 @@ impl BetaManagedAgentsEventParams {
             Self::UserDefineOutcome(_) => "user.define_outcome",
             Self::UserToolResult(_) => "user.tool_result",
             Self::SystemMessage(_) => "system.message",
-            Self::UserMcpSkillConfirmation(_) => "user.mcp_skill_confirmation",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
         }
     }
@@ -287,13 +258,6 @@ impl From<BetaManagedAgentsSystemMessageEventParams> for BetaManagedAgentsEventP
     #[inline]
     fn from(value: BetaManagedAgentsSystemMessageEventParams) -> Self {
         Self::SystemMessage(value)
-    }
-}
-
-impl From<BetaManagedAgentsUserMcpSkillConfirmationEventParams> for BetaManagedAgentsEventParams {
-    #[inline]
-    fn from(value: BetaManagedAgentsUserMcpSkillConfirmationEventParams) -> Self {
-        Self::UserMcpSkillConfirmation(value)
     }
 }
 

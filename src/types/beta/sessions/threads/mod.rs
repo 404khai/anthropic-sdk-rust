@@ -30,8 +30,6 @@ use crate::{
                 events::{
                     BetaManagedAgentsAgentCustomToolUseEvent,
                     BetaManagedAgentsAgentEvaluatedPermission,
-                    BetaManagedAgentsAgentMcpSkillReadEvent,
-                    BetaManagedAgentsAgentMcpSkillReadResultEvent,
                     BetaManagedAgentsAgentMcpToolResultEvent,
                     BetaManagedAgentsAgentMcpToolUseEvent, BetaManagedAgentsAgentMessageEvent,
                     BetaManagedAgentsAgentThinkingEvent,
@@ -59,7 +57,6 @@ use crate::{
                     BetaManagedAgentsStreamSessionEvents,
                     BetaManagedAgentsUserCustomToolResultEvent,
                     BetaManagedAgentsUserDefineOutcomeEvent, BetaManagedAgentsUserInterruptEvent,
-                    BetaManagedAgentsUserMcpSkillConfirmationEvent,
                     BetaManagedAgentsUserMessageEvent, BetaManagedAgentsUserToolConfirmationEvent,
                     BetaManagedAgentsWorkflowRunCreatedEvent,
                     BetaManagedAgentsWorkflowRunErrorEvent,
@@ -799,24 +796,6 @@ pub enum BetaManagedAgentsStreamSessionThreadEvents {
     #[doc(alias = "session.usage")]
     #[wire("session.usage")]
     SessionUsage(BetaManagedAgentsSessionUsageEvent),
-    /// Event emitted when the agent asks to read one file of a skill from an MCP server.
-    ///
-    /// `"type": "agent.mcp_skill_read"`
-    #[doc(alias = "agent.mcp_skill_read")]
-    #[wire("agent.mcp_skill_read")]
-    AgentMcpSkillRead(BetaManagedAgentsAgentMcpSkillReadEvent),
-    /// Event representing the result of reading one file of a skill from an MCP server.
-    ///
-    /// `"type": "agent.mcp_skill_read_result"`
-    #[doc(alias = "agent.mcp_skill_read_result")]
-    #[wire("agent.mcp_skill_read_result")]
-    AgentMcpSkillReadResult(BetaManagedAgentsAgentMcpSkillReadResultEvent),
-    /// An event that approves or denies the agent's pending request to read a skill from an MCP server.
-    ///
-    /// `"type": "user.mcp_skill_confirmation"`
-    #[doc(alias = "user.mcp_skill_confirmation")]
-    #[wire("user.mcp_skill_confirmation")]
-    UserMcpSkillConfirmation(BetaManagedAgentsUserMcpSkillConfirmationEvent),
     /// A workflow run was created. A workflow run is background work that the session's agent starts.
     /// Emitted once per run, before the run's other `workflow_run.*` events.
     ///
@@ -915,9 +894,6 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             Self::EventDelta(_) => "event_delta",
             Self::SystemMessage(_) => "system.message",
             Self::SessionUsage(_) => "session.usage",
-            Self::AgentMcpSkillRead(_) => "agent.mcp_skill_read",
-            Self::AgentMcpSkillReadResult(_) => "agent.mcp_skill_read_result",
-            Self::UserMcpSkillConfirmation(_) => "user.mcp_skill_confirmation",
             Self::WorkflowRunCreated(_) => "workflow_run.created",
             Self::WorkflowRunStatusEnded(_) => "workflow_run.status_ended",
             Self::WorkflowRunPhaseStarted(_) => "workflow_run.phase_started",
@@ -971,9 +947,6 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             Self::SessionUpdated(value) => Some(value.id.as_str()),
             Self::SystemMessage(value) => Some(value.id.as_str()),
             Self::SessionUsage(value) => Some(value.id.as_str()),
-            Self::AgentMcpSkillRead(value) => Some(value.id.as_str()),
-            Self::AgentMcpSkillReadResult(value) => Some(value.id.as_str()),
-            Self::UserMcpSkillConfirmation(value) => Some(value.id.as_str()),
             Self::WorkflowRunCreated(value) => Some(value.id.as_str()),
             Self::WorkflowRunStatusEnded(value) => Some(value.id.as_str()),
             Self::WorkflowRunPhaseStarted(value) => Some(value.id.as_str()),
@@ -1028,9 +1001,6 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             Self::SessionUpdated(value) => value.processed_at,
             Self::SystemMessage(value) => value.processed_at,
             Self::SessionUsage(value) => value.processed_at,
-            Self::AgentMcpSkillRead(value) => value.processed_at,
-            Self::AgentMcpSkillReadResult(value) => value.processed_at,
-            Self::UserMcpSkillConfirmation(value) => value.processed_at,
             Self::WorkflowRunCreated(value) => value.processed_at,
             Self::WorkflowRunStatusEnded(value) => value.processed_at,
             Self::WorkflowRunPhaseStarted(value) => value.processed_at,
@@ -1062,8 +1032,6 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             Self::SessionThreadStatusTerminated(value) => Some(value.session_thread_id.as_str()),
             Self::UserToolResult(value) => value.session_thread_id.as_deref(),
             Self::SessionThreadStatusRescheduled(value) => Some(value.session_thread_id.as_str()),
-            Self::AgentMcpSkillRead(value) => value.session_thread_id.as_deref(),
-            Self::UserMcpSkillConfirmation(value) => value.session_thread_id.as_deref(),
             Self::Unknown(value) => value.as_json()["session_thread_id"].as_str(),
             _ => None,
         }
@@ -1096,7 +1064,6 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             Self::AgentToolResult(value) => value.is_error,
             Self::SpanModelRequestEnd(value) => value.is_error,
             Self::UserToolResult(value) => value.is_error,
-            Self::AgentMcpSkillReadResult(value) => Some(value.is_error),
             Self::Unknown(value) => crate::wire::valid_value(&value.as_json()["is_error"]),
             _ => None,
         }
@@ -1148,7 +1115,6 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             }
             Self::AgentMcpToolUse(value) => value.evaluated_permission.as_ref().map(Cow::Borrowed),
             Self::AgentToolUse(value) => value.evaluated_permission.as_ref().map(Cow::Borrowed),
-            Self::AgentMcpSkillRead(value) => Some(Cow::Borrowed(&value.evaluated_permission)),
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["evaluated_permission"]).map(Cow::Owned)
             }
@@ -1167,24 +1133,9 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             Self::AgentCustomToolUse(value) => value.evaluation.as_ref().map(Cow::Borrowed),
             Self::AgentMcpToolUse(value) => value.evaluation.as_ref().map(Cow::Borrowed),
             Self::AgentToolUse(value) => value.evaluation.as_ref().map(Cow::Borrowed),
-            Self::AgentMcpSkillRead(value) => value.evaluation.as_ref().map(Cow::Borrowed),
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["evaluation"]).map(Cow::Owned)
             }
-            _ => None,
-        }
-    }
-
-    /// Returns the variant's `mcp_server_name` field, or `None` if there is none.
-    ///
-    /// This works for `Unknown` too.
-    #[must_use]
-    #[inline]
-    pub fn mcp_server_name(&self) -> Option<&str> {
-        match self {
-            Self::AgentMcpToolUse(value) => Some(value.mcp_server_name.as_str()),
-            Self::AgentMcpSkillRead(value) => Some(value.mcp_server_name.as_str()),
-            Self::Unknown(value) => value.as_json()["mcp_server_name"].as_str(),
             _ => None,
         }
     }
@@ -1301,20 +1252,6 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["budget"]).map(Cow::Owned)
             }
-            _ => None,
-        }
-    }
-
-    /// Returns the variant's `mcp_skill_read_id` field, or `None` if there is none.
-    ///
-    /// This works for `Unknown` too.
-    #[must_use]
-    #[inline]
-    pub fn mcp_skill_read_id(&self) -> Option<&str> {
-        match self {
-            Self::AgentMcpSkillReadResult(value) => Some(value.mcp_skill_read_id.as_str()),
-            Self::UserMcpSkillConfirmation(value) => Some(value.mcp_skill_read_id.as_str()),
-            Self::Unknown(value) => value.as_json()["mcp_skill_read_id"].as_str(),
             _ => None,
         }
     }
@@ -1629,31 +1566,6 @@ impl From<BetaManagedAgentsSessionUsageEvent> for BetaManagedAgentsStreamSession
     }
 }
 
-impl From<BetaManagedAgentsAgentMcpSkillReadEvent> for BetaManagedAgentsStreamSessionThreadEvents {
-    #[inline]
-    fn from(value: BetaManagedAgentsAgentMcpSkillReadEvent) -> Self {
-        Self::AgentMcpSkillRead(value)
-    }
-}
-
-impl From<BetaManagedAgentsAgentMcpSkillReadResultEvent>
-    for BetaManagedAgentsStreamSessionThreadEvents
-{
-    #[inline]
-    fn from(value: BetaManagedAgentsAgentMcpSkillReadResultEvent) -> Self {
-        Self::AgentMcpSkillReadResult(value)
-    }
-}
-
-impl From<BetaManagedAgentsUserMcpSkillConfirmationEvent>
-    for BetaManagedAgentsStreamSessionThreadEvents
-{
-    #[inline]
-    fn from(value: BetaManagedAgentsUserMcpSkillConfirmationEvent) -> Self {
-        Self::UserMcpSkillConfirmation(value)
-    }
-}
-
 impl From<BetaManagedAgentsWorkflowRunCreatedEvent> for BetaManagedAgentsStreamSessionThreadEvents {
     #[inline]
     fn from(value: BetaManagedAgentsWorkflowRunCreatedEvent) -> Self {
@@ -1730,9 +1642,6 @@ impl From<BetaManagedAgentsInputEvent> for BetaManagedAgentsStreamSessionThreadE
             BetaManagedAgentsInputEvent::UserDefineOutcome(value) => Self::UserDefineOutcome(value),
             BetaManagedAgentsInputEvent::UserToolResult(value) => Self::UserToolResult(value),
             BetaManagedAgentsInputEvent::SystemMessage(value) => Self::SystemMessage(value),
-            BetaManagedAgentsInputEvent::UserMcpSkillConfirmation(value) => {
-                Self::UserMcpSkillConfirmation(value)
-            }
             BetaManagedAgentsInputEvent::Unknown(value) => {
                 crate::wire::from_value(value.as_json().clone())
             }
@@ -1825,15 +1734,6 @@ impl From<BetaManagedAgentsSessionEvent> for BetaManagedAgentsStreamSessionThrea
             BetaManagedAgentsSessionEvent::SessionUpdated(value) => Self::SessionUpdated(value),
             BetaManagedAgentsSessionEvent::SystemMessage(value) => Self::SystemMessage(value),
             BetaManagedAgentsSessionEvent::SessionUsage(value) => Self::SessionUsage(value),
-            BetaManagedAgentsSessionEvent::AgentMcpSkillRead(value) => {
-                Self::AgentMcpSkillRead(value)
-            }
-            BetaManagedAgentsSessionEvent::AgentMcpSkillReadResult(value) => {
-                Self::AgentMcpSkillReadResult(value)
-            }
-            BetaManagedAgentsSessionEvent::UserMcpSkillConfirmation(value) => {
-                Self::UserMcpSkillConfirmation(value)
-            }
             BetaManagedAgentsSessionEvent::WorkflowRunCreated(value) => {
                 Self::WorkflowRunCreated(value)
             }
@@ -1963,15 +1863,6 @@ impl From<BetaManagedAgentsStreamSessionEvents> for BetaManagedAgentsStreamSessi
                 Self::SystemMessage(value)
             }
             BetaManagedAgentsStreamSessionEvents::SessionUsage(value) => Self::SessionUsage(value),
-            BetaManagedAgentsStreamSessionEvents::AgentMcpSkillRead(value) => {
-                Self::AgentMcpSkillRead(value)
-            }
-            BetaManagedAgentsStreamSessionEvents::AgentMcpSkillReadResult(value) => {
-                Self::AgentMcpSkillReadResult(value)
-            }
-            BetaManagedAgentsStreamSessionEvents::UserMcpSkillConfirmation(value) => {
-                Self::UserMcpSkillConfirmation(value)
-            }
             BetaManagedAgentsStreamSessionEvents::WorkflowRunCreated(value) => {
                 Self::WorkflowRunCreated(value)
             }

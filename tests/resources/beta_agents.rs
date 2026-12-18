@@ -12,10 +12,9 @@ use anthropic::{
             BetaManagedAgentsAgentToolsetDefaultConfigParams,
             BetaManagedAgentsAnthropicSkillParams, BetaManagedAgentsBashToolConfigParams,
             BetaManagedAgentsEffortLevel, BetaManagedAgentsExecutionIdentityParams,
-            BetaManagedAgentsMcpServerParams, BetaManagedAgentsMcpSkillPermissionPolicy,
-            BetaManagedAgentsMcpSkillsDefaultConfigParams, BetaManagedAgentsMcpSkillsEnabledParams,
-            BetaManagedAgentsModel, BetaManagedAgentsModelConfigParams,
-            BetaManagedAgentsMultiagent20261001Params, BetaManagedAgentsMultiagentAdvisorParams,
+            BetaManagedAgentsMcpServerParams, BetaManagedAgentsModel,
+            BetaManagedAgentsModelConfigParams, BetaManagedAgentsMultiagent20261001Params,
+            BetaManagedAgentsMultiagentAdvisorParams,
             BetaManagedAgentsMultiagentInlineAgentsParams,
             BetaManagedAgentsMultiagentPredefinedAgentParams,
             BetaManagedAgentsMultiagentSelfParams,
@@ -96,15 +95,6 @@ async fn create_with_all_params() {
                     BetaManagedAgentsUrlMcpServerParams::builder()
                         .name("example-mcp")
                         .url("https://example-server.modelcontextprotocol.io/sse")
-                        .skills(
-                            BetaManagedAgentsMcpSkillsEnabledParams::new()
-                                .default_config(
-                                    BetaManagedAgentsMcpSkillsDefaultConfigParams::new()
-                                        .permission_policy(
-                                            BetaManagedAgentsMcpSkillPermissionPolicy::always_allow(),
-                                        ),
-                                ),
-                        )
                         .build(),
                 )],
             )
@@ -270,15 +260,6 @@ async fn update_with_all_params() {
                     BetaManagedAgentsUrlMcpServerParams::builder()
                         .name("example-mcp")
                         .url("https://example-server.modelcontextprotocol.io/sse")
-                        .skills(
-                            BetaManagedAgentsMcpSkillsEnabledParams::new()
-                                .default_config(
-                                    BetaManagedAgentsMcpSkillsDefaultConfigParams::new()
-                                        .permission_policy(
-                                            BetaManagedAgentsMcpSkillPermissionPolicy::always_allow(),
-                                        ),
-                                ),
-                        )
                         .build(),
                 )],
             )
