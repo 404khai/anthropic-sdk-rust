@@ -116,7 +116,8 @@ impl SignInError {
                 error.request_id(),
             ),
             error => {
-                let detail = Detail::of(error);
+                let request_id = error.request_id().map(str::to_owned);
+                let detail = Detail::of(error).request_id(request_id.as_deref());
                 Self::NoResponse { detail }
                     .context(&format!("could not reach the token endpoint of {base_url}"))
             }

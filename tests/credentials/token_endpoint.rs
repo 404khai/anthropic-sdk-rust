@@ -235,6 +235,26 @@ async fn a_request_has_the_request_id_or_timeout_of_its_failed_exchange() {
 }
 
 #[tokio::test]
+async fn a_token_response_that_was_cut_off_keeps_the_request_id_of_its_headers() {
+    let mock = MockHttpClient::new();
+    let client = build(
+        Client::builder().max_retries(0).credentials(workload()),
+        &mock,
+    );
+    let cut_off = || Body::from_stream(futures_util::stream::iter([Err::<String, _>("cut off")]));
+    for status in [200, 503] {
+        let answer = http::Response::builder()
+            .status(status)
+            .header("request-id", "req_1");
+        mock.push_response(answer.body(cut_off()).expect("a response"));
+        let error = ask(&client).await.expect_err("no token");
+        assert_eq!(error.request_id(), Some("req_1"), "status {status}");
+        let cause: &SignInError = error.downcast_ref().expect("a cause");
+        assert_eq!(cause.request_id(), Some("req_1"), "status {status}");
+    }
+}
+
+#[tokio::test]
 async fn an_identity_token_of_any_length_is_sent() {
     let mock = MockHttpClient::new();
     issue(&mock, "issued");
