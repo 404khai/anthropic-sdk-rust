@@ -3,6 +3,9 @@
 
 //! The default transport sends nothing to a server whose certificate is not valid.
 #![cfg(any(feature = "rustls", feature = "native-tls"))]
+// rustc's default is 128, and a large program needs most of that itself. If the calls here go over
+// this limit ("queries overflow the depth limit!"), box a future inside the client.
+#![recursion_limit = "48"]
 
 mod support;
 

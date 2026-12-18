@@ -218,7 +218,10 @@ impl TokenCache {
     /// Logins never come here: they refresh in `new_refresh`, which waits longer.
     async fn fetch_own(&self, request: TokenRequest) -> Answer {
         let sleep = request.client().async_sleep();
-        with_deadline(fetch(&self.source, request), &sleep, REFRESH_TIMEOUT)
+        let call = with_deadline(fetch(&self.source, request), &sleep, REFRESH_TIMEOUT);
+        // Boxed, because rustc refuses a program whose futures are nested too deeply, and this one is
+        // inside the future of every call.
+        Box::pin(call)
             .await
             .unwrap_or_else(|DeadlinePassed| Err(timed_out(REFRESH_TIMEOUT)))
     }
