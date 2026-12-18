@@ -261,6 +261,7 @@ jobs:
     name: detect-breaking-changes
     runs-on: ${{ github.repository == 'anthropics/anthropic-sdk-rust' && 'ubuntu-latest' || 'sdk-ubuntu-latest-4-core' }}
     if: |-
+      github.repository == 'anthropics/anthropic-sdk-rust' &&
       (github.event_name == 'push' || github.event.pull_request.head.repo.fork) &&
       (!startsWith(github.ref, 'refs/heads/synced/') || github.ref == 'refs/heads/synced/published')
     steps:
