@@ -124,8 +124,15 @@ impl<T: Reply> Unvalidated<T> {
     pub(crate) fn to_checked(&self) -> Result<T, ParseJsonError> {
         let mut value = T::empty();
         match self.json.fill(&mut value) {
-            Ok(()) => Ok(value),
-            Err(invalid) => Err(decode_error(self, invalid)),
+            Ok(invalid) if invalid.is_empty() => Ok(value),
+            Ok(invalid) => Err(decode_error(self, invalid)),
+            Err(source) => {
+                let mut error = ParseJsonError::parse(source, self.json.clone());
+                if !self.json.is_body {
+                    error.set_subject("the JSON");
+                }
+                Err(error)
+            }
         }
     }
 
@@ -154,8 +161,9 @@ impl<T: Reply> Unvalidated<T> {
     pub fn invalid_fields(&self) -> Vec<InvalidField> {
         let mut value = T::empty();
         match self.json.fill(&mut value) {
-            Err(whole) if whole.iter().any(InvalidField::is_top_level_mismatch) => whole,
-            _ => wire::reported_fields(value.view()),
+            Ok(whole) if whole.iter().any(InvalidField::is_top_level_mismatch) => whole,
+            Ok(_) => wire::reported_fields(value.view()),
+            Err(_) => vec![InvalidField::unreadable()],
         }
     }
 }
@@ -401,22 +409,22 @@ impl JsonSlice {
         }
     }
 
-    fn fill(&self, value: &mut dyn Wire) -> Result<(), Vec<InvalidField>> {
-        let decoded = wire::fill_from_str(value, self.text()).unwrap_or_else(|_| {
-            wire::clear(value.slot());
-            Decoded::Mismatch(InvalidField::unreadable())
-        });
+    /// Fills an empty value and returns the invalid fields. If `serde_json` refuses the text, the
+    /// value stays empty.
+    fn fill(&self, value: &mut dyn Wire) -> serde_json::Result<Vec<InvalidField>> {
+        let decoded =
+            wire::fill_from_str(value, self.text()).inspect_err(|_| wire::clear(value.slot()));
         if let Some(ids) = self.ids() {
             wire::set_response_ids(value, || ids.clone());
         }
-        match decoded {
+        Ok(match decoded? {
             _ if self.is_body && wire::is_error_envelope(value.view()) => {
-                Err(vec![InvalidField::error_body()])
+                vec![InvalidField::error_body()]
             }
-            Decoded::Complete | Decoded::Tolerated(_) => Ok(()),
-            Decoded::Partial(invalid) => Err(invalid),
-            Decoded::Mismatch(invalid) => Err(vec![invalid]),
-        }
+            Decoded::Complete | Decoded::Tolerated(_) => Vec::new(),
+            Decoded::Partial(invalid) => invalid,
+            Decoded::Mismatch(invalid) => vec![invalid],
+        })
     }
 }
 
@@ -511,8 +519,8 @@ impl<F: FromJsonSlice> FromJsonSlice for BTreeMap<String, F> {
 pub(crate) fn read_eagerly<T: Wire>(json: &JsonSlice) -> Result<T, InvalidField> {
     let mut value = T::empty();
     match json.fill(&mut value) {
-        Err(mut invalid) => Err(invalid.swap_remove(0)),
-        Ok(()) => Ok(value),
+        Ok(invalid) => invalid.into_iter().next().map_or(Ok(value), Err),
+        Err(_) => Err(InvalidField::unreadable()),
     }
 }
 

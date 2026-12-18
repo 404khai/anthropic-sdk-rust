@@ -158,7 +158,7 @@ impl ParseJsonError {
         }))
     }
 
-    pub(super) fn set_subject(&mut self, name: &'static str) {
+    pub(crate) fn set_subject(&mut self, name: &'static str) {
         if let Cause::Parse { subject, .. } = &mut self.0.cause {
             *subject = name;
         }

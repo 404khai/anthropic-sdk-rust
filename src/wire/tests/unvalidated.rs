@@ -9,7 +9,7 @@ use super::{Circle, Inner, Light, Reply, Shape, whole, with, written};
 use crate::{
     Nullable, Unvalidated,
     error::ParseJsonError,
-    unvalidated::JsonSlice,
+    unvalidated::{Head, JsonSlice},
     wire::{Rest, object},
 };
 
@@ -299,6 +299,32 @@ fn what_is_nested_too_deeply_fails_where_it_is_read() {
     circle.to_checked().unwrap_err();
     drop((circle.lenient(), inside.lenient()));
     serde_json::to_string(&circle).unwrap_err();
+}
+
+#[test]
+fn the_error_says_why_serde_json_refused_the_text() {
+    let deep = format!("{}{}", "[".repeat(200), "]".repeat(200));
+    for (later, reason) in [("1e999", "out of range"), (&*deep, "recursion limit")] {
+        let text = format!(r#"{{"type":"circle","radius":1,"later":{later}}}"#);
+        let circle: Unvalidated<Circle> = text.parse().unwrap();
+        let error = circle.to_checked().unwrap_err();
+        assert!(error.invalid_fields().is_empty());
+        assert!(error.to_string().contains(reason), "{error}");
+        assert_eq!(error.raw_text(), text);
+        assert_eq!(circle.invalid_fields().len(), 1);
+    }
+
+    let (head, ()) = http::Response::new(()).into_parts();
+    let text = r#"{"shape":{"type":"circle","radius":1,"later":1e999},"counts":[]}"#;
+    let json = JsonSlice::new(text.to_owned(), Some(Head::of(&head)));
+    let reply: Unvalidated<Holder> = json.body().unvalidated();
+    let errors = [
+        reply.to_checked().unwrap_err(),
+        reply.shape().unwrap().to_checked().unwrap_err(),
+    ];
+    for (error, subject) in errors.into_iter().zip(["the response", "the JSON"]) {
+        assert!(error.to_string().contains(subject), "{error}");
+    }
 }
 
 /// Circles inside each other.
