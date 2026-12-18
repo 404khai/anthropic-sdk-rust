@@ -318,6 +318,33 @@ async fn a_source_that_never_answers_is_called_again() {
     assert_eq!(token(&cache).await, "token");
 }
 
+#[tokio::test(start_paused = true)]
+async fn a_source_that_never_answers_one_request_is_given_up_too() {
+    // The first request also shares a refresh, which tells that the token is for one request.
+    for answered in [0, 2] {
+        let asked = Arc::new(AtomicUsize::new(0));
+        let source = move || async move {
+            if asked.fetch_add(1, Ordering::SeqCst) >= answered {
+                std::future::pending::<()>().await;
+            }
+            Ok::<_, BoxError>(AccessToken::new("token").expires_in(Duration::ZERO))
+        };
+        let cache = if answered == 0 {
+            TokenCache::for_keys(source)
+        } else {
+            TokenCache::new(source)
+        };
+        if answered > 0 {
+            assert_eq!(token(&cache).await, "token");
+        }
+        let client = with_sleep(sleep_fn(tokio::time::sleep));
+        let asked_at = tokio::time::Instant::now();
+        let error = cache.lease(&client).await.err();
+        assert!(crate::credentials::is_timeout(&*error.expect("no token")));
+        assert_eq!(asked_at.elapsed(), REFRESH_TIMEOUT);
+    }
+}
+
 #[cfg(feature = "rt-tokio")]
 #[test]
 fn a_refresh_starts_again_after_its_runtime_ended() {

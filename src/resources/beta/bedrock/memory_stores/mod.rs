@@ -123,12 +123,17 @@ impl MemoryStores {
     /// as in `update("…")`. Use the struct to set optional parameters.
     ///
     /// ```no_run
-    /// use anthropic::resources::beta::bedrock::Bedrock;
+    /// use anthropic::{
+    ///     resources::beta::bedrock::Bedrock,
+    ///     types::beta::bedrock::memory_stores::BedrockMemoryStoreUpdateParams,
+    /// };
     ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params =
+    ///     BedrockMemoryStoreUpdateParams::new("memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd").name("name");
     /// let managed_agents_bedrock_memory_store = Bedrock::new(client.clone())
     ///     .memory_stores()
-    ///     .update("memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

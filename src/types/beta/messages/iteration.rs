@@ -70,7 +70,7 @@ impl BetaIterationsUsageItem {
     /// Returns the variant's `cache_creation` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn cache_creation(&self) -> Option<Cow<'_, BetaCacheCreation>> {
@@ -137,7 +137,7 @@ impl BetaIterationsUsageItem {
     /// Returns the variant's `model` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn model(&self) -> Option<Cow<'_, Model>> {

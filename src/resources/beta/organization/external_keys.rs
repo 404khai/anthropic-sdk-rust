@@ -104,12 +104,15 @@ impl ExternalKeys {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::organization::external_keys::ExternalKeyUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = ExternalKeyUpdateParams::new("external_key_id").display_name("display_name");
     /// let external_key = client
     ///     .beta()
     ///     .organization()
     ///     .external_keys()
-    ///     .update("external_key_id")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

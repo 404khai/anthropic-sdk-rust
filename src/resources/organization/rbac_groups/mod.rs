@@ -101,12 +101,11 @@ impl RbacGroups {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::organization::rbac_groups::RbacGroupUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let rbac_group = client
-    ///     .organization()
-    ///     .rbac_groups()
-    ///     .update("rbac_group_id")
-    ///     .await?;
+    /// let params = RbacGroupUpdateParams::new("rbac_group_id").name("Engineering");
+    /// let rbac_group = client.organization().rbac_groups().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```

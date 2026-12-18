@@ -156,6 +156,25 @@ pub fn call(client: &Client) -> Call<impl Debug + use<>> {
         ))
 }
 
+/// What a copy of the reply to `call` has of its response: the request id, then `RESPONSE_HEADERS`.
+pub async fn headers_of_reply(client: &Client) -> Vec<Option<String>> {
+    let reply = client
+        .messages()
+        .create(anthropic::types::messages::MessageCreateParams::new(
+            anthropic::types::messages::Model::ClaudeOpus5_5,
+            [anthropic::types::messages::MessageParam::user(
+                "Hello, world",
+            )],
+            1024,
+        ))
+        .await
+        .expect("a reply")
+        .clone();
+    [reply.request_id(), reply.request_workspace_id()]
+        .map(|header| header.map(str::to_owned))
+        .into()
+}
+
 pub const STREAM_PARAM: &str = "stream";
 
 pub fn open_stream(client: &Client) -> Call<anthropic::streaming::EventStream<impl Debug + use<>>> {

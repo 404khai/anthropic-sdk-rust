@@ -99,23 +99,26 @@ fn tool_uses_yields_client_tool_calls() {
 }
 
 #[test]
-fn tool_uses_include_the_calls_before_a_fallback() {
+fn tool_uses_ignore_the_calls_before_the_last_fallback() {
     let call = |id: &str| tool_use(id, "weather", json!({}));
     let fallback = fallback("a", "b");
-    let content = json!([
-        call("1"),
-        fallback,
-        call("2"),
-        fallback,
-        call("3"),
-        call("4")
-    ]);
-    let message: BetaMessage = reply(&content, &usage());
-    let ids: Vec<_> = message.tool_uses().map(|call| call.id.as_str()).collect();
-    assert_eq!(ids, ["1", "2", "3", "4"]);
+    let cases = [
+        (json!([call("1"), fallback, call("2")]), vec!["2"]),
+        (
+            json!([call("1"), fallback, call("2"), fallback, call("3")]),
+            vec!["3"],
+        ),
+        (json!([call("1"), fallback]), vec![]),
+    ];
+    for (content, expected) in cases {
+        let message: Message = reply(&content, &usage());
+        let ids: Vec<_> = message.tool_uses().map(|call| call.id.as_str()).collect();
+        assert_eq!(ids, expected);
 
-    let message: Message = reply(&json!([call("1"), fallback]), &usage());
-    assert_eq!(message.tool_uses().count(), 1);
+        let message: BetaMessage = reply(&content, &usage());
+        let ids: Vec<_> = message.tool_uses().map(|call| call.id.as_str()).collect();
+        assert_eq!(ids, expected);
+    }
 }
 
 #[test]

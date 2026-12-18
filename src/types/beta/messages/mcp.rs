@@ -404,7 +404,7 @@ pub enum BetaMcpToolResultBlockContent {
     /// A JSON string.
     Text(String),
     /// A JSON array.
-    Blocks(Vec<BetaTextBlock>),
+    Blocks(Vec<BetaMcpToolResultContent>),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -431,10 +431,361 @@ impl From<&String> for BetaMcpToolResultBlockContent {
     }
 }
 
-impl From<Vec<BetaTextBlock>> for BetaMcpToolResultBlockContent {
+impl From<Vec<BetaMcpToolResultContent>> for BetaMcpToolResultBlockContent {
     #[inline]
-    fn from(value: Vec<BetaTextBlock>) -> Self {
+    fn from(value: Vec<BetaMcpToolResultContent>) -> Self {
         Self::Blocks(value)
+    }
+}
+
+/// The element type carried by the [`BetaMcpToolResultBlockContent::Blocks`] variant.
+///
+/// [`BetaMcpToolResultBlockContent::Blocks`]: variant@crate::types::beta::messages::BetaMcpToolResultBlockContent::Blocks
+#[derive(Clone, Debug, PartialEq, Union)]
+#[wire(reply, by = "type")]
+#[non_exhaustive]
+pub enum BetaMcpToolResultContent {
+    /// `"type": "text"`
+    #[wire("text")]
+    Text(BetaTextBlock),
+    /// An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+    ///
+    /// `"type": "image"`
+    #[wire("image")]
+    Image(BetaMcpToolResultImageBlock),
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownVariant),
+}
+
+impl BetaMcpToolResultContent {
+    /// Returns the `type` of the variant. For `Unknown`, returns the `type` field of the JSON, or `""`
+    /// if it is missing or not a string.
+    #[inline]
+    #[must_use]
+    pub fn kind(&self) -> &str {
+        match self {
+            Self::Text(_) => "text",
+            Self::Image(_) => "image",
+            Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+}
+
+impl From<BetaTextBlock> for BetaMcpToolResultContent {
+    #[inline]
+    fn from(value: BetaTextBlock) -> Self {
+        Self::Text(value)
+    }
+}
+
+impl From<BetaMcpToolResultImageBlock> for BetaMcpToolResultContent {
+    #[inline]
+    fn from(value: BetaMcpToolResultImageBlock) -> Self {
+        Self::Image(value)
+    }
+}
+
+/// The element type carried by the [`BetaRequestMcpToolResultBlockParamContent::Blocks`] variant.
+///
+/// [`BetaRequestMcpToolResultBlockParamContent::Blocks`]: variant@crate::types::beta::messages::BetaRequestMcpToolResultBlockParamContent::Blocks
+#[derive(Clone, Debug, PartialEq, Union)]
+#[wire(request, by = "type")]
+#[non_exhaustive]
+pub enum BetaMcpToolResultContentParam {
+    /// `"type": "text"`
+    #[wire("text")]
+    Text(BetaTextBlockParam),
+    /// An image from an MCP tool's result, sent back from an earlier response.
+    ///
+    /// `"type": "image"`
+    #[wire("image")]
+    Image(BetaMcpToolResultImageBlockParam),
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownVariant),
+}
+
+impl BetaMcpToolResultContentParam {
+    /// Creates a value whose `type` field is `text`.
+    #[must_use]
+    pub fn text(text: impl Into<String>) -> Self {
+        Self::Text(BetaTextBlockParam::new(text))
+    }
+
+    /// Creates a value whose `type` field is `image`.
+    ///
+    /// An image from an MCP tool's result, sent back from an earlier response.
+    #[must_use]
+    pub fn image(source: impl Into<BetaMcpToolResultImageBlockParamSource>) -> Self {
+        Self::Image(BetaMcpToolResultImageBlockParam::new(source))
+    }
+
+    /// Accepts any JSON. Use it to send a variant or field that this version of the SDK does not
+    /// know. JSON of a known variant becomes that variant, and other JSON `Unknown`. If a tag
+    /// such as `type` names the variant, nothing else is checked: a field that is missing or does
+    /// not fit reads as empty, and is sent as given until it is set.
+    #[inline]
+    #[must_use]
+    pub fn from_raw(json: Value) -> Self {
+        crate::wire::from_value(json)
+    }
+
+    /// Returns the `type` of the variant. For `Unknown`, returns the `type` field of the JSON, or `""`
+    /// if it is missing or not a string.
+    #[inline]
+    #[must_use]
+    pub fn kind(&self) -> &str {
+        match self {
+            Self::Text(_) => "text",
+            Self::Image(_) => "image",
+            Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+}
+
+impl From<String> for BetaMcpToolResultContentParam {
+    #[inline]
+    fn from(value: String) -> Self {
+        Self::Text(value.into())
+    }
+}
+
+impl From<&str> for BetaMcpToolResultContentParam {
+    #[inline]
+    fn from(value: &str) -> Self {
+        Self::Text(value.into())
+    }
+}
+
+impl From<&String> for BetaMcpToolResultContentParam {
+    #[inline]
+    fn from(value: &String) -> Self {
+        Self::Text(value.into())
+    }
+}
+
+impl From<BetaTextBlockParam> for BetaMcpToolResultContentParam {
+    #[inline]
+    fn from(value: BetaTextBlockParam) -> Self {
+        Self::Text(value)
+    }
+}
+
+impl From<BetaMcpToolResultImageBlockParam> for BetaMcpToolResultContentParam {
+    #[inline]
+    fn from(value: BetaMcpToolResultImageBlockParam) -> Self {
+        Self::Image(value)
+    }
+}
+
+impl TryFrom<Value> for BetaMcpToolResultContentParam {
+    type Error = crate::error::ParseJsonError;
+
+    /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
+    /// enum, at any depth. Unknown fields are kept, an optional field may be `null`, and a field
+    /// that can be `null` may be missing. To accept any JSON, use
+    /// [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
+        crate::wire::try_from_value(&json)
+    }
+}
+
+/// Converts into the matching variant. If there is none, the value becomes `Unknown`, which serializes
+/// to the same JSON as the original.
+impl From<BetaMcpToolResultContent> for BetaMcpToolResultContentParam {
+    #[inline]
+    fn from(value: BetaMcpToolResultContent) -> Self {
+        match value {
+            BetaMcpToolResultContent::Text(value) => Self::Text(value.into()),
+            BetaMcpToolResultContent::Image(value) => Self::Image(value.into()),
+            BetaMcpToolResultContent::Unknown(value) => {
+                crate::wire::from_value(value.as_json().clone())
+            }
+        }
+    }
+}
+
+/// An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+///
+/// On the wire: a JSON object with `"type": "image"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "image")]
+#[non_exhaustive]
+pub struct BetaMcpToolResultImageBlock {
+    /// The image's media type and base64 data.
+    #[wire(lazy)]
+    pub source: BetaMcpToolResultImageBlockSource,
+    pub(crate) rest: Rest,
+}
+
+/// The image's media type and base64 data.
+#[derive(Clone, Debug, PartialEq, Union)]
+#[wire(reply, by = "type")]
+#[non_exhaustive]
+pub enum BetaMcpToolResultImageBlockSource {
+    /// `"type": "base64"`
+    #[wire("base64")]
+    Base64(BetaBase64ImageSource),
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownVariant),
+}
+
+impl BetaMcpToolResultImageBlockSource {
+    /// Returns the `type` of the variant. For `Unknown`, returns the `type` field of the JSON, or `""`
+    /// if it is missing or not a string.
+    #[inline]
+    #[must_use]
+    pub fn kind(&self) -> &str {
+        match self {
+            Self::Base64(_) => "base64",
+            Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+}
+
+impl From<BetaBase64ImageSource> for BetaMcpToolResultImageBlockSource {
+    #[inline]
+    fn from(value: BetaBase64ImageSource) -> Self {
+        Self::Base64(value)
+    }
+}
+
+/// An image from an MCP tool's result, sent back from an earlier response.
+///
+/// On the wire: a JSON object with `"type": "image"`.
+#[derive(Clone, Object)]
+#[wire(request, tag = "image")]
+#[non_exhaustive]
+pub struct BetaMcpToolResultImageBlockParam {
+    /// The image's media type and base64 data.
+    pub source: BetaMcpToolResultImageBlockParamSource,
+    /// Configures the transformations the server applies to this image before the model observes it.
+    pub transformations: Nullable<BetaImageTransformationsParam>,
+    pub(crate) rest: Rest,
+}
+
+impl BetaMcpToolResultImageBlockParam {
+    /// Creates a value from its required fields.
+    #[must_use]
+    pub fn new(source: impl Into<BetaMcpToolResultImageBlockParamSource>) -> Self {
+        Self {
+            source: source.into(),
+            transformations: Nullable::Unset,
+            rest: Rest::NONE,
+        }
+    }
+
+    /// Configures the transformations the server applies to this image before the model observes it.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[must_use]
+    pub fn transformations(
+        mut self,
+        value: impl crate::IntoNullable<BetaImageTransformationsParam>,
+    ) -> Self {
+        self.transformations = value.into();
+        self
+    }
+}
+
+/// Copies the fields that both types have, plus any fields that this version of the SDK does not know.
+impl From<BetaMcpToolResultImageBlock> for BetaMcpToolResultImageBlockParam {
+    #[inline]
+    fn from(value: BetaMcpToolResultImageBlock) -> Self {
+        crate::wire::promote_unknown_fields(Self {
+            source: value.source.into(),
+            transformations: Nullable::Unset,
+            rest: value
+                .rest
+                .convert(BetaMcpToolResultImageBlock::SHAPE, Self::SHAPE),
+        })
+    }
+}
+
+/// The image's media type and base64 data.
+#[derive(Clone, Debug, PartialEq, Union)]
+#[wire(request, by = "type")]
+#[non_exhaustive]
+pub enum BetaMcpToolResultImageBlockParamSource {
+    /// `"type": "base64"`
+    #[wire("base64")]
+    Base64(BetaBase64ImageSource),
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownVariant),
+}
+
+impl BetaMcpToolResultImageBlockParamSource {
+    /// Creates a value whose `type` field is `base64`.
+    #[must_use]
+    pub fn base64(
+        data: impl Into<String>,
+        media_type: impl Into<BetaBase64ImageSourceMediaType>,
+    ) -> Self {
+        Self::Base64(
+            BetaBase64ImageSource::builder()
+                .data(data)
+                .media_type(media_type)
+                .build(),
+        )
+    }
+
+    /// Accepts any JSON. Use it to send a variant or field that this version of the SDK does not
+    /// know. JSON of a known variant becomes that variant, and other JSON `Unknown`. If a tag
+    /// such as `type` names the variant, nothing else is checked: a field that is missing or does
+    /// not fit reads as empty, and is sent as given until it is set.
+    #[inline]
+    #[must_use]
+    pub fn from_raw(json: Value) -> Self {
+        crate::wire::from_value(json)
+    }
+
+    /// Returns the `type` of the variant. For `Unknown`, returns the `type` field of the JSON, or `""`
+    /// if it is missing or not a string.
+    #[inline]
+    #[must_use]
+    pub fn kind(&self) -> &str {
+        match self {
+            Self::Base64(_) => "base64",
+            Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+}
+
+impl From<BetaBase64ImageSource> for BetaMcpToolResultImageBlockParamSource {
+    #[inline]
+    fn from(value: BetaBase64ImageSource) -> Self {
+        Self::Base64(value)
+    }
+}
+
+impl TryFrom<Value> for BetaMcpToolResultImageBlockParamSource {
+    type Error = crate::error::ParseJsonError;
+
+    /// Fails on an unknown variant, a missing or mistyped field, or an unlisted value of a closed
+    /// enum, at any depth. Unknown fields are kept, an optional field may be `null`, and a field
+    /// that can be `null` may be missing. To accept any JSON, use
+    /// [`from_raw`](Self::from_raw).
+    #[inline]
+    fn try_from(json: Value) -> Result<Self, crate::error::ParseJsonError> {
+        crate::wire::try_from_value(&json)
+    }
+}
+
+/// Converts into the matching variant. If there is none, the value becomes `Unknown`, which serializes
+/// to the same JSON as the original.
+impl From<BetaMcpToolResultImageBlockSource> for BetaMcpToolResultImageBlockParamSource {
+    #[inline]
+    fn from(value: BetaMcpToolResultImageBlockSource) -> Self {
+        match value {
+            BetaMcpToolResultImageBlockSource::Base64(value) => Self::Base64(value),
+            BetaMcpToolResultImageBlockSource::Unknown(value) => {
+                crate::wire::from_value(value.as_json().clone())
+            }
+        }
     }
 }
 

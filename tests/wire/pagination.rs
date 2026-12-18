@@ -129,7 +129,7 @@ async fn next_page_by_hand_walks_to_the_last_page() {
     assert_eq!(first.data.len(), 1);
     assert!(first.has_next_page());
     assert_eq!(first.next_cursor(), Some("c1"));
-    assert_eq!(first.field(LIST.next_field), Some("c1".into()));
+    assert_eq!(serde_json::to_value(&first).unwrap()[LIST.next_field], "c1");
     let second = first
         .next_page()
         .expect("a next page")

@@ -110,12 +110,11 @@ impl MemoryStores {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::memory_stores::MemoryStoreUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let memory_store = client
-    ///     .beta()
-    ///     .memory_stores()
-    ///     .update("memory_store_id")
-    ///     .await?;
+    /// let params = MemoryStoreUpdateParams::new("memory_store_id").name("name");
+    /// let memory_store = client.beta().memory_stores().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```

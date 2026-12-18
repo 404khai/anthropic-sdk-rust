@@ -109,12 +109,11 @@ impl Deployments {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::deployments::DeploymentUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let deployment = client
-    ///     .beta()
-    ///     .deployments()
-    ///     .update("depl_011CZkZcDH3vPqd7xnEfwTai")
-    ///     .await?;
+    /// let params = DeploymentUpdateParams::new("depl_011CZkZcDH3vPqd7xnEfwTai").name("name");
+    /// let deployment = client.beta().deployments().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```

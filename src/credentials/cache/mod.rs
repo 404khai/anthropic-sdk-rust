@@ -200,7 +200,7 @@ impl TokenCache {
 
     /// Calls the source for this request alone.
     async fn own_token(&self, client: &Client) -> Answer {
-        let mut token = fetch(&self.source, TokenRequest::new(client)).await?;
+        let mut token = self.fetch_own(TokenRequest::new(client)).await?;
         // The source may have cached a token that the API rejected.
         let is_refused = self.state().is_refused(&token);
         if is_refused {
@@ -208,10 +208,22 @@ impl TokenCache {
                 refused: Some(token),
                 ..TokenRequest::new(client)
             };
-            token = fetch(&self.source, request).await?;
+            token = self.fetch_own(request).await?;
         }
         self.store(&token, is_refused);
         Ok(token)
+    }
+
+    /// Calls the user's own token or key function, and gives up after two minutes.
+    /// Logins never come here: they refresh in `new_refresh`, which waits longer.
+    async fn fetch_own(&self, request: TokenRequest) -> Answer {
+        let sleep = request.client().async_sleep();
+        let call = with_deadline(fetch(&self.source, request), &sleep, REFRESH_TIMEOUT);
+        // Boxed, because rustc refuses a program whose futures are nested too deeply, and this one is
+        // inside the future of every call.
+        Box::pin(call)
+            .await
+            .unwrap_or_else(|DeadlinePassed| Err(timed_out(REFRESH_TIMEOUT)))
     }
 
     /// Returns the current token, or waits for a refresh.
@@ -305,7 +317,7 @@ impl TokenCache {
             let answer = match with_deadline(call, &sleep, limit).await {
                 Ok(Ok(answer)) => answer,
                 Ok(Err(_panic)) => return Outcome::Panicked,
-                Err(DeadlinePassed) => Err(Arc::new(CallError::attempt_timeout("", limit)) as _),
+                Err(DeadlinePassed) => Err(timed_out(limit)),
             };
             if let Ok(token) = &answer
                 && let Some(cache) = running.0.upgrade()
@@ -415,6 +427,10 @@ async fn fetch(source: &SharedCredentials, request: TokenRequest) -> Answer {
         .and_then(AccessToken::validated)
         .map(Arc::new)
         .map_err(SharedError::from)
+}
+
+fn timed_out(limit: Duration) -> SharedError {
+    Arc::new(CallError::attempt_timeout("", limit))
 }
 
 /// Whether the token is valid for longer than `time`.

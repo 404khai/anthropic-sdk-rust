@@ -40,7 +40,7 @@ pub(crate) fn written(value: &impl Serialize) -> Value {
 
 pub(crate) fn reads_back<T>(json: &Value) -> T
 where
-    T: DeserializeOwned + Serialize + Clone + PartialEq + Debug,
+    T: DeserializeOwned + Serialize + Clone + PartialEq + Debug + Send + Sync + 'static,
 {
     let value: T = read(json);
     assert_eq!(written(&value), *json);
@@ -126,11 +126,10 @@ macro_rules! reply {
         fn $test() {
             use crate::support::*;
             let example = with_later_field($example);
-            let value: $type = reads_back(&example);
-            assert_eq!(value.extra_fields().keys().collect::<Vec<_>>(), [LATER]);
+            reads_back::<$type>(&example);
             for (key, other, changed) in variations(&example) {
                 if let (Some(value), Some(_)) = (checked::<$type>(&key, &changed), other) {
-                    assert!(value.field(&key).is_some(), "{changed}");
+                    assert!(written(&value).get(&key).is_some(), "{changed}");
                 }
             }
         }
@@ -145,7 +144,6 @@ macro_rules! request {
             use crate::support::*;
             let example = with_later_field($example);
             let value: $type = reads_back(&example);
-            assert_eq!(value.extra_fields().keys().collect::<Vec<_>>(), [LATER]);
             assert_eq!(written(&value.extra_field(LATER, 1))[LATER], 1);
             for (key, _, changed) in variations(&example) {
                 match serde_json::from_value::<$type>(changed.clone()) {
@@ -172,12 +170,11 @@ macro_rules! kinds {
                 let value: Union = reads_back(&example);
                 assert!(!matches!(value, Union::Unknown(_)), "{example}");
                 assert_eq!(value.kind(), example[$tag]);
-                assert_eq!(value.field(LATER).as_ref(), example.get(LATER));
             }
             let later = serde_json::json!({ $tag: LATER, "detail": { "n": 1 } });
             let value: Union = reads_back(&later);
             assert!(matches!(value, Union::Unknown(_)), "{value:?}");
-            assert_eq!((value.kind(), value.field("detail").as_ref()), (LATER, later.get("detail")));
+            assert_eq!(value.kind(), LATER);
         }
     };
 }
@@ -243,6 +240,40 @@ macro_rules! converts {
                 let converted = <$type>::from(read::<$from>(&json($given)));
                 assert_eq!(written(&converted), json($expected), "from {}", $given);
             )*
+        }
+    };
+}
+
+/// Each JSON has fields that the type before it does not name, and that the converted value holds as its own.
+macro_rules! adopts {
+    ($test:ident, $type:ty $(, ($from:ty, $given:literal $(,)?))* $(,)?) => {
+        #[test]
+        fn $test() {
+            use crate::support::*;
+            $(
+                let converted = <$type>::from(read::<$from>(&json($given)));
+                let shown = format!("{converted:?}");
+                assert!(!shown.contains("extra_fields: "), "{shown}");
+            )*
+        }
+    };
+}
+
+/// A union with a list of text blocks: the strings "a" and "b" become this JSON.
+macro_rules! collects {
+    ($test:ident, $type:ty, $expected:literal $(,)?) => {
+        #[test]
+        fn $test() {
+            use crate::support::*;
+            let texts = ["a", "b"];
+            let lists: [$type; 3] = [
+                texts.into(),
+                texts.to_vec().into(),
+                texts.into_iter().collect(),
+            ];
+            for list in lists {
+                assert_eq!(written(&list), json($expected));
+            }
         }
     };
 }

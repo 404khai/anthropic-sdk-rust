@@ -92,16 +92,20 @@ impl Configuration {
     /// `POST /v1/organizations/claude_code/managed_settings/configuration`
     ///
     /// ```no_run
-    /// use anthropic::types::beta::organization::claude_code::managed_settings::configuration::ConfigurationUpdateParams;
+    /// use anthropic::types::beta::organization::claude_code::managed_settings::configuration::{
+    ///     BetaClaudeCodeManagedSettingsModeParam, ConfigurationUpdateParams,
+    /// };
     ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = ConfigurationUpdateParams::new()
+    ///     .mode(BetaClaudeCodeManagedSettingsModeParam::organization());
     /// let claude_code_managed_settings_configuration = client
     ///     .beta()
     ///     .organization()
     ///     .claude_code()
     ///     .managed_settings()
     ///     .configuration()
-    ///     .update(ConfigurationUpdateParams::new())
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

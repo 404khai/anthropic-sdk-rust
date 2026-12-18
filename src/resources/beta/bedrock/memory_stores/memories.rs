@@ -116,6 +116,7 @@ impl Memories {
     /// let params = BedrockMemoryUpdateParams::builder()
     ///     .memory_store_id("memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd")
     ///     .memory_id("mem_011CZkZ9X2dpNyB6YbtxvB6e")
+    ///     .content("content")
     ///     .build();
     /// let memory = Bedrock::new(client.clone())
     ///     .memory_stores()

@@ -507,7 +507,7 @@ impl BetaRequestMcpToolResultBlockParam {
     /// Appends to [`content`](field@Self::content). If the field is a string, even an empty one, it
     /// becomes the first item.
     #[must_use]
-    pub fn add_block(mut self, value: impl Into<BetaTextBlockParam>) -> Self {
+    pub fn add_block(mut self, value: impl Into<BetaMcpToolResultContentParam>) -> Self {
         self.content
             .get_or_insert_with(|| BetaRequestMcpToolResultBlockParamContent::Blocks(Vec::new()))
             .push(value);
@@ -569,7 +569,7 @@ pub enum BetaRequestMcpToolResultBlockParamContent {
     /// A JSON string.
     Text(String),
     /// A JSON array.
-    Blocks(Vec<BetaTextBlockParam>),
+    Blocks(Vec<BetaMcpToolResultContentParam>),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -587,7 +587,7 @@ impl BetaRequestMcpToolResultBlockParamContent {
     }
 
     /// Appends an item. If `self` is a string, even an empty one, it becomes the first item.
-    pub fn push(&mut self, value: impl Into<BetaTextBlockParam>) {
+    pub fn push(&mut self, value: impl Into<BetaMcpToolResultContentParam>) {
         let value = value.into();
         match self {
             Self::Blocks(list) => list.push(value),
@@ -632,7 +632,7 @@ impl From<Value> for BetaRequestMcpToolResultBlockParamContent {
     }
 }
 
-impl<T: Into<BetaTextBlockParam>, const N: usize> From<[T; N]>
+impl<T: Into<BetaMcpToolResultContentParam>, const N: usize> From<[T; N]>
     for BetaRequestMcpToolResultBlockParamContent
 {
     fn from(values: [T; N]) -> Self {
@@ -640,14 +640,18 @@ impl<T: Into<BetaTextBlockParam>, const N: usize> From<[T; N]>
     }
 }
 
-impl<T: Into<BetaTextBlockParam>> From<Vec<T>> for BetaRequestMcpToolResultBlockParamContent {
+impl<T: Into<BetaMcpToolResultContentParam>> From<Vec<T>>
+    for BetaRequestMcpToolResultBlockParamContent
+{
     #[inline]
     fn from(values: Vec<T>) -> Self {
         Self::Blocks(values.into_iter().map(Into::into).collect())
     }
 }
 
-impl<T: Into<BetaTextBlockParam>> FromIterator<T> for BetaRequestMcpToolResultBlockParamContent {
+impl<T: Into<BetaMcpToolResultContentParam>> FromIterator<T>
+    for BetaRequestMcpToolResultBlockParamContent
+{
     fn from_iter<I: IntoIterator<Item = T>>(values: I) -> Self {
         Self::Blocks(values.into_iter().map(Into::into).collect())
     }
@@ -677,8 +681,8 @@ crate::optional::values!(BetaRequestMcpToolResultBlockParamContent);
 /// `tool` is a reference to a tool (or MCP toolset) declared in the request's `tools`. Under the `inline-tools-2026-09-15`
 /// beta it may instead be a reference to a tool defined earlier in `messages`, or a `tool_definition`
 /// object that carries an inline tool definition in `definition` (the same object a `tools` entry holds).
-/// An `mcp_toolset` definition also requires the `mcp-client-2026-09-15` beta. The tool is offered to
-/// the model from this point in the conversation onward.
+/// An `mcp_toolset` definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
+/// offered to the model from this point in the conversation onward.
 ///
 /// On the wire: a JSON object with `"type": "tool_addition"`.
 #[derive(Clone, Object)]
@@ -754,7 +758,7 @@ pub enum BetaRequestToolAdditionBlockTool {
     #[wire("mcp_toolset_reference")]
     McpToolsetReference(BetaToolChangeMcpToolsetReference),
     /// A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset
-    /// included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta.
+    /// included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta.
     ///
     /// `"type": "tool_definition"`
     #[wire("tool_definition")]
@@ -787,7 +791,7 @@ impl BetaRequestToolAdditionBlockTool {
     /// Creates a value whose `type` field is `tool_definition`.
     ///
     /// A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset
-    /// included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta.
+    /// included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta.
     #[must_use]
     pub fn tool_definition(definition: impl Into<BetaToolUnion>) -> Self {
         Self::ToolDefinition(BetaToolChangeToolDefinitionParam::new(definition))

@@ -101,12 +101,12 @@ impl Vaults {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::vaults::VaultUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let vault = client
-    ///     .beta()
-    ///     .vaults()
-    ///     .update("vlt_011CZkZDLs7fYzm1hXNPeRjv")
-    ///     .await?;
+    /// let params =
+    ///     VaultUpdateParams::new("vlt_011CZkZDLs7fYzm1hXNPeRjv").display_name("Example vault");
+    /// let vault = client.beta().vaults().update(params).await?;
     /// # Ok(())
     /// # }
     /// ```

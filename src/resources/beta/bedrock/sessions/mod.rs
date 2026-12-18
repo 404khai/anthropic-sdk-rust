@@ -128,12 +128,17 @@ impl Sessions {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
-    /// use anthropic::resources::beta::bedrock::Bedrock;
+    /// use anthropic::{
+    ///     resources::beta::bedrock::Bedrock,
+    ///     types::beta::bedrock::sessions::BedrockSessionUpdateParams,
+    /// };
     ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params =
+    ///     BedrockSessionUpdateParams::new("sesn_011CZkZAtmR3yMPDzynEDxu7").title("Claim 2291");
     /// let managed_agents_bedrock_session = Bedrock::new(client.clone())
     ///     .sessions()
-    ///     .update("sesn_011CZkZAtmR3yMPDzynEDxu7")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

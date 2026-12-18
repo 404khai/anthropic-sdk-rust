@@ -420,30 +420,10 @@ pub struct BetaWebhookEvent {
 #[wire(reply, by = "type")]
 #[non_exhaustive]
 pub enum BetaWebhookEventData {
-    /// `"type": "session.created"`
-    #[doc(alias = "session.created")]
-    #[wire("session.created")]
-    SessionCreated(BetaWebhookSessionCreatedEventData),
-    /// `"type": "session.pending"`
-    #[doc(alias = "session.pending")]
-    #[wire("session.pending")]
-    SessionPending(BetaWebhookSessionPendingEventData),
-    /// `"type": "session.running"`
-    #[doc(alias = "session.running")]
-    #[wire("session.running")]
-    SessionRunning(BetaWebhookSessionRunningEventData),
-    /// `"type": "session.idled"`
-    #[doc(alias = "session.idled")]
-    #[wire("session.idled")]
-    SessionIdled(BetaWebhookSessionIdledEventData),
     /// `"type": "session.requires_action"`
     #[doc(alias = "session.requires_action")]
     #[wire("session.requires_action")]
     SessionRequiresAction(BetaWebhookSessionRequiresActionEventData),
-    /// `"type": "session.archived"`
-    #[doc(alias = "session.archived")]
-    #[wire("session.archived")]
-    SessionArchived(BetaWebhookSessionArchivedEventData),
     /// `"type": "session.deleted"`
     #[doc(alias = "session.deleted")]
     #[wire("session.deleted")]
@@ -636,12 +616,7 @@ impl BetaWebhookEventData {
     #[must_use]
     pub fn kind(&self) -> &str {
         match self {
-            Self::SessionCreated(_) => "session.created",
-            Self::SessionPending(_) => "session.pending",
-            Self::SessionRunning(_) => "session.running",
-            Self::SessionIdled(_) => "session.idled",
             Self::SessionRequiresAction(_) => "session.requires_action",
-            Self::SessionArchived(_) => "session.archived",
             Self::SessionDeleted(_) => "session.deleted",
             Self::SessionStatusRescheduled(_) => "session.status_rescheduled",
             Self::SessionStatusRunStarted(_) => "session.status_run_started",
@@ -703,12 +678,7 @@ impl BetaWebhookEventData {
     #[inline]
     pub fn id(&self) -> Option<&str> {
         match self {
-            Self::SessionCreated(value) => Some(value.id.as_str()),
-            Self::SessionPending(value) => Some(value.id.as_str()),
-            Self::SessionRunning(value) => Some(value.id.as_str()),
-            Self::SessionIdled(value) => Some(value.id.as_str()),
             Self::SessionRequiresAction(value) => Some(value.id.as_str()),
-            Self::SessionArchived(value) => Some(value.id.as_str()),
             Self::SessionDeleted(value) => Some(value.id.as_str()),
             Self::SessionStatusRescheduled(value) => Some(value.id.as_str()),
             Self::SessionStatusRunStarted(value) => Some(value.id.as_str()),
@@ -765,12 +735,7 @@ impl BetaWebhookEventData {
     #[inline]
     pub fn organization_id(&self) -> Option<&str> {
         match self {
-            Self::SessionCreated(value) => Some(value.organization_id.as_str()),
-            Self::SessionPending(value) => Some(value.organization_id.as_str()),
-            Self::SessionRunning(value) => Some(value.organization_id.as_str()),
-            Self::SessionIdled(value) => Some(value.organization_id.as_str()),
             Self::SessionRequiresAction(value) => Some(value.organization_id.as_str()),
-            Self::SessionArchived(value) => Some(value.organization_id.as_str()),
             Self::SessionDeleted(value) => Some(value.organization_id.as_str()),
             Self::SessionStatusRescheduled(value) => Some(value.organization_id.as_str()),
             Self::SessionStatusRunStarted(value) => Some(value.organization_id.as_str()),
@@ -829,12 +794,7 @@ impl BetaWebhookEventData {
     #[inline]
     pub fn session_id(&self) -> Option<&str> {
         match self {
-            Self::SessionCreated(value) => Some(value.session_id.as_str()),
-            Self::SessionPending(value) => Some(value.session_id.as_str()),
-            Self::SessionRunning(value) => Some(value.session_id.as_str()),
-            Self::SessionIdled(value) => Some(value.session_id.as_str()),
             Self::SessionRequiresAction(value) => Some(value.session_id.as_str()),
-            Self::SessionArchived(value) => Some(value.session_id.as_str()),
             Self::SessionDeleted(value) => value.session_id.as_deref(),
             Self::SessionStatusRescheduled(value) => value.session_id.as_deref(),
             Self::SessionStatusRunStarted(value) => value.session_id.as_deref(),
@@ -858,12 +818,7 @@ impl BetaWebhookEventData {
     #[inline]
     pub fn workspace_id(&self) -> Option<&str> {
         match self {
-            Self::SessionCreated(value) => Some(value.workspace_id.as_str()),
-            Self::SessionPending(value) => Some(value.workspace_id.as_str()),
-            Self::SessionRunning(value) => Some(value.workspace_id.as_str()),
-            Self::SessionIdled(value) => Some(value.workspace_id.as_str()),
             Self::SessionRequiresAction(value) => Some(value.workspace_id.as_str()),
-            Self::SessionArchived(value) => Some(value.workspace_id.as_str()),
             Self::SessionDeleted(value) => Some(value.workspace_id.as_str()),
             Self::SessionStatusRescheduled(value) => Some(value.workspace_id.as_str()),
             Self::SessionStatusRunStarted(value) => Some(value.workspace_id.as_str()),
@@ -1101,45 +1056,10 @@ impl BetaWebhookEventData {
     }
 }
 
-impl From<BetaWebhookSessionCreatedEventData> for BetaWebhookEventData {
-    #[inline]
-    fn from(value: BetaWebhookSessionCreatedEventData) -> Self {
-        Self::SessionCreated(value)
-    }
-}
-
-impl From<BetaWebhookSessionPendingEventData> for BetaWebhookEventData {
-    #[inline]
-    fn from(value: BetaWebhookSessionPendingEventData) -> Self {
-        Self::SessionPending(value)
-    }
-}
-
-impl From<BetaWebhookSessionRunningEventData> for BetaWebhookEventData {
-    #[inline]
-    fn from(value: BetaWebhookSessionRunningEventData) -> Self {
-        Self::SessionRunning(value)
-    }
-}
-
-impl From<BetaWebhookSessionIdledEventData> for BetaWebhookEventData {
-    #[inline]
-    fn from(value: BetaWebhookSessionIdledEventData) -> Self {
-        Self::SessionIdled(value)
-    }
-}
-
 impl From<BetaWebhookSessionRequiresActionEventData> for BetaWebhookEventData {
     #[inline]
     fn from(value: BetaWebhookSessionRequiresActionEventData) -> Self {
         Self::SessionRequiresAction(value)
-    }
-}
-
-impl From<BetaWebhookSessionArchivedEventData> for BetaWebhookEventData {
-    #[inline]
-    fn from(value: BetaWebhookSessionArchivedEventData) -> Self {
-        Self::SessionArchived(value)
     }
 }
 
@@ -1611,30 +1531,6 @@ pub struct BetaWebhookMemoryStoreDeletedEventData {
     pub(crate) rest: Rest,
 }
 
-/// Carried by the [`BetaWebhookEventData::SessionArchived`] variant.
-///
-/// On the wire: a JSON object with `"type": "session.archived"`.
-///
-/// [`BetaWebhookEventData::SessionArchived`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionArchived
-#[deprecated(note = "This event is never sent. Use `session.status_terminated` instead.")]
-#[derive(Clone, Object)]
-#[wire(reply, tag = "session.archived")]
-#[non_exhaustive]
-pub struct BetaWebhookSessionArchivedEventData {
-    /// ID of the resource named by the prefix of `type`.
-    #[deprecated(
-        note = "Use the field named for the event's resource instead, such as `session_id` on a session event."
-    )]
-    pub id: String,
-    /// The `organization_id` field.
-    pub organization_id: String,
-    /// ID of the session that triggered the event.
-    pub session_id: String,
-    /// The `workspace_id` field.
-    pub workspace_id: String,
-    pub(crate) rest: Rest,
-}
-
 /// Carried by the [`BetaWebhookEventData::SessionBudgetReached`] variant.
 ///
 /// On the wire: a JSON object with `"type": "session.budget_reached"`.
@@ -1653,30 +1549,6 @@ pub struct BetaWebhookSessionBudgetReachedEventData {
     pub organization_id: String,
     /// ID of the session that triggered the event.
     pub session_id: Option<String>,
-    /// The `workspace_id` field.
-    pub workspace_id: String,
-    pub(crate) rest: Rest,
-}
-
-/// Carried by the [`BetaWebhookEventData::SessionCreated`] variant.
-///
-/// On the wire: a JSON object with `"type": "session.created"`.
-///
-/// [`BetaWebhookEventData::SessionCreated`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionCreated
-#[deprecated(note = "This event is never sent, and nothing replaces it.")]
-#[derive(Clone, Object)]
-#[wire(reply, tag = "session.created")]
-#[non_exhaustive]
-pub struct BetaWebhookSessionCreatedEventData {
-    /// ID of the resource named by the prefix of `type`.
-    #[deprecated(
-        note = "Use the field named for the event's resource instead, such as `session_id` on a session event."
-    )]
-    pub id: String,
-    /// The `organization_id` field.
-    pub organization_id: String,
-    /// ID of the session that triggered the event.
-    pub session_id: String,
     /// The `workspace_id` field.
     pub workspace_id: String,
     pub(crate) rest: Rest,
@@ -1705,30 +1577,6 @@ pub struct BetaWebhookSessionDeletedEventData {
     pub(crate) rest: Rest,
 }
 
-/// Carried by the [`BetaWebhookEventData::SessionIdled`] variant.
-///
-/// On the wire: a JSON object with `"type": "session.idled"`.
-///
-/// [`BetaWebhookEventData::SessionIdled`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionIdled
-#[deprecated(note = "This event is never sent. Use `session.status_idled` instead.")]
-#[derive(Clone, Object)]
-#[wire(reply, tag = "session.idled")]
-#[non_exhaustive]
-pub struct BetaWebhookSessionIdledEventData {
-    /// ID of the resource named by the prefix of `type`.
-    #[deprecated(
-        note = "Use the field named for the event's resource instead, such as `session_id` on a session event."
-    )]
-    pub id: String,
-    /// The `organization_id` field.
-    pub organization_id: String,
-    /// ID of the session that triggered the event.
-    pub session_id: String,
-    /// The `workspace_id` field.
-    pub workspace_id: String,
-    pub(crate) rest: Rest,
-}
-
 /// Carried by the [`BetaWebhookEventData::SessionOutcomeEvaluationEnded`] variant.
 ///
 /// On the wire: a JSON object with `"type": "session.outcome_evaluation_ended"`.
@@ -1752,30 +1600,6 @@ pub struct BetaWebhookSessionOutcomeEvaluationEndedEventData {
     pub(crate) rest: Rest,
 }
 
-/// Carried by the [`BetaWebhookEventData::SessionPending`] variant.
-///
-/// On the wire: a JSON object with `"type": "session.pending"`.
-///
-/// [`BetaWebhookEventData::SessionPending`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionPending
-#[deprecated(note = "This event is never sent, and nothing replaces it.")]
-#[derive(Clone, Object)]
-#[wire(reply, tag = "session.pending")]
-#[non_exhaustive]
-pub struct BetaWebhookSessionPendingEventData {
-    /// ID of the resource named by the prefix of `type`.
-    #[deprecated(
-        note = "Use the field named for the event's resource instead, such as `session_id` on a session event."
-    )]
-    pub id: String,
-    /// The `organization_id` field.
-    pub organization_id: String,
-    /// ID of the session that triggered the event.
-    pub session_id: String,
-    /// The `workspace_id` field.
-    pub workspace_id: String,
-    pub(crate) rest: Rest,
-}
-
 /// Carried by the [`BetaWebhookEventData::SessionRequiresAction`] variant.
 ///
 /// On the wire: a JSON object with `"type": "session.requires_action"`.
@@ -1785,30 +1609,6 @@ pub struct BetaWebhookSessionPendingEventData {
 #[wire(reply, tag = "session.requires_action")]
 #[non_exhaustive]
 pub struct BetaWebhookSessionRequiresActionEventData {
-    /// ID of the resource named by the prefix of `type`.
-    #[deprecated(
-        note = "Use the field named for the event's resource instead, such as `session_id` on a session event."
-    )]
-    pub id: String,
-    /// The `organization_id` field.
-    pub organization_id: String,
-    /// ID of the session that triggered the event.
-    pub session_id: String,
-    /// The `workspace_id` field.
-    pub workspace_id: String,
-    pub(crate) rest: Rest,
-}
-
-/// Carried by the [`BetaWebhookEventData::SessionRunning`] variant.
-///
-/// On the wire: a JSON object with `"type": "session.running"`.
-///
-/// [`BetaWebhookEventData::SessionRunning`]: variant@crate::types::beta::webhooks::BetaWebhookEventData::SessionRunning
-#[deprecated(note = "This event is never sent. Use `session.status_run_started` instead.")]
-#[derive(Clone, Object)]
-#[wire(reply, tag = "session.running")]
-#[non_exhaustive]
-pub struct BetaWebhookSessionRunningEventData {
     /// ID of the resource named by the prefix of `type`.
     #[deprecated(
         note = "Use the field named for the event's resource instead, such as `session_id` on a session event."

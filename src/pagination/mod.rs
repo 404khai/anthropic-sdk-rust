@@ -162,13 +162,6 @@ impl<T> Page<T> {
         self.fields.get("data_refreshed_at")?.as_str()?.parse().ok()
     }
 
-    /// Returns a field of the response other than the items, by name, as JSON, or `None` if it is
-    /// missing. For the items, use [`data`](Self::data).
-    #[must_use]
-    pub fn field(&self, name: &str) -> Option<Value> {
-        self.fields.get(name).cloned()
-    }
-
     /// Returns the status of the response. It can be compared with a number: `status() == 200`.
     #[must_use]
     pub fn status(&self) -> http::StatusCode {

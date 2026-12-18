@@ -490,7 +490,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `allowed_callers` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn allowed_callers(&self) -> Option<Cow<'_, [BetaAllowedCaller]>> {
@@ -579,7 +579,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `input_examples` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn input_examples(&self) -> Option<Cow<'_, [Value]>> {
@@ -642,7 +642,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `cache_control` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn cache_control(&self) -> Option<Cow<'_, BetaCacheControl>> {
@@ -746,7 +746,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `allowed_domains` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn allowed_domains(&self) -> Option<Cow<'_, [String]>> {
@@ -796,7 +796,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `blocked_domains` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn blocked_domains(&self) -> Option<Cow<'_, [String]>> {
@@ -866,7 +866,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `user_location` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn user_location(&self) -> Option<Cow<'_, BetaUserLocation>> {
@@ -884,7 +884,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `citations` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn citations(&self) -> Option<Cow<'_, BetaCitationsConfigParam>> {
@@ -921,7 +921,7 @@ impl BetaResponseToolUnion {
     /// Returns the variant's `url_sources` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn url_sources(&self) -> Option<Cow<'_, BetaWebFetchUrlSources>> {

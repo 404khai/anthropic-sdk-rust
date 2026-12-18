@@ -241,7 +241,7 @@ impl BetaManagedAgentsSessionThreadAgentEntry {
     /// Returns the variant's `execution_identity` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn execution_identity(&self) -> Option<Cow<'_, BetaManagedAgentsExecutionIdentity>> {
@@ -258,7 +258,7 @@ impl BetaManagedAgentsSessionThreadAgentEntry {
     /// Returns the variant's `mcp_servers` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn mcp_servers(&self) -> Option<Cow<'_, [BetaManagedAgentsMcpServer]>> {
@@ -275,7 +275,7 @@ impl BetaManagedAgentsSessionThreadAgentEntry {
     /// Returns the variant's `model` field, or `None` if there is none or the field has a different type.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn model(&self) -> Option<Cow<'_, BetaManagedAgentsModelConfig>> {
@@ -306,7 +306,7 @@ impl BetaManagedAgentsSessionThreadAgentEntry {
     /// Returns the variant's `skills` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn skills(&self) -> Option<Cow<'_, [BetaManagedAgentsSkill]>> {
@@ -337,7 +337,7 @@ impl BetaManagedAgentsSessionThreadAgentEntry {
     /// Returns the variant's `tools` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn tools(&self) -> Option<Cow<'_, [BetaManagedAgentsAgentTool]>> {
@@ -1103,7 +1103,7 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
     /// Returns the variant's `evaluated_permission` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn evaluated_permission(
@@ -1125,7 +1125,7 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
     /// Returns the variant's `evaluation` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn evaluation(&self) -> Option<Cow<'_, BetaManagedAgentsAgentToolEvaluation>> {
@@ -1143,7 +1143,7 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
     /// Returns the variant's `stop_details` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn stop_details(&self) -> Option<Cow<'_, BetaManagedAgentsSessionStopDetails>> {
@@ -1242,7 +1242,7 @@ impl BetaManagedAgentsStreamSessionThreadEvents {
     /// Returns the variant's `budget` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn budget(&self) -> Option<Cow<'_, BetaManagedAgentsBudget>> {

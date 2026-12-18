@@ -123,12 +123,15 @@ impl Workspaces {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::organization::workspaces::WorkspaceUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = WorkspaceUpdateParams::new("workspace_id").name("Workspace Name");
     /// let workspace = client
     ///     .beta()
     ///     .organization()
     ///     .workspaces()
-    ///     .update("workspace_id")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

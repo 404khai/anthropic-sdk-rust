@@ -162,7 +162,7 @@ impl BetaGoogleManagedCmekControl {
     /// Returns the variant's `retired_keys` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn retired_keys(&self) -> Option<Cow<'_, [BetaGoogleManagedRetiredKey]>> {
@@ -723,7 +723,7 @@ impl BetaGoogleManagedStorageControl {
     /// Returns the variant's `retired_buckets` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn retired_buckets(&self) -> Option<Cow<'_, [BetaGoogleManagedRetiredBucket]>> {
@@ -1342,7 +1342,7 @@ impl BetaGoogleManagedStorageRegionStatus {
     /// Returns the variant's `effective_bucket` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn effective_bucket(&self) -> Option<Cow<'_, BetaGoogleManagedBucketReference>> {
@@ -1361,7 +1361,7 @@ impl BetaGoogleManagedStorageRegionStatus {
     /// Returns the variant's `failed_checks` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn failed_checks(&self) -> Option<Cow<'_, [BetaGoogleManagedStorageFailedCheck]>> {

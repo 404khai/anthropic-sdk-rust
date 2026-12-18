@@ -239,7 +239,7 @@ impl BetaManagedAgentsAgentToolConfig {
     /// Returns the variant's `permission_policy` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn permission_policy(&self) -> Option<Cow<'_, BetaManagedAgentsPermissionPolicy>> {
@@ -261,7 +261,7 @@ impl BetaManagedAgentsAgentToolConfig {
     /// Returns the variant's `allowed_domains` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn allowed_domains(&self) -> Option<Cow<'_, [String]>> {
@@ -278,7 +278,7 @@ impl BetaManagedAgentsAgentToolConfig {
     /// Returns the variant's `blocked_domains` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn blocked_domains(&self) -> Option<Cow<'_, [String]>> {
@@ -524,7 +524,7 @@ impl BetaManagedAgentsAgentToolConfigParams {
     /// Returns the variant's `permission_policy` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     ///
     /// To set the field, call the setter on the variant's struct, which converts into this enum.
     #[must_use]
@@ -548,7 +548,7 @@ impl BetaManagedAgentsAgentToolConfigParams {
     /// Returns the variant's `allowed_domains` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     ///
     /// To set the field, call the setter on the variant's struct, which converts into this enum.
     #[must_use]
@@ -567,7 +567,7 @@ impl BetaManagedAgentsAgentToolConfigParams {
     /// Returns the variant's `blocked_domains` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     ///
     /// To set the field, call the setter on the variant's struct, which converts into this enum.
     #[must_use]

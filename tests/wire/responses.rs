@@ -3,6 +3,8 @@
 
 //! Successful responses.
 
+use std::time::Duration;
+
 use anthropic::{CallError, StreamError};
 
 use super::*;
@@ -57,6 +59,85 @@ async fn raw_gives_the_head_and_then_the_body_in_any_form() {
     assert_eq!(recorded.len(), 5);
     // Announced like the plain method's call.
     assert_eq!(recorded[0].header("accept"), Some(ACCEPT));
+}
+
+#[tokio::test]
+async fn a_body_that_the_server_cuts_off_is_incomplete() {
+    use anthropic::{
+        Error,
+        streaming::{ByteStream, EventStream, JsonlStream},
+    };
+    use serde_json::Value;
+
+    fn short_of_its_length(body: &'static str) -> Step {
+        let length = leak((body.len() + 1).to_string());
+        Step::Partial {
+            status: 200,
+            headers: vec![("content-length", length)].leak(),
+            first: body,
+            stall: Duration::ZERO,
+        }
+    }
+    fn without_the_last_chunk(body: &'static str) -> Step {
+        Step::Chunked {
+            status: 200,
+            headers: &[],
+            chunks: vec![body].leak(),
+            gap: Duration::ZERO,
+            complete: false,
+        }
+    }
+
+    // Each body is whole in its own format, so that only the connection shows the cut.
+    let bodies = ["1", leak(event("tick", "1")), "1\n", "bytes"];
+    for cut_off in [short_of_its_length, without_the_last_chunk] {
+        let (base_url, handle) = serve_steps(bodies.map(cut_off).into());
+        let client = wire_client(&base_url, 0);
+
+        let json = client.get::<Value>("/x").await;
+        let events = client
+            .get::<EventStream<Value>>("/x")
+            .await
+            .expect("a head");
+        let events = events.try_collect::<Vec<_>>().await;
+        let lines = client
+            .get::<JsonlStream<Value>>("/x")
+            .await
+            .expect("a head");
+        let lines = lines.try_collect::<Vec<_>>().await;
+        let bytes = client.get::<ByteStream>("/x").await.expect("a head");
+        let bytes = bytes.bytes().await;
+
+        let errors: [Error; 4] = [
+            json.expect_err("JSON").into(),
+            events.expect_err("events").into(),
+            lines.expect_err("lines").into(),
+            bytes.expect_err("bytes").into(),
+        ];
+        for error in errors {
+            assert!(
+                matches!(&error, Error::Connection(e) if e.is_incomplete_body()),
+                "{error:?}"
+            );
+        }
+        assert_eq!(finish(handle).await.len(), 4);
+    }
+}
+
+#[tokio::test]
+async fn a_reply_keeps_the_headers_that_have_accessors() {
+    let headers = RESPONSE_HEADERS.map(|name| (name, name));
+    let answer = ok().header(REQUEST_ID_HEADER, "req_kept").headers(&headers);
+    let (base_url, handle) = serve(vec![answer]);
+
+    let kept = headers_of_reply(&wire_client(&base_url, 0)).await;
+
+    assert_eq!(kept[0].as_deref(), Some("req_kept"));
+    assert_eq!(
+        kept[1..],
+        RESPONSE_HEADERS.map(|name| Some(name.to_owned()))
+    );
+    assert_eq!(finish(handle).await.len(), 1);
 }
 
 #[tokio::test]

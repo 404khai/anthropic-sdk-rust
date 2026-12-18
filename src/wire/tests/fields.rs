@@ -97,7 +97,7 @@ fn a_field_that_is_missing_or_does_not_fit_is_refused_or_left_empty_and_kept() {
         assert_eq!(refusal::<Reply>(&json), problem);
         let reply: Reply = lenient(&json);
         assert_eq!(problems(&reply), problem);
-        assert_eq!(reply.field(key), value, "{json}");
+        assert_eq!(field(&reply, key), value, "{json}");
         assert_eq!(written(&reply), json);
         assert_eq!(written(&reply.clone()), json);
     }
@@ -311,7 +311,7 @@ fn a_word_that_is_missing_or_no_text_is_refused_like_any_field() {
         assert!(refusal::<Reply>(&json).starts_with("light: "), "{json}");
         let reply: Reply = lenient(&json);
         assert!(matches!(reply.light, Light::Unknown(_)) && reply.light == "");
-        assert_eq!(reply.field("light"), light);
+        assert_eq!(field(&reply, "light"), light);
         assert_eq!(written(&reply), json);
         crate::wire::validate(reply.view()).unwrap_err();
     }
@@ -422,12 +422,15 @@ fn fields_without_a_name_are_kept_and_found() {
     let json = with("later", Some(json!({ "n": [1] })));
     let reply: Reply = read(&json);
     assert_eq!(problems(&reply), "");
-    assert_eq!(reply.extra_fields().len(), 1);
-    assert_eq!(reply.field("later"), Some(json!({ "n": [1] })));
-    assert_eq!(reply.field("inner"), Some(json!({ "n": 1 })));
-    assert_eq!(reply.field("type"), Some(json!("reply")));
-    assert_eq!(reply.field("note"), Some(json!(null)));
-    assert_eq!((reply.field("label"), reply.field("nothing")), (None, None));
+    assert_eq!(reply.rest.unknown_fields().len(), 1);
+    assert_eq!(field(&reply, "later"), Some(json!({ "n": [1] })));
+    assert_eq!(field(&reply, "inner"), Some(json!({ "n": 1 })));
+    assert_eq!(field(&reply, "type"), Some(json!("reply")));
+    assert_eq!(field(&reply, "note"), Some(json!(null)));
+    assert_eq!(
+        (field(&reply, "label"), field(&reply, "nothing")),
+        (None, None)
+    );
     assert_eq!(written(&reply), json);
     assert_ne!(reply, read(&whole()));
     assert_ne!(read::<Reply>(&whole()), reply);

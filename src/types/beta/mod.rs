@@ -261,6 +261,8 @@ pub enum AnthropicBeta {
     Efs2026_10_01,
     /// Wire value: `google-managed-data-controls-2026-09-01`.
     GoogleManagedDataControls2026_09_01,
+    /// Wire value: `mcp-client-2026-11-21`.
+    McpClient2026_11_21,
     /// Wire value: `platform-efs-attestation-2026-11-05`.
     PlatformEfsAttestation2026_11_05,
     /// Wire value: `user-profiles-billing-2026-10-01`.
@@ -338,6 +340,7 @@ impl AnthropicBeta {
             Self::CeProjectTags2026_10_09 => "ce-project-tags-2026-10-09",
             Self::Efs2026_10_01 => "efs-2026-10-01",
             Self::GoogleManagedDataControls2026_09_01 => "google-managed-data-controls-2026-09-01",
+            Self::McpClient2026_11_21 => "mcp-client-2026-11-21",
             Self::PlatformEfsAttestation2026_11_05 => "platform-efs-attestation-2026-11-05",
             Self::UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
             Self::Other(value) => value.0.as_str(),
@@ -401,6 +404,7 @@ impl AnthropicBeta {
             "ce-project-tags-2026-10-09",
             "efs-2026-10-01",
             "google-managed-data-controls-2026-09-01",
+            "mcp-client-2026-11-21",
             "platform-efs-attestation-2026-11-05",
             "user-profiles-billing-2026-10-01",
         ]
@@ -473,6 +477,7 @@ impl AnthropicBeta {
             "google-managed-data-controls-2026-09-01" => {
                 Some(Self::GoogleManagedDataControls2026_09_01)
             }
+            "mcp-client-2026-11-21" => Some(Self::McpClient2026_11_21),
             "platform-efs-attestation-2026-11-05" => Some(Self::PlatformEfsAttestation2026_11_05),
             "user-profiles-billing-2026-10-01" => Some(Self::UserProfilesBilling2026_10_01),
             _ => None,
@@ -843,7 +848,7 @@ pub struct BetaErrorResponse {
     #[wire(lazy)]
     pub error: BetaErrorObject,
     /// The `request_id` field.
-    #[wire(required, getter_name = "request_id_")]
+    #[wire(required)]
     pub request_id: Option<String>,
     pub(crate) rest: Rest,
 }
@@ -1221,7 +1226,6 @@ impl std::fmt::Display for BetaWorkLeaseStateState {
 #[non_exhaustive]
 pub struct BetaApprovalRequiredErrorDetails {
     /// The request field that needs the approval.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1676,7 +1680,6 @@ impl std::fmt::Display for BetaExternalStorageFailedCheckRole {
 #[non_exhaustive]
 pub struct BetaStorageCapacityReachedErrorDetails {
     /// The request field at fault.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1700,7 +1703,6 @@ impl BetaStorageCapacityReachedErrorDetails {
 #[non_exhaustive]
 pub struct BetaStorageChangedConcurrentlyErrorDetails {
     /// The storage setting that changed.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1723,7 +1725,6 @@ impl BetaStorageChangedConcurrentlyErrorDetails {
 #[non_exhaustive]
 pub struct BetaStorageNotAttachableErrorDetails {
     /// The request field at fault.
-    #[wire(getter_name = "field_")]
     pub field: String,
     pub(crate) rest: Rest,
 }
@@ -1750,7 +1751,6 @@ pub struct BetaStorageVerificationFailedErrorDetails {
     #[wire(lazy)]
     pub failed_checks: Vec<BetaExternalStorageFailedCheck>,
     /// The request field at fault. Sent when the refused request is a Workspace's create or update.
-    #[wire(getter_name = "field_")]
     pub field: Option<String>,
     pub(crate) rest: Rest,
 }
@@ -1776,7 +1776,6 @@ impl BetaStorageVerificationFailedErrorDetails {
 pub struct BetaWorkspaceChangedConcurrentlyErrorDetails {
     /// The request field whose change was refused. Other values may be returned. The value is a name
     /// with no data of its own.
-    #[wire(getter_name = "field_")]
     pub field: BetaWorkspaceChangedConcurrentlyField,
     pub(crate) rest: Rest,
 }

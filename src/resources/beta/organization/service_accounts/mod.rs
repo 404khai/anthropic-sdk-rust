@@ -133,12 +133,16 @@ impl ServiceAccounts {
     /// in `update("…")`. Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::organization::service_accounts::ServiceAccountUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params =
+    ///     ServiceAccountUpdateParams::new("service_account_id").description("description");
     /// let service_account = client
     ///     .beta()
     ///     .organization()
     ///     .service_accounts()
-    ///     .update("service_account_id")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

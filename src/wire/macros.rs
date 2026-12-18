@@ -32,21 +32,6 @@ macro_rules! object {
                 &[$($crate::wire::Field::$presence(stringify!($field))$(.$fact($($given)?))*),*],
                 &[$($($crate::wire::Constant::required($constant, $value)$(.$optional())?),+)?],
             ).role(stringify!($role))$(.ignoring($ignored))?;
-
-            /// Returns a field by its JSON name, even if this version of the SDK does not know it.
-            #[inline]
-            #[must_use]
-            pub fn field(&self, name: &str) -> Option<serde_json::Value> {
-                $crate::wire::field($crate::wire::view_of(self), name)
-            }
-
-            /// Returns the fields that this version of the SDK does not know, and those set with
-            /// `extra_field` if the type has it.
-            #[inline]
-            #[must_use]
-            pub fn extra_fields(&self) -> &serde_json::Map<String, serde_json::Value> {
-                self.rest.unknown_fields()
-            }
         }
 
         impl $crate::wire::Object for $name {
@@ -284,14 +269,6 @@ macro_rules! union_enum {
                 members: &[$(stringify!($word),)* $($($member),+),*],
                 accepts_array: $crate::wire::accepts_array::<Self>,
             };
-
-            /// Returns a field of any variant by its JSON name, even if this version of the SDK
-            /// does not know it.
-            #[inline]
-            #[must_use]
-            pub fn field(&self, name: &str) -> Option<serde_json::Value> {
-                $crate::wire::field($crate::wire::Wire::view(self), name)
-            }
         }
 
         impl $crate::wire::Wire for $name {

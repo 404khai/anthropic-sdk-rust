@@ -213,7 +213,10 @@ impl TryFrom<Value> for BetaClaudeTagBundleTargetCreate {
 #[non_exhaustive]
 pub struct BetaClaudeTagDeletedBundleTarget {
     /// The identifier the Bundle Target had.
+    #[deprecated(note = "Use `bundle_target_id` instead. It always has the same value as `id`.")]
     pub id: String,
+    /// The identifier the Bundle Target had.
+    pub bundle_target_id: Option<String>,
     pub(crate) rest: Rest,
 }
 

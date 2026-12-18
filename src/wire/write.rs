@@ -231,7 +231,7 @@ fn serialized_view<'a>(
     (!is_optional || !matches!(view, View::Unset)).then_some(view)
 }
 
-/// Returns the JSON of the field `name`. Called by each type's `field` method.
+/// Returns the JSON of the field `name`.
 pub(crate) fn field(view: View<'_>, name: &str) -> Option<Value> {
     view.try_for_each_entry(|key, value| {
         if key == name {

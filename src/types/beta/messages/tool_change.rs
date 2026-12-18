@@ -180,7 +180,7 @@ pub struct BetaToolChangeToolDefinition {
 }
 
 /// A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset
-/// included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta.
+/// included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta.
 ///
 /// On the wire: a JSON object with `"type": "tool_definition"`.
 #[derive(Clone, Object)]

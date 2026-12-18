@@ -137,11 +137,15 @@ impl TelemetryDestinations {
     /// as in `update("…")`. Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::organization::telemetry_destinations::TelemetryDestinationUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params =
+    ///     TelemetryDestinationUpdateParams::new("destination_id").display_name("display_name");
     /// let telemetry_destination = client
     ///     .organization()
     ///     .telemetry_destinations()
-    ///     .update("destination_id")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

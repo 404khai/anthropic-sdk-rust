@@ -3,13 +3,16 @@
 
 use super::*;
 
-/// Carried by the [`BetaImageBlockParamSource::Base64`] variant.
+/// Carried by the [`BetaImageBlockParamSource::Base64`], [`BetaMcpToolResultImageBlockSource::Base64`],
+/// and [`BetaMcpToolResultImageBlockParamSource::Base64`] variants.
 ///
 /// On the wire: a JSON object with `"type": "base64"`.
 ///
 /// [`BetaImageBlockParamSource::Base64`]: variant@crate::types::beta::messages::BetaImageBlockParamSource::Base64
+/// [`BetaMcpToolResultImageBlockParamSource::Base64`]: variant@crate::types::beta::messages::BetaMcpToolResultImageBlockParamSource::Base64
+/// [`BetaMcpToolResultImageBlockSource::Base64`]: variant@crate::types::beta::messages::BetaMcpToolResultImageBlockSource::Base64
 #[derive(Clone, Object)]
-#[wire(request, tag = "base64")]
+#[wire(both, tag = "base64")]
 #[non_exhaustive]
 pub struct BetaBase64ImageSource {
     /// The `data` field.

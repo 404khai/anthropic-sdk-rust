@@ -79,7 +79,13 @@ impl DataControls {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::organization::providers::google::projects::data_controls::{
+    ///     BetaGoogleManagedProjectCmekControlParams, DataControlUpdateParams,
+    /// };
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = DataControlUpdateParams::new("123456789012")
+    ///     .cmek(BetaGoogleManagedProjectCmekControlParams::disabled());
     /// let google_managed_project_data_controls = client
     ///     .beta()
     ///     .organization()
@@ -87,7 +93,7 @@ impl DataControls {
     ///     .google()
     ///     .projects()
     ///     .data_controls()
-    ///     .update("123456789012")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

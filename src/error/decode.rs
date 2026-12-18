@@ -35,7 +35,7 @@ use crate::{
 /// if let Err(CallError::Decode(error)) = call.await
 ///     && let Some(reply) = error.unvalidated::<T>()
 /// {
-///     println!("{:?}", reply.field("id"));
+///     println!("{}", reply.as_json_str());
 /// }
 /// # }
 /// ```

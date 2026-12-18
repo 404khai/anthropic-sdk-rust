@@ -205,9 +205,7 @@ impl RawReply {
             Ok(())
         });
         if let Err(error) = filled {
-            let is_error_body = error.invalid_fields() == [InvalidField::error_body()];
-            let api = is_error_body.then(|| self.api_error_in(json));
-            return Err(api.flatten().map_or(error.into(), Into::into));
+            return Err(self.api_error_in(json).map_or(error.into(), Into::into));
         }
         wire::set_response_ids(value, || ResponseIds::of(&self.head.headers));
         Ok(())

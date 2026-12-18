@@ -57,8 +57,9 @@ impl ParseJsonError {
     /// Returns the value as an [`Unvalidated`], which can be read field by field.
     ///
     /// Returns `None` if the error contains no value of type `T`: the text is not JSON, it does not
-    /// have the shape of the type at all, or `T` is not the type that failed to deserialize. If
-    /// the caller chose that type, the function that failed says whether the error has a value.
+    /// have the shape of the type at all, or `T` is not the type that failed to deserialize. It
+    /// also returns `None` if the caller chose that type, for example to parse a part of a
+    /// response, unless the function that failed says otherwise.
     #[must_use]
     pub fn unvalidated<T: Reply>(&self) -> Option<Unvalidated<T>> {
         match self.0.reply.as_ref()? {
@@ -157,7 +158,7 @@ impl ParseJsonError {
         }))
     }
 
-    pub(super) fn set_subject(&mut self, name: &'static str) {
+    pub(crate) fn set_subject(&mut self, name: &'static str) {
         if let Cause::Parse { subject, .. } = &mut self.0.cause {
             *subject = name;
         }

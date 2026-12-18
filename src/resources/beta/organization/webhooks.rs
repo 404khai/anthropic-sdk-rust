@@ -126,12 +126,15 @@ impl Webhooks {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::organization::webhooks::WebhookUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = WebhookUpdateParams::new("webhook_endpoint_id").name("name");
     /// let organization_webhook_endpoint = client
     ///     .beta()
     ///     .organization()
     ///     .webhooks()
-    ///     .update("webhook_endpoint_id")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

@@ -5,8 +5,8 @@
 
 use anthropic::{
     StreamError,
-    streaming::{AccumulateError, MessageStream},
-    transport::{Body, mock::MockHttpClient},
+    streaming::{AccumulateError, MessageEvent, MessageStream},
+    transport::{Body, http, mock::MockHttpClient},
 };
 use futures_util::StreamExt;
 use serde_json::json;
@@ -60,6 +60,46 @@ async fn a_stream_yields_its_events_and_builds_the_message() {
     let message = tokio::spawn(stream.final_message()).await.unwrap().unwrap();
     assert_eq!(message.text(), "It is green");
     assert_eq!(message.request_id(), Some("req_1"));
+}
+
+#[tokio::test]
+async fn the_message_so_far_has_the_ids_of_the_response() {
+    /// Reads to the end, where the stream breaks off, and checks the ids after each event.
+    async fn check<E: MessageEvent>(
+        mut stream: MessageStream<E>,
+        ids: fn(&E::Message) -> [Option<&str>; 2],
+    ) {
+        let expected = [Some("req_1"), Some("wrkspc_1")];
+        let mut events = 0;
+        while let Ok(event) = stream.try_next().await {
+            let event = event.expect("the stream breaks off");
+            let message = stream.message_so_far().unwrap();
+            assert_eq!(ids(message), expected, "after {event:?}");
+            events += 1;
+        }
+        assert_eq!(events, 6);
+        assert_eq!(ids(stream.message_so_far().unwrap()), expected);
+    }
+
+    let mock = MockHttpClient::new();
+    for _ in 0..2 {
+        // The last event that arrives is the `message_delta`.
+        let mut response = event_stream(then_reset(frames(&hello()[..6])));
+        let workspace = http::HeaderValue::from_static("wrkspc_1");
+        (response.headers_mut()).insert("anthropic-workspace-id", workspace);
+        mock.push_response(response);
+    }
+    let client = mock.client();
+    let stable = client.messages().create_stream(params()).accumulate();
+    check(stable.await.unwrap(), |message| {
+        [message.request_id(), message.request_workspace_id()]
+    })
+    .await;
+    let beta = client.beta().messages().create_stream(beta_params());
+    check(beta.accumulate().await.unwrap(), |message| {
+        [message.request_id(), message.request_workspace_id()]
+    })
+    .await;
 }
 
 #[tokio::test]

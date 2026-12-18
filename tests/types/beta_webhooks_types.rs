@@ -89,18 +89,13 @@ reply!(
 reply!(
     beta_webhook_event_reply,
     anthropic::types::beta::webhooks::BetaWebhookEvent,
-    r#"{"type":"event","id":"x","created_at":"2026-01-01T00:00:00Z","data":{"type":"session.created","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}}"#,
+    r#"{"type":"event","id":"x","created_at":"2026-01-01T00:00:00Z","data":{"type":"session.requires_action","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}}"#,
 );
 kinds!(
     beta_webhook_event_data_kinds,
     anthropic::types::beta::webhooks::BetaWebhookEventData,
     "type",
-    r#"{"type":"session.created","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-    r#"{"type":"session.pending","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-    r#"{"type":"session.running","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-    r#"{"type":"session.idled","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
     r#"{"type":"session.requires_action","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-    r#"{"type":"session.archived","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
     r#"{"type":"session.deleted","id":"x","organization_id":"x","workspace_id":"x"}"#,
     r#"{"type":"session.status_rescheduled","id":"x","organization_id":"x","workspace_id":"x"}"#,
     r#"{"type":"session.status_run_started","id":"x","organization_id":"x","workspace_id":"x"}"#,
@@ -183,19 +178,9 @@ reply!(
     r#"{"type":"memory_store.deleted","id":"x","organization_id":"x","workspace_id":"x"}"#,
 );
 reply!(
-    beta_webhook_session_archived_event_data_reply,
-    anthropic::types::beta::webhooks::BetaWebhookSessionArchivedEventData,
-    r#"{"type":"session.archived","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-);
-reply!(
     beta_webhook_session_budget_reached_event_data_reply,
     anthropic::types::beta::webhooks::BetaWebhookSessionBudgetReachedEventData,
     r#"{"type":"session.budget_reached","id":"x","organization_id":"x","workspace_id":"x"}"#,
-);
-reply!(
-    beta_webhook_session_created_event_data_reply,
-    anthropic::types::beta::webhooks::BetaWebhookSessionCreatedEventData,
-    r#"{"type":"session.created","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
 );
 reply!(
     beta_webhook_session_deleted_event_data_reply,
@@ -203,29 +188,14 @@ reply!(
     r#"{"type":"session.deleted","id":"x","organization_id":"x","workspace_id":"x"}"#,
 );
 reply!(
-    beta_webhook_session_idled_event_data_reply,
-    anthropic::types::beta::webhooks::BetaWebhookSessionIdledEventData,
-    r#"{"type":"session.idled","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-);
-reply!(
     beta_webhook_session_outcome_evaluation_ended_event_data_reply,
     anthropic::types::beta::webhooks::BetaWebhookSessionOutcomeEvaluationEndedEventData,
     r#"{"type":"session.outcome_evaluation_ended","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
 );
 reply!(
-    beta_webhook_session_pending_event_data_reply,
-    anthropic::types::beta::webhooks::BetaWebhookSessionPendingEventData,
-    r#"{"type":"session.pending","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-);
-reply!(
     beta_webhook_session_requires_action_event_data_reply,
     anthropic::types::beta::webhooks::BetaWebhookSessionRequiresActionEventData,
     r#"{"type":"session.requires_action","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
-);
-reply!(
-    beta_webhook_session_running_event_data_reply,
-    anthropic::types::beta::webhooks::BetaWebhookSessionRunningEventData,
-    r#"{"type":"session.running","id":"x","organization_id":"x","session_id":"x","workspace_id":"x"}"#,
 );
 reply!(
     beta_webhook_session_status_idled_event_data_reply,

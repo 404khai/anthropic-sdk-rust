@@ -54,8 +54,13 @@ use crate::{
 /// tagged union `U`, `Unvalidated<U>` also has `kind()` and a method for each variant, such as
 /// `as_text()`, which returns an `Option<Unvalidated<_>>`.
 ///
-/// The getters are not listed on this page. See the fields of `T` for their names. A getter whose
-/// name collides with a method below has a trailing underscore.
+/// The getters are not listed on this page. See the fields of `T` for their names. If a method or a
+/// trait of `Unvalidated` already has a field's name, the getter starts with a word from the name of
+/// `T`, such as `order_from()` for the `from` of an `OrderResponse`.
+///
+/// To read a field that `T` does not have, or whose value has another type, convert the whole value
+/// into a `serde_json::Value`, as in `serde_json::to_value(&reply)?["status"]`. For the headers of
+/// the response, call [`with_response`](crate::Call::with_response) on the call.
 ///
 /// Every call to a getter scans the JSON text. To access many fields, call `T::try_from` once and use
 /// the result. Cloning is cheap, because clones share the text.
@@ -113,14 +118,21 @@ macro_rules! impl_reply {
 }
 pub(crate) use impl_reply;
 
-// A getter gets a trailing underscore if a method has its name, so a new method can rename a getter
-// and break callers. Start new names with to_, into_ or response_, which fields rarely use.
+// A getter gets a longer name if a method has its name, so a new method can rename a getter and
+// break callers. Start new names with to_ or into_, which fields rarely use.
 impl<T: Reply> Unvalidated<T> {
     pub(crate) fn to_checked(&self) -> Result<T, ParseJsonError> {
         let mut value = T::empty();
         match self.json.fill(&mut value) {
-            Ok(()) => Ok(value),
-            Err(invalid) => Err(decode_error(self, invalid)),
+            Ok(invalid) if invalid.is_empty() => Ok(value),
+            Ok(invalid) => Err(decode_error(self, invalid)),
+            Err(source) => {
+                let mut error = ParseJsonError::parse(source, self.json.clone());
+                if !self.json.is_body {
+                    error.set_subject("the JSON");
+                }
+                Err(error)
+            }
         }
     }
 
@@ -149,44 +161,18 @@ impl<T: Reply> Unvalidated<T> {
     pub fn invalid_fields(&self) -> Vec<InvalidField> {
         let mut value = T::empty();
         match self.json.fill(&mut value) {
-            Err(whole) if whole.iter().any(InvalidField::is_top_level_mismatch) => whole,
-            _ => wire::reported_fields(value.view()),
+            Ok(whole) if whole.iter().any(InvalidField::is_top_level_mismatch) => whole,
+            Ok(_) => wire::reported_fields(value.view()),
+            Err(_) => vec![InvalidField::unreadable()],
         }
     }
 }
 
 impl<T> Unvalidated<T> {
-    /// Returns a field by its JSON name, whether or not this version of the SDK knows the field.
-    #[must_use]
-    pub fn field(&self, name: &str) -> Option<Value> {
-        wire::from_str(self.json.member(name).ok()??.text()).ok()
-    }
-
     /// Returns the raw JSON.
     #[must_use]
     pub fn as_json_str(&self) -> &str {
         self.json.text()
-    }
-
-    /// Returns the first value of a response header. The name is a `&str` or a constant from
-    /// [`header`](crate::header).
-    #[must_use]
-    pub fn header(&self, name: impl ::http::header::AsHeaderName) -> Option<&str> {
-        crate::dispatch::header_str(&self.json.head()?.headers, name)
-    }
-
-    /// Returns the request id. Include it when you report a problem with a request.
-    #[must_use]
-    pub fn request_id(&self) -> Option<&str> {
-        self.json.request_id()
-    }
-
-    /// Returns the `anthropic-workspace-id` header of the response that this value came from.
-    #[doc(alias = "workspace_id")]
-    #[inline]
-    #[must_use]
-    pub fn request_workspace_id(&self) -> Option<&str> {
-        self.json.ids()?.request_workspace_id.as_deref()
     }
 }
 
@@ -423,22 +409,22 @@ impl JsonSlice {
         }
     }
 
-    fn fill(&self, value: &mut dyn Wire) -> Result<(), Vec<InvalidField>> {
-        let decoded = wire::fill_from_str(value, self.text()).unwrap_or_else(|_| {
-            wire::clear(value.slot());
-            Decoded::Mismatch(InvalidField::unreadable())
-        });
+    /// Fills an empty value and returns the invalid fields. If `serde_json` refuses the text, the
+    /// value stays empty.
+    fn fill(&self, value: &mut dyn Wire) -> serde_json::Result<Vec<InvalidField>> {
+        let decoded =
+            wire::fill_from_str(value, self.text()).inspect_err(|_| wire::clear(value.slot()));
         if let Some(ids) = self.ids() {
             wire::set_response_ids(value, || ids.clone());
         }
-        match decoded {
+        Ok(match decoded? {
             _ if self.is_body && wire::is_error_envelope(value.view()) => {
-                Err(vec![InvalidField::error_body()])
+                vec![InvalidField::error_body()]
             }
-            Decoded::Complete | Decoded::Tolerated(_) => Ok(()),
-            Decoded::Partial(invalid) => Err(invalid),
-            Decoded::Mismatch(invalid) => Err(vec![invalid]),
-        }
+            Decoded::Complete | Decoded::Tolerated(_) => Vec::new(),
+            Decoded::Partial(invalid) => invalid,
+            Decoded::Mismatch(invalid) => vec![invalid],
+        })
     }
 }
 
@@ -533,8 +519,8 @@ impl<F: FromJsonSlice> FromJsonSlice for BTreeMap<String, F> {
 pub(crate) fn read_eagerly<T: Wire>(json: &JsonSlice) -> Result<T, InvalidField> {
     let mut value = T::empty();
     match json.fill(&mut value) {
-        Err(mut invalid) => Err(invalid.swap_remove(0)),
-        Ok(()) => Ok(value),
+        Ok(invalid) => invalid.into_iter().next().map_or(Ok(value), Err),
+        Err(_) => Err(InvalidField::unreadable()),
     }
 }
 

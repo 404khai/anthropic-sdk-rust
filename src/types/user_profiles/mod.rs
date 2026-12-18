@@ -610,7 +610,7 @@ impl UserProfileEnforcementAction {
     /// Returns the variant's `action` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn action(&self) -> Option<Cow<'_, UserProfileEnforcementActionNextStep>> {
@@ -652,7 +652,7 @@ impl UserProfileEnforcementAction {
     /// Returns the variant's `reason` field, or `None` if there is none.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn reason(&self) -> Option<Cow<'_, UserProfileEnforcementActionReason>> {

@@ -60,12 +60,15 @@ impl ApiKeys {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::beta::organization::api_keys::ApiKeyUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = ApiKeyUpdateParams::new("api_key_id").name("name");
     /// let api_key = client
     ///     .beta()
     ///     .organization()
     ///     .api_keys()
-    ///     .update("api_key_id")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

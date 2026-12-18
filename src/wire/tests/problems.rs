@@ -116,7 +116,7 @@ fn a_request_is_checked_when_it_is_read() {
             "later": 1,
         })
     );
-    assert_eq!(read(r#"{"name":"a"}"#).unwrap().field("limit"), None);
+    assert_eq!(field(&read(r#"{"name":"a"}"#).unwrap(), "limit"), None);
     assert_eq!(read("{}").unwrap_err(), "name: missing");
     assert_eq!(
         read(r#"{"name":1,"shapes":[{"type":"circle"},{}]}"#).unwrap_err(),

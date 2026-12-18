@@ -38,13 +38,14 @@ impl BetaMessage {
     /// Run them only if `stop_reason` is `tool_use`. After another stop reason, such as
     /// `max_tokens`, the last call may be cut off even if its input parses.
     ///
-    /// Tool calls before a
-    /// [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) come
-    /// from a model that refused, so do not run them or send them back. To find the block, check
-    /// `kind() == "fallback"`, which also holds if the block is `Unknown`.
+    /// Tool calls before the last
+    /// [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) are
+    /// ignored, because they come from a model that refused. The API rejects them in a request, so
+    /// remove them from `content` before you send the message back. To find the last `fallback`
+    /// block, check `kind() == "fallback"`.
     #[must_use]
     pub fn tool_uses(&self) -> impl DoubleEndedIterator<Item = &BetaToolUseBlock> {
-        let blocks = self.content.iter();
+        let blocks = self.last_attempt().iter();
         blocks.filter_map(|block| match block {
             BetaContentBlock::ToolUse(call) => Some(call),
             _ => None,

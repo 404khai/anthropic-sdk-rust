@@ -15,8 +15,8 @@ use crate::wire::{Masked, View, Wire};
 /// version of the SDK adds the variant.
 ///
 /// `as_str()` is empty in a default value. It is also empty if the field was missing or was not a
-/// string in a value that the SDK accepts anyway, such as the details of an error. `field(name)` on
-/// the enclosing object then returns the JSON.
+/// string in a value that the SDK accepts anyway, such as the details of an error. The enclosing
+/// object still has the JSON, and writes it back when it is serialized.
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct UnknownValue(Option<Box<Repr>>);
 
@@ -92,7 +92,7 @@ impl fmt::Display for OtherValue {
 /// JSON that matches no variant of its enum in this version of the SDK, such as an object with a
 /// new value in its `type` field.
 ///
-/// Access it through the enum, with `kind()` (if the enum has that method), `field(name)` or
+/// Access it through the enum, with `kind()` (if the enum has that method) or
 /// `serde_json::to_value(&value)`. These keep working when a later version of the SDK adds the
 /// variant.
 #[derive(Clone, PartialEq)]

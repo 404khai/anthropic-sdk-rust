@@ -4,9 +4,8 @@
 //! JSON serialization and deserialization for the generated types.
 //!
 //! A type exposes its value for reading as a [`View`], and for writing as a [`Slot`].
-//! Deserialization, validation, serialization, `Debug` and each type's `field` method (which
-//! returns the JSON of one field) are implemented once in terms of those two. This keeps thousands
-//! of types cheap to compile.
+//! Deserialization, validation, serialization and `Debug` are implemented once in terms of those
+//! two. This keeps thousands of types cheap to compile.
 //!
 //! Deserialization continues past a field that is missing or has the wrong type: the field is left
 //! empty ([`Wire::empty`]) and the object's [`Rest`] stores what was received. Unless

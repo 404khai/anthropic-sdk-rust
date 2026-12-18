@@ -303,7 +303,7 @@ impl BetaManagedAgentsBedrockAgentTool {
     /// Returns the variant's `default_config` field, or `None` if there is none or the field has a different type.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     #[must_use]
     #[inline]
     pub fn default_config(&self) -> Option<Cow<'_, BetaManagedAgentsAgentToolsetDefaultConfig>> {
@@ -441,7 +441,7 @@ impl BetaManagedAgentsBedrockAgentToolParams {
     /// Returns the variant's `default_config` field, or `None` if there is none or the field has a different type.
     ///
     /// For `Unknown`, each call deserializes the field, and returns `None` if it is null or fails [validation](crate::types#validation).
-    /// [`field`](method@Self::field) still has the JSON.
+    /// To get its JSON, pass the enum to `serde_json::to_value`.
     ///
     /// To set the field, call the setter on the variant's struct, which converts into this enum.
     #[must_use]

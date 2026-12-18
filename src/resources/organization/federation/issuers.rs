@@ -125,12 +125,15 @@ impl Issuers {
     /// Use the struct to set optional parameters.
     ///
     /// ```no_run
+    /// use anthropic::types::organization::federation::issuers::IssuerUpdateParams;
+    ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = IssuerUpdateParams::new("federation_issuer_id").name("name");
     /// let federation_issuer = client
     ///     .organization()
     ///     .federation()
     ///     .issuers()
-    ///     .update("federation_issuer_id")
+    ///     .update(params)
     ///     .await?;
     /// # Ok(())
     /// # }

@@ -649,7 +649,8 @@ crate::optional::values!(BetaAnalyticsOrder);
 /// runs for the organization rather than for a user account. Some of that work is reported under `claude_code`
 /// instead, including work from before the organization's reports began to show `claude_meetings`. Other
 /// Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a
-/// member's own usage and not under `claude_meetings`.
+/// member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude
+/// Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
 #[non_exhaustive]
 pub enum BetaAnalyticsProductFilter {
@@ -671,6 +672,8 @@ pub enum BetaAnalyticsProductFilter {
     Cowork,
     /// Wire value: `office_agent`.
     OfficeAgent,
+    /// Wire value: `science`.
+    Science,
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownValue),
@@ -691,6 +694,7 @@ impl BetaAnalyticsProductFilter {
             Self::ClaudeMeetings => "claude_meetings",
             Self::Cowork => "cowork",
             Self::OfficeAgent => "office_agent",
+            Self::Science => "science",
             Self::Unknown(value) => value.as_str(),
         }
     }
@@ -709,6 +713,7 @@ impl BetaAnalyticsProductFilter {
             "claude_meetings",
             "cowork",
             "office_agent",
+            "science",
         ]
     }
 
@@ -733,6 +738,7 @@ impl BetaAnalyticsProductFilter {
             "claude_meetings" => Some(Self::ClaudeMeetings),
             "cowork" => Some(Self::Cowork),
             "office_agent" => Some(Self::OfficeAgent),
+            "science" => Some(Self::Science),
             _ => None,
         }
     }

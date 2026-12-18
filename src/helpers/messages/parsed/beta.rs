@@ -40,7 +40,7 @@ impl Messages {
         let params: &beta::MessageCreateParams = std::borrow::Borrow::borrow(&params);
         let mut call = self.create(params).untyped_error();
         if let Some(config) = config_with_format(
-            |name| params.field(name),
+            |name| crate::wire::field(crate::wire::view_of(params), name),
             beta::BetaJsonOutputFormat::for_type::<T>,
         ) {
             call = call.json_body(&crate::wire::WithField(params, "output_config", config));
@@ -80,7 +80,7 @@ impl beta::BetaMessage {
     }
 
     /// The blocks after the last `fallback` block, or all blocks if there is none.
-    fn last_attempt(&self) -> &[beta::BetaContentBlock] {
+    pub(crate) fn last_attempt(&self) -> &[beta::BetaContentBlock] {
         let mut attempts = self.content.rsplit(|block| block.kind() == "fallback");
         attempts.next().unwrap_or_default()
     }

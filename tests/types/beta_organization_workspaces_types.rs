@@ -104,12 +104,23 @@ words!(
     beta_no_billing_workspace_role_words,
     anthropic::types::beta::organization::workspaces::BetaNoBillingWorkspaceRole,
 );
+reply!(
+    beta_no_storage_reply,
+    anthropic::types::beta::organization::workspaces::BetaNoStorage,
+    r#"{"type":"none"}"#,
+);
+request!(
+    beta_no_storage_param_request,
+    anthropic::types::beta::organization::workspaces::BetaNoStorageParam,
+    r#"{"type":"none"}"#,
+);
 kinds!(
     beta_storage_member_kinds,
     anthropic::types::beta::organization::workspaces::BetaStorageMember,
     "type",
     r#"{"type":"internal"}"#,
     r#"{"type":"external","external_storage_id":"x"}"#,
+    r#"{"type":"none"}"#,
 );
 kinds!(
     beta_storage_member_param_kinds,
@@ -117,6 +128,7 @@ kinds!(
     "type",
     r#"{"type":"internal"}"#,
     r#"{"type":"external","external_storage_id":"x"}"#,
+    r#"{"type":"none"}"#,
 );
 reply!(
     beta_workspace_reply,
