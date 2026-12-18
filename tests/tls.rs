@@ -164,8 +164,8 @@ const CURVE: u8 = 0xa0;
 const EXTENSIONS: u8 = 0xa3;
 
 // Object identifiers, with their tag and length.
-const ECDSA_WITH_SHA256: &[u8] = b"\x06\x08\x2a\x86\x48\xce\x3d\x04\x03\x02";
-const P256: &[u8] = b"\x06\x08\x2a\x86\x48\xce\x3d\x03\x01\x07";
+const ECDSA_WITH_SHA384: &[u8] = b"\x06\x08\x2a\x86\x48\xce\x3d\x04\x03\x03";
+const P384: &[u8] = b"\x06\x05\x2b\x81\x04\x00\x22";
 const COMMON_NAME: &[u8] = b"\x06\x03\x55\x04\x03";
 const SUBJECT_ALT_NAME: &[u8] = b"\x06\x03\x55\x1d\x11";
 
@@ -186,18 +186,18 @@ fn der(tag: u8, parts: &[&[u8]]) -> Vec<u8> {
 
 /// A new key, made here so that the repository holds no private key.
 fn new_key() -> PrivateKeyDer<'static> {
-    let mut secret = [0; 32];
+    let mut secret = [0; 48];
     default_provider().secure_random.fill(&mut secret).unwrap();
     secret[0] &= 0x7f; // below the order of the curve
     let secret = der(OCTET_STRING, &[&secret]);
     let version = der(INTEGER, &[&[1]]);
-    let key = der(SEQUENCE, &[&version, &secret, &der(CURVE, &[P256])]);
+    let key = der(SEQUENCE, &[&version, &secret, &der(CURVE, &[P384])]);
     PrivateSec1KeyDer::from(key).into()
 }
 
 /// A self-signed certificate.
 fn certificate(key: &dyn SigningKey, host: &[u8], expiry: &[u8]) -> Vec<u8> {
-    let algorithm = der(SEQUENCE, &[ECDSA_WITH_SHA256]);
+    let algorithm = der(SEQUENCE, &[ECDSA_WITH_SHA384]);
     let issuer = der(SEQUENCE, &[COMMON_NAME, &der(UTF8_STRING, &[b"test"])]);
     let issuer = der(SEQUENCE, &[&der(SET, &[&issuer])]);
     // macOS limits the lifetime of certificates that start after June 2019.
@@ -217,7 +217,7 @@ fn certificate(key: &dyn SigningKey, host: &[u8], expiry: &[u8]) -> Vec<u8> {
             &der(EXTENSIONS, &[&der(SEQUENCE, &[&extension])]),
         ],
     );
-    let signer = key.choose_scheme(&[SignatureScheme::ECDSA_NISTP256_SHA256]);
+    let signer = key.choose_scheme(&[SignatureScheme::ECDSA_NISTP384_SHA384]);
     let signature = signer.unwrap().sign(&signed).unwrap();
     let signature = der(BIT_STRING, &[&[0], &signature]);
     der(SEQUENCE, &[&signed, &algorithm, &signature])
