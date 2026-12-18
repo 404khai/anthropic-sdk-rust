@@ -12,7 +12,6 @@ pub mod analytics;
 /// - [`retrieve`](crate::resources::organization::api_keys::ApiKeys::retrieve) takes [`ApiKeyRetrieveParams`](crate::types::organization::api_keys::ApiKeyRetrieveParams) and returns [`ApiKey`](crate::types::organization::api_keys::ApiKey).
 /// - [`update`](crate::resources::organization::api_keys::ApiKeys::update) takes [`ApiKeyUpdateParams`](crate::types::organization::api_keys::ApiKeyUpdateParams) and returns [`ApiKey`](crate::types::organization::api_keys::ApiKey).
 /// - [`list`](crate::resources::organization::api_keys::ApiKeys::list) takes [`ApiKeyListParams`](crate::types::organization::api_keys::ApiKeyListParams) and returns pages of [`ApiKey`](crate::types::organization::api_keys::ApiKey).
-/// - [`delete`](crate::resources::organization::api_keys::ApiKeys::delete) takes [`ApiKeyDeleteParams`](crate::types::organization::api_keys::ApiKeyDeleteParams) and returns [`DeletedApiKey`](crate::types::organization::api_keys::DeletedApiKey).
 pub mod api_keys;
 /// Params and responses of `client.organization().compliance_settings()`.
 ///

@@ -80,12 +80,11 @@ Every client method. Awaiting the call returns the listed type.
 
 ## [`client.organization().api_keys()`](src/resources/organization/api_keys.rs)
 
-| Method                           | Endpoint                                         | Returns         |
-| -------------------------------- | ------------------------------------------------ | --------------- |
-| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`    | `ApiKey`        |
-| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}`   | `ApiKey`        |
-| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`                 | `Page<ApiKey>`  |
-| `delete(ApiKeyDeleteParams)`     | `DELETE /v1/organizations/api_keys/{api_key_id}` | `DeletedApiKey` |
+| Method                           | Endpoint                                       | Returns        |
+| -------------------------------- | ---------------------------------------------- | -------------- |
+| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`  | `ApiKey`       |
+| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}` | `ApiKey`       |
+| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`               | `Page<ApiKey>` |
 
 ## [`client.organization().external_keys()`](src/resources/organization/external_keys.rs)
 
@@ -672,12 +671,11 @@ Every client method. Awaiting the call returns the listed type.
 
 ## [`client.beta().organization().api_keys()`](src/resources/beta/organization/api_keys.rs)
 
-| Method                           | Endpoint                                         | Returns             |
-| -------------------------------- | ------------------------------------------------ | ------------------- |
-| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`    | `BetaApiKey`        |
-| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}`   | `BetaApiKey`        |
-| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`                 | `Page<BetaApiKey>`  |
-| `delete(ApiKeyDeleteParams)`     | `DELETE /v1/organizations/api_keys/{api_key_id}` | `BetaDeletedApiKey` |
+| Method                           | Endpoint                                       | Returns            |
+| -------------------------------- | ---------------------------------------------- | ------------------ |
+| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`  | `BetaApiKey`       |
+| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}` | `BetaApiKey`       |
+| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`               | `Page<BetaApiKey>` |
 
 ## [`client.beta().organization().external_keys()`](src/resources/beta/organization/external_keys.rs)
 

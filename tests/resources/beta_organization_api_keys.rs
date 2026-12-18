@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use anthropic::types::beta::organization::api_keys::{
-    ApiKeyDeleteParams, ApiKeyListParams, ApiKeyListStatus, ApiKeyRetrieveParams,
-    ApiKeyUpdateParams, ApiKeyUpdateStatus, BetaApiKeyType,
+    ApiKeyListParams, ApiKeyListStatus, ApiKeyRetrieveParams, ApiKeyUpdateParams,
+    ApiKeyUpdateStatus, BetaApiKeyType,
 };
 
 use crate::support::{assert_refuses_empty, mock_client, route, test_client};
@@ -111,30 +111,4 @@ async fn list_with_all_params() {
         .options(route(&[("beta", "true")]))
         .await
         .unwrap();
-}
-
-#[tokio::test]
-async fn delete() {
-    let Some(client) = mock_client() else { return };
-    client
-        .beta()
-        .organization()
-        .api_keys()
-        .delete(ApiKeyDeleteParams::new("api_key_id"))
-        .options(route(&[("beta", "true")]))
-        .await
-        .unwrap();
-}
-
-#[tokio::test]
-async fn delete_rejects_empty_api_key_id() {
-    let client = test_client();
-    let result = client
-        .beta()
-        .organization()
-        .api_keys()
-        .delete("")
-        .options(route(&[("beta", "true")]))
-        .await;
-    assert_refuses_empty("api_key_id", result);
 }

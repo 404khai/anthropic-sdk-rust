@@ -15,7 +15,6 @@ pub mod analytics;
 /// - [`retrieve`](crate::resources::beta::organization::api_keys::ApiKeys::retrieve) takes [`ApiKeyRetrieveParams`](crate::types::beta::organization::api_keys::ApiKeyRetrieveParams) and returns [`BetaApiKey`](crate::types::beta::organization::api_keys::BetaApiKey).
 /// - [`update`](crate::resources::beta::organization::api_keys::ApiKeys::update) takes [`ApiKeyUpdateParams`](crate::types::beta::organization::api_keys::ApiKeyUpdateParams) and returns [`BetaApiKey`](crate::types::beta::organization::api_keys::BetaApiKey).
 /// - [`list`](crate::resources::beta::organization::api_keys::ApiKeys::list) takes [`ApiKeyListParams`](crate::types::beta::organization::api_keys::ApiKeyListParams) and returns pages of [`BetaApiKey`](crate::types::beta::organization::api_keys::BetaApiKey).
-/// - [`delete`](crate::resources::beta::organization::api_keys::ApiKeys::delete) takes [`ApiKeyDeleteParams`](crate::types::beta::organization::api_keys::ApiKeyDeleteParams) and returns [`BetaDeletedApiKey`](crate::types::beta::organization::api_keys::BetaDeletedApiKey).
 pub mod api_keys;
 /// Params and responses of `client.beta().organization().apps()`.
 pub mod apps;
