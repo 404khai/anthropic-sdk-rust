@@ -1,5 +1,59 @@
 # Changelog
 
+## [0.3.0](https://github.com/anthropics/anthropic-sdk-rust/compare/v0.2.0...v0.3.0) (2026-12-18)
+
+### Features
+
+* **api:** add Claude Science to the product filter of the usage and cost reports
+* **api:** add connector file upload and download counts to user analytics
+* **api:** add images in MCP tool results
+
+  Send `mcp-client-2026-11-21` in place of earlier MCP beta headers. In the beta types, the items of `mcp_tool_result` content are now text or image blocks, so code that assumes text needs to check each item's type.
+
+* **api:** add none to Workspace safeguards_storage for zero data retention
+* **api:** add resource-named ID fields to Claude Tag delete responses and deprecate `id`
+* **api:** add the schema_compilation_rate_limit_exceeded error code
+* **api:** remove five webhook events that are never sent
+* **client:** remove field() and extra_fields() from the types
+
+  To read a field that the SDK doesn't know, use `serde_json::to_value(&value)?["name"]`, or call `unvalidated()` on the call. Your program then needs the `serde_json` crate. Unknown fields are still kept, and sent back with the value.
+
+  `Unvalidated` has no `field()`, `header()`, `request_id()` and `request_workspace_id()` of its own any more. For headers and the request id, call `with_response()` or `raw()`. Its getters whose names ended in an underscore are now `field()`, `header()`, `request_id()`, `fallback_from()` and `drag_from()`.
+
+
+### Bug Fixes
+
+* **api:** declare organization_mcp_servers_disabled and organization_media_urls_disabled as 403 errors
+* **client:** accept url versions from 2.5.4
+* **client:** nest the futures of calls less deeply, so that large programs compile
+* **client:** return the kind Conflict for memory conflicts reported in a stream
+
+  `kind()` is now `ApiErrorKind::Conflict`, and `is_client_error()` is `true`, for a `memory_path_conflict_error` or a `memory_precondition_failed_error` inside a successful response, such as an error event in a stream. Neither becomes retryable.
+
+* **client:** say why the JSON of an Unvalidated value could not be parsed
+* **client:** stop waiting for a credential function after two minutes
+* **helpers:** keep the request ID on a streamed message that is still in progress
+
+  `message_so_far()` on a message stream now returns a message with its `request_id()` and `request_workspace_id()`, also after the stream broke off. Before, only the message from `final_message()` had them. `OutputError::Incomplete` now has a `request_id` too. Its message shows the ID, and `Error::request_id()` returns it.
+
+* **helpers:** leave the calls of a model that refused out of tool_uses()
+
+  `tool_uses()` now returns only the calls after the last `fallback` block. The result is the same as before for messages without one.
+
+
+### Chores
+
+* **internal:** remove unreleased code
+* **internal:** use newer TLS and SSH settings in the dev container
+* **tests:** test invalid, unvalidated and cut-off replies
+* **tests:** test more conversions between types
+
+
+### Documentation
+
+* **api:** attaching safeguards storage turns retention on with zero data retention
+* change a field in the examples of update methods
+
 ## [0.2.0](https://github.com/anthropics/anthropic-sdk-rust/compare/v0.1.0...v0.2.0) (2026-12-16)
 
 ### ⚠ BREAKING CHANGES
