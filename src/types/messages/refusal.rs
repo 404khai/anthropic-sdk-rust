@@ -17,7 +17,8 @@ pub enum RefusalCategory {
     ///
     /// Wire value: `bio`.
     Bio,
-    /// The request may involve work that could speed up frontier AI development.
+    /// The request may involve work that could speed up frontier AI development. Adjacent AI research
+    /// work can also trigger this category.
     ///
     /// Wire value: `frontier_llm`.
     FrontierLlm,
