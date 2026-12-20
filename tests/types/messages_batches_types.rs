@@ -4,12 +4,12 @@
 request!(
     batch_create_request_request,
     anthropic::types::messages::batches::BatchCreateRequest,
-    r#"{"custom_id":"x","params":{"max_tokens":1,"messages":[],"model":"claude-fable-5-2"}}"#,
+    r#"{"custom_id":"x","params":{"max_tokens":1,"messages":[],"model":"claude-opus-5-6"}}"#,
 );
 request!(
     batch_create_request_params_request,
     anthropic::types::messages::batches::BatchCreateRequestParams,
-    r#"{"max_tokens":1,"messages":[],"model":"claude-fable-5-2"}"#,
+    r#"{"max_tokens":1,"messages":[],"model":"claude-opus-5-6"}"#,
 );
 request!(
     batch_create_params_request,
@@ -48,7 +48,7 @@ reply!(
 reply!(
     message_batch_individual_response_reply,
     anthropic::types::messages::batches::MessageBatchIndividualResponse,
-    r#"{"custom_id":"x","result":{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}}"#,
+    r#"{"custom_id":"x","result":{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-opus-5-6","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}}"#,
 );
 reply!(
     message_batch_request_counts_reply,
@@ -83,7 +83,7 @@ kinds!(
     message_batch_result_kinds,
     anthropic::types::messages::batches::MessageBatchResult,
     "type",
-    r#"{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
+    r#"{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-opus-5-6","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
     r#"{"type":"errored","error":{"type":"error","error":{"type":"invalid_request_error","message":"x"},"request_id":"x"}}"#,
     r#"{"type":"canceled"}"#,
     r#"{"type":"expired"}"#,
@@ -91,5 +91,5 @@ kinds!(
 reply!(
     message_batch_succeeded_result_reply,
     anthropic::types::messages::batches::MessageBatchSucceededResult,
-    r#"{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-fable-5-2","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
+    r#"{"type":"succeeded","message":{"role":"assistant","type":"message","id":"x","container":{"id":"x","expires_at":"2026-01-01T00:00:00Z","skills":[]},"content":[],"diagnostics":{"cache_miss_reason":{"type":"model_changed","cache_missed_input_tokens":1}},"model":"claude-opus-5-6","stop_details":{"type":"refusal","category":"cyber","explanation":"x"},"stop_reason":"end_turn","stop_sequence":"x","usage":{"cache_creation":{"ephemeral_1h_input_tokens":1,"ephemeral_5m_input_tokens":1},"cache_creation_input_tokens":1,"cache_read_input_tokens":1,"inference_geo":"x","input_tokens":1,"output_tokens":1,"output_tokens_details":{"thinking_tokens":1},"server_tool_use":{"web_fetch_requests":1,"web_search_requests":1},"service_tier":"standard","speed":"standard"}}}"#,
 );

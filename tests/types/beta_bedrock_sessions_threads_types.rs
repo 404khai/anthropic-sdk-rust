@@ -4,13 +4,13 @@
 reply!(
     beta_managed_agents_bedrock_session_thread_reply,
     anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsBedrockSessionThread,
-    r#"{"type":"session_thread","id":"x","agent":{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1},"archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","parent_thread_id":"x","session_id":"x","stats":{},"status":"running","updated_at":"2026-01-01T00:00:00Z","usage":{}}"#,
+    r#"{"type":"session_thread","id":"x","agent":{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[],"version":1},"archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","parent_thread_id":"x","session_id":"x","stats":{},"status":"running","updated_at":"2026-01-01T00:00:00Z","usage":{}}"#,
 );
 kinds!(
     beta_managed_agents_bedrock_session_thread_agent_entry_kinds,
     anthropic::types::beta::bedrock::sessions::threads::BetaManagedAgentsBedrockSessionThreadAgentEntry,
     "type",
-    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
 );
 kinds!(
     beta_managed_agents_stream_bedrock_session_thread_events_kinds,

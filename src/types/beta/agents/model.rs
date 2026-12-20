@@ -11,6 +11,14 @@ use super::*;
 #[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
 #[non_exhaustive]
 pub enum BetaManagedAgentsModel {
+    /// Powerful intelligence for coding, knowledge work, and long-running agents
+    ///
+    /// Wire value: `claude-opus-5-6`.
+    ClaudeOpus5_6,
+    /// Efficient model for coding and agents
+    ///
+    /// Wire value: `claude-sonnet-5-6`.
+    ClaudeSonnet5_6,
     /// Built for the most ambitious work in coding, enterprise workflows, and the sciences
     ///
     /// Wire value: `claude-fable-5-2`.
@@ -88,6 +96,8 @@ impl BetaManagedAgentsModel {
     #[must_use]
     pub fn as_str(&self) -> &str {
         match self {
+            Self::ClaudeOpus5_6 => "claude-opus-5-6",
+            Self::ClaudeSonnet5_6 => "claude-sonnet-5-6",
             Self::ClaudeFable5_2 => "claude-fable-5-2",
             Self::ClaudeHaiku5_5 => "claude-haiku-5-5",
             Self::ClaudeSonnet5_5 => "claude-sonnet-5-5",
@@ -113,6 +123,8 @@ impl BetaManagedAgentsModel {
     #[must_use]
     pub const fn values() -> &'static [&'static str] {
         &[
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
             "claude-fable-5-2",
             "claude-haiku-5-5",
             "claude-sonnet-5-5",
@@ -135,6 +147,8 @@ impl BetaManagedAgentsModel {
     #[inline]
     fn known(text: &str) -> Option<Self> {
         match text {
+            "claude-opus-5-6" => Some(Self::ClaudeOpus5_6),
+            "claude-sonnet-5-6" => Some(Self::ClaudeSonnet5_6),
             "claude-fable-5-2" => Some(Self::ClaudeFable5_2),
             "claude-haiku-5-5" => Some(Self::ClaudeHaiku5_5),
             "claude-sonnet-5-5" => Some(Self::ClaudeSonnet5_5),
