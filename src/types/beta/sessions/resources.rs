@@ -31,7 +31,10 @@ pub use crate::types::beta::sessions::BetaManagedAgentsRepositoryCheckout;
 #[non_exhaustive]
 pub struct BetaManagedAgentsDeleteSessionResource {
     /// The `id` field.
+    #[deprecated(note = "Use `session_resource_id` instead; `id` always has the same value.")]
     pub id: String,
+    /// ID of the deleted session resource.
+    pub session_resource_id: Option<String>,
     pub(crate) rest: Rest,
 }
 

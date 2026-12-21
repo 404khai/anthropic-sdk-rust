@@ -10,6 +10,7 @@ mod json_schema;
 mod messages;
 mod platforms;
 mod profiles;
+mod refusal_fallback;
 mod structured_outputs;
 mod support;
 mod telemetry;

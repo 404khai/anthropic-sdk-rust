@@ -1,0 +1,56 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    enrollment_list_order_words,
+    anthropic::types::beta::organization::academy::enrollments::EnrollmentListOrder,
+);
+words!(
+    enrollment_list_order_by_words,
+    anthropic::types::beta::organization::academy::enrollments::EnrollmentListOrderBy,
+);
+reply!(
+    beta_academy_enrollment_reply,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollment,
+    r#"{"type":"academy_enrollment","id":"x","actor":{"type":"user_actor","email_address":"x","user_id":"x"},"badge_issued_at":"2026-01-01T00:00:00Z","course_id":"x","course_title":"x","created_at":"2026-01-01T00:00:00Z","status":{"type":"enrolled"},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_academy_enrollment_actor_kinds,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollmentActor,
+    "type",
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+);
+reply!(
+    beta_academy_enrollment_completed_status_reply,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollmentCompletedStatus,
+    r#"{"type":"completed","completed_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_academy_enrollment_enrolled_status_reply,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollmentEnrolledStatus,
+    r#"{"type":"enrolled"}"#,
+);
+reply!(
+    beta_academy_enrollment_in_progress_status_reply,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollmentInProgressStatus,
+    r#"{"type":"in_progress"}"#,
+);
+kinds!(
+    beta_academy_enrollment_status_kinds,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollmentStatus,
+    "type",
+    r#"{"type":"enrolled"}"#,
+    r#"{"type":"in_progress"}"#,
+    r#"{"type":"completed","completed_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"withdrawn"}"#,
+);
+reply!(
+    beta_academy_enrollment_user_actor_reply,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollmentUserActor,
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+);
+reply!(
+    beta_academy_enrollment_withdrawn_status_reply,
+    anthropic::types::beta::organization::academy::enrollments::BetaAcademyEnrollmentWithdrawnStatus,
+    r#"{"type":"withdrawn"}"#,
+);

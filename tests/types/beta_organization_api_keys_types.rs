@@ -65,8 +65,3 @@ reply!(
     anthropic::types::beta::organization::api_keys::BetaApiKeyWorkspaceScope,
     r#"{"type":"workspace","workspace_id":"x"}"#,
 );
-reply!(
-    beta_deleted_api_key_reply,
-    anthropic::types::beta::organization::api_keys::BetaDeletedApiKey,
-    r#"{"type":"api_key_deleted","api_key_id":"x"}"#,
-);

@@ -4,14 +4,15 @@
 //! JSON schemas for structured outputs and strict tools.
 //!
 //! The API makes a structured output match its schema, and the input of a strict tool match the
-//! tool's schema. A reply that ends with a refusal or at `max_tokens` may not match.
+//! tool's schema. A reply that ends with a refusal, at `max_tokens` or with
+//! `schema_enforcement_failed` may not match.
 //!
 //! With the `schemars` Cargo feature, [`JsonOutputFormat::for_type`] and [`Tool::strict_for_type`]
 //! derive the schema from a Rust type. For a schema from another source, use [`transform`].
 //!
 //! # From Rust types to schemas
 //!
-//! Derive [`schemars::JsonSchema`], from `schemars` 1.2 or newer in your own dependencies. Doc
+//! Derive [`schemars::JsonSchema`], from `schemars` 1.2.3 or newer in your own dependencies. Doc
 //! comments become descriptions. These types need care:
 //!
 //! - The API rejects a map and a `serde_json::Value`. Use a `Vec` of structs. A flattened map stays

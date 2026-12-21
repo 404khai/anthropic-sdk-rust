@@ -8,16 +8,18 @@ use crate::{
     call::Call,
     client::Client,
     resources::organization::{
-        analytics::Analytics, api_keys::ApiKeys, compliance_settings::ComplianceSettings,
-        external_keys::ExternalKeys, federation::Federation, invites::Invites,
-        plugin_marketplaces::PluginMarketplaces, plugins::Plugins, rate_limits::RateLimits,
-        rbac_groups::RbacGroups, rbac_roles::RbacRoles, service_accounts::ServiceAccounts,
-        spend_limits::SpendLimits, telemetry_destinations::TelemetryDestinations, users::Users,
-        workspaces::Workspaces,
+        academy::Academy, analytics::Analytics, api_keys::ApiKeys,
+        compliance_settings::ComplianceSettings, external_keys::ExternalKeys,
+        federation::Federation, invites::Invites, plugin_marketplaces::PluginMarketplaces,
+        plugins::Plugins, rate_limits::RateLimits, rbac_groups::RbacGroups, rbac_roles::RbacRoles,
+        service_accounts::ServiceAccounts, spend_limits::SpendLimits,
+        telemetry_destinations::TelemetryDestinations, users::Users, workspaces::Workspaces,
     },
     types::organization::{OrganizationInfo, OrganizationRetrieveParams},
 };
 
+/// The `organization.academy` resource.
+pub mod academy;
 /// The `organization.analytics` resource.
 pub mod analytics;
 /// The `organization.api_keys` resource.
@@ -175,6 +177,13 @@ impl Organization {
     #[inline]
     pub fn telemetry_destinations(&self) -> TelemetryDestinations {
         TelemetryDestinations::new(self.client.clone())
+    }
+
+    /// Returns a handle to the `organization.academy` resource.
+    #[must_use]
+    #[inline]
+    pub fn academy(&self) -> Academy {
+        Academy::new(self.client.clone())
     }
 
     /// Retrieves information about the organization associated with the authenticated API key.

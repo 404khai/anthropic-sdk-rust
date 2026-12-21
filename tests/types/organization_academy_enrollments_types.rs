@@ -1,0 +1,56 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+words!(
+    enrollment_list_order_words,
+    anthropic::types::organization::academy::enrollments::EnrollmentListOrder,
+);
+words!(
+    enrollment_list_order_by_words,
+    anthropic::types::organization::academy::enrollments::EnrollmentListOrderBy,
+);
+reply!(
+    academy_enrollment_reply,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollment,
+    r#"{"type":"academy_enrollment","id":"x","actor":{"type":"user_actor","email_address":"x","user_id":"x"},"badge_issued_at":"2026-01-01T00:00:00Z","course_id":"x","course_title":"x","created_at":"2026-01-01T00:00:00Z","status":{"type":"enrolled"},"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    academy_enrollment_actor_kinds,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollmentActor,
+    "type",
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+);
+reply!(
+    academy_enrollment_completed_status_reply,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollmentCompletedStatus,
+    r#"{"type":"completed","completed_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    academy_enrollment_enrolled_status_reply,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollmentEnrolledStatus,
+    r#"{"type":"enrolled"}"#,
+);
+reply!(
+    academy_enrollment_in_progress_status_reply,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollmentInProgressStatus,
+    r#"{"type":"in_progress"}"#,
+);
+kinds!(
+    academy_enrollment_status_kinds,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollmentStatus,
+    "type",
+    r#"{"type":"enrolled"}"#,
+    r#"{"type":"in_progress"}"#,
+    r#"{"type":"completed","completed_at":"2026-01-01T00:00:00Z"}"#,
+    r#"{"type":"withdrawn"}"#,
+);
+reply!(
+    academy_enrollment_user_actor_reply,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollmentUserActor,
+    r#"{"type":"user_actor","email_address":"x","user_id":"x"}"#,
+);
+reply!(
+    academy_enrollment_withdrawn_status_reply,
+    anthropic::types::organization::academy::enrollments::AcademyEnrollmentWithdrawnStatus,
+    r#"{"type":"withdrawn"}"#,
+);

@@ -30,7 +30,10 @@ pub mod action_urls;
 #[non_exhaustive]
 pub struct DeletedUserProfile {
     /// Identifier of the deleted user profile, prefixed `uprof_`.
+    #[deprecated(note = "Use `user_profile_id` instead; `id` always has the same value.")]
     pub id: String,
+    /// Identifier of the deleted user profile, prefixed `uprof_`.
+    pub user_profile_id: Option<String>,
     pub(crate) rest: Rest,
 }
 

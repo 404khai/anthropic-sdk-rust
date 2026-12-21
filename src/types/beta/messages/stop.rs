@@ -52,33 +52,37 @@ pub enum BetaStopReason {
     ///
     /// Wire value: `end_turn`.
     EndTurn,
-    /// We exceeded the requested `max_tokens` or the model's maximum.
+    /// The response reached your `max_tokens` limit or the model's maximum.
     ///
     /// Wire value: `max_tokens`.
     MaxTokens,
-    /// One of your provided custom `stop_sequences` was generated.
+    /// The model generated one of your `stop_sequences`.
     ///
     /// Wire value: `stop_sequence`.
     StopSequence,
-    /// The model invoked one or more tools.
+    /// The model called one or more tools.
     ///
     /// Wire value: `tool_use`.
     ToolUse,
-    /// We paused a long-running turn. You may provide the response back as-is in a subsequent request
-    /// to let the model continue.
+    /// The API paused a long-running turn. To continue, send the response back as-is in another request.
     ///
     /// Wire value: `pause_turn`.
     PauseTurn,
     /// Wire value: `compaction`.
     Compaction,
-    /// When streaming classifiers intervene to handle potential policy violations.
+    /// Streaming classifiers intervened to handle a possible policy violation.
     ///
     /// Wire value: `refusal`.
     Refusal,
-    /// We exceeded the model's context window.
+    /// The model reached its context window limit.
     ///
     /// Wire value: `model_context_window_exceeded`.
     ModelContextWindowExceeded,
+    /// The model's output didn't match the schema of your output format or strict tool. Discard the
+    /// response, and don't run its tool calls.
+    ///
+    /// Wire value: `schema_enforcement_failed`.
+    SchemaEnforcementFailed,
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownValue),
@@ -98,6 +102,7 @@ impl BetaStopReason {
             Self::Compaction => "compaction",
             Self::Refusal => "refusal",
             Self::ModelContextWindowExceeded => "model_context_window_exceeded",
+            Self::SchemaEnforcementFailed => "schema_enforcement_failed",
             Self::Unknown(value) => value.as_str(),
         }
     }
@@ -115,6 +120,7 @@ impl BetaStopReason {
             "compaction",
             "refusal",
             "model_context_window_exceeded",
+            "schema_enforcement_failed",
         ]
     }
 
@@ -138,6 +144,7 @@ impl BetaStopReason {
             "compaction" => Some(Self::Compaction),
             "refusal" => Some(Self::Refusal),
             "model_context_window_exceeded" => Some(Self::ModelContextWindowExceeded),
+            "schema_enforcement_failed" => Some(Self::SchemaEnforcementFailed),
             _ => None,
         }
     }

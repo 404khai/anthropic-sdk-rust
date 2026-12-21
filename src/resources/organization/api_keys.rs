@@ -9,8 +9,7 @@ use crate::{
     client::Client,
     pagination::Page,
     types::organization::api_keys::{
-        ApiKey, ApiKeyDeleteParams, ApiKeyListParams, ApiKeyRetrieveParams, ApiKeyUpdateParams,
-        DeletedApiKey,
+        ApiKey, ApiKeyListParams, ApiKeyRetrieveParams, ApiKeyUpdateParams,
     },
 };
 
@@ -98,33 +97,6 @@ impl ApiKeys {
             &self.client,
             Borrow::<ApiKeyListParams>::borrow(&params.into_params()).to_request(),
             &crate::pagination::PAGE,
-        )
-    }
-
-    /// Deletes an admin API key.
-    ///
-    /// Only an Admin API key can be deleted. Archive any other API key instead.
-    ///
-    /// Requires an API key that acts as a user or service account.
-    ///
-    /// `DELETE /v1/organizations/api_keys/{api_key_id}`
-    ///
-    /// Accepts [`ApiKeyDeleteParams`], or `api_key_id` alone instead of the struct, as in `delete("…")`.
-    ///
-    /// ```no_run
-    /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
-    /// let deleted_api_key = client
-    ///     .organization()
-    ///     .api_keys()
-    ///     .delete("api_key_id")
-    ///     .await?;
-    /// # Ok(())
-    /// # }
-    /// ```
-    pub fn delete(&self, params: impl IntoParams<ApiKeyDeleteParams>) -> Call<DeletedApiKey> {
-        Call::new_json(
-            &self.client,
-            Borrow::<ApiKeyDeleteParams>::borrow(&params.into_params()).to_request(),
         )
     }
 }

@@ -23,12 +23,12 @@ reply!(
 reply!(
     beta_managed_agents_bedrock_session_reply,
     anthropic::types::beta::bedrock::sessions::BetaManagedAgentsBedrockSession,
-    r#"{"type":"session","id":"x","agent":{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"version":1},"archived_at":"2026-01-01T00:00:00Z","budget":{"type":"limit","max_list_cost":{"amount":"x","currency":"USD"}},"created_at":"2026-01-01T00:00:00Z","created_by":{"type":"person_actor","issuer":"x","subject":"x"},"environment_id":"x","metadata":{},"outcome_evaluations":[],"resource_arn":"x","resources":[],"stats":{},"status":"rescheduling","title":"x","updated_at":"2026-01-01T00:00:00Z","usage":{},"working_directory":"x"}"#,
+    r#"{"type":"session","id":"x","agent":{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"version":1},"archived_at":"2026-01-01T00:00:00Z","budget":{"type":"limit","max_list_cost":{"amount":"x","currency":"USD"}},"created_at":"2026-01-01T00:00:00Z","created_by":{"type":"person_actor","issuer":"x","subject":"x"},"environment_id":"x","metadata":{},"outcome_evaluations":[],"resource_arn":"x","resources":[],"stats":{},"status":"rescheduling","title":"x","updated_at":"2026-01-01T00:00:00Z","usage":{},"working_directory":"x"}"#,
 );
 reply!(
     beta_managed_agents_bedrock_session_agent_reply,
     anthropic::types::beta::bedrock::sessions::BetaManagedAgentsBedrockSessionAgent,
-    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
 );
 request!(
     beta_managed_agents_bedrock_session_agent_update_request,
@@ -100,12 +100,12 @@ kinds!(
     beta_managed_agents_bedrock_session_roster_entry_kinds,
     anthropic::types::beta::bedrock::sessions::BetaManagedAgentsBedrockSessionRosterEntry,
     "type",
-    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
 );
 reply!(
     beta_managed_agents_bedrock_session_thread_agent_reply,
     anthropic::types::beta::bedrock::sessions::BetaManagedAgentsBedrockSessionThreadAgent,
-    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
 );
 reply!(
     beta_managed_agents_bedrock_session_updated_event_reply,

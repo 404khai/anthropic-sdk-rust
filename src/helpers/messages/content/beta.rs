@@ -42,7 +42,9 @@ impl BetaMessage {
     /// [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) are
     /// ignored, because they come from a model that refused. The API rejects them in a request, so
     /// remove them from `content` before you send the message back. To find the last `fallback`
-    /// block, check `kind() == "fallback"`.
+    /// block, check `kind() == "fallback"`. A client with a
+    /// [`BetaRefusalFallbackMiddleware`](crate::beta::BetaRefusalFallbackMiddleware) removes them
+    /// for you when it creates a message.
     #[must_use]
     pub fn tool_uses(&self) -> impl DoubleEndedIterator<Item = &BetaToolUseBlock> {
         let blocks = self.last_attempt().iter();

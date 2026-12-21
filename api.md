@@ -80,12 +80,11 @@ Every client method. Awaiting the call returns the listed type.
 
 ## [`client.organization().api_keys()`](src/resources/organization/api_keys.rs)
 
-| Method                           | Endpoint                                         | Returns         |
-| -------------------------------- | ------------------------------------------------ | --------------- |
-| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`    | `ApiKey`        |
-| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}`   | `ApiKey`        |
-| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`                 | `Page<ApiKey>`  |
-| `delete(ApiKeyDeleteParams)`     | `DELETE /v1/organizations/api_keys/{api_key_id}` | `DeletedApiKey` |
+| Method                           | Endpoint                                       | Returns        |
+| -------------------------------- | ---------------------------------------------- | -------------- |
+| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`  | `ApiKey`       |
+| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}` | `ApiKey`       |
+| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`               | `Page<ApiKey>` |
 
 ## [`client.organization().external_keys()`](src/resources/organization/external_keys.rs)
 
@@ -361,6 +360,12 @@ Every client method. Awaiting the call returns the listed type.
 | `list(WorkspaceListParams)`     | `GET /v1/organizations/telemetry_destinations/{destination_id}/workspaces`                   | `Page<TelemetryDestinationWorkspace>`  |
 | `add(WorkspaceAddParams)`       | `POST /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}`   | `TelemetryDestinationWorkspace`        |
 | `remove(WorkspaceRemoveParams)` | `DELETE /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}` | `DeletedTelemetryDestinationWorkspace` |
+
+## [`client.organization().academy().enrollments()`](src/resources/organization/academy/enrollments.rs)
+
+| Method                       | Endpoint                                    | Returns                   |
+| ---------------------------- | ------------------------------------------- | ------------------------- |
+| `list(EnrollmentListParams)` | `GET /v1/organizations/academy/enrollments` | `Page<AcademyEnrollment>` |
 
 ## [`client.beta().models()`](src/resources/beta/models.rs)
 
@@ -672,12 +677,11 @@ Every client method. Awaiting the call returns the listed type.
 
 ## [`client.beta().organization().api_keys()`](src/resources/beta/organization/api_keys.rs)
 
-| Method                           | Endpoint                                         | Returns             |
-| -------------------------------- | ------------------------------------------------ | ------------------- |
-| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`    | `BetaApiKey`        |
-| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}`   | `BetaApiKey`        |
-| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`                 | `Page<BetaApiKey>`  |
-| `delete(ApiKeyDeleteParams)`     | `DELETE /v1/organizations/api_keys/{api_key_id}` | `BetaDeletedApiKey` |
+| Method                           | Endpoint                                       | Returns            |
+| -------------------------------- | ---------------------------------------------- | ------------------ |
+| `retrieve(ApiKeyRetrieveParams)` | `GET /v1/organizations/api_keys/{api_key_id}`  | `BetaApiKey`       |
+| `update(ApiKeyUpdateParams)`     | `POST /v1/organizations/api_keys/{api_key_id}` | `BetaApiKey`       |
+| `list(ApiKeyListParams)`         | `GET /v1/organizations/api_keys`               | `Page<BetaApiKey>` |
 
 ## [`client.beta().organization().external_keys()`](src/resources/beta/organization/external_keys.rs)
 
@@ -1011,6 +1015,12 @@ Every client method. Awaiting the call returns the listed type.
 | `list(PluginMarketplaceListParams)`                              | `GET /v1/organizations/plugin_marketplaces`                      | `Page<BetaPluginMarketplace>`           |
 | `validate_archive(PluginMarketplaceValidateArchiveParams)`       | `POST /v1/organizations/plugin_marketplaces/validate_archive`    | `BetaPluginMarketplaceValidationReport` |
 | `validate_repository(PluginMarketplaceValidateRepositoryParams)` | `POST /v1/organizations/plugin_marketplaces/validate_repository` | `BetaPluginMarketplaceValidationReport` |
+
+## [`client.beta().organization().academy().enrollments()`](src/resources/beta/organization/academy/enrollments.rs)
+
+| Method                       | Endpoint                                    | Returns                       |
+| ---------------------------- | ------------------------------------------- | ----------------------------- |
+| `list(EnrollmentListParams)` | `GET /v1/organizations/academy/enrollments` | `Page<BetaAcademyEnrollment>` |
 
 ## [`client.beta().organization().connectors()`](src/resources/beta/organization/connectors/mod.rs)
 

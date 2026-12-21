@@ -97,7 +97,9 @@ jiff = { version = "0.2.10", default-features = false, optional = true }
 # see its global tracer provider.
 opentelemetry = { version = "0.33", default-features = false, features = ["trace"], optional = true }
 percent-encoding = "2.3"
-schemars = { version = "1.2", default-features = false, optional = true }
+# Before 1.2.3, a variant's tag came after its fields. The model writes the keys in this order,
+# so it could not name the variant that it wanted.
+schemars = { version = "1.2.3", default-features = false, optional = true }
 serde = { version = "1.0.194", features = ["derive"] }
 # Floats serialize back unchanged, and objects keep the order of their keys.
 serde_json = { version = "1.0.129", features = ["float_roundtrip", "preserve_order"] }
@@ -181,6 +183,10 @@ required-features = ["reqwest"]
 [[example]]
 name = "open_telemetry"
 required-features = ["opentelemetry-0_33", "reqwest"]
+
+[[example]]
+name = "refusal_fallback"
+required-features = ["reqwest"]
 
 [[example]]
 name = "structured_outputs"

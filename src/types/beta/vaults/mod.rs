@@ -28,7 +28,10 @@ pub mod credentials;
 #[non_exhaustive]
 pub struct BetaManagedAgentsDeletedVault {
     /// The unique ID of the deleted vault (`vlt_...`).
+    #[deprecated(note = "Use `vault_id` instead; `id` always has the same value.")]
     pub id: String,
+    /// The unique ID of the deleted vault (`vlt_...`).
+    pub vault_id: Option<String>,
     pub(crate) rest: Rest,
 }
 
