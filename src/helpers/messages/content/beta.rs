@@ -45,7 +45,7 @@ impl BetaMessage {
     /// block, check `kind() == "fallback"`. A client with a
     /// [`BetaRefusalFallbackMiddleware`](crate::beta::BetaRefusalFallbackMiddleware) removes them
     /// for you when it creates a message.
-    #[must_use]
+    #[must_use = "iterators do nothing unless consumed"]
     pub fn tool_uses(&self) -> impl DoubleEndedIterator<Item = &BetaToolUseBlock> {
         let blocks = self.last_attempt().iter();
         blocks.filter_map(|block| match block {
