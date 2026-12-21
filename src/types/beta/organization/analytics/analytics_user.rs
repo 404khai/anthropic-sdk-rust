@@ -115,20 +115,21 @@ pub struct BetaAnalyticsUserActivity {
 pub struct BetaAnalyticsUserActor {
     /// True when the account has been deleted, or when the user is no longer a member of the organization
     /// or its associated organizations (for example, their membership was removed or they were deprovisioned
-    /// via your identity provider). `email_address` stays populated for removed users and is null when
-    /// the account has been deleted. `name` follows the rules described on that field. The `user_id`
-    /// is still populated for reconciliation.
+    /// via your identity provider). `email_address` and `name` follow the rules described on those fields.
+    /// The `user_id` is still populated for reconciliation.
     pub deleted: bool,
-    /// The user's email address, including for users who are no longer members of the organization or
-    /// its associated organizations. Null when the account has been deleted (check `deleted`) and for
-    /// system-minted service accounts, which have no person's mailbox behind them (check `name`).
+    /// The user's email address, including for most users who are no longer members of the organization
+    /// or its associated organizations. Null when the account has been deleted and for system-minted
+    /// service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld
+    /// (null) for a user who is no longer a member.
     #[wire(required)]
     pub email_address: Option<String>,
     /// The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the
     /// account itself has been deleted, or when the user is no longer a member of the organization or
     /// its associated organizations and the organization has chosen to hide the names of removed users.
-    /// Otherwise, the name stays populated for removed users. Rows for system-minted service accounts
-    /// render the service name (for example, `"Claude Security"`) or null.
+    /// Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The
+    /// name is then null too. Rows for system-minted service accounts render the service name (for example,
+    /// `"Claude Security"`) or null.
     #[wire(required)]
     pub name: Option<String>,
     /// Tagged user ID.
