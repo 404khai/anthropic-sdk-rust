@@ -197,3 +197,34 @@ fn known_blocks() {
         );
     }
 }
+
+#[test]
+#[ignore = "a tripwire: ./scripts/tripwires runs it"]
+fn known_names_in_the_refusal_fallback() {
+    for (generated, known, what_to_do) in [
+        (
+            kinds::<beta::BetaContentBlockParam>(),
+            "text image document search_result thinking redacted_thinking tool_use tool_result
+             server_tool_use web_search_tool_result web_fetch_tool_result advisor_tool_result
+             code_execution_tool_result bash_code_execution_tool_result
+             text_editor_code_execution_tool_result tool_search_tool_result mcp_tool_use
+             mcp_tool_result mcp_tool_listing container_upload compaction tool_addition
+             tool_removal fallback",
+            "if the API rejects it before a `fallback` block, remove it in `trim_history` in helpers/beta/refusal_fallback/chain.rs",
+        ),
+        (
+            fields::<beta::BetaMessageIterationUsage>(),
+            "cache_creation cache_creation_input_tokens cache_read_input_tokens input_tokens model
+             output_tokens",
+            "set it in `usage` in helpers/beta/refusal_fallback/splice.rs",
+        ),
+        (
+            fields::<beta::BetaMessageDeltaUsage>(),
+            "cache_creation_input_tokens cache_read_input_tokens fallback_credit input_tokens
+             iterations output_tokens output_tokens_details server_tool_use",
+            "if it counts input, set it in `finish` in helpers/beta/refusal_fallback/splice.rs",
+        ),
+    ] {
+        check(&generated, known, what_to_do);
+    }
+}

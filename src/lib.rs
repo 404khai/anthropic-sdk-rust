@@ -118,7 +118,7 @@ pub use error::{
     ApiError, ApiErrorKind, BodyError, CallError, ConfigError, DecodeError, Error, ErrorEvent,
     StreamError, WebhookError,
 };
-pub use helpers::json_schema;
+pub use helpers::{beta, json_schema};
 pub use into_params::IntoParams;
 pub use multipart::Upload;
 pub use nullable::{IntoNullable, Nullable, OptionExt, ValueOrNull};
