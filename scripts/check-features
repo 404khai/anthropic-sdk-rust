@@ -5,9 +5,10 @@ cd "$(dirname "$0")/.."
 # CI gives each of its machines a part of the features: 2/3 is the second of three.
 part=${1:-1/1}
 
-# Each check uses one core and about 3 GB of memory, so three lanes run at once.
+# Each check uses one core and about 3 GB of memory. LANES says how many run at once.
+export LANES=${LANES:-3}
 if [ $# -lt 2 ]; then
-  printf '%s\n' 0 1 2 | xargs -P 3 -I{} ./scripts/check-features "$part" {}
+  seq 0 $((LANES - 1)) | xargs -P "$LANES" -I{} ./scripts/check-features "$part" {}
   exit
 fi
 lane=$2
@@ -23,7 +24,7 @@ check() {
 
 features=("" $(sed -n '/^\[features]/,/^\[/s/^\([a-z0-9_-]*\) = .*/\1/p' Cargo.toml))
 
-for ((i = ${part%/*} - 1 + ${part#*/} * lane; i < ${#features[@]}; i += ${part#*/} * 3)); do
+for ((i = ${part%/*} - 1 + ${part#*/} * lane; i < ${#features[@]}; i += ${part#*/} * LANES)); do
   feature=${features[i]}
   check "$feature"
   case ",admin,managed-agents," in

@@ -30,23 +30,42 @@ unset ANTHROPIC_{AWS,BEDROCK,BEDROCK_MANTLE,FOUNDRY,GOOGLE_CLOUD,VERTEX}_BASE_UR
 unset ANTHROPIC_AWS_API_KEY ANTHROPIC_CUSTOM_HEADERS ANTHROPIC_GOOGLE_CLOUD_LOCATION
 unset AWS_BEARER_TOKEN_BEDROCK
 
-echo "==> Running cargo test"
-cargo test --locked --all-features "$@"
+# Each command below compiles the whole crate, so three lanes run at once, with up to 11 GB of memory in all.
+lane=${TEST_LANE:-}
+if [ -z "$lane" ]; then
+  printf '%s\n' 1 2 3 | xargs -P 3 -I{} env TEST_LANE={} ./scripts/test "$@"
+  exit
+fi
 
-# All features together select native-tls and HTTP/2, which most programs do not use.
-echo "==> Running cargo test with the default features"
-cargo test --locked --test it "$@"
+# Cargo runs only one build at a time in each target directory. The first lane has the usual one.
+[ "$lane" = 1 ] || export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-target}/test-$lane
 
-echo "==> Running the certificate tests with the default TLS library"
-cargo test --locked --features reqwest-0_13 --test tls "$@"
+run() {
+  local label=$1
+  shift
+  echo "==> Running $label"
+  "$@" 2>&1 | awk -v label="$label" '{ print "[" label "] " $0; fflush() }'
+}
 
-# The core has to work without reqwest and tokio.
-echo "==> Running cargo test without default features"
-cargo test --locked --no-default-features --features "test-util,admin,managed-agents" --lib --tests "$@"
-
-echo "==> Running the tests of the Google clients without Google's library"
-cargo test --locked --no-default-features --features "test-util,rt-tokio,admin,managed-agents,google-cloud-no-google-auth,vertex-no-google-auth" --test helpers platforms::
-
-echo "==> Running the network tests without TLS, and without a crypto provider"
-cargo test --locked --no-default-features --features "reqwest,admin,managed-agents" --test it network::
-cargo test --locked --no-default-features --features "rustls-no-provider,admin,managed-agents" --test it network::tls::
+case $lane in
+  1)
+    run "cargo test" cargo test --locked --all-features "$@"
+    ;;
+  2)
+    # The core has to work without reqwest and tokio.
+    run "cargo test without default features" \
+      cargo test --locked --no-default-features --features "test-util,admin,managed-agents" --lib --tests "$@"
+    run "the tests of the Google clients without Google's library" \
+      cargo test --locked --no-default-features --features "test-util,rt-tokio,admin,managed-agents,google-cloud-no-google-auth,vertex-no-google-auth" --test helpers platforms::
+    run "the certificate tests with the default TLS library" \
+      cargo test --locked --features reqwest-0_13 --test tls "$@"
+    ;;
+  3)
+    # All features together select native-tls and HTTP/2, which most programs do not use.
+    run "cargo test with the default features" cargo test --locked --test it "$@"
+    run "the network tests without TLS" \
+      cargo test --locked --no-default-features --features "reqwest,admin,managed-agents" --test it network::
+    run "the network tests without a crypto provider" \
+      cargo test --locked --no-default-features --features "rustls-no-provider,admin,managed-agents" --test it network::tls::
+    ;;
+esac

@@ -11,22 +11,33 @@ DIR=$(mktemp -d)
 trap 'rm -rf "$DIR"' EXIT
 mkdir "$DIR/old" "$DIR/new"
 git archive "$BASE" | tar -x -C "$DIR/old"
+
+# What was a valid reply stays one: the old tests of types, beside the comparison.
+types() {
+  CARGO_TARGET_DIR=$PWD/target cargo test --manifest-path "$DIR/new/Cargo.toml" --locked --all-features --test types
+}
+if [ -d "$DIR/old/tests/types" ]; then
+  git ls-files -z --cached --others --exclude-standard |
+    while IFS= read -r -d "" file; do [ ! -e "$file" ] || printf '%s\0' "$file"; done |
+    tar -c --null --files-from=- | tar -x -C "$DIR/new"
+  for tests in tests/support tests/types; do
+    rm -rf "${DIR:?}/new/$tests"
+    [ ! -d "$DIR/old/$tests" ] || cp -R "$DIR/old/$tests" "$DIR/new/$tests"
+  done
+  types > "$DIR/types.log" 2>&1 &
+fi
+
 status=0
 python3 scripts/detect-breaking-changes.py "$DIR/old" . || status=$?
-
-# What was a valid reply stays one: the old tests of types.
 [ -d "$DIR/old/tests/types" ] || exit "$status"
-git ls-files -z --cached --others --exclude-standard |
-  while IFS= read -r -d "" file; do [ ! -e "$file" ] || printf '%s\0' "$file"; done |
-  tar -c --null --files-from=- | tar -x -C "$DIR/new"
-for tests in tests/support tests/types; do
-  rm -rf "${DIR:?}/new/$tests"
-  [ ! -d "$DIR/old/$tests" ] || cp -R "$DIR/old/$tests" "$DIR/new/$tests"
-done
-# After a break the old tests of beta may not compile, which would hide the others.
-if [ "$status" != 0 ]; then
+types_status=0
+wait "$!" || types_status=$?
+cat "$DIR/types.log"
+if [ "$status" = 0 ]; then exit "$types_status"; fi
+# After a break the old tests of beta may not compile, which hides the others.
+if [ "$types_status" != 0 ]; then
   rm -f "$DIR"/new/tests/types/beta_*.rs
   sed -i.bak '/^mod beta_/d' "$DIR/new/tests/types/main.rs"
+  types || true
 fi
-CARGO_TARGET_DIR=$PWD/target cargo test --manifest-path "$DIR/new/Cargo.toml" --locked --all-features --test types
 exit "$status"
