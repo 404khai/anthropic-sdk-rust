@@ -585,6 +585,50 @@ pub struct BetaBillingErrorObject {
     pub(crate) rest: Rest,
 }
 
+/// Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+///
+/// On the wire: a JSON object with `"error_code": "credential_already_exists"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "credential_already_exists"))]
+#[non_exhaustive]
+pub struct BetaCredentialAlreadyExistsErrorDetails {
+    /// That credential's identifier, starting with `apc_`.
+    pub credential_id: String,
+    pub(crate) rest: Rest,
+}
+
+impl BetaCredentialAlreadyExistsErrorDetails {
+    /// Returns the `error_code` field. It is normally `credential_already_exists`, but a newer version
+    /// of the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
+    }
+}
+
+/// `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+///
+/// On the wire: a JSON object with `"error_code": "credential_host_in_use"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "credential_host_in_use"))]
+#[non_exhaustive]
+pub struct BetaCredentialHostInUseErrorDetails {
+    /// That credential's identifier, starting with `apc_`.
+    pub credential_id: String,
+    pub(crate) rest: Rest,
+}
+
+impl BetaCredentialHostInUseErrorDetails {
+    /// Returns the `error_code` field. It is normally `credential_host_in_use`, but a newer version
+    /// of the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
+    }
+}
+
 /// The type of the [`BetaMonetaryAmount::currency`] field.
 ///
 /// [`BetaMonetaryAmount::currency`]: field@crate::types::beta::BetaMonetaryAmount::currency
@@ -2170,6 +2214,28 @@ impl std::fmt::Display for BetaConnectorRequiresSetupErrorDetailsSetup {
     #[inline]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.pad(self.as_str())
+    }
+}
+
+/// Another Bundle Domain of the Bundle has the same `match` and `action`.
+///
+/// On the wire: a JSON object with `"error_code": "domain_already_exists"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "domain_already_exists"))]
+#[non_exhaustive]
+pub struct BetaDomainAlreadyExistsErrorDetails {
+    /// That Bundle Domain's identifier, starting with `apr_`.
+    pub domain_id: String,
+    pub(crate) rest: Rest,
+}
+
+impl BetaDomainAlreadyExistsErrorDetails {
+    /// Returns the `error_code` field. It is normally `domain_already_exists`, but a newer version of
+    /// the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
     }
 }
 

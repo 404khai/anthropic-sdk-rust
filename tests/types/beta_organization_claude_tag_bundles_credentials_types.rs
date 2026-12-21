@@ -1,0 +1,177 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_claude_tag_bundle_credential_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential,
+    r#"{"type":"bundle_credential","id":"x","allowed_hosts":[],"auth":{"type":"bearer","headers":[]},"bundle_id":"x","created_at":"2026-01-01T00:00:00Z","display_name":"x","last_used_at":"2026-01-01T00:00:00Z","path_prefixes":[],"read_only":true,"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_anthropic_oidc_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialAnthropicOidcAuth,
+    r#"{"type":"anthropic_oidc"}"#,
+);
+kinds!(
+    beta_claude_tag_bundle_credential_auth_kinds,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialAuth,
+    "type",
+    r#"{"type":"bearer","headers":[]}"#,
+    r#"{"type":"basic"}"#,
+    r#"{"type":"anthropic_oidc"}"#,
+    r#"{"type":"aws_sigv4"}"#,
+    r#"{"type":"body_param"}"#,
+    r#"{"type":"gcp_service_account_key","scope":"x","subject":"x"}"#,
+    r#"{"type":"mcp_oauth"}"#,
+    r#"{"type":"oauth2_authorization_code"}"#,
+    r#"{"type":"oauth2_client_credentials"}"#,
+    r#"{"type":"oauth2_jwt_bearer","audience":"x","issuer":"x","jwt_lifetime_seconds":1,"scope":"x","subject":"x","token_endpoint":"x"}"#,
+    r#"{"type":"gcp_iap"}"#,
+);
+kinds!(
+    beta_claude_tag_bundle_credential_auth_param_kinds,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialAuthParam,
+    "type",
+    r#"{"type":"bearer","headers":[]}"#,
+    r#"{"type":"basic","password":"x","username":"x"}"#,
+    r#"{"type":"gcp_service_account_key","key":"x","scope":"x"}"#,
+    r#"{"type":"oauth2_jwt_bearer","audience":"x","issuer":"x","private_key":"x","token_endpoint":"x"}"#,
+);
+kinds!(
+    beta_claude_tag_bundle_credential_auth_update_kinds,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialAuthUpdate,
+    "type",
+    r#"{"type":"bearer","headers":[]}"#,
+    r#"{"type":"basic","password":"x","username":"x"}"#,
+    r#"{"type":"gcp_service_account_key"}"#,
+    r#"{"type":"oauth2_jwt_bearer"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_aws_sigv4_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialAwsSigV4Auth,
+    r#"{"type":"aws_sigv4"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_basic_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialBasicAuth,
+    r#"{"type":"basic"}"#,
+);
+request!(
+    beta_claude_tag_bundle_credential_basic_auth_param_request,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialBasicAuthParam,
+    r#"{"type":"basic","password":"x","username":"x"}"#,
+);
+secrets!(
+    beta_claude_tag_bundle_credential_basic_auth_param_secrets,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialBasicAuthParam,
+    r#"{"type":"basic","password":"hunter2","username":"hunter2"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_bearer_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialBearerAuth,
+    r#"{"type":"bearer","headers":[]}"#,
+);
+request!(
+    beta_claude_tag_bundle_credential_bearer_auth_param_request,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialBearerAuthParam,
+    r#"{"type":"bearer","headers":[]}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_body_param_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialBodyParamAuth,
+    r#"{"type":"body_param"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_gcp_iap_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialGcpIapAuth,
+    r#"{"type":"gcp_iap"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_gcp_service_account_key_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuth,
+    r#"{"type":"gcp_service_account_key","scope":"x","subject":"x"}"#,
+);
+request!(
+    beta_claude_tag_bundle_credential_gcp_service_account_key_auth_param_request,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthParam,
+    r#"{"type":"gcp_service_account_key","key":"x","scope":"x"}"#,
+);
+secrets!(
+    beta_claude_tag_bundle_credential_gcp_service_account_key_auth_param_secrets,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthParam,
+    r#"{"type":"gcp_service_account_key","key":"hunter2","scope":"x"}"#,
+);
+request!(
+    beta_claude_tag_bundle_credential_gcp_service_account_key_auth_update_request,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthUpdate,
+    r#"{"type":"gcp_service_account_key"}"#,
+);
+secrets!(
+    beta_claude_tag_bundle_credential_gcp_service_account_key_auth_update_secrets,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthUpdate,
+    r#"{"type":"gcp_service_account_key","key":"hunter2"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_header_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialHeader,
+    r#"{"name":"x"}"#,
+);
+request!(
+    beta_claude_tag_bundle_credential_header_param_request,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialHeaderParam,
+    r#"{"name":"x","value":"x"}"#,
+);
+secrets!(
+    beta_claude_tag_bundle_credential_header_param_secrets,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialHeaderParam,
+    r#"{"name":"x","value":"hunter2"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_mcp_oauth_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialMcpOAuthAuth,
+    r#"{"type":"mcp_oauth"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_oauth2_authorization_code_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth,
+    r#"{"type":"oauth2_authorization_code"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_oauth2_client_credentials_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth,
+    r#"{"type":"oauth2_client_credentials"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2JwtBearerAuth,
+    r#"{"type":"oauth2_jwt_bearer","audience":"x","issuer":"x","jwt_lifetime_seconds":1,"scope":"x","subject":"x","token_endpoint":"x"}"#,
+);
+secrets!(
+    beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_secrets,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2JwtBearerAuth,
+    r#"{"type":"oauth2_jwt_bearer","audience":"x","issuer":"x","jwt_lifetime_seconds":1,"scope":"x","subject":"x","token_endpoint":"hunter2"}"#,
+);
+request!(
+    beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_param_request,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2JwtBearerAuthParam,
+    r#"{"type":"oauth2_jwt_bearer","audience":"x","issuer":"x","private_key":"x","token_endpoint":"x"}"#,
+);
+secrets!(
+    beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_param_secrets,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2JwtBearerAuthParam,
+    r#"{"type":"oauth2_jwt_bearer","audience":"x","issuer":"x","private_key":"hunter2","token_endpoint":"hunter2"}"#,
+);
+request!(
+    beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_update_request,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2JwtBearerAuthUpdate,
+    r#"{"type":"oauth2_jwt_bearer"}"#,
+);
+secrets!(
+    beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_update_secrets,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredentialOAuth2JwtBearerAuthUpdate,
+    r#"{"type":"oauth2_jwt_bearer","private_key":"hunter2","token_endpoint":"hunter2"}"#,
+);
+reply!(
+    beta_claude_tag_deleted_bundle_credential_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagDeletedBundleCredential,
+    r#"{"type":"bundle_credential_deleted","bundle_credential_id":"x"}"#,
+);

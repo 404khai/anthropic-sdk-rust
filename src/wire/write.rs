@@ -391,6 +391,8 @@ pub(crate) fn secrets_of(object: &Map<String, Value>) -> impl Fn(&str) -> bool +
 /// Fields that are secret although their names do not say so. Each counts only in an object that
 /// also has the listed keys.
 const MARKED_SECRETS: &[(&str, &[&str])] = &[
+    ("key", &["scope", "type"]),
+    ("key", &["type"]),
     ("mcp_server_url", &[]),
     (
         "resource",
@@ -437,6 +439,8 @@ const MARKED_SECRETS: &[(&str, &[&str])] = &[
     ("url", &["expires_at", "type"]),
     ("url", &["name", "type"]),
     ("url", &[]),
+    ("username", &[]),
+    ("value", &["name"]),
 ];
 
 fn is_secret(name: &str) -> bool {

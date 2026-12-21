@@ -14,6 +14,9 @@ use crate::{
 };
 
 #[doc(no_inline)]
+pub use crate::types::beta::BetaDomainAlreadyExistsErrorDetails;
+
+#[doc(no_inline)]
 pub use crate::types::beta::BetaPluginNotAvailableErrorDetails;
 
 #[doc(no_inline)]

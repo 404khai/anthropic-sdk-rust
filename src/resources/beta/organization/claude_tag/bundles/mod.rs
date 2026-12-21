@@ -9,7 +9,8 @@ use crate::{
     client::Client,
     pagination::Page,
     resources::beta::organization::claude_tag::bundles::{
-        plugins::Plugins, repositories::Repositories, targets::Targets,
+        credentials::Credentials, domains::Domains, plugins::Plugins, repositories::Repositories,
+        targets::Targets,
     },
     types::beta::organization::claude_tag::bundles::{
         BetaClaudeTagBundle, BundleCreateParams, BundleListParams, BundleRetrieveParams,
@@ -17,6 +18,10 @@ use crate::{
     },
 };
 
+/// The `beta.organization.claude_tag.bundles.credentials` resource.
+pub mod credentials;
+/// The `beta.organization.claude_tag.bundles.domains` resource.
+pub mod domains;
 /// The `beta.organization.claude_tag.bundles.plugins` resource.
 pub mod plugins;
 /// The `beta.organization.claude_tag.bundles.repositories` resource.
@@ -50,6 +55,20 @@ impl Bundles {
     #[inline]
     pub fn repositories(&self) -> Repositories {
         Repositories::new(self.client.clone())
+    }
+
+    /// Returns a handle to the `beta.organization.claude_tag.bundles.credentials` resource.
+    #[must_use]
+    #[inline]
+    pub fn credentials(&self) -> Credentials {
+        Credentials::new(self.client.clone())
+    }
+
+    /// Returns a handle to the `beta.organization.claude_tag.bundles.domains` resource.
+    #[must_use]
+    #[inline]
+    pub fn domains(&self) -> Domains {
+        Domains::new(self.client.clone())
     }
 
     /// Returns a handle to the `beta.organization.claude_tag.bundles.targets` resource.
@@ -91,8 +110,9 @@ impl Bundles {
         )
     }
 
-    /// Gets one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories
-    /// return its Plugins and repositories.
+    /// Gets one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get Bundle Repositories,
+    /// List Bundle Credentials, and List Bundle Domains return its Plugins, repositories, credentials
+    /// (without any secret), and domains.
     ///
     /// `GET /v1/organizations/claude_tag/bundles/{bundle_id}`
     ///

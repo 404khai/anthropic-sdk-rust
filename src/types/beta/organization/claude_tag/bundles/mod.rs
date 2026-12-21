@@ -9,6 +9,22 @@ use crate::{
     IntoParams, Nullable, Timestamp, dispatch::RequestParts, types::beta::AnthropicBeta, wire::Rest,
 };
 
+/// Params and responses of `client.beta().organization().claude_tag().bundles().credentials()`.
+///
+/// - [`create`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::create) takes [`CredentialCreateParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialCreateParams) and returns [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::retrieve) takes [`CredentialRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialRetrieveParams) and returns [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`update`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::update) takes [`CredentialUpdateParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialUpdateParams) and returns [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`list`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::list) takes [`CredentialListParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialListParams) and returns pages of [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`delete`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::delete) takes [`CredentialDeleteParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialDeleteParams) and returns [`BetaClaudeTagDeletedBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagDeletedBundleCredential).
+pub mod credentials;
+/// Params and responses of `client.beta().organization().claude_tag().bundles().domains()`.
+///
+/// - [`create`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::create) takes [`DomainCreateParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainCreateParams) and returns [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::retrieve) takes [`DomainRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainRetrieveParams) and returns [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`update`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::update) takes [`DomainUpdateParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainUpdateParams) and returns [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`list`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::list) takes [`DomainListParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainListParams) and returns pages of [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`delete`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::delete) takes [`DomainDeleteParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainDeleteParams) and returns [`BetaClaudeTagDeletedBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagDeletedBundleDomain).
+pub mod domains;
 /// Params and responses of `client.beta().organization().claude_tag().bundles().plugins()`.
 ///
 /// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::plugins::Plugins::retrieve) takes [`PluginRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::plugins::PluginRetrieveParams) and returns [`BetaClaudeTagBundlePlugins`](crate::types::beta::organization::claude_tag::bundles::plugins::BetaClaudeTagBundlePlugins).

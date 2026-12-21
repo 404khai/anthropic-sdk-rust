@@ -45,6 +45,16 @@ defaults!(
         r#"{"type":"billing_error","message":"Billing error"}"#
     ),
 );
+reply!(
+    beta_credential_already_exists_error_details_reply,
+    anthropic::types::beta::BetaCredentialAlreadyExistsErrorDetails,
+    r#"{"error_code":"credential_already_exists","credential_id":"x"}"#,
+);
+reply!(
+    beta_credential_host_in_use_error_details_reply,
+    anthropic::types::beta::BetaCredentialHostInUseErrorDetails,
+    r#"{"error_code":"credential_host_in_use","credential_id":"x"}"#,
+);
 words!(beta_currency_words, anthropic::types::beta::BetaCurrency);
 kinds!(
     beta_error_object_kinds,
@@ -242,6 +252,11 @@ reply!(
 words!(
     beta_connector_requires_setup_error_details_setup_words,
     anthropic::types::beta::BetaConnectorRequiresSetupErrorDetailsSetup,
+);
+reply!(
+    beta_domain_already_exists_error_details_reply,
+    anthropic::types::beta::BetaDomainAlreadyExistsErrorDetails,
+    r#"{"error_code":"domain_already_exists","domain_id":"x"}"#,
 );
 reply!(
     beta_plugin_not_available_error_details_reply,
