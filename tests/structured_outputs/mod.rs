@@ -123,6 +123,7 @@ fn an_unfinished_message_has_no_output_even_if_its_text_parses() {
         "pause_turn",
         "model_context_window_exceeded",
         "compaction",
+        "schema_enforcement_failed",
     ] {
         let error = output_of(reason, vec![text_block("[1]")]).unwrap_err();
         assert!(
@@ -165,6 +166,7 @@ fn tripwire_known_stop_reasons() {
         "compaction",
         "refusal",
         "model_context_window_exceeded",
+        "schema_enforcement_failed",
     ];
     let what_to_do = "sort the reason in `output` in helpers/messages/parsed/mod.rs";
     assert_eq!(BetaStopReason::values(), known, "{what_to_do}");
