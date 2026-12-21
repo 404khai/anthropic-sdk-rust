@@ -12,7 +12,8 @@ use crate::{
         plugins::Plugins, repositories::Repositories, targets::Targets,
     },
     types::beta::organization::claude_tag::bundles::{
-        BetaClaudeTagBundle, BundleListParams, BundleRetrieveParams, BundleUpdateParams,
+        BetaClaudeTagBundle, BundleCreateParams, BundleListParams, BundleRetrieveParams,
+        BundleUpdateParams,
     },
 };
 
@@ -58,6 +59,38 @@ impl Bundles {
         Targets::new(self.client.clone())
     }
 
+    /// Creates a Bundle. The new Bundle grants nothing and is not attached to anything. Two Bundles
+    /// can have the same `display_name`, so sending the request again creates a second Bundle. After
+    /// a timeout or a 5xx error, wait briefly, then list the Bundles before you send the request again.
+    /// The request returns 400 if the organization already has 400 or more Bundles.
+    ///
+    /// `POST /v1/organizations/claude_tag/bundles`
+    ///
+    /// This method is not idempotent, so the request is retried only after a 429 response or a failure
+    /// to connect.
+    ///
+    /// ```no_run
+    /// use anthropic::types::beta::organization::claude_tag::bundles::BundleCreateParams;
+    ///
+    /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
+    /// let params = BundleCreateParams::new("display_name");
+    /// let claude_tag_bundle = client
+    ///     .beta()
+    ///     .organization()
+    ///     .claude_tag()
+    ///     .bundles()
+    ///     .create(params)
+    ///     .await?;
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub fn create(&self, params: impl IntoParams<BundleCreateParams>) -> Call<BetaClaudeTagBundle> {
+        Call::new_json(
+            &self.client,
+            Borrow::<BundleCreateParams>::borrow(&params.into_params()).to_request(),
+        )
+    }
+
     /// Gets one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories
     /// return its Plugins and repositories.
     ///
@@ -90,10 +123,11 @@ impl Bundles {
 
     /// Updates a bundle.
     ///
-    /// Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions`
-    /// sent as null or as an empty string clears them. The later of two updates wins. Sessions that
-    /// start after the change use the new instructions; sessions already running keep the ones they started
-    /// with. Some Bundles are managed in claude.ai, and an update of one returns 400\.
+    /// Change a Bundle's name, description, or instructions. The update is partial: a field left out
+    /// is unchanged. To clear `description` or `instructions`, send null or an empty string. The later
+    /// of two updates wins. Sessions that start after the change use the new instructions; sessions already
+    /// running keep the ones they started with. Some Bundles are managed in claude.ai, and an update
+    /// of one returns 400\.
     ///
     /// `POST /v1/organizations/claude_tag/bundles/{bundle_id}`
     ///
@@ -105,7 +139,7 @@ impl Bundles {
     ///
     /// # async fn run(client: anthropic::Client) -> anthropic::Result<()> {
     /// let params =
-    ///     BundleUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").instructions("instructions");
+    ///     BundleUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").display_name("display_name");
     /// let claude_tag_bundle = client
     ///     .beta()
     ///     .organization()

@@ -1155,6 +1155,7 @@ Every client method. Awaiting the call returns the listed type.
 
 | Method                           | Endpoint                                                | Returns                     |
 | -------------------------------- | ------------------------------------------------------- | --------------------------- |
+| `create(BundleCreateParams)`     | `POST /v1/organizations/claude_tag/bundles`             | `BetaClaudeTagBundle`       |
 | `retrieve(BundleRetrieveParams)` | `GET /v1/organizations/claude_tag/bundles/{bundle_id}`  | `BetaClaudeTagBundle`       |
 | `update(BundleUpdateParams)`     | `POST /v1/organizations/claude_tag/bundles/{bundle_id}` | `BetaClaudeTagBundle`       |
 | `list(BundleListParams)`         | `GET /v1/organizations/claude_tag/bundles`              | `Page<BetaClaudeTagBundle>` |

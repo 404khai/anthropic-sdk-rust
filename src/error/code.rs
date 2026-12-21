@@ -64,6 +64,10 @@ pub enum ErrorCode {
     ///
     /// Status 400, code `bundle_attachment_not_supported`.
     BundleAttachmentNotSupported,
+    /// The organization has reached the limit on Bundles.
+    ///
+    /// Status 400, code `bundle_limit_exceeded`.
+    BundleLimitExceeded,
     /// This Bundle is managed in claude.ai and can't be changed through the API.
     ///
     /// Status 400, code `bundle_on_call`.
@@ -961,6 +965,7 @@ impl ErrorCode {
             Self::BlockNotRecorded => "block_not_recorded",
             Self::BlockNotRemoved => "block_not_removed",
             Self::BundleAttachmentNotSupported => "bundle_attachment_not_supported",
+            Self::BundleLimitExceeded => "bundle_limit_exceeded",
             Self::BundleOnCall => "bundle_on_call",
             Self::CannotInviteEmailsWithUnverifiedDomains => {
                 "cannot_invite_emails_with_unverified_domains"
@@ -1172,6 +1177,7 @@ impl ErrorCode {
             "block_not_recorded",
             "block_not_removed",
             "bundle_attachment_not_supported",
+            "bundle_limit_exceeded",
             "bundle_on_call",
             "cannot_invite_emails_with_unverified_domains",
             "cannot_remove_last_member",
@@ -1379,6 +1385,7 @@ impl ErrorCode {
             "block_not_recorded" => Some(Self::BlockNotRecorded),
             "block_not_removed" => Some(Self::BlockNotRemoved),
             "bundle_attachment_not_supported" => Some(Self::BundleAttachmentNotSupported),
+            "bundle_limit_exceeded" => Some(Self::BundleLimitExceeded),
             "bundle_on_call" => Some(Self::BundleOnCall),
             "cannot_invite_emails_with_unverified_domains" => {
                 Some(Self::CannotInviteEmailsWithUnverifiedDomains)
@@ -1648,6 +1655,7 @@ impl ErrorCode {
             | Self::AvailableToolsLimitExceeded
             | Self::BaaConfirmationRequired
             | Self::BundleAttachmentNotSupported
+            | Self::BundleLimitExceeded
             | Self::BundleOnCall
             | Self::CannotInviteEmailsWithUnverifiedDomains
             | Self::CannotRemoveLastMember

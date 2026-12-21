@@ -4,11 +4,63 @@
 use anthropic::types::beta::{
     AnthropicBeta,
     organization::claude_tag::bundles::{
-        BundleListParams, BundleRetrieveParams, BundleUpdateParams,
+        BundleCreateParams, BundleListParams, BundleRetrieveParams, BundleUpdateParams,
     },
 };
 
 use crate::support::{assert_refuses_empty, headers_of, mock_client, route, test_client};
+
+#[tokio::test]
+async fn create() {
+    let Some(client) = mock_client() else { return };
+    client
+        .beta()
+        .organization()
+        .claude_tag()
+        .bundles()
+        .create(BundleCreateParams::new("display_name"))
+        .options(route(&[("beta", "true")]))
+        .await
+        .unwrap();
+}
+
+#[tokio::test]
+async fn create_sends_its_default_headers() {
+    let client = test_client();
+    let headers = headers_of(
+        client
+            .beta()
+            .organization()
+            .claude_tag()
+            .bundles()
+            .create(BundleCreateParams::new("display_name"))
+            .options(route(&[("beta", "true")])),
+    )
+    .await;
+    assert_eq!(
+        headers["anthropic-beta"],
+        "experimental-claude-tag-2026-10-21"
+    );
+}
+
+#[tokio::test]
+async fn create_with_all_params() {
+    let Some(client) = mock_client() else { return };
+    client
+        .beta()
+        .organization()
+        .claude_tag()
+        .bundles()
+        .create(
+            BundleCreateParams::new("display_name")
+                .description("description")
+                .instructions("instructions")
+                .betas([AnthropicBeta::ComputerUse2024_10_22]),
+        )
+        .options(route(&[("beta", "true")]))
+        .await
+        .unwrap();
+}
 
 #[tokio::test]
 async fn retrieve() {
@@ -117,6 +169,8 @@ async fn update_with_all_params() {
         .bundles()
         .update(
             BundleUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq")
+                .description("description")
+                .display_name("display_name")
                 .instructions("instructions")
                 .betas([AnthropicBeta::ComputerUse2024_10_22]),
         )
