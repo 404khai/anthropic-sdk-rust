@@ -46,6 +46,13 @@ pub fn message() -> Value {
     reply("msg_1", "end_turn", [text_block("Hi!")])
 }
 
+pub fn paused(reason: &str, token: &str, content: impl IntoIterator<Item = Value>) -> Value {
+    let mut message = reply("msg_1", reason, content);
+    let resumption = json!({ "type": "available", "token": token });
+    message["stop_details"] = json!({ "type": reason, "resumption": resumption });
+    message
+}
+
 pub fn text_block(text: &str) -> Value {
     json!({ "type": "text", "text": text })
 }

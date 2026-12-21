@@ -14,6 +14,7 @@ macro_rules! variant {
 }
 
 mod accumulator;
+mod auto_resume;
 mod content;
 mod params;
 mod round_trips;

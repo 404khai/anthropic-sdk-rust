@@ -265,6 +265,8 @@ pub enum AnthropicBeta {
     McpClient2026_11_21,
     /// Wire value: `platform-efs-attestation-2026-11-05`.
     PlatformEfsAttestation2026_11_05,
+    /// Wire value: `resumption-2026-10-08`.
+    Resumption2026_10_08,
     /// Wire value: `thinking-display-titles-2026-12-01`.
     ThinkingDisplayTitles2026_12_01,
     /// Wire value: `user-profiles-billing-2026-10-01`.
@@ -344,6 +346,7 @@ impl AnthropicBeta {
             Self::GoogleManagedDataControls2026_09_01 => "google-managed-data-controls-2026-09-01",
             Self::McpClient2026_11_21 => "mcp-client-2026-11-21",
             Self::PlatformEfsAttestation2026_11_05 => "platform-efs-attestation-2026-11-05",
+            Self::Resumption2026_10_08 => "resumption-2026-10-08",
             Self::ThinkingDisplayTitles2026_12_01 => "thinking-display-titles-2026-12-01",
             Self::UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
             Self::Other(value) => value.0.as_str(),
@@ -409,6 +412,7 @@ impl AnthropicBeta {
             "google-managed-data-controls-2026-09-01",
             "mcp-client-2026-11-21",
             "platform-efs-attestation-2026-11-05",
+            "resumption-2026-10-08",
             "thinking-display-titles-2026-12-01",
             "user-profiles-billing-2026-10-01",
         ]
@@ -483,6 +487,7 @@ impl AnthropicBeta {
             }
             "mcp-client-2026-11-21" => Some(Self::McpClient2026_11_21),
             "platform-efs-attestation-2026-11-05" => Some(Self::PlatformEfsAttestation2026_11_05),
+            "resumption-2026-10-08" => Some(Self::Resumption2026_10_08),
             "thinking-display-titles-2026-12-01" => Some(Self::ThinkingDisplayTitles2026_12_01),
             "user-profiles-billing-2026-10-01" => Some(Self::UserProfilesBilling2026_10_01),
             _ => None,

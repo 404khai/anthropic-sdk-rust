@@ -23,7 +23,7 @@ use crate::{
 impl BetaMessage {
     /// Returns the text of all text blocks in the message, concatenated.
     ///
-    /// Thinking blocks, tool calls and other blocks are ignored.
+    /// Thinking blocks, tool calls and other blocks are ignored, and so is `incomplete_content`.
     #[must_use]
     pub fn text(&self) -> String {
         let texts = self.content.iter().filter_map(|block| match block {
@@ -40,9 +40,9 @@ impl BetaMessage {
     ///
     /// Tool calls before the last
     /// [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) are
-    /// ignored, because they come from a model that refused. The API rejects them in a request, so
-    /// remove them from `content` before you send the message back. To find the last `fallback`
-    /// block, check `kind() == "fallback"`. A client with a
+    /// ignored, because they come from a model that refused. Without the `resumption-2026-10-08`
+    /// beta, the API rejects them in a request, so remove them from `content` before you send the
+    /// message back. To find the last `fallback` block, check `kind() == "fallback"`. A client with a
     /// [`BetaRefusalFallbackMiddleware`](crate::beta::BetaRefusalFallbackMiddleware) removes them
     /// for you when it creates a message.
     #[must_use = "iterators do nothing unless consumed"]

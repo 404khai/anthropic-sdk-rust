@@ -19,7 +19,7 @@ fn known_fields_that_count_tokens_lacks() {
         (
             beta,
             "max_tokens container diagnostics fallback_credit_token fallbacks inference_geo
-             metadata service_tier stop_sequences thread",
+             metadata server_timeout_minutes service_tier stop_sequences thread",
         ),
     ] {
         check(

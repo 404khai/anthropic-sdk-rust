@@ -4,10 +4,10 @@
 //! Messages that are not streamed, and the state of a conversation.
 
 use anthropic::{
-    ErrorType,
+    ErrorType, RequestOptions,
     beta::{BetaFallbackState, BetaRefusalFallbackMiddleware},
     transport::{TransportError, http},
-    types::beta::messages::{BetaFallbackParam, MessageCountTokensParams},
+    types::beta::messages::{BetaFallbackParam, BetaResumptionParam, MessageCountTokensParams},
 };
 use serde_json::{Value, json};
 use tracing::Level;
@@ -108,6 +108,38 @@ async fn the_fallbacks_param_is_an_error() {
     let error = call.await.unwrap_err().to_string();
     assert!(error.contains("`fallbacks` param"), "{error}");
     assert_eq!(mock.requests().len(), 0);
+}
+
+#[tokio::test]
+async fn resumption_is_an_error_unless_it_is_disabled() {
+    let enabled = || beta_params().resumption(BetaResumptionParam::enabled());
+    let disabled = || beta_params().resumption(BetaResumptionParam::disabled());
+    let resumes = || RequestOptions::new().beta_max_resumes(1);
+    let resumes_if = || RequestOptions::new().beta_resume_if(|_| true);
+    for (params, options, is_error) in [
+        (enabled(), RequestOptions::new(), true),
+        (beta_params(), resumes(), true),
+        (beta_params(), resumes_if(), true),
+        (disabled(), RequestOptions::new(), false),
+        (disabled(), resumes(), false),
+    ] {
+        let (client, mock) = client();
+        mock.push_json(200, answer(MODEL));
+        mock.push_response(event_stream(frames(&hello())));
+        let messages = client.beta().messages();
+        let created = messages.create(params.clone()).options(options.clone());
+        let created = created.await.map(drop);
+        let streamed = messages.create_stream(params).options(options);
+        let streamed = streamed.await.map(drop);
+
+        for result in [created, streamed] {
+            assert_eq!(result.is_err(), is_error);
+            if let Err(error) = result {
+                assert!(error.to_string().contains("`resumption`"), "{error}");
+            }
+        }
+        assert_eq!(mock.requests().len(), if is_error { 0 } else { 2 });
+    }
 }
 
 #[tokio::test]

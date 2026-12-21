@@ -19,6 +19,7 @@ use crate::{
     call::{RawReply, ReplyBody, RequestOptions},
     client::Client,
     error::{ApiError, CallError, RequestError, Sent},
+    helpers::beta::auto_resume::AutoResume,
     middleware::SharedMiddleware,
     streaming::{BodyChunks, MaxEventSize},
     telemetry::{
@@ -128,6 +129,9 @@ impl Client {
     pub(crate) async fn exchange(self, mut parts: RequestParts) -> Result<RawReply, CallError> {
         if let Some(error) = parts.error.take() {
             return Err(error);
+        }
+        if let Some(AutoResume(exchange)) = parts.options.extensions.remove() {
+            return exchange(self, parts).await;
         }
         let observer = self.observe(&parts)?;
         let Success {

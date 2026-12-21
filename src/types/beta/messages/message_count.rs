@@ -1075,6 +1075,10 @@ pub struct MessageCountTokensParams {
         note = "Use `output_config.format` instead. This parameter will be removed in a future release."
     )]
     pub output_format: Nullable<BetaJsonOutputFormat>,
+    /// Accepted here so that you can count the request that continues a paused turn. The request must
+    /// match the paused request in the fields that this endpoint accepts. The block that the token stands
+    /// for is counted. Counting does not use the token up.
+    pub resumption: Nullable<BetaResumptionParam>,
     /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
     ///
     /// Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast
@@ -1286,6 +1290,17 @@ impl MessageCountTokensParams {
         self
     }
 
+    /// Accepted here so that you can count the request that continues a paused turn. The request must
+    /// match the paused request in the fields that this endpoint accepts. The block that the token stands
+    /// for is counted. Counting does not use the token up.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[must_use]
+    pub fn resumption(mut self, value: impl crate::IntoNullable<BetaResumptionParam>) -> Self {
+        self.resumption = value.into();
+        self
+    }
+
     /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
     ///
     /// See the [`speed`](field@Self::speed) field for details.
@@ -1419,6 +1434,7 @@ const _: () = {
                 mcp_servers: Wire::empty(),
                 output_config: Wire::empty(),
                 output_format: Wire::empty(),
+                resumption: Wire::empty(),
                 speed: Wire::empty(),
                 system: Wire::empty(),
                 thinking: Wire::empty(),
@@ -1544,6 +1560,17 @@ impl<_S> MessageCountTokensParamsBuilder<_S> {
     #[inline]
     pub fn output_format(mut self, value: impl crate::IntoNullable<BetaJsonOutputFormat>) -> Self {
         self.0 = self.0.output_format(value);
+        self
+    }
+
+    /// Accepted here so that you can count the request that continues a paused turn. The request must
+    /// match the paused request in the fields that this endpoint accepts. The block that the token stands
+    /// for is counted. Counting does not use the token up.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[inline]
+    pub fn resumption(mut self, value: impl crate::IntoNullable<BetaResumptionParam>) -> Self {
+        self.0 = self.0.resumption(value);
         self
     }
 

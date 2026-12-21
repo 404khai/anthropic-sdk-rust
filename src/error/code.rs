@@ -703,6 +703,32 @@ pub enum ErrorCode {
     ///
     /// Status 400, code `request_json_values_limit_exceeded`.
     RequestJsonValuesLimitExceeded,
+    /// The request differs from the paused request in a field that it must keep, or the blocks you appended
+    /// are not the complete blocks returned before the pause. The message names the first field that
+    /// differs. Send the same value, or the complete blocks.
+    ///
+    /// Status 400, code `resumption_request_changed`.
+    ResumptionRequestChanged,
+    /// The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send
+    /// the same request again.
+    ///
+    /// Status 529, code `resumption_token_check_unavailable`.
+    ResumptionTokenCheckUnavailable,
+    /// `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused
+    /// response, unchanged.
+    ///
+    /// Status 400, code `resumption_token_invalid`.
+    ResumptionTokenInvalid,
+    /// With `resumption` enabled, only a token can continue this response. Send the token from the paused
+    /// response. If it has no token, start a new turn or disable `resumption`.
+    ///
+    /// Status 400, code `resumption_token_required`.
+    ResumptionTokenRequired,
+    /// The request could not continue from `resumption.token`. To start a new turn, remove the token
+    /// and the blocks you appended, or on a Thread, create a new Thread.
+    ///
+    /// Status 400, code `resumption_token_unusable`.
+    ResumptionTokenUnusable,
     /// The request came from a Claude sandbox with restricted network access, which is not allowed to
     /// make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
     ///
@@ -1156,6 +1182,11 @@ impl ErrorCode {
             Self::RequestBodyTimeout => "request_body_timeout",
             Self::RequestBodyTooLargeAfterDecoding => "request_body_too_large_after_decoding",
             Self::RequestJsonValuesLimitExceeded => "request_json_values_limit_exceeded",
+            Self::ResumptionRequestChanged => "resumption_request_changed",
+            Self::ResumptionTokenCheckUnavailable => "resumption_token_check_unavailable",
+            Self::ResumptionTokenInvalid => "resumption_token_invalid",
+            Self::ResumptionTokenRequired => "resumption_token_required",
+            Self::ResumptionTokenUnusable => "resumption_token_unusable",
             Self::SandboxEgressRestricted => "sandbox_egress_restricted",
             Self::ScanFailed => "scan_failed",
             Self::ScanPending => "scan_pending",
@@ -1373,6 +1404,11 @@ impl ErrorCode {
             "request_body_timeout",
             "request_body_too_large_after_decoding",
             "request_json_values_limit_exceeded",
+            "resumption_request_changed",
+            "resumption_token_check_unavailable",
+            "resumption_token_invalid",
+            "resumption_token_required",
+            "resumption_token_unusable",
             "sandbox_egress_restricted",
             "scan_failed",
             "scan_pending",
@@ -1602,6 +1638,11 @@ impl ErrorCode {
             "request_body_timeout" => Some(Self::RequestBodyTimeout),
             "request_body_too_large_after_decoding" => Some(Self::RequestBodyTooLargeAfterDecoding),
             "request_json_values_limit_exceeded" => Some(Self::RequestJsonValuesLimitExceeded),
+            "resumption_request_changed" => Some(Self::ResumptionRequestChanged),
+            "resumption_token_check_unavailable" => Some(Self::ResumptionTokenCheckUnavailable),
+            "resumption_token_invalid" => Some(Self::ResumptionTokenInvalid),
+            "resumption_token_required" => Some(Self::ResumptionTokenRequired),
+            "resumption_token_unusable" => Some(Self::ResumptionTokenUnusable),
             "sandbox_egress_restricted" => Some(Self::SandboxEgressRestricted),
             "scan_failed" => Some(Self::ScanFailed),
             "scan_pending" => Some(Self::ScanPending),
@@ -1829,6 +1870,10 @@ impl ErrorCode {
             | Self::RequestBodyEncodingUnsupported
             | Self::RequestBodyTimeout
             | Self::RequestJsonValuesLimitExceeded
+            | Self::ResumptionRequestChanged
+            | Self::ResumptionTokenInvalid
+            | Self::ResumptionTokenRequired
+            | Self::ResumptionTokenUnusable
             | Self::ScanFailed
             | Self::SettingsDocumentLimitExceeded
             | Self::SettingsHistoryLimitExceeded
@@ -1933,7 +1978,7 @@ impl ErrorCode {
             | Self::RegistrationPending
             | Self::StorageNotReady
             | Self::WorkspaceCreatedIncomplete => 503,
-            Self::CompactionUnavailable => 529,
+            Self::CompactionUnavailable | Self::ResumptionTokenCheckUnavailable => 529,
             Self::Unknown(_) => return None,
         };
         http::StatusCode::from_u16(status).ok()

@@ -157,6 +157,10 @@ rustdoc-args = ["--cfg", "docsrs"]
 anthropic = { path = ".", default-features = false, features = ["admin", "managed-agents", "test-util"] }
 
 [[example]]
+name = "auto_resume"
+required-features = ["reqwest"]
+
+[[example]]
 name = "batches"
 required-features = ["reqwest"]
 

@@ -13,11 +13,12 @@ use anthropic::types::{
             BetaDiagnosticsParam, BetaEffortLevel, BetaFallbacksParam, BetaInputTokensClearAtLeast,
             BetaJsonOutputFormat, BetaMessageParam, BetaMessageThreadParam, BetaMetadata,
             BetaOutputConfig, BetaRequestMcpServerToolConfiguration,
-            BetaRequestMcpServerUrlDefinition, BetaSkillParams, BetaSkillParamsType, BetaSpeed,
-            BetaSummarizeCompaction, BetaTextBlockParam, BetaTextCitationParam,
-            BetaThinkingBlockBinding, BetaThinkingConfigAdaptive, BetaThinkingDisplayMode,
-            BetaThinkingPrefixMismatchBehavior, BetaTokenTaskBudget, BetaTool, BetaToolChoiceAuto,
-            BetaToolInputSchema, BetaToolUnion, MessageCreateServiceTier, MessageCreateSystem,
+            BetaRequestMcpServerUrlDefinition, BetaResumptionEnabled, BetaSkillParams,
+            BetaSkillParamsType, BetaSpeed, BetaSummarizeCompaction, BetaTextBlockParam,
+            BetaTextCitationParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+            BetaThinkingDisplayMode, BetaThinkingPrefixMismatchBehavior, BetaTokenTaskBudget,
+            BetaTool, BetaToolChoiceAuto, BetaToolInputSchema, BetaToolUnion,
+            MessageCreateServiceTier, MessageCreateSystem,
             batches::{
                 BatchCancelParams, BatchCreateParams, BatchCreateRequest, BatchCreateRequestParams,
                 BatchDeleteParams, BatchListParams, BatchResultsParams, BatchRetrieveParams,
@@ -132,6 +133,8 @@ async fn create_with_all_params() {
                         .output_format(
                             BetaJsonOutputFormat::new(serde_json::json!({ "foo": "bar" })),
                         )
+                        .resumption(BetaResumptionEnabled::new().token("token"))
+                        .server_timeout_minutes(15)
                         .service_tier(MessageCreateServiceTier::Auto)
                         .speed(BetaSpeed::Standard)
                         .stop_sequences(["string"])

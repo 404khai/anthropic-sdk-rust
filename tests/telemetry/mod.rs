@@ -19,8 +19,8 @@ use serde_json::{Value, json};
 
 use crate::{
     common::{
-        events::{block, event_stream, events_of, frames, hello},
-        messages::{beta_params, fallback, params, reply, text_block},
+        events::{block, event_stream, events_of, frames, hello, paused_events},
+        messages::{beta_params, fallback, params, paused, reply, text_block},
     },
     support::spans::{Traced, assert_attributes, attribute, outcome},
 };
@@ -105,6 +105,29 @@ async fn every_method_that_returns_a_message_records_it() {
         assert_attributes(span, &expected);
         let first_chunk = attribute(span, "gen_ai.response.time_to_first_chunk");
         assert_eq!(first_chunk.is_string(), index >= 2);
+    }
+}
+
+#[tokio::test]
+async fn each_request_of_a_resumed_turn_has_its_own_span() {
+    let traced = Traced::new();
+    let client = traced.builder().beta_max_resumes(1).build().unwrap();
+    (traced.mock)
+        .push_json(200, paused("max_tokens", "a", []))
+        .push_json(200, message())
+        .push_response(event_stream(frames(&paused_events())))
+        .push_response(event_stream(frames(&hello())));
+
+    let messages = client.beta().messages();
+    messages.create(beta_params()).await.unwrap();
+    let stream = messages.create_stream(beta_params());
+    stream.await.unwrap().count().await;
+
+    let spans = traced.spans();
+    assert_eq!(spans.len(), 4);
+    for (span, tokens) in spans.iter().zip([2, 12, 12, 12]) {
+        assert_eq!(outcome(span), "ok");
+        assert_eq!(attribute(span, "gen_ai.usage.output_tokens"), tokens);
     }
 }
 

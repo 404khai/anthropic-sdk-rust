@@ -15,12 +15,14 @@ use self::{chain::Chain, splice::Splice};
 use crate::{
     CallError,
     dispatch::{HELPER_HEADER, Qualifiers, add_to_header, json_text},
+    helpers::internal::json::retype,
     middleware::{Middleware, Next, Request, Response, is_event_stream},
     types::beta::{
         AnthropicBeta,
         messages::{
             BetaContentBlock, BetaFallbackBlock, BetaFallbackParam, BetaMessage,
-            BetaRefusalCategory, BetaRefusalStopDetails, BetaStopDetails, BetaStopReason,
+            BetaRefusalCategory, BetaRefusalStopDetails, BetaResumptionParam, BetaStopDetails,
+            BetaStopReason,
         },
     },
     wire::{self, Wire},
@@ -115,8 +117,13 @@ mod splice;
 ///
 /// # Errors
 ///
-/// A call fails if its params have `fallbacks`, or if the index in its [`BetaFallbackState`] is out
-/// of range.
+/// A call fails if:
+///
+/// - Its params have `fallbacks`.
+/// - Its params enable `resumption`. The options
+///   [`beta_max_resumes`](crate::ClientBuilder::beta_max_resumes) and
+///   [`beta_resume_if`](crate::ClientBuilder::beta_resume_if) enable it too.
+/// - The index in its [`BetaFallbackState`] is out of range.
 #[derive(Clone, Debug)]
 #[must_use = "a middleware does nothing until it is added to a client or a call"]
 pub struct BetaRefusalFallbackMiddleware {
@@ -218,6 +225,16 @@ impl Middleware for BetaRefusalFallbackMiddleware {
                  remove the middleware to let the API handle refusals, which needs the beta \
                  `server-side-fallback-2026-07-01`, or leave out `fallbacks` to let the middleware \
                  handle them",
+            ));
+        }
+        if let Some(resumption) = body.get("resumption")
+            && let BetaResumptionParam::Enabled(_) = retype(resumption)
+        {
+            return Err(CallError::other(
+                "`resumption`, which `beta_max_resumes` and `beta_resume_if` enable, cannot be \
+                 combined with `BetaRefusalFallbackMiddleware`: set the `resumption` param to \
+                 `BetaResumptionParam::disabled()`, or remove the middleware and set the \
+                 `fallbacks` param, where it is available, to let the API handle refusals",
             ));
         }
         let headers = request.headers_mut();
