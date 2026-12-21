@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.4.0](https://github.com/anthropics/anthropic-sdk-rust/compare/v0.3.0...v0.4.0) (2026-12-21)
+
+### Features
+
+* **api:** add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)
+* **api:** add resource-named ID fields to more delete responses and deprecate `id`
+* **api:** add support for Academy enrollments
+* **api:** remove the endpoint that deletes Admin API keys
+* **helpers:** add a middleware that sends refused requests to fallback models
+
+  `anthropic::beta::BetaRefusalFallbackMiddleware` handles `client.beta().messages()`, streamed or not. When a model refuses, it sends the request to the next model of your list, and the message gets a `fallback` block for each change of model, as with the API's own `fallbacks` param. Pass a `BetaFallbackState` with `Call::extension` to keep a conversation on the model that accepted.
+
+
+### Bug Fixes
+
+* **helpers:** require `schemars` 1.2.3, so that the model can pick the right enum variant
+
+  With an older version, the schema of an enum with `#[serde(tag = "…")]` listed the tag after the other fields of the variant. The model writes the keys in that order, so it could end up in the wrong variant, such as `approve` instead of `reject`. Cargo updates `schemars` together with this crate, unless your program pins an older version.
+
+* **helpers:** return no structured output when the stop reason is `schema_enforcement_failed`
+
+  `parse` and `parse_output` returned the output of such a reply if it happened to deserialize into your type. They now return `OutputError::Stopped`.
+
+
+### Documentation
+
+* **api:** note that adjacent AI research can trigger frontier_llm refusals
+* **api:** say which credentials can read a compliance review item
+* **api:** update the frontier_llm refusal category description
+
 ## [0.3.0](https://github.com/anthropics/anthropic-sdk-rust/compare/v0.2.0...v0.3.0) (2026-12-18)
 
 ### Features
