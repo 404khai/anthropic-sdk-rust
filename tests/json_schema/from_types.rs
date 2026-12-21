@@ -125,6 +125,13 @@ fn an_enum_at_the_root_contains_its_types() {
 }
 
 #[test]
+fn the_tag_of_a_variant_comes_before_its_fields() {
+    let goods = &output_schema::<Line>()["anyOf"][0]["properties"];
+    let keys: Vec<_> = goods.as_object().unwrap().keys().collect();
+    assert_eq!(keys, ["kind", "count"]);
+}
+
+#[test]
 fn a_struct_in_a_tagged_enum_has_the_tag() {
     #[derive(JsonSchema)]
     struct Ledger {

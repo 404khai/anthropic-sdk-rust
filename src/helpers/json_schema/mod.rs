@@ -12,7 +12,7 @@
 //!
 //! # From Rust types to schemas
 //!
-//! Derive [`schemars::JsonSchema`], from `schemars` 1.2 or newer in your own dependencies. Doc
+//! Derive [`schemars::JsonSchema`], from `schemars` 1.2.3 or newer in your own dependencies. Doc
 //! comments become descriptions. These types need care:
 //!
 //! - The API rejects a map and a `serde_json::Value`. Use a `Vec` of structs. A flattened map stays
