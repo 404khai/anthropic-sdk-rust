@@ -58,6 +58,11 @@ pub enum BetaStopDetails {
     /// `"type": "model_context_window_exceeded"`
     #[wire("model_context_window_exceeded")]
     ModelContextWindowExceeded(BetaModelContextWindowExceededStopDetails),
+    /// The model's output didn't match your schema.
+    ///
+    /// `"type": "schema_enforcement_failed"`
+    #[wire("schema_enforcement_failed")]
+    SchemaEnforcementFailed(BetaSchemaEnforcementFailedStopDetails),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -79,6 +84,7 @@ impl BetaStopDetails {
             Self::StopSequence(_) => "stop_sequence",
             Self::Compaction(_) => "compaction",
             Self::ModelContextWindowExceeded(_) => "model_context_window_exceeded",
+            Self::SchemaEnforcementFailed(_) => "schema_enforcement_failed",
             Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
         }
     }
@@ -162,6 +168,13 @@ impl From<BetaModelContextWindowExceededStopDetails> for BetaStopDetails {
     #[inline]
     fn from(value: BetaModelContextWindowExceededStopDetails) -> Self {
         Self::ModelContextWindowExceeded(value)
+    }
+}
+
+impl From<BetaSchemaEnforcementFailedStopDetails> for BetaStopDetails {
+    #[inline]
+    fn from(value: BetaSchemaEnforcementFailedStopDetails) -> Self {
+        Self::SchemaEnforcementFailed(value)
     }
 }
 

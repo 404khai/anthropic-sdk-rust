@@ -1309,6 +1309,16 @@ impl From<BetaRedactedThinkingBlock> for BetaRedactedThinkingBlockParam {
     }
 }
 
+/// The model's output didn't match your schema.
+///
+/// On the wire: a JSON object with `"type": "schema_enforcement_failed"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "schema_enforcement_failed")]
+#[non_exhaustive]
+pub struct BetaSchemaEnforcementFailedStopDetails {
+    pub(crate) rest: Rest,
+}
+
 /// Carried by the [`BetaContentBlockDelta::Signature`] variant.
 ///
 /// On the wire: a JSON object with `"type": "signature_delta"`.

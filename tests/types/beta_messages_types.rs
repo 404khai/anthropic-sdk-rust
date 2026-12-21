@@ -3303,6 +3303,11 @@ reply!(
     anthropic::types::beta::messages::BetaResumptionUnavailable,
     r#"{"type":"unavailable"}"#,
 );
+reply!(
+    beta_schema_enforcement_failed_stop_details_reply,
+    anthropic::types::beta::messages::BetaSchemaEnforcementFailedStopDetails,
+    r#"{"type":"schema_enforcement_failed"}"#,
+);
 request!(
     beta_search_result_block_param_request,
     anthropic::types::beta::messages::BetaSearchResultBlockParam,
@@ -3466,6 +3471,7 @@ kinds!(
     r#"{"type":"stop_sequence"}"#,
     r#"{"type":"compaction"}"#,
     r#"{"type":"model_context_window_exceeded"}"#,
+    r#"{"type":"schema_enforcement_failed"}"#,
 );
 kinds!(
     beta_stop_details_resumption_kinds,
