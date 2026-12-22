@@ -46,7 +46,7 @@ pub enum OutputError<R: AsRef<str> = stable::StopReason> {
     #[error(transparent)]
     Refusal(#[from] RefusalError),
     /// The model did not finish its answer, for example because it called a tool or reached
-    /// `max_tokens`.
+    /// `max_tokens`, or its output did not match the schema (`schema_enforcement_failed`).
     #[error("the model stopped without a complete output (stop reason: {}){}", .reason.as_ref().escape_debug(), Suffix(.request_id))]
     #[non_exhaustive]
     Stopped {
@@ -209,7 +209,8 @@ impl stable::Message {
     ///
     /// - [`Refusal`](OutputError::Refusal) if the model refused, even if the text matches `T`.
     /// - [`Stopped`](OutputError::Stopped) if the model did not finish its answer, for example at
-    ///   `max_tokens`, even if the text matches `T`. To read that text anyway, call
+    ///   `max_tokens`, or if the stop reason is `schema_enforcement_failed`, even if the text
+    ///   matches `T`. To read that text anyway, call
     ///   [`parse_output`](stable::TextBlock::parse_output) on the block.
     /// - [`Incomplete`](OutputError::Incomplete) if the message has no `stop_reason`, for example
     ///   because its stream broke, and its last block is no text, unfinished JSON or a bare number.
@@ -296,7 +297,7 @@ fn output<'a, T, R: AsRef<str> + Clone>(
 ) -> Result<T, OutputError<R>> {
     use BetaStopReason::{
         Compaction, EndTurn, MaxTokens, ModelContextWindowExceeded, PauseTurn, Refusal,
-        StopSequence, ToolUse,
+        SchemaEnforcementFailed, ServerTimeout, StopSequence, ToolUse,
     };
 
     let mut texts = texts.rev();
@@ -323,7 +324,13 @@ fn output<'a, T, R: AsRef<str> + Clone>(
             parse(text, request_id, read).map_err(OutputError::Mismatch)
         }
         Refusal => Err(RefusalError { request_id: id }.into()),
-        MaxTokens | ToolUse | PauseTurn | ModelContextWindowExceeded | Compaction => Err(stopped()),
+        MaxTokens
+        | ToolUse
+        | PauseTurn
+        | ServerTimeout
+        | ModelContextWindowExceeded
+        | Compaction
+        | SchemaEnforcementFailed => Err(stopped()),
         _ => (texts.next().flatten())
             .filter(|text| !text.ends_with(|c: char| c.is_ascii_digit()))
             .and_then(|text| parse(text, None, read).ok())

@@ -74,9 +74,10 @@ pub fn from_metadata_server(project: &'static str) -> http::Response<&'static st
 /// Credentials that fail `failures` times, and then have a token and a quota project.
 #[derive(Debug, Default)]
 pub struct Fake {
-    pub failures: AtomicUsize,
+    pub failures: usize,
     pub transient: bool,
     pub quota_project: Option<&'static str>,
+    pub calls: AtomicUsize,
 }
 
 impl CredentialsProvider for Fake {
@@ -84,12 +85,7 @@ impl CredentialsProvider for Fake {
         &self,
         _extensions: Extensions,
     ) -> Result<CacheableResource<HeaderMap>, CredentialsError> {
-        let take_one = |left: usize| left.checked_sub(1);
-        let failures = &self.failures;
-        if failures
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, take_one)
-            .is_ok()
-        {
+        if self.calls.fetch_add(1, Ordering::SeqCst) < self.failures {
             return Err(CredentialsError::from_msg(self.transient, "failed"));
         }
         let mut data = HeaderMap::new();

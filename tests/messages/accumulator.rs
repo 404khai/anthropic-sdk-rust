@@ -78,7 +78,12 @@ fn a_streamed_message_equals_the_one_from_create() {
                 "input": { "query": "crabs", "n": u64::MAX },
             }),
         ),
-        // Blocks of a type that the SDK does not know stay as they came.
+        // Blocks of a type that the SDK does not know stay as they came, but for their input.
+        (
+            json!({ "type": "future_tool_use", "input": {} }),
+            vec![json!({ "type": "input_json_delta", "partial_json": "{\"a\": 1}" })],
+            json!({ "type": "future_tool_use", "input": { "a": 1 } }),
+        ),
         (
             json!({ "type": "future_block", "text": "", "payload": [1] }),
             vec![json!({ "type": "text_delta", "text": "!" })],
@@ -262,6 +267,35 @@ fn beta_blocks() {
     assert_eq!(message["content"][0], compaction);
     assert_eq!(message["model"], "claude-sonnet-5");
     assert_eq!(message["content"][2]["input"], json!({ "a": 1 }));
+}
+
+#[test]
+fn a_block_that_was_cut_off_is_incomplete_content_until_another_starts() {
+    let cut = [start(), block(0, tool()), input(0, "{\"ci"), cut_block(0)];
+    let call = json!({
+        "type": "incomplete_tool_use",
+        "tool_use_id": "toolu_1",
+        "name": "weather",
+        "toolset_name": null,
+        "partial_json": "{\"ci",
+    });
+    let fallback = fallback("claude-opus-5-5", "claude-sonnet-5");
+    let unknown = json!({ "type": "future_block" });
+    for (rest, content, incomplete) in [
+        (vec![], json!([]), json!([call])),
+        (vec![block(0, unknown), cut_block(0)], json!([]), json!([])),
+        (
+            vec![block(0, fallback.clone()), stop_block(0)],
+            json!([fallback]),
+            json!([]),
+        ),
+    ] {
+        let events = [&cut[..], &rest, &[end("max_tokens"), stop()]].concat();
+        let message = accumulate::<BetaMessageStreamEvent>(&events).finish();
+        let message = json!(message.unwrap());
+        assert_eq!(message["content"], content);
+        assert_eq!(message["incomplete_content"], incomplete);
+    }
 }
 
 #[test]

@@ -19,7 +19,7 @@ async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?;
 
     // The name of your deployment.
-    let model = "claude-sonnet-5-5";
+    let model = "claude-sonnet-5-6";
     let params = MessageCreateParams::new(model, [MessageParam::user("Hello, Claude")], 1024);
     let message = client.messages().create(params).await?;
 

@@ -8,8 +8,8 @@ use crate::{
     call::Call,
     client::Client,
     resources::beta::organization::{
-        analytics::Analytics, api_keys::ApiKeys, apps::Apps, claude_code::ClaudeCode,
-        claude_tag::ClaudeTag, compliance_settings::ComplianceSettings,
+        academy::Academy, analytics::Analytics, api_keys::ApiKeys, apps::Apps,
+        claude_code::ClaudeCode, claude_tag::ClaudeTag, compliance_settings::ComplianceSettings,
         connector_request_blocks::ConnectorRequestBlocks, connector_requests::ConnectorRequests,
         connectors::Connectors, external_keys::ExternalKeys, external_storage::ExternalStorage,
         federation::Federation, invites::Invites, ip_allowlist::IpAllowlist,
@@ -22,6 +22,8 @@ use crate::{
     types::beta::organization::{BetaOrganization, OrganizationRetrieveParams},
 };
 
+/// The `beta.organization.academy` resource.
+pub mod academy;
 /// The `beta.organization.analytics` resource.
 pub mod analytics;
 /// The `beta.organization.api_keys` resource.
@@ -213,6 +215,13 @@ impl Organization {
     #[inline]
     pub fn plugin_marketplaces(&self) -> PluginMarketplaces {
         PluginMarketplaces::new(self.client.clone())
+    }
+
+    /// Returns a handle to the `beta.organization.academy` resource.
+    #[must_use]
+    #[inline]
+    pub fn academy(&self) -> Academy {
+        Academy::new(self.client.clone())
     }
 
     /// Returns a handle to the `beta.organization.connectors` resource.

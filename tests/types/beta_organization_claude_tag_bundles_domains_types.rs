@@ -1,0 +1,49 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+reply!(
+    beta_claude_tag_bundle_domain_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain,
+    r#"{"type":"bundle_domain","id":"x","action":{"type":"allow"},"bundle_id":"x","created_at":"2026-01-01T00:00:00Z","match":{"condition":"x","hosts":[],"methods":[],"path_patterns":[],"ports":[]},"read_only":true,"updated_at":"2026-01-01T00:00:00Z"}"#,
+);
+kinds!(
+    beta_claude_tag_bundle_domain_action_kinds,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomainAction,
+    "type",
+    r#"{"type":"allow"}"#,
+    r#"{"type":"block"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_domain_allow_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomainAllow,
+    r#"{"type":"allow"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_domain_block_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomainBlock,
+    r#"{"type":"block"}"#,
+);
+reply!(
+    beta_claude_tag_bundle_domain_match_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomainMatch,
+    r#"{"condition":"x","hosts":[],"methods":[],"path_patterns":[],"ports":[]}"#,
+);
+request!(
+    beta_claude_tag_bundle_domain_match_param_request,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomainMatchParam,
+    r#"{"hosts":[]}"#,
+);
+request!(
+    beta_claude_tag_bundle_domain_match_update_request,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomainMatchUpdate,
+    r#"{}"#,
+);
+words!(
+    beta_claude_tag_bundle_domain_method_words,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomainMethod,
+);
+reply!(
+    beta_claude_tag_deleted_bundle_domain_reply,
+    anthropic::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagDeletedBundleDomain,
+    r#"{"type":"bundle_domain_deleted","bundle_domain_id":"x"}"#,
+);

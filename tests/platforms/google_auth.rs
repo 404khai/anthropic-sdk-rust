@@ -98,7 +98,7 @@ async fn the_callers_credentials_need_a_project() {
 async fn only_a_transient_credentials_failure_is_retried() {
     for transient in [true, false] {
         let credentials = Fake {
-            failures: AtomicUsize::new(1),
+            failures: 1,
             transient,
             ..Fake::default()
         };

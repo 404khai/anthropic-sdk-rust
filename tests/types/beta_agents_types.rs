@@ -4,7 +4,7 @@
 request!(
     agent_create_params_request,
     anthropic::types::beta::agents::AgentCreateParams,
-    r#"{"name":"x","model":"claude-fable-5-2","description":"x","execution_identity":{"type":"aws_role","role_arn":"x"},"mcp_servers":[],"metadata":{},"multiagent":{"type":"coordinator","agents":[]},"skills":[],"system":"x","tools":[]}"#,
+    r#"{"name":"x","model":"claude-opus-5-6","description":"x","execution_identity":{"type":"aws_role","role_arn":"x"},"mcp_servers":[],"metadata":{},"multiagent":{"type":"coordinator","agents":[]},"skills":[],"system":"x","tools":[]}"#,
 );
 reply!(
     beta_managed_agents_advisor_reply,
@@ -14,7 +14,7 @@ reply!(
 reply!(
     beta_managed_agents_agent_reply,
     anthropic::types::beta::agents::BetaManagedAgentsAgent,
-    r#"{"type":"agent","id":"x","archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","description":"x","mcp_servers":[],"metadata":{},"model":{"id":"claude-fable-5-2"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"updated_at":"2026-01-01T00:00:00Z","version":1}"#,
+    r#"{"type":"agent","id":"x","archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","description":"x","mcp_servers":[],"metadata":{},"model":{"id":"claude-opus-5-6"},"multiagent":{"type":"coordinator","agents":[]},"name":"x","skills":[],"system":"x","tools":[],"updated_at":"2026-01-01T00:00:00Z","version":1}"#,
 );
 reply!(
     beta_managed_agents_agent_reference_reply,
@@ -336,18 +336,18 @@ words!(
 reply!(
     beta_managed_agents_model_config_reply,
     anthropic::types::beta::agents::BetaManagedAgentsModelConfig,
-    r#"{"id":"claude-fable-5-2"}"#,
+    r#"{"id":"claude-opus-5-6"}"#,
 );
 request!(
     beta_managed_agents_model_config_params_request,
     anthropic::types::beta::agents::BetaManagedAgentsModelConfigParams,
-    r#"{"id":"claude-fable-5-2"}"#,
+    r#"{"id":"claude-opus-5-6"}"#,
 );
 shapes!(
     beta_managed_agents_model_params_shapes,
     anthropic::types::beta::agents::BetaManagedAgentsModelParams,
-    r#""claude-fable-5-2""#,
-    r#"{"id":"claude-fable-5-2"}"#,
+    r#""claude-opus-5-6""#,
+    r#"{"id":"claude-opus-5-6"}"#,
 );
 kinds!(
     beta_managed_agents_multiagent_advisor_kinds,
@@ -555,7 +555,7 @@ request!(
 reply!(
     beta_managed_agents_session_thread_agent_reply,
     anthropic::types::beta::agents::BetaManagedAgentsSessionThreadAgent,
-    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
 );
 kinds!(
     beta_managed_agents_skill_kinds,

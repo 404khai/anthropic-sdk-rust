@@ -90,6 +90,36 @@ async fn a_pushed_message_is_streamed() {
 }
 
 #[tokio::test]
+async fn a_mock_stream_cuts_off_incomplete_content() {
+    let call = |kind| {
+        json!({
+            "type": kind,
+            "tool_use_id": "toolu_1",
+            "name": "web_search",
+            "server_name": "search",
+            "toolset_name": "web",
+            "partial_json": "{\"qu",
+        })
+    };
+    for block in [
+        json!({ "type": "incomplete_text", "text": "Ten le", "citations": null }),
+        json!({ "type": "incomplete_thinking", "thinking": "Let me" }),
+        call("incomplete_tool_use"),
+        call("incomplete_server_tool_use"),
+        call("incomplete_mcp_tool_use"),
+    ] {
+        let mut message = json!(beta::BetaMessage::mock("Hi"));
+        message["stop_details"] = Value::Null;
+        message["incomplete_content"] = json!([block]);
+        let api = MockHttpClient::new();
+        api.push_message_stream(read::<beta::BetaMessage>(&message));
+        let call = api.client().beta().messages().create_stream(beta_params());
+        let streamed = call.accumulate().await.unwrap().final_message().await;
+        assert_eq!(json!(streamed.unwrap()), message);
+    }
+}
+
+#[tokio::test]
 async fn a_mock_stream_sends_a_tool_input_in_pieces() {
     for kind in ["tool_use", "server_tool_use", "mcp_tool_use"] {
         let input = json!({ "query": "Zürich 🌧️" });

@@ -587,42 +587,6 @@ pub struct BetaApiKeyWorkspaceScope {
     pub(crate) rest: Rest,
 }
 
-/// A deleted Admin API key.
-///
-/// On the wire: a JSON object with `"type": "api_key_deleted"`.
-#[derive(Clone, Object)]
-#[wire(reply, fixed_tag = "api_key_deleted")]
-#[non_exhaustive]
-pub struct BetaDeletedApiKey {
-    /// ID of the deleted API key.
-    pub api_key_id: String,
-    pub(crate) rest: Rest,
-}
-
-impl BetaDeletedApiKey {
-    /// Returns the id of the request that produced this value. Include it when you report a
-    /// problem with the request.
-    ///
-    /// Returns `None` if the response had no request id, or if the value is not the result of an
-    /// API method. Examples are a value that you built or deserialized yourself, the result of a
-    /// custom request, and a value nested inside a response.
-    #[inline]
-    #[must_use]
-    pub fn request_id(&self) -> Option<&str> {
-        crate::wire::response_ids(self)?.request_id.as_deref()
-    }
-
-    /// Returns the `anthropic-workspace-id` header of the response that this value came from.
-    #[doc(alias = "workspace_id")]
-    #[inline]
-    #[must_use]
-    pub fn request_workspace_id(&self) -> Option<&str> {
-        crate::wire::response_ids(self)?
-            .request_workspace_id
-            .as_deref()
-    }
-}
-
 /// Parameters for [`ApiKeys::retrieve`](crate::resources::beta::organization::api_keys::ApiKeys::retrieve).
 ///
 /// `api_key_id` is the only required value, so the method also accepts it alone: `retrieve("…")`. This
@@ -1094,48 +1058,6 @@ impl ApiKeyListParams {
     }
 }
 
-/// Parameters for [`ApiKeys::delete`](crate::resources::beta::organization::api_keys::ApiKeys::delete).
-///
-/// `api_key_id` is the only required value, so the method also accepts it alone: `delete("…")`. This
-/// struct exists so that the API can add optional parameters later.
-#[derive(Clone, Debug, PartialEq)]
-#[non_exhaustive]
-pub struct ApiKeyDeleteParams {
-    /// ID of the API key.
-    pub api_key_id: String,
-}
-
-impl ApiKeyDeleteParams {
-    /// Creates the params from the required `api_key_id`.
-    #[must_use]
-    pub fn new(api_key_id: impl Into<String>) -> Self {
-        Self {
-            api_key_id: api_key_id.into(),
-        }
-    }
-}
-
-impl IntoParams<ApiKeyDeleteParams> for String {
-    #[inline]
-    fn into_params(self) -> impl Borrow<ApiKeyDeleteParams> {
-        ApiKeyDeleteParams::new(self)
-    }
-}
-
-impl IntoParams<ApiKeyDeleteParams> for &str {
-    #[inline]
-    fn into_params(self) -> impl Borrow<ApiKeyDeleteParams> {
-        ApiKeyDeleteParams::new(self)
-    }
-}
-
-impl IntoParams<ApiKeyDeleteParams> for &String {
-    #[inline]
-    fn into_params(self) -> impl Borrow<ApiKeyDeleteParams> {
-        ApiKeyDeleteParams::new(self)
-    }
-}
-
 impl ApiKeyRetrieveParams {
     #[inline]
     pub(crate) fn to_request(&self) -> Result<RequestParts, crate::CallError> {
@@ -1213,27 +1135,5 @@ impl ApiKeyListParams {
         .query("status", &self.status)
         .query("workspace_id", &self.workspace_id)
         .qualifiers(&[("beta", "true")])
-    }
-}
-
-impl ApiKeyDeleteParams {
-    #[inline]
-    pub(crate) fn to_request(&self) -> Result<RequestParts, crate::CallError> {
-        let path = format!(
-            "/v1/organizations/api_keys/{}",
-            crate::dispatch::path_segment("api_key_id", &self.api_key_id)?
-        );
-        Ok(RequestParts::for_operation(
-            &const {
-                crate::telemetry::Operation::new(
-                    "anthropic.organization.api_keys.delete",
-                    "/v1/organizations/api_keys/{api_key_id}",
-                )
-                .path_ids(&["anthropic.organization.api_key.id"])
-            },
-            http::Method::DELETE,
-            path,
-        )
-        .qualifiers(&[("beta", "true")]))
     }
 }

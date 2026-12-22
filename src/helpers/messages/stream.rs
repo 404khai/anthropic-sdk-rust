@@ -14,7 +14,7 @@ use futures_util::{
 
 use super::accumulator::{AccumulateError, MessageAccumulator, MessageEvent};
 use crate::{
-    Call, CallError, StreamError, call::ResponseIds, streaming::EventStream,
+    ApiError, Call, CallError, StreamError, call::ResponseIds, streaming::EventStream,
     transport::TransportError, types::messages::MessageStreamEvent, wire,
 };
 
@@ -196,13 +196,16 @@ impl<E: MessageEvent> fmt::Debug for MessageStream<E> {
 
 /// Copies an error. Timeouts and connection errors cannot be cloned, so it creates new ones.
 fn copy<E>(error: &StreamError, events: &EventStream<E>) -> StreamError {
-    let error = match error {
+    let copy = match error {
         StreamError::Event(error) => return error.clone().into(),
         StreamError::Decode(error) => return error.clone().into(),
         StreamError::Timeout(error) => {
             events.incomplete(TransportError::timeout(error.to_string()))
         }
-        _ => events.incomplete("an earlier read failed"),
+        _ => match error.downcast_ref::<ApiError>() {
+            Some(error) => error.clone().into(),
+            None => events.incomplete("an earlier read failed"),
+        },
     };
-    error.in_stream()
+    copy.with_retryable(error.is_retryable()).in_stream()
 }

@@ -215,13 +215,5 @@ impl Beta {
 
 /// The routes that the platform supports. They are checked when a method is
 /// called through the underlying [`Client`](crate::Client).
-pub(crate) const ROUTES: crate::host::Routes = crate::host::Routes::Only(&[
-    "DELETE /v1/messages/batches/{message_batch_id}",
-    "GET /v1/messages/batches",
-    "GET /v1/messages/batches/{message_batch_id}",
-    "GET /v1/messages/batches/{message_batch_id}/results",
-    "POST /v1/messages",
-    "POST /v1/messages/batches",
-    "POST /v1/messages/batches/{message_batch_id}/cancel",
-    "POST /v1/messages/count_tokens",
-]);
+pub(crate) const ROUTES: crate::host::Routes =
+    crate::host::Routes::Only(&["POST /v1/messages", "POST /v1/messages/count_tokens"]);

@@ -93,7 +93,7 @@ impl From<stable::MessageCreateParams> for stable::MessageCountTokensParams {
 ///
 /// Drops the fields that `count_tokens` does not have: `max_tokens`, `container`,
 /// `diagnostics`, `fallback_credit_token`, `fallbacks`, `inference_geo`, `metadata`,
-/// `service_tier`, `stop_sequences` and `thread`.
+/// `server_timeout_minutes`, `service_tier`, `stop_sequences` and `thread`.
 impl From<&beta::MessageCreateParams> for beta::MessageCountTokensParams {
     #[inline]
     fn from(value: &beta::MessageCreateParams) -> Self {
@@ -114,7 +114,7 @@ impl From<&beta::MessageCreateParams> for beta::MessageCountTokensParams {
 ///
 /// Drops the fields that `count_tokens` does not have: `max_tokens`, `container`,
 /// `diagnostics`, `fallback_credit_token`, `fallbacks`, `inference_geo`, `metadata`,
-/// `service_tier`, `stop_sequences` and `thread`.
+/// `server_timeout_minutes`, `service_tier`, `stop_sequences` and `thread`.
 impl From<beta::MessageCreateParams> for beta::MessageCountTokensParams {
     #[inline]
     fn from(value: beta::MessageCreateParams) -> Self {

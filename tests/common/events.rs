@@ -7,6 +7,8 @@ use anthropic::transport::{Body, Bytes, TransportError, http};
 use futures_util::{StreamExt, stream};
 use serde_json::{Value, json};
 
+use super::messages::{paused, text_block};
+
 /// Frames one event.
 pub fn frame(event: &Value) -> String {
     let name = event["type"].as_str().expect("an event's type");
@@ -117,6 +119,10 @@ pub fn stop_block(index: impl Into<Value>) -> Value {
     json!({ "type": "content_block_stop", "index": index.into() })
 }
 
+pub fn cut_block(index: impl Into<Value>) -> Value {
+    json!({ "type": "content_block_stop", "index": index.into(), "incomplete": true })
+}
+
 pub fn end(reason: &str) -> Value {
     message_delta(json!({ "stop_reason": reason, "stop_sequence": null }))
 }
@@ -138,6 +144,20 @@ pub fn hello() -> Vec<Value> {
         text(0, " world"),
         stop_block(0),
         end("end_turn"),
+        stop(),
+    ]
+}
+
+pub fn paused_events() -> Vec<Value> {
+    let details = paused("max_tokens", "a", [])["stop_details"].take();
+    vec![
+        start(),
+        block(0, text_block("Hi.")),
+        stop_block(0),
+        block(1, text_block("")),
+        text(1, "Hel"),
+        cut_block(1),
+        message_delta(json!({ "stop_reason": "max_tokens", "stop_details": details })),
         stop(),
     ]
 }

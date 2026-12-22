@@ -10,12 +10,13 @@ use crate::{
         UnknownValue, UnknownVariant,
         beta::{
             BetaApprovalRequiredErrorDetails, BetaConnectorRequiresSetupErrorDetails,
-            BetaHeartbeatPreconditionFailedErrorDetails, BetaIpAllowlistDuplicateRangeErrorDetails,
-            BetaIpAllowlistRangeTooBroadErrorDetails, BetaIpAllowlistTooManyChangesErrorDetails,
-            BetaIpAllowlistTooManyRangesErrorDetails, BetaIpAllowlistWouldLockOutErrorDetails,
-            BetaPluginNotAvailableErrorDetails, BetaRepositoryNotAvailableErrorDetails,
-            BetaRepositoryReadOnlyErrorDetails, BetaRepositoryRenamedErrorDetails,
-            BetaRepositoryWritableErrorDetails,
+            BetaCredentialAlreadyExistsErrorDetails, BetaCredentialHostInUseErrorDetails,
+            BetaDomainAlreadyExistsErrorDetails, BetaHeartbeatPreconditionFailedErrorDetails,
+            BetaIpAllowlistDuplicateRangeErrorDetails, BetaIpAllowlistRangeTooBroadErrorDetails,
+            BetaIpAllowlistTooManyChangesErrorDetails, BetaIpAllowlistTooManyRangesErrorDetails,
+            BetaIpAllowlistWouldLockOutErrorDetails, BetaPluginNotAvailableErrorDetails,
+            BetaRepositoryNotAvailableErrorDetails, BetaRepositoryReadOnlyErrorDetails,
+            BetaRepositoryRenamedErrorDetails, BetaRepositoryWritableErrorDetails,
             BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails,
             BetaSlackChannelSetUpSettingsConflictErrorDetails,
             BetaSlackChannelSetUpSettingsRefusedErrorDetails,
@@ -280,6 +281,21 @@ pub enum ErrorDetails {
     /// `"error_code": "repository_writable"`
     #[wire("repository_writable")]
     RepositoryWritable(BetaRepositoryWritableErrorDetails),
+    /// Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+    ///
+    /// `"error_code": "credential_already_exists"`
+    #[wire("credential_already_exists")]
+    CredentialAlreadyExists(BetaCredentialAlreadyExistsErrorDetails),
+    /// `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+    ///
+    /// `"error_code": "credential_host_in_use"`
+    #[wire("credential_host_in_use")]
+    CredentialHostInUse(BetaCredentialHostInUseErrorDetails),
+    /// Another Bundle Domain of the Bundle has the same `match` and `action`.
+    ///
+    /// `"error_code": "domain_already_exists"`
+    #[wire("domain_already_exists")]
+    DomainAlreadyExists(BetaDomainAlreadyExistsErrorDetails),
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownVariant),
@@ -328,6 +344,9 @@ impl ErrorDetails {
             Self::RepositoryReadOnly(_) => "repository_read_only",
             Self::RepositoryRenamed(_) => "repository_renamed",
             Self::RepositoryWritable(_) => "repository_writable",
+            Self::CredentialAlreadyExists(_) => "credential_already_exists",
+            Self::CredentialHostInUse(_) => "credential_host_in_use",
+            Self::DomainAlreadyExists(_) => "domain_already_exists",
             Self::Unknown(value) => value.as_json()["error_code"].as_str().unwrap_or_default(),
         }
     }
@@ -444,6 +463,20 @@ impl ErrorDetails {
             Self::Unknown(value) => {
                 crate::wire::valid_value(&value.as_json()["repositories"]).map(Cow::Owned)
             }
+            _ => None,
+        }
+    }
+
+    /// Returns the variant's `credential_id` field, or `None` if there is none.
+    ///
+    /// This works for `Unknown` too.
+    #[must_use]
+    #[inline]
+    pub fn credential_id(&self) -> Option<&str> {
+        match self {
+            Self::CredentialAlreadyExists(value) => Some(value.credential_id.as_str()),
+            Self::CredentialHostInUse(value) => Some(value.credential_id.as_str()),
+            Self::Unknown(value) => value.as_json()["credential_id"].as_str(),
             _ => None,
         }
     }
@@ -684,6 +717,27 @@ impl From<BetaRepositoryWritableErrorDetails> for ErrorDetails {
     #[inline]
     fn from(value: BetaRepositoryWritableErrorDetails) -> Self {
         Self::RepositoryWritable(value)
+    }
+}
+
+impl From<BetaCredentialAlreadyExistsErrorDetails> for ErrorDetails {
+    #[inline]
+    fn from(value: BetaCredentialAlreadyExistsErrorDetails) -> Self {
+        Self::CredentialAlreadyExists(value)
+    }
+}
+
+impl From<BetaCredentialHostInUseErrorDetails> for ErrorDetails {
+    #[inline]
+    fn from(value: BetaCredentialHostInUseErrorDetails) -> Self {
+        Self::CredentialHostInUse(value)
+    }
+}
+
+impl From<BetaDomainAlreadyExistsErrorDetails> for ErrorDetails {
+    #[inline]
+    fn from(value: BetaDomainAlreadyExistsErrorDetails) -> Self {
+        Self::DomainAlreadyExists(value)
     }
 }
 

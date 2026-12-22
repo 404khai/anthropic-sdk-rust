@@ -42,8 +42,9 @@
 #![allow(clippy::doc_markdown, reason = "docs name products and headers")]
 #![allow(clippy::needless_pass_by_value, reason = "setters take values")]
 #![allow(clippy::similar_names, reason = "names come from the API")]
-#![allow(unknown_lints, reason = "the next lint is new in Rust 1.98")]
+#![allow(unknown_lints, reason = "older versions lack the next two lints")]
 #![allow(clippy::unused_async_trait_impl, reason = "`async fn` is clearer")]
+#![cfg_attr(test, allow(clippy::assert_is_empty, reason = "`is_empty` is clearer"))]
 #![warn(unknown_lints)]
 #![cfg_attr(test, allow(clippy::too_many_lines))]
 
@@ -118,7 +119,7 @@ pub use error::{
     ApiError, ApiErrorKind, BodyError, CallError, ConfigError, DecodeError, Error, ErrorEvent,
     StreamError, WebhookError,
 };
-pub use helpers::json_schema;
+pub use helpers::{beta, json_schema};
 pub use into_params::IntoParams;
 pub use multipart::Upload;
 pub use nullable::{IntoNullable, Nullable, OptionExt, ValueOrNull};

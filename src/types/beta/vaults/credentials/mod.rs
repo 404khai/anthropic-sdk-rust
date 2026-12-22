@@ -32,7 +32,10 @@ pub use token::*;
 #[non_exhaustive]
 pub struct BetaManagedAgentsDeletedCredential {
     /// The unique ID of the deleted credential (`vcrd_...`).
+    #[deprecated(note = "Use `vault_credential_id` instead; `id` always has the same value.")]
     pub id: String,
+    /// The unique ID of the deleted credential (`vcrd_...`).
+    pub vault_credential_id: Option<String>,
     pub(crate) rest: Rest,
 }
 

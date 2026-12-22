@@ -152,6 +152,8 @@ fn message(content: Value) -> Value {
 
 fn events(mut message: Value) -> Vec<Value> {
     let blocks = std::mem::replace(&mut message["content"], json!([]));
+    let incomplete = message.get_mut("incomplete_content");
+    let incomplete = incomplete.and_then(Value::as_array_mut).and_then(Vec::pop);
     let mut end = json!({});
     for field in ["stop_reason", "stop_sequence", "stop_details"] {
         end[field] = message[field].take();
@@ -170,8 +172,16 @@ fn events(mut message: Value) -> Vec<Value> {
     }
 
     let mut events = vec![json!({ "type": "message_start", "message": message })];
-    for (index, block) in blocks.as_array().into_iter().flatten().enumerate() {
-        let (start, deltas) = split(block.clone());
+    let blocks = blocks.as_array().into_iter().flatten().chain(&incomplete);
+    for (index, block) in blocks.enumerate() {
+        let mut stop = json!({ "type": "content_block_stop", "index": index });
+        let (start, deltas) = match text(&block["type"]).strip_prefix("incomplete_") {
+            Some(kind) => {
+                stop["incomplete"] = true.into();
+                split_incomplete(block.clone(), kind)
+            }
+            None => split(block.clone()),
+        };
         events
             .push(json!({ "type": "content_block_start", "index": index, "content_block": start }));
         events.extend(
@@ -179,7 +189,7 @@ fn events(mut message: Value) -> Vec<Value> {
                 |delta| json!({ "type": "content_block_delta", "index": index, "delta": delta }),
             ),
         );
-        events.push(json!({ "type": "content_block_stop", "index": index }));
+        events.push(stop);
     }
     events.extend([end, json!({ "type": "message_stop" })]);
     events
@@ -235,6 +245,20 @@ fn split(mut block: Value) -> (Value, Vec<Value>) {
         _ => Vec::new(),
     };
     (block, deltas)
+}
+
+fn split_incomplete(mut block: Value, kind: &str) -> (Value, Vec<Value>) {
+    block["type"] = kind.into();
+    let mut remove = |field| block.as_object_mut()?.remove(field);
+    if let (Some(id), Some(json)) = (remove("tool_use_id"), remove("partial_json")) {
+        block["id"] = id;
+        block["input"] = json!({});
+        let delta = json!({ "type": "input_json_delta", "partial_json": json });
+        return (block, vec![delta]);
+    }
+    let (start, mut deltas) = split(block);
+    deltas.retain(|delta| delta["type"] != "signature_delta");
+    (start, deltas)
 }
 
 fn text(value: &Value) -> &str {

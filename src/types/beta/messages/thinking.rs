@@ -560,6 +560,8 @@ pub enum BetaThinkingDisplayMode {
     Omitted,
     /// Wire value: `updates`.
     Updates,
+    /// Wire value: `titles`.
+    Titles,
     /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
     /// of `Unknown`, because a later version may add a variant for the value.
     Unknown(UnknownValue),
@@ -574,6 +576,7 @@ impl BetaThinkingDisplayMode {
             Self::Summarized => "summarized",
             Self::Omitted => "omitted",
             Self::Updates => "updates",
+            Self::Titles => "titles",
             Self::Unknown(value) => value.as_str(),
         }
     }
@@ -582,7 +585,7 @@ impl BetaThinkingDisplayMode {
     #[inline]
     #[must_use]
     pub const fn values() -> &'static [&'static str] {
-        &["summarized", "omitted", "updates"]
+        &["summarized", "omitted", "updates", "titles"]
     }
 
     /// Converts any string. One that is not among the [`values`](Self::values), such as a value
@@ -600,6 +603,7 @@ impl BetaThinkingDisplayMode {
             "summarized" => Some(Self::Summarized),
             "omitted" => Some(Self::Omitted),
             "updates" => Some(Self::Updates),
+            "titles" => Some(Self::Titles),
             _ => None,
         }
     }

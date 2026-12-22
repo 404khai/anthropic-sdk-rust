@@ -6,7 +6,7 @@
 use anthropic::{
     StreamError,
     streaming::{AccumulateError, MessageEvent, MessageStream},
-    transport::{Body, http, mock::MockHttpClient},
+    transport::{Body, Bytes, http, mock::MockHttpClient},
 };
 use futures_util::StreamExt;
 use serde_json::json;
@@ -142,6 +142,21 @@ async fn the_first_error_ends_the_stream() {
         assert!(is_expected(&again), "{again:?}");
         assert_eq!(again.request_id(), Some("req_1"));
     }
+}
+
+#[tokio::test]
+async fn final_message_repeats_an_api_error_from_the_body() {
+    let mock = MockHttpClient::new();
+    mock.push_json(400, api_error("invalid_request_error", "No"));
+    let error = mock.client().messages().create(params()).await.unwrap_err();
+    let chunks = futures_util::stream::iter([Err::<Bytes, _>(error)]);
+
+    let mut read = stream(Body::from_stream(chunks)).await;
+    let error = read.try_next().await.unwrap_err();
+    let again = read.final_message().await.unwrap_err();
+    assert!(matches!(again, StreamError::Other(_)), "{again:?}");
+    assert_eq!(again.to_string(), error.to_string());
+    assert!(!again.is_retryable());
 }
 
 #[tokio::test]

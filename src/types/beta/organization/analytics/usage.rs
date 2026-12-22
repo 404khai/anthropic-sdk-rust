@@ -735,7 +735,8 @@ pub struct UsageListParams {
     /// End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`,
     /// defaults to the earlier of now and `starting_at` \+ 31 days. The range may span at most 31 days.
     /// With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can
-    /// be required: see the `claude_project_id` row field and `group_by[]`.
+    /// be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at`
+    /// in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
     ///
     /// Sent as the `ending_at` query parameter.
     pub ending_at: Option<Timestamp>,
@@ -963,7 +964,8 @@ impl UsageListParams {
     /// End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`,
     /// defaults to the earlier of now and `starting_at` \+ 31 days. The range may span at most 31 days.
     /// With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can
-    /// be required: see the `claude_project_id` row field and `group_by[]`.
+    /// be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at`
+    /// in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
     #[must_use]
     pub fn ending_at(mut self, value: impl crate::IntoOption<Timestamp>) -> Self {
         self.ending_at = value.into_option();
@@ -1536,7 +1538,8 @@ impl<_S> UsageListParamsBuilder<_S> {
     /// End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`,
     /// defaults to the earlier of now and `starting_at` \+ 31 days. The range may span at most 31 days.
     /// With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can
-    /// be required: see the `claude_project_id` row field and `group_by[]`.
+    /// be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at`
+    /// in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
     #[inline]
     pub fn ending_at(mut self, value: impl crate::IntoOption<Timestamp>) -> Self {
         self.0 = self.0.ending_at(value);

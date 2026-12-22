@@ -14,4 +14,7 @@ use crate::types::beta::messages::BetaMessageStreamEvent;
 pub type BetaMessageStream = MessageStream<BetaMessageStreamEvent>;
 
 /// Builds a beta message from the events of its stream. See [`MessageAccumulator`] for its methods.
+///
+/// If the request enables `resumption`, a block that was cut off moves from the message's `content`
+/// to its `incomplete_content`.
 pub type BetaMessageAccumulator = MessageAccumulator<BetaMessageStreamEvent>;

@@ -302,6 +302,8 @@ async fn fields_with_secret_names_are_redacted_in_bodies() {
 #[tokio::test]
 async fn fields_that_the_spec_marks_as_secret_are_redacted_in_bodies() {
     let marked: &[(&str, &[&str])] = &[
+        ("key", &["scope", "type"]),
+        ("key", &["type"]),
         ("mcp_server_url", &[]),
         (
             "resource",
@@ -348,6 +350,8 @@ async fn fields_that_the_spec_marks_as_secret_are_redacted_in_bodies() {
         ("url", &["expires_at", "type"]),
         ("url", &["name", "type"]),
         ("url", &[]),
+        ("username", &[]),
+        ("value", &["name"]),
     ];
     for (name, beside) in marked {
         let mut body = json!({ *name: "hunter2" });

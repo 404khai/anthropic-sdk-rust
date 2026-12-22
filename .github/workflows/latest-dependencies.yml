@@ -44,6 +44,25 @@ jobs:
       - name: Run tests
         run: ./scripts/test
 
+  latest-rust:
+    timeout-minutes: 30
+    name: lint on the newest stable Rust
+    runs-on: ${{ github.repository == 'anthropics/anthropic-sdk-rust' && 'ubuntu-latest' || 'sdk-ubuntu-latest-4-core' }}
+    steps:
+      - uses: $/.github/actions/setup-tls
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install Rust (stable)
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update
+          rustup default stable
+
+      - name: Run lints
+        run: ./scripts/lint
+
   advisories:
     timeout-minutes: 15
     name: advisories

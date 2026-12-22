@@ -4,20 +4,20 @@
 reply!(
     beta_managed_agents_inline_agent_reply,
     anthropic::types::beta::sessions::threads::BetaManagedAgentsInlineAgent,
-    r#"{"type":"inline","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[]}"#,
+    r#"{"type":"inline","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[]}"#,
 );
 reply!(
     beta_managed_agents_session_thread_reply,
     anthropic::types::beta::sessions::threads::BetaManagedAgentsSessionThread,
-    r#"{"type":"session_thread","id":"x","agent":{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1},"archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","parent_thread_id":"x","session_id":"x","stats":{},"status":"running","updated_at":"2026-01-01T00:00:00Z","usage":{},"workflow_run_id":"x"}"#,
+    r#"{"type":"session_thread","id":"x","agent":{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[],"version":1},"archived_at":"2026-01-01T00:00:00Z","created_at":"2026-01-01T00:00:00Z","parent_thread_id":"x","session_id":"x","stats":{},"status":"running","updated_at":"2026-01-01T00:00:00Z","usage":{},"workflow_run_id":"x"}"#,
 );
 kinds!(
     beta_managed_agents_session_thread_agent_entry_kinds,
     anthropic::types::beta::sessions::threads::BetaManagedAgentsSessionThreadAgentEntry,
     "type",
-    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
+    r#"{"type":"agent","id":"x","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[],"version":1}"#,
     r#"{"type":"advisor","model":"x"}"#,
-    r#"{"type":"inline","description":"x","mcp_servers":[],"model":{"id":"claude-fable-5-2"},"name":"x","skills":[],"system":"x","tools":[]}"#,
+    r#"{"type":"inline","description":"x","mcp_servers":[],"model":{"id":"claude-opus-5-6"},"name":"x","skills":[],"system":"x","tools":[]}"#,
 );
 reply!(
     beta_managed_agents_session_thread_stats_reply,

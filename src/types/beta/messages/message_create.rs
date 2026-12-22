@@ -529,6 +529,17 @@ pub struct MessageCreateParams {
         note = "Use `output_config.format` instead. This parameter will be removed in a future release."
     )]
     pub output_format: Nullable<BetaJsonOutputFormat>,
+    /// With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn`
+    /// or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says
+    /// whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`,
+    /// the default, returns no token.
+    pub resumption: Nullable<BetaResumptionParam>,
+    /// How many minutes the server works on the request: an integer from 15 to 60\. The default is 60\.
+    /// The value is an upper bound and is not precise. A request that is still running at the timeout
+    /// ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"`
+    /// instead, unless it has no new output or the server cannot stop it cleanly. A client that enables
+    /// `resumption` can set its own timeout to the same value.
+    pub server_timeout_minutes: Nullable<i64>,
     /// Determines whether to use priority capacity (if available) or standard capacity for this request.
     ///
     /// Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers)
@@ -688,6 +699,8 @@ impl MessageCreateParams {
             metadata: None,
             output_config: None,
             output_format: Nullable::Unset,
+            resumption: Nullable::Unset,
+            server_timeout_minutes: Nullable::Unset,
             service_tier: None,
             speed: Nullable::Unset,
             stop_sequences: None,
@@ -879,6 +892,31 @@ impl MessageCreateParams {
         self
     }
 
+    /// With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn`
+    /// or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says
+    /// whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`,
+    /// the default, returns no token.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[must_use]
+    pub fn resumption(mut self, value: impl crate::IntoNullable<BetaResumptionParam>) -> Self {
+        self.resumption = value.into();
+        self
+    }
+
+    /// How many minutes the server works on the request: an integer from 15 to 60\. The default is 60\.
+    /// The value is an upper bound and is not precise. A request that is still running at the timeout
+    /// ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"`
+    /// instead, unless it has no new output or the server cannot stop it cleanly. A client that enables
+    /// `resumption` can set its own timeout to the same value.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[must_use]
+    pub fn server_timeout_minutes(mut self, value: impl crate::IntoNullable<i64>) -> Self {
+        self.server_timeout_minutes = value.into();
+        self
+    }
+
     /// Determines whether to use priority capacity (if available) or standard capacity for this request.
     ///
     /// See the [`service_tier`](field@Self::service_tier) field for details.
@@ -1063,6 +1101,8 @@ const _: () = {
                 metadata: Wire::empty(),
                 output_config: Wire::empty(),
                 output_format: Wire::empty(),
+                resumption: Wire::empty(),
+                server_timeout_minutes: Wire::empty(),
                 service_tier: Wire::empty(),
                 speed: Wire::empty(),
                 stop_sequences: Wire::empty(),
@@ -1264,6 +1304,31 @@ impl<_S> MessageCreateParamsBuilder<_S> {
     #[inline]
     pub fn output_format(mut self, value: impl crate::IntoNullable<BetaJsonOutputFormat>) -> Self {
         self.0 = self.0.output_format(value);
+        self
+    }
+
+    /// With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn`
+    /// or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says
+    /// whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`,
+    /// the default, returns no token.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[inline]
+    pub fn resumption(mut self, value: impl crate::IntoNullable<BetaResumptionParam>) -> Self {
+        self.0 = self.0.resumption(value);
+        self
+    }
+
+    /// How many minutes the server works on the request: an integer from 15 to 60\. The default is 60\.
+    /// The value is an upper bound and is not precise. A request that is still running at the timeout
+    /// ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"`
+    /// instead, unless it has no new output or the server cannot stop it cleanly. A client that enables
+    /// `resumption` can set its own timeout to the same value.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[inline]
+    pub fn server_timeout_minutes(mut self, value: impl crate::IntoNullable<i64>) -> Self {
+        self.0 = self.0.server_timeout_minutes(value);
         self
     }
 

@@ -443,3 +443,13 @@ pub struct BetaCompactionIterationUsage {
     pub output_tokens: i64,
     pub(crate) rest: Rest,
 }
+
+/// The server compacted the conversation.
+///
+/// On the wire: a JSON object with `"type": "compaction"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "compaction")]
+#[non_exhaustive]
+pub struct BetaCompactionStopDetails {
+    pub(crate) rest: Rest,
+}

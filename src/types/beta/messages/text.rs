@@ -131,9 +131,10 @@ impl From<BetaTextBlock> for BetaTextBlockParam {
     }
 }
 
-/// The element type of the [`BetaTextBlock::citations`] field.
+/// The element type of the [`BetaTextBlock::citations`] and [`BetaIncompleteTextBlock::citations`] fields.
 ///
 /// [`BetaTextBlock::citations`]: field@crate::types::beta::messages::BetaTextBlock::citations
+/// [`BetaIncompleteTextBlock::citations`]: field@crate::types::beta::messages::BetaIncompleteTextBlock::citations
 #[derive(Clone, Debug, PartialEq, Union)]
 #[wire(reply, by = "type")]
 #[non_exhaustive]

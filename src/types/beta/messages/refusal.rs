@@ -17,8 +17,7 @@ pub enum BetaRefusalCategory {
     ///
     /// Wire value: `bio`.
     Bio,
-    /// The request could assist the development of competing AI models, which is restricted under [Anthropic's
-    /// commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning
+    /// The request may involve work that could speed up frontier AI development. Adjacent AI research
     /// work can also trigger this category.
     ///
     /// Wire value: `frontier_llm`.
@@ -207,5 +206,59 @@ pub struct BetaRefusalStopDetails {
     /// fallback model the caller can retry directly. Null otherwise.
     #[wire(required)]
     pub recommended_model: Option<String>,
+    /// Whether another model can take over the turn with a token. `null` when the request does not enable
+    /// `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+    #[wire(required, lazy)]
+    pub resumption: Option<BetaRefusalStopDetailsResumption>,
     pub(crate) rest: Rest,
+}
+
+/// The type of the [`BetaRefusalStopDetails::resumption`] field.
+///
+/// [`BetaRefusalStopDetails::resumption`]: field@crate::types::beta::messages::BetaRefusalStopDetails::resumption
+#[derive(Clone, Debug, PartialEq, Union)]
+#[wire(reply, by = "type")]
+#[non_exhaustive]
+pub enum BetaRefusalStopDetailsResumption {
+    /// This refusal has a token for another model.
+    ///
+    /// `"type": "available_on_other_model"`
+    #[wire("available_on_other_model")]
+    AvailableOnOtherModel(BetaResumptionAvailableOnOtherModel),
+    /// This stop has no token.
+    ///
+    /// `"type": "unavailable"`
+    #[wire("unavailable")]
+    Unavailable(BetaResumptionUnavailable),
+    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
+    /// of `Unknown`, because a later version may add a variant for the value.
+    Unknown(UnknownVariant),
+}
+
+impl BetaRefusalStopDetailsResumption {
+    /// Returns the `type` of the variant. For `Unknown`, returns the `type` field of the JSON, or `""`
+    /// if it is missing or not a string.
+    #[inline]
+    #[must_use]
+    pub fn kind(&self) -> &str {
+        match self {
+            Self::AvailableOnOtherModel(_) => "available_on_other_model",
+            Self::Unavailable(_) => "unavailable",
+            Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
+        }
+    }
+}
+
+impl From<BetaResumptionAvailableOnOtherModel> for BetaRefusalStopDetailsResumption {
+    #[inline]
+    fn from(value: BetaResumptionAvailableOnOtherModel) -> Self {
+        Self::AvailableOnOtherModel(value)
+    }
+}
+
+impl From<BetaResumptionUnavailable> for BetaRefusalStopDetailsResumption {
+    #[inline]
+    fn from(value: BetaResumptionUnavailable) -> Self {
+        Self::Unavailable(value)
+    }
 }

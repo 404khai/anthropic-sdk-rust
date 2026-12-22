@@ -22,7 +22,7 @@ async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?; // reads ANTHROPIC_API_KEY
 
     let params = MessageCreateParams::new(
-        Model::ClaudeOpus5_5,
+        Model::ClaudeOpus5_6,
         [MessageParam::user("Hello, Claude")],
         1024,
     );
@@ -90,7 +90,7 @@ The crate logs through [`tracing`](https://docs.rs/tracing) and prints nothing u
 | --- | --- |
 | `anthropic::http` | Retries (`info`), and each request and response with its headers (`debug`). Request header values are redacted, except for a few safe ones. |
 | `anthropic::http::body` | Request bodies, and response bodies that are not streamed (`trace`). Known secret fields of JSON are redacted, but prompts and personal data are not. To log everything else, use the filter `info,anthropic=trace,anthropic::http::body=off`. |
-| `anthropic` | Deprecated models and thinking settings (`warn`), lists that end early (`warn`), invalid response fields that did not fail the call (`info`), and a missing tracer provider (`debug`). |
+| `anthropic` | Deprecated models and thinking settings (`warn`), lists that end early (`warn`), refusal fallbacks that fail or that have no state (`warn`), invalid response fields that did not fail the call (`info`), and a missing tracer provider (`debug`). |
 | `anthropic::credentials` | Failures to refresh a token, credentials that hide others, and unknown settings in profiles. |
 
 Redaction covers only these targets. The logs of other crates can show credentials, most of all at `trace`,

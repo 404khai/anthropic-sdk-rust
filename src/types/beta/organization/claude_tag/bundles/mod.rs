@@ -9,6 +9,22 @@ use crate::{
     IntoParams, Nullable, Timestamp, dispatch::RequestParts, types::beta::AnthropicBeta, wire::Rest,
 };
 
+/// Params and responses of `client.beta().organization().claude_tag().bundles().credentials()`.
+///
+/// - [`create`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::create) takes [`CredentialCreateParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialCreateParams) and returns [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::retrieve) takes [`CredentialRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialRetrieveParams) and returns [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`update`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::update) takes [`CredentialUpdateParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialUpdateParams) and returns [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`list`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::list) takes [`CredentialListParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialListParams) and returns pages of [`BetaClaudeTagBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagBundleCredential).
+/// - [`delete`](crate::resources::beta::organization::claude_tag::bundles::credentials::Credentials::delete) takes [`CredentialDeleteParams`](crate::types::beta::organization::claude_tag::bundles::credentials::CredentialDeleteParams) and returns [`BetaClaudeTagDeletedBundleCredential`](crate::types::beta::organization::claude_tag::bundles::credentials::BetaClaudeTagDeletedBundleCredential).
+pub mod credentials;
+/// Params and responses of `client.beta().organization().claude_tag().bundles().domains()`.
+///
+/// - [`create`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::create) takes [`DomainCreateParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainCreateParams) and returns [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::retrieve) takes [`DomainRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainRetrieveParams) and returns [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`update`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::update) takes [`DomainUpdateParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainUpdateParams) and returns [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`list`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::list) takes [`DomainListParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainListParams) and returns pages of [`BetaClaudeTagBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagBundleDomain).
+/// - [`delete`](crate::resources::beta::organization::claude_tag::bundles::domains::Domains::delete) takes [`DomainDeleteParams`](crate::types::beta::organization::claude_tag::bundles::domains::DomainDeleteParams) and returns [`BetaClaudeTagDeletedBundleDomain`](crate::types::beta::organization::claude_tag::bundles::domains::BetaClaudeTagDeletedBundleDomain).
+pub mod domains;
 /// Params and responses of `client.beta().organization().claude_tag().bundles().plugins()`.
 ///
 /// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::plugins::Plugins::retrieve) takes [`PluginRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::plugins::PluginRetrieveParams) and returns [`BetaClaudeTagBundlePlugins`](crate::types::beta::organization::claude_tag::bundles::plugins::BetaClaudeTagBundlePlugins).
@@ -28,8 +44,8 @@ pub mod repositories;
 pub mod targets;
 
 /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins,
-/// repositories and credentials. Created and edited in claude.ai; this API also changes its instructions,
-/// Plugins and repositories.
+/// repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through
+/// this API. You can change its connectors or delete the Bundle only in claude.ai.
 ///
 /// On the wire: a JSON object with `"type": "bundle"`.
 #[derive(Clone, Object)]
@@ -40,10 +56,10 @@ pub struct BetaClaudeTagBundle {
     pub id: String,
     /// Time the Bundle was created.
     pub created_at: Timestamp,
-    /// What the Bundle is for. Null when it has none. Read-only.
+    /// What the Bundle is for. Null when it has none.
     #[wire(required)]
     pub description: Option<String>,
-    /// The Bundle's name. Always set. Read-only.
+    /// The Bundle's name. Always set.
     pub display_name: String,
     /// Instructions for Claude, added to the instructions of every session that can use the Bundle. Null
     /// when it has none.
@@ -75,6 +91,89 @@ impl BetaClaudeTagBundle {
         crate::wire::response_ids(self)?
             .request_workspace_id
             .as_deref()
+    }
+}
+
+/// Parameters for [`Bundles::create`](crate::resources::beta::organization::claude_tag::bundles::Bundles::create).
+///
+/// These params serialize to the request's JSON body and deserialize from it. Fields that are sent as
+/// headers or in the URL are not part of the JSON. Unknown keys in deserialized JSON are kept and sent
+/// with the request.
+#[derive(Clone, Object)]
+#[wire(request)]
+#[non_exhaustive]
+pub struct BundleCreateParams {
+    /// The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle
+    /// can have the same name.
+    pub display_name: String,
+    /// What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed.
+    /// If null or blank, the Bundle has no description.
+    pub description: Nullable<String>,
+    /// Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session
+    /// that can use the Bundle. If null or empty, the Bundle has no instructions.
+    pub instructions: Nullable<String>,
+    /// Additional values for the `anthropic-beta` header. The SDK always adds `experimental-claude-tag-2026-10-21`.
+    ///
+    /// Sent in the `anthropic-beta` header.
+    #[wire(beside)]
+    pub betas: Option<Vec<AnthropicBeta>>,
+    pub(crate) rest: Rest,
+}
+
+impl BundleCreateParams {
+    /// Creates the params from the required `display_name`.
+    #[must_use]
+    pub fn new(display_name: impl Into<String>) -> Self {
+        Self {
+            display_name: display_name.into(),
+            description: Nullable::Unset,
+            instructions: Nullable::Unset,
+            betas: None,
+            rest: Rest::NONE,
+        }
+    }
+
+    /// The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle
+    /// can have the same name.
+    #[must_use]
+    pub fn display_name(mut self, value: impl Into<String>) -> Self {
+        self.display_name = value.into();
+        self.rest.reset(Self::SHAPE, "display_name");
+        self
+    }
+
+    /// What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed.
+    /// If null or blank, the Bundle has no description.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[must_use]
+    pub fn description(mut self, value: impl crate::IntoNullable<String>) -> Self {
+        self.description = value.into();
+        self
+    }
+
+    /// Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session
+    /// that can use the Bundle. If null or empty, the Bundle has no instructions.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[must_use]
+    pub fn instructions(mut self, value: impl crate::IntoNullable<String>) -> Self {
+        self.instructions = value.into();
+        self
+    }
+
+    /// Additional values for the `anthropic-beta` header. The SDK always adds `experimental-claude-tag-2026-10-21`.
+    #[must_use]
+    pub fn betas(mut self, value: impl crate::IntoOption<Vec<AnthropicBeta>>) -> Self {
+        self.betas = value.into_option();
+        self
+    }
+
+    /// Appends to [`betas`](field@Self::betas).
+    #[must_use]
+    pub fn add_beta(mut self, value: impl Into<AnthropicBeta>) -> Self {
+        self.betas.get_or_insert_default().push(value.into());
+        self
     }
 }
 
@@ -150,6 +249,12 @@ pub struct BundleUpdateParams {
     /// The Bundle's identifier, starting with `capp_`.
     #[wire(beside)]
     pub bundle_id: String,
+    /// What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed.
+    /// Null or blank clears it.
+    pub description: Nullable<String>,
+    /// The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle
+    /// can have the same name.
+    pub display_name: Option<String>,
     /// Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session
     /// that can use the Bundle. Null or an empty string clears them.
     pub instructions: Nullable<String>,
@@ -167,10 +272,30 @@ impl BundleUpdateParams {
     pub fn new(bundle_id: impl Into<String>) -> Self {
         Self {
             bundle_id: bundle_id.into(),
+            description: Nullable::Unset,
+            display_name: None,
             instructions: Nullable::Unset,
             betas: None,
             rest: Rest::NONE,
         }
+    }
+
+    /// What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed.
+    /// Null or blank clears it.
+    ///
+    /// Pass [`Nullable::Null`](crate::Nullable::Null) to send `null`.
+    #[must_use]
+    pub fn description(mut self, value: impl crate::IntoNullable<String>) -> Self {
+        self.description = value.into();
+        self
+    }
+
+    /// The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle
+    /// can have the same name.
+    #[must_use]
+    pub fn display_name(mut self, value: impl crate::IntoOption<String>) -> Self {
+        self.display_name = value.into_option();
+        self
     }
 
     /// Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session
@@ -271,6 +396,31 @@ impl BundleListParams {
     pub fn add_beta(mut self, value: impl Into<AnthropicBeta>) -> Self {
         self.betas.get_or_insert_default().push(value.into());
         self
+    }
+}
+
+impl BundleCreateParams {
+    #[inline]
+    pub(crate) fn to_request(&self) -> RequestParts {
+        RequestParts::for_operation(
+            &const {
+                crate::telemetry::Operation::new(
+                    "anthropic.organization.claude_tag.bundles.create",
+                    "/v1/organizations/claude_tag/bundles",
+                )
+                .created_id("anthropic.organization.claude_tag.bundle.id", "id")
+            },
+            http::Method::POST,
+            "/v1/organizations/claude_tag/bundles",
+        )
+        .list_header(
+            "anthropic-beta",
+            &self.betas,
+            "experimental-claude-tag-2026-10-21",
+        )
+        .qualifiers(&[("beta", "true")])
+        .non_idempotent()
+        .json(self)
     }
 }
 
