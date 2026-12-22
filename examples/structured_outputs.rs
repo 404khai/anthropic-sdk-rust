@@ -23,7 +23,7 @@ async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?;
 
     let text = MessageParam::user("Extract the order: two bags of green tea, please.");
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [text], 1024);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [text], 1024);
     let reply = client.messages().parse::<Order>(params).await?;
 
     let order = reply.parsed_output?;
