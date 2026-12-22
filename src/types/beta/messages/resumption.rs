@@ -3,55 +3,6 @@
 
 use super::*;
 
-/// Whether another model can take over the turn with a token. `null` when the request does not enable
-/// `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
-#[derive(Clone, Debug, PartialEq, Union)]
-#[wire(reply, by = "type")]
-#[non_exhaustive]
-pub enum BetaResumption {
-    /// This refusal has a token for another model.
-    ///
-    /// `"type": "available_on_other_model"`
-    #[wire("available_on_other_model")]
-    AvailableOnOtherModel(BetaResumptionAvailableOnOtherModel),
-    /// This stop has no token.
-    ///
-    /// `"type": "unavailable"`
-    #[wire("unavailable")]
-    Unavailable(BetaResumptionUnavailable),
-    /// A value that this version of the SDK has no variant for. In a `match`, use `_` instead
-    /// of `Unknown`, because a later version may add a variant for the value.
-    Unknown(UnknownVariant),
-}
-
-impl BetaResumption {
-    /// Returns the `type` of the variant. For `Unknown`, returns the `type` field of the JSON, or `""`
-    /// if it is missing or not a string.
-    #[inline]
-    #[must_use]
-    pub fn kind(&self) -> &str {
-        match self {
-            Self::AvailableOnOtherModel(_) => "available_on_other_model",
-            Self::Unavailable(_) => "unavailable",
-            Self::Unknown(value) => value.as_json()["type"].as_str().unwrap_or_default(),
-        }
-    }
-}
-
-impl From<BetaResumptionAvailableOnOtherModel> for BetaResumption {
-    #[inline]
-    fn from(value: BetaResumptionAvailableOnOtherModel) -> Self {
-        Self::AvailableOnOtherModel(value)
-    }
-}
-
-impl From<BetaResumptionUnavailable> for BetaResumption {
-    #[inline]
-    fn from(value: BetaResumptionUnavailable) -> Self {
-        Self::Unavailable(value)
-    }
-}
-
 /// This stop has a token.
 ///
 /// On the wire: a JSON object with `"type": "available"`.

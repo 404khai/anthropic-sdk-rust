@@ -3249,13 +3249,6 @@ shapes!(
     r#"{"type":"mcp_toolset","mcp_server_name":"x"}"#,
     r#"{"name":"wait","type":"wait_20261101"}"#,
 );
-kinds!(
-    beta_resumption_kinds,
-    anthropic::types::beta::messages::BetaResumption,
-    "type",
-    r#"{"type":"available_on_other_model","token":"x"}"#,
-    r#"{"type":"unavailable"}"#,
-);
 reply!(
     beta_resumption_available_reply,
     anthropic::types::beta::messages::BetaResumptionAvailable,
