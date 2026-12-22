@@ -78,6 +78,9 @@ kinds!(
     r#"{"error_code":"repository_read_only","repositories":[]}"#,
     r#"{"error_code":"repository_renamed","current_names":{}}"#,
     r#"{"error_code":"repository_writable","repositories":[]}"#,
+    r#"{"error_code":"credential_already_exists","credential_id":"x"}"#,
+    r#"{"error_code":"credential_host_in_use","credential_id":"x"}"#,
+    r#"{"error_code":"domain_already_exists","domain_id":"x"}"#,
 );
 kinds!(
     error_object_kinds,

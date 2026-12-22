@@ -36,7 +36,7 @@ async fn main() -> anthropic::Result<()> {
         Tool::for_type::<Place>("get_weather").description("The current weather in a city");
     let question = MessageParam::user("Should I take an umbrella in Paris today?");
     let mut params =
-        MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(weather);
+        MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024).add_tool(weather);
 
     for _ in 0..10 {
         // After an error, send `params` again. Starting over would run the tools twice.

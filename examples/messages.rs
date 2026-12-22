@@ -17,7 +17,7 @@ async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?;
 
     let params = MessageCreateParams::new(
-        Model::ClaudeOpus5_5,
+        Model::ClaudeOpus5_6,
         [MessageParam::user("What is a quaternion?")],
         1024,
     )

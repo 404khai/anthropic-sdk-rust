@@ -135,7 +135,7 @@ crate::optional::values!(BetaAnalyticsCostUsersOrderBy);
 /// actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`,
 /// so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width`
 /// is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates
-/// the full `[starting_at, ending_at)` range.
+/// the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, StringEnum)]
 #[non_exhaustive]
 pub enum UserCostReportListBucketWidth {
@@ -521,7 +521,8 @@ pub struct UserCostReportListParams {
     /// one actor may span several rows (one per time bucket with usage). The time bucket counts toward
     /// `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when
     /// `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When
-    /// omitted, each row aggregates the full `[starting_at, ending_at)` range.
+    /// omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded
+    /// down to the hour.
     ///
     /// Sent as the `bucket_width` query parameter.
     pub bucket_width: Option<UserCostReportListBucketWidth>,
@@ -543,7 +544,8 @@ pub struct UserCostReportListParams {
     /// Sent as the `context_windows[]` query parameter, once for each item.
     pub context_windows: Option<Vec<BetaAnalyticsContextWindow>>,
     /// End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` \+ 31
-    /// days. The range may span at most 31 days.
+    /// days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of
+    /// a minute, such as 23:59:59, counts as the start of the next minute.
     ///
     /// Sent as the `ending_at` query parameter.
     pub ending_at: Option<Timestamp>,
@@ -619,7 +621,8 @@ impl UserCostReportListParams {
     /// one actor may span several rows (one per time bucket with usage). The time bucket counts toward
     /// `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when
     /// `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When
-    /// omitted, each row aggregates the full `[starting_at, ending_at)` range.
+    /// omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded
+    /// down to the hour.
     #[must_use]
     pub fn bucket_width(
         mut self,
@@ -662,7 +665,8 @@ impl UserCostReportListParams {
     }
 
     /// End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` \+ 31
-    /// days. The range may span at most 31 days.
+    /// days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of
+    /// a minute, such as 23:59:59, counts as the start of the next minute.
     #[must_use]
     pub fn ending_at(mut self, value: impl crate::IntoOption<Timestamp>) -> Self {
         self.ending_at = value.into_option();
@@ -951,7 +955,8 @@ impl<_S> UserCostReportListParamsBuilder<_S> {
     /// one actor may span several rows (one per time bucket with usage). The time bucket counts toward
     /// `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when
     /// `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When
-    /// omitted, each row aggregates the full `[starting_at, ending_at)` range.
+    /// omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded
+    /// down to the hour.
     #[inline]
     pub fn bucket_width(
         mut self,
@@ -994,7 +999,8 @@ impl<_S> UserCostReportListParamsBuilder<_S> {
     }
 
     /// End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` \+ 31
-    /// days. The range may span at most 31 days.
+    /// days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of
+    /// a minute, such as 23:59:59, counts as the start of the next minute.
     #[inline]
     pub fn ending_at(mut self, value: impl crate::IntoOption<Timestamp>) -> Self {
         self.0 = self.0.ending_at(value);

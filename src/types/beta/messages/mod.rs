@@ -47,6 +47,7 @@ mod context;
 mod encrypted;
 mod fallback;
 mod image;
+mod incomplete;
 mod iteration;
 mod mcp;
 mod memory;
@@ -56,6 +57,7 @@ mod message_create;
 mod refusal;
 mod request;
 mod response;
+mod resumption;
 mod search;
 mod server;
 mod skill;
@@ -99,6 +101,7 @@ pub use context::*;
 pub use encrypted::*;
 pub use fallback::*;
 pub use image::*;
+pub use incomplete::*;
 pub use iteration::*;
 pub use mcp::*;
 pub use memory::*;
@@ -108,6 +111,7 @@ pub use message_create::*;
 pub use refusal::*;
 pub use request::*;
 pub use response::*;
+pub use resumption::*;
 pub use search::*;
 pub use server::*;
 pub use skill::*;
@@ -806,6 +810,16 @@ impl<T: Into<BetaEffortLevel>> From<T> for Nullable<BetaEffortLevel> {
     }
 }
 
+/// The model reached a natural stopping point.
+///
+/// On the wire: a JSON object with `"type": "end_turn"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "end_turn")]
+#[non_exhaustive]
+pub struct BetaEndTurnStopDetails {
+    pub(crate) rest: Rest,
+}
+
 /// Carried by the [`BetaRequestDocumentBlockSource::File`] variant.
 ///
 /// On the wire: a JSON object with `"type": "file"`.
@@ -1032,6 +1046,19 @@ impl<T: Into<BetaJsonOutputFormat>> From<T> for Nullable<BetaJsonOutputFormat> {
     }
 }
 
+/// The response reached `max_tokens`.
+///
+/// On the wire: a JSON object with `"type": "max_tokens"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "max_tokens")]
+#[non_exhaustive]
+pub struct BetaMaxTokensStopDetails {
+    /// Whether this stop has a token.
+    #[wire(lazy)]
+    pub resumption: BetaStopDetailsResumption,
+    pub(crate) rest: Rest,
+}
+
 /// The `metadata` parameter of [`MessageCreateParams`].
 ///
 /// Also the type of the [`BatchCreateRequestParams::metadata`] field.
@@ -1071,6 +1098,16 @@ impl BetaMetadata {
 }
 
 crate::optional::values!(BetaMetadata);
+
+/// The turn filled the model's context window.
+///
+/// On the wire: a JSON object with `"type": "model_context_window_exceeded"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "model_context_window_exceeded")]
+#[non_exhaustive]
+pub struct BetaModelContextWindowExceededStopDetails {
+    pub(crate) rest: Rest,
+}
 
 /// The `output_config` parameter of [`MessageCreateParams`] and [`MessageCountTokensParams`].
 ///
@@ -1160,6 +1197,21 @@ pub struct BetaOutputTokensDetails {
     /// the non-reasoning output.
     #[wire(default = "0")]
     pub thinking_tokens: i64,
+    pub(crate) rest: Rest,
+}
+
+/// The server paused the turn. The caller continues it by sending the request again with the response's
+/// content at the end of `messages` in an `assistant` message. That request also sends the token, or
+/// disables `resumption`.
+///
+/// On the wire: a JSON object with `"type": "pause_turn"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "pause_turn")]
+#[non_exhaustive]
+pub struct BetaPauseStopDetails {
+    /// Whether this stop has a token.
+    #[wire(lazy)]
+    pub resumption: BetaStopDetailsResumption,
     pub(crate) rest: Rest,
 }
 
@@ -1255,6 +1307,16 @@ impl From<BetaRedactedThinkingBlock> for BetaRedactedThinkingBlockParam {
                 .convert(BetaRedactedThinkingBlock::SHAPE, Self::SHAPE),
         })
     }
+}
+
+/// The model's output didn't match your schema.
+///
+/// On the wire: a JSON object with `"type": "schema_enforcement_failed"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "schema_enforcement_failed")]
+#[non_exhaustive]
+pub struct BetaSchemaEnforcementFailedStopDetails {
+    pub(crate) rest: Rest,
 }
 
 /// Carried by the [`BetaContentBlockDelta::Signature`] variant.

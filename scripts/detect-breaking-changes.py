@@ -33,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 from itertools import takewhile
 from pathlib import Path
@@ -818,7 +819,8 @@ def library(package):
     )
 
 
-def read(crate, work, old=None):
+def document(crate, work):
+    """rustdoc's JSON for the crate."""
     flags = "-Zunstable-options --output-format=json --cap-lints=allow".split()
     flags.append("--document-hidden-items")
     if cargo(
@@ -833,7 +835,7 @@ def read(crate, work, old=None):
     ).returncode:
         sys.exit(f"rustdoc failed in {crate}")
     doc = work / "doc" / f"{library(package(crate, work))}.json"
-    return Api(json.loads(doc.read_text()), crate, old)
+    return json.loads(doc.read_text())
 
 
 def failing(callers, crate, old, features, crates, work):
@@ -978,9 +980,13 @@ def main():
         "--no-self-update",
     ]
     subprocess.run(install, check=True, stdout=subprocess.DEVNULL)
-    # Each writes the same file, which cargo leaves alone if the crate did not change.
-    old = read(old_crate, work / "old")
-    new = read(new_crate, work, old)
+    # Both write a file of the same name, so each has a target folder of its own.
+    with ThreadPoolExecutor() as pool:
+        old_doc, new_doc = pool.map(
+            document, (old_crate, new_crate), (work / "old", work)
+        )
+    old = Api(old_doc, old_crate, None)
+    new = Api(new_doc, new_crate, old)
     old_package, new_package = package(old_crate, work), package(new_crate, work)
     before, after = (requirements(p, old.crates) for p in (old_package, new_package))
     moved = [

@@ -398,7 +398,7 @@ pub struct Builder<P> {
     /// The default headers that came from the environment.
     headers_from_env: Vec<(String, Option<String>)>,
     pub(crate) tokens: TokenSettings,
-    config: Config,
+    pub(crate) config: Config,
     invalid_header: Option<InvalidHeader>,
     inherited_query: Vec<(String, String)>,
     #[cfg(feature = "opentelemetry-0_33")]

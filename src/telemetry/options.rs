@@ -169,7 +169,8 @@ impl Traces {
     /// [`ContentMode::MetadataOnly`].
     ///
     /// The span of a message then has the system prompt, the stop sequences, the messages and the
-    /// reply. A streamed reply is recorded only if you call [`accumulate`](crate::Call::accumulate).
+    /// reply. A streamed reply is recorded only if you call [`accumulate`](crate::Call::accumulate),
+    /// or if the call [can resume its turn](crate::ClientBuilder::beta_max_resumes).
     /// Images and documents are left out. The client keeps a copy of this content until the span ends.
     ///
     /// Unlike logs, spans do not redact secret fields in the content.

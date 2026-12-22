@@ -44,7 +44,7 @@ impl Message {
     /// ignored, because they come from a model that refused. The API rejects them in a request, so
     /// remove them from `content` before you send the message back. To find the last `fallback`
     /// block, check `kind() == "fallback"`.
-    #[must_use]
+    #[must_use = "iterators do nothing unless consumed"]
     pub fn tool_uses(&self) -> impl DoubleEndedIterator<Item = &ToolUseBlock> {
         let blocks = self.last_attempt().iter();
         blocks.filter_map(|block| match block {

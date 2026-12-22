@@ -3,7 +3,10 @@
 
 use super::*;
 
-pub use crate::helpers::messages::parsed::beta::{BetaOutputError, ParsedBetaMessage};
+pub use crate::helpers::{
+    beta::auto_resume::BetaAutoResumeContext,
+    messages::parsed::beta::{BetaOutputError, ParsedBetaMessage},
+};
 
 /// Returned by [`Messages::create`].
 ///
@@ -111,6 +114,12 @@ pub struct BetaMessage {
     /// and `cache_read_input_tokens`.
     #[wire(lazy)]
     pub usage: BetaUsage,
+    /// The block that was left out of `content` because the response stopped before the block finished.
+    /// `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming
+    /// client builds the list from the block that closes with `incomplete: true`. Do not send an item
+    /// back in a request.
+    #[wire(lazy)]
+    pub incomplete_content: Option<Vec<BetaIncompleteContentBlock>>,
     /// Changes the API made to the request's input before showing it to the model, and blocks that failed
     /// a binding check but were left unchanged: one entry per block, in request order. Two entry types
     /// today. `thinking_dropped` — a `thinking`, `redacted_thinking` or `connector_text` block from the

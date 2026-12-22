@@ -265,6 +265,8 @@ pub enum AnthropicBeta {
     McpClient2026_11_21,
     /// Wire value: `platform-efs-attestation-2026-11-05`.
     PlatformEfsAttestation2026_11_05,
+    /// Wire value: `resumption-2026-10-08`.
+    Resumption2026_10_08,
     /// Wire value: `thinking-display-titles-2026-12-01`.
     ThinkingDisplayTitles2026_12_01,
     /// Wire value: `user-profiles-billing-2026-10-01`.
@@ -344,6 +346,7 @@ impl AnthropicBeta {
             Self::GoogleManagedDataControls2026_09_01 => "google-managed-data-controls-2026-09-01",
             Self::McpClient2026_11_21 => "mcp-client-2026-11-21",
             Self::PlatformEfsAttestation2026_11_05 => "platform-efs-attestation-2026-11-05",
+            Self::Resumption2026_10_08 => "resumption-2026-10-08",
             Self::ThinkingDisplayTitles2026_12_01 => "thinking-display-titles-2026-12-01",
             Self::UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
             Self::Other(value) => value.0.as_str(),
@@ -409,6 +412,7 @@ impl AnthropicBeta {
             "google-managed-data-controls-2026-09-01",
             "mcp-client-2026-11-21",
             "platform-efs-attestation-2026-11-05",
+            "resumption-2026-10-08",
             "thinking-display-titles-2026-12-01",
             "user-profiles-billing-2026-10-01",
         ]
@@ -483,6 +487,7 @@ impl AnthropicBeta {
             }
             "mcp-client-2026-11-21" => Some(Self::McpClient2026_11_21),
             "platform-efs-attestation-2026-11-05" => Some(Self::PlatformEfsAttestation2026_11_05),
+            "resumption-2026-10-08" => Some(Self::Resumption2026_10_08),
             "thinking-display-titles-2026-12-01" => Some(Self::ThinkingDisplayTitles2026_12_01),
             "user-profiles-billing-2026-10-01" => Some(Self::UserProfilesBilling2026_10_01),
             _ => None,
@@ -583,6 +588,50 @@ pub struct BetaBillingErrorObject {
     #[wire(default = "\"Billing error\"")]
     pub message: String,
     pub(crate) rest: Rest,
+}
+
+/// Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+///
+/// On the wire: a JSON object with `"error_code": "credential_already_exists"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "credential_already_exists"))]
+#[non_exhaustive]
+pub struct BetaCredentialAlreadyExistsErrorDetails {
+    /// That credential's identifier, starting with `apc_`.
+    pub credential_id: String,
+    pub(crate) rest: Rest,
+}
+
+impl BetaCredentialAlreadyExistsErrorDetails {
+    /// Returns the `error_code` field. It is normally `credential_already_exists`, but a newer version
+    /// of the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
+    }
+}
+
+/// `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+///
+/// On the wire: a JSON object with `"error_code": "credential_host_in_use"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "credential_host_in_use"))]
+#[non_exhaustive]
+pub struct BetaCredentialHostInUseErrorDetails {
+    /// That credential's identifier, starting with `apc_`.
+    pub credential_id: String,
+    pub(crate) rest: Rest,
+}
+
+impl BetaCredentialHostInUseErrorDetails {
+    /// Returns the `error_code` field. It is normally `credential_host_in_use`, but a newer version
+    /// of the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
+    }
 }
 
 /// The type of the [`BetaMonetaryAmount::currency`] field.
@@ -2170,6 +2219,28 @@ impl std::fmt::Display for BetaConnectorRequiresSetupErrorDetailsSetup {
     #[inline]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.pad(self.as_str())
+    }
+}
+
+/// Another Bundle Domain of the Bundle has the same `match` and `action`.
+///
+/// On the wire: a JSON object with `"error_code": "domain_already_exists"`.
+#[derive(Clone, Object)]
+#[wire(reply, constant("error_code" = "domain_already_exists"))]
+#[non_exhaustive]
+pub struct BetaDomainAlreadyExistsErrorDetails {
+    /// That Bundle Domain's identifier, starting with `apr_`.
+    pub domain_id: String,
+    pub(crate) rest: Rest,
+}
+
+impl BetaDomainAlreadyExistsErrorDetails {
+    /// Returns the `error_code` field. It is normally `domain_already_exists`, but a newer version of
+    /// the API may send another value.
+    #[must_use]
+    #[inline]
+    pub fn error_code(&self) -> &str {
+        self.rest.constant(Self::SHAPE, "error_code")
     }
 }
 

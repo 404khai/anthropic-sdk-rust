@@ -297,7 +297,7 @@ fn output<'a, T, R: AsRef<str> + Clone>(
 ) -> Result<T, OutputError<R>> {
     use BetaStopReason::{
         Compaction, EndTurn, MaxTokens, ModelContextWindowExceeded, PauseTurn, Refusal,
-        SchemaEnforcementFailed, StopSequence, ToolUse,
+        SchemaEnforcementFailed, ServerTimeout, StopSequence, ToolUse,
     };
 
     let mut texts = texts.rev();
@@ -327,6 +327,7 @@ fn output<'a, T, R: AsRef<str> + Clone>(
         MaxTokens
         | ToolUse
         | PauseTurn
+        | ServerTimeout
         | ModelContextWindowExceeded
         | Compaction
         | SchemaEnforcementFailed => Err(stopped()),

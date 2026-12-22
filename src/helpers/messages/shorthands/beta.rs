@@ -38,7 +38,7 @@ impl BetaSkillParams {
 }
 
 /// Creates the params from the model's id, so that you can write
-/// `models().retrieve(Model::ClaudeOpus5_5)`.
+/// `models().retrieve(Model::ClaudeOpus5_6)`.
 impl IntoParams<ModelRetrieveParams> for Model {
     fn into_params(self) -> impl Borrow<ModelRetrieveParams> {
         ModelRetrieveParams::new(self.as_str())

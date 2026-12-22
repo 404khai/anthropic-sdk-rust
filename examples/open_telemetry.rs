@@ -27,7 +27,7 @@ async fn main() -> Result<(), anthropic::BoxError> {
     let client = Client::from_env()?;
 
     let question = MessageParam::user("Name three cats.");
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
     let reply = client.messages().create(params).await;
 
     provider.shutdown()?; // exports the remaining spans, even if the call failed

@@ -20,7 +20,7 @@ async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?;
 
     let question = MessageParam::user("Hello, Claude");
-    let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 1024);
+    let params = MessageCreateParams::new(Model::ClaudeSonnet5_6, [question], 1024);
     let message = client.messages().create(params).await?;
 
     println!("{}", message.text());

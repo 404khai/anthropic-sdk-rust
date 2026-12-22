@@ -1,6 +1,11 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
+request!(
+    bundle_create_params_request,
+    anthropic::types::beta::organization::claude_tag::bundles::BundleCreateParams,
+    r#"{"display_name":"x","description":"x","instructions":"x"}"#,
+);
 reply!(
     beta_claude_tag_bundle_reply,
     anthropic::types::beta::organization::claude_tag::bundles::BetaClaudeTagBundle,

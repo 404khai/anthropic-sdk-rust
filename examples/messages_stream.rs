@@ -18,7 +18,7 @@ use anthropic::{
 async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?;
     let question = MessageParam::user("Say hello there!");
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
 
     let mut stream = client.messages().create_stream(params).accumulate().await?;
     while let Some(event) = stream.try_next().await? {

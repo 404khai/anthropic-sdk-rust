@@ -57,6 +57,10 @@
 //! A span covers the retries of a call and the stream that it returns. Its parent is the span
 //! that is current when the call is awaited.
 //!
+//! If a call [resumes the model's turn](crate::ClientBuilder::beta_max_resumes), each request that
+//! resumes the turn has its own span. If the reply is streamed, the parent of that span is the span
+//! that is current when the stream is read.
+//!
 //! | Status | Meaning |
 //! |---|---|
 //! | `Ok` | the call succeeded, or the [raw response](crate::Call::raw) of a non-streaming call was dropped unread |

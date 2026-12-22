@@ -702,7 +702,8 @@ pub struct BetaAnalyticsUsageUsersItem {
     #[wire(required)]
     pub speed: Option<BetaAnalyticsUsageUsersItemSpeed>,
     /// Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width`
-    /// is set; without `bucket_width`, each row aggregates the full requested range.
+    /// is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and
+    /// `ending_at` each rounded down to the hour.
     #[wire(required)]
     pub starting_at: Option<Timestamp>,
     /// Total token count across all token types. This is the value the default `order_by` (`total_tokens`)

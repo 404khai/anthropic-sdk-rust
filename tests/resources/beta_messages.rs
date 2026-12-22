@@ -13,13 +13,13 @@ use anthropic::types::{
             BetaDiagnosticsParam, BetaEffortLevel, BetaFallbacksParam, BetaInputTokensClearAtLeast,
             BetaJsonOutputFormat, BetaMessageParam, BetaMessageThreadParam, BetaMetadata,
             BetaOutputConfig, BetaRequestMcpServerToolConfiguration,
-            BetaRequestMcpServerUrlDefinition, BetaSkillParams, BetaSkillParamsType, BetaSpeed,
-            BetaSummarizeCompaction, BetaTextBlockParam, BetaTextCitationParam,
-            BetaThinkingBlockBinding, BetaThinkingConfigAdaptive, BetaThinkingDisplayMode,
-            BetaThinkingPrefixMismatchBehavior, BetaTokenTaskBudget, BetaTool, BetaToolChoiceAuto,
-            BetaToolInputSchema, BetaToolUnion, MessageCountTokensParams, MessageCountTokensSystem,
-            MessageCountTokensTool, MessageCreateParams, MessageCreateServiceTier,
-            MessageCreateSystem,
+            BetaRequestMcpServerUrlDefinition, BetaResumptionEnabled, BetaSkillParams,
+            BetaSkillParamsType, BetaSpeed, BetaSummarizeCompaction, BetaTextBlockParam,
+            BetaTextCitationParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+            BetaThinkingDisplayMode, BetaThinkingPrefixMismatchBehavior, BetaTokenTaskBudget,
+            BetaTool, BetaToolChoiceAuto, BetaToolInputSchema, BetaToolUnion,
+            MessageCountTokensParams, MessageCountTokensSystem, MessageCountTokensTool,
+            MessageCreateParams, MessageCreateServiceTier, MessageCreateSystem,
         },
     },
     messages::Model,
@@ -107,6 +107,8 @@ async fn create_with_all_params() {
                     .task_budget(BetaTokenTaskBudget::new(1024).remaining(0)),
             )
             .output_format(BetaJsonOutputFormat::new(serde_json::json!({ "foo": "bar" })))
+            .resumption(BetaResumptionEnabled::new().token("token"))
+            .server_timeout_minutes(15)
             .service_tier(MessageCreateServiceTier::Auto)
             .speed(BetaSpeed::Standard)
             .stop_sequences(["string"])
@@ -247,6 +249,7 @@ async fn count_tokens_with_all_params() {
                     .task_budget(BetaTokenTaskBudget::new(1024).remaining(0)),
             )
             .output_format(BetaJsonOutputFormat::new(serde_json::json!({ "foo": "bar" })))
+            .resumption(BetaResumptionEnabled::new().token("token"))
             .speed(BetaSpeed::Standard)
             .system(
                 MessageCountTokensSystem::Blocks(

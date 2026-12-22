@@ -1155,6 +1155,7 @@ Every client method. Awaiting the call returns the listed type.
 
 | Method                           | Endpoint                                                | Returns                     |
 | -------------------------------- | ------------------------------------------------------- | --------------------------- |
+| `create(BundleCreateParams)`     | `POST /v1/organizations/claude_tag/bundles`             | `BetaClaudeTagBundle`       |
 | `retrieve(BundleRetrieveParams)` | `GET /v1/organizations/claude_tag/bundles/{bundle_id}`  | `BetaClaudeTagBundle`       |
 | `update(BundleUpdateParams)`     | `POST /v1/organizations/claude_tag/bundles/{bundle_id}` | `BetaClaudeTagBundle`       |
 | `list(BundleListParams)`         | `GET /v1/organizations/claude_tag/bundles`              | `Page<BetaClaudeTagBundle>` |
@@ -1172,6 +1173,26 @@ Every client method. Awaiting the call returns the listed type.
 | ------------------------------------ | -------------------------------------------------------------------- | --------------------------------- |
 | `retrieve(RepositoryRetrieveParams)` | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/repositories`  | `BetaClaudeTagBundleRepositories` |
 | `update(RepositoryUpdateParams)`     | `POST /v1/organizations/claude_tag/bundles/{bundle_id}/repositories` | `BetaClaudeTagBundleRepositories` |
+
+## [`client.beta().organization().claude_tag().bundles().credentials()`](src/resources/beta/organization/claude_tag/bundles/credentials.rs)
+
+| Method                               | Endpoint                                                                              | Returns                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------- | -------------------------------------- |
+| `create(CredentialCreateParams)`     | `POST /v1/organizations/claude_tag/bundles/{bundle_id}/credentials`                   | `BetaClaudeTagBundleCredential`        |
+| `retrieve(CredentialRetrieveParams)` | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`    | `BetaClaudeTagBundleCredential`        |
+| `update(CredentialUpdateParams)`     | `POST /v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`   | `BetaClaudeTagBundleCredential`        |
+| `list(CredentialListParams)`         | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/credentials`                    | `Page<BetaClaudeTagBundleCredential>`  |
+| `delete(CredentialDeleteParams)`     | `DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}` | `BetaClaudeTagDeletedBundleCredential` |
+
+## [`client.beta().organization().claude_tag().bundles().domains()`](src/resources/beta/organization/claude_tag/bundles/domains.rs)
+
+| Method                           | Endpoint                                                                      | Returns                            |
+| -------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------- |
+| `create(DomainCreateParams)`     | `POST /v1/organizations/claude_tag/bundles/{bundle_id}/domains`               | `BetaClaudeTagBundleDomain`        |
+| `retrieve(DomainRetrieveParams)` | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`    | `BetaClaudeTagBundleDomain`        |
+| `update(DomainUpdateParams)`     | `POST /v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`   | `BetaClaudeTagBundleDomain`        |
+| `list(DomainListParams)`         | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/domains`                | `Page<BetaClaudeTagBundleDomain>`  |
+| `delete(DomainDeleteParams)`     | `DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}` | `BetaClaudeTagDeletedBundleDomain` |
 
 ## [`client.beta().organization().claude_tag().bundles().targets()`](src/resources/beta/organization/claude_tag/bundles/targets.rs)
 

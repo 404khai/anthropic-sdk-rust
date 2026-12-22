@@ -1,14 +1,16 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-use serde_json::Value;
+use serde_json::{Map, json};
 
-use super::{Apply, MessageAccumulator, MessageEvent, apply_message_delta, block_at, parse_input};
+use super::{
+    Apply, MessageAccumulator, MessageEvent, apply_message_delta, block_at, parse_input, set_input,
+};
 use crate::{
     helpers::internal::json::retype,
     types::beta::messages::{
-        BetaContentBlock as Block, BetaContentBlockDelta as Delta, BetaMessage,
-        BetaMessageStreamEvent,
+        BetaContentBlock as Block, BetaContentBlockDelta as Delta, BetaIncompleteContentBlock,
+        BetaMessage, BetaMessageStreamEvent,
     },
 };
 
@@ -33,6 +35,9 @@ impl Apply for BetaMessageStreamEvent {
                 // Another model continues the reply.
                 if let Block::Fallback(block) = &block {
                     message.model.clone_from(&block.to.model);
+                }
+                if let Some(incomplete) = &mut message.incomplete_content {
+                    incomplete.clear();
                 }
                 message.content.push(block);
             }
@@ -60,6 +65,12 @@ impl Apply for BetaMessageStreamEvent {
                     _ => {}
                 }
             }
+            Self::ContentBlockStop(event) if event.incomplete == Some(true) => {
+                let block = block_at(&mut message.content, event.index)?;
+                let json = to.inputs.remove(&event.index).unwrap_or_default();
+                message.incomplete_content = Some(Vec::from_iter(to_incomplete(block, &json)));
+                message.content.remove(usize::try_from(event.index).ok()?);
+            }
             Self::ContentBlockStop(event) => {
                 let block = block_at(&mut message.content, event.index)?;
                 if let Some(json) = to.inputs.remove(&event.index) {
@@ -80,11 +91,25 @@ impl Apply for BetaMessageStreamEvent {
     }
 }
 
-fn set_input(block: &mut Block, input: Value) {
-    match block {
-        Block::ToolUse(block) => block.input = input,
-        Block::ServerToolUse(block) => block.input = input,
-        Block::McpToolUse(block) => block.input = input,
-        _ => {}
-    }
+fn to_incomplete(block: &Block, partial_json: &str) -> Option<BetaIncompleteContentBlock> {
+    let call = |kind, id| json!({ "type": kind, "tool_use_id": id, "partial_json": partial_json });
+    let changes = match block {
+        Block::Text(block) => {
+            let citations = block.citations.as_ref().filter(|list| !list.is_empty());
+            json!({ "type": "incomplete_text", "citations": citations })
+        }
+        Block::Thinking(_) => json!({ "type": "incomplete_thinking" }),
+        Block::ToolUse(block) => {
+            let mut changes = call("incomplete_tool_use", &block.id);
+            changes["toolset_name"] = json!(block.toolset_name);
+            changes
+        }
+        Block::ServerToolUse(block) => call("incomplete_server_tool_use", &block.id),
+        Block::McpToolUse(block) => call("incomplete_mcp_tool_use", &block.id),
+        _ => return None,
+    };
+    let mut fields: Map<_, _> = retype(block);
+    fields.retain(|name, _| !matches!(name.as_str(), "id" | "input" | "signature"));
+    fields.append(&mut retype(&changes));
+    Some(retype(&fields))
 }

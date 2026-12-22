@@ -26,7 +26,7 @@ async fn main() -> anthropic::Result<()> {
         DocumentBlockParam::from_file_id(&file.id).into(),
         ContentBlockParam::text("Summarize this file as a Shakespearean sonnet."),
     ]);
-    let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 1024);
+    let params = MessageCreateParams::new(Model::ClaudeSonnet5_6, [question], 1024);
     let reply = client.messages().create(params).await;
 
     let deleted = client.files().delete(file.id).await;

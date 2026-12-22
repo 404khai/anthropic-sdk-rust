@@ -14,6 +14,9 @@ use crate::{
 };
 
 #[doc(no_inline)]
+pub use crate::types::beta::BetaDomainAlreadyExistsErrorDetails;
+
+#[doc(no_inline)]
 pub use crate::types::beta::BetaPluginNotAvailableErrorDetails;
 
 #[doc(no_inline)]
@@ -39,6 +42,7 @@ pub use crate::types::beta::BetaSlackChannelSetUpSettingsRefusedErrorDetails;
 
 /// Params and responses of `client.beta().organization().claude_tag().bundles()`.
 ///
+/// - [`create`](crate::resources::beta::organization::claude_tag::bundles::Bundles::create) takes [`BundleCreateParams`](crate::types::beta::organization::claude_tag::bundles::BundleCreateParams) and returns [`BetaClaudeTagBundle`](crate::types::beta::organization::claude_tag::bundles::BetaClaudeTagBundle).
 /// - [`retrieve`](crate::resources::beta::organization::claude_tag::bundles::Bundles::retrieve) takes [`BundleRetrieveParams`](crate::types::beta::organization::claude_tag::bundles::BundleRetrieveParams) and returns [`BetaClaudeTagBundle`](crate::types::beta::organization::claude_tag::bundles::BetaClaudeTagBundle).
 /// - [`update`](crate::resources::beta::organization::claude_tag::bundles::Bundles::update) takes [`BundleUpdateParams`](crate::types::beta::organization::claude_tag::bundles::BundleUpdateParams) and returns [`BetaClaudeTagBundle`](crate::types::beta::organization::claude_tag::bundles::BetaClaudeTagBundle).
 /// - [`list`](crate::resources::beta::organization::claude_tag::bundles::Bundles::list) takes [`BundleListParams`](crate::types::beta::organization::claude_tag::bundles::BundleListParams) and returns pages of [`BetaClaudeTagBundle`](crate::types::beta::organization::claude_tag::bundles::BetaClaudeTagBundle).

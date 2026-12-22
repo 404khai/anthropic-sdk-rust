@@ -2,33 +2,59 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-echo "==> Running cargo fmt --check"
-cargo fmt --all --check
+lane=${LINT_LANE:-}
+if [ -z "$lane" ]; then
+  echo "==> Running cargo fmt --check"
+  cargo fmt --all --check
 
-echo "==> Checking license headers (./scripts/format adds them)"
-if { find . -name '*.rs' -not -path '*/target/*' -exec grep --files-without-match -xF '// SPDX-License-Identifier: Apache-2.0' {} + || true; } | grep .; then
-  exit 1
+  echo "==> Checking license headers (./scripts/format adds them)"
+  if { find . -name '*.rs' -not -path '*/target/*' -exec grep --files-without-match -xF '// SPDX-License-Identifier: Apache-2.0' {} + || true; } | grep .; then
+    exit 1
+  fi
+
+  echo "==> Checking that every locked dependency comes from crates.io"
+  if grep '^source = ' Cargo.lock | grep -vxF 'source = "registry+https://github.com/rust-lang/crates.io-index"'; then
+    exit 1
+  fi
+
+  # Each command below checks the whole crate, mostly on one core and with about 3 GB of memory, so three lanes run at once.
+  printf '%s\n' 1 2 3 | xargs -P 3 -I{} env LINT_LANE={} ./scripts/lint
+  exit
 fi
 
-echo "==> Checking that every locked dependency comes from crates.io"
-if grep '^source = ' Cargo.lock | grep -vxF 'source = "registry+https://github.com/rust-lang/crates.io-index"'; then
-  exit 1
-fi
+# Cargo runs only one build at a time in each target directory. The first lane has the usual one.
+[ "$lane" = 1 ] || export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-target}/lint-$lane
 
-echo "==> Running cargo clippy"
-cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+run() {
+  local label=$1
+  shift
+  echo "==> Running $label"
+  # A shell loop, because some awks hold back their output until the command ends.
+  "$@" 2>&1 | while IFS= read -r line || [ -n "$line" ]; do printf '[%s] %s\n' "$label" "$line"; done
+}
 
-# The core has to build without reqwest and tokio.
-echo "==> Running cargo clippy without default features"
-cargo clippy --locked --all-targets --no-default-features --features "test-util,admin,managed-agents" -- -D warnings
-# A program on tokio with a custom HTTP client.
-echo "==> Running cargo clippy with rt-tokio only"
-cargo clippy --locked --all-targets --no-default-features --features "rt-tokio,admin,managed-agents" -- -D warnings
-
-# All features together select native-tls, so rustls needs separate runs.
-echo "==> Running cargo clippy with each rustls provider"
-cargo clippy --locked --lib -- -D warnings
-cargo clippy --locked --lib --no-default-features --features rustls-no-provider -- -D warnings
-
-echo "==> Running cargo doc (warnings are errors)"
-RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --document-private-items --all-features
+case $lane in
+  1)
+    run "cargo clippy" cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+    # Its warnings are errors.
+    run "cargo doc" env RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --document-private-items --all-features
+    ;;
+  2)
+    # The core has to build without reqwest and tokio.
+    run "cargo clippy without default features" \
+      cargo clippy --locked --all-targets --no-default-features --features "test-util,admin,managed-agents" -- -D warnings
+    # All features together select native-tls, so rustls needs separate runs, here and in the third lane.
+    run "cargo clippy with rustls" cargo clippy --locked --lib -- -D warnings
+    ;;
+  3)
+    # A program on tokio with a custom HTTP client.
+    run "cargo clippy with rt-tokio only" \
+      cargo clippy --locked --all-targets --no-default-features --features "rt-tokio,admin,managed-agents" -- -D warnings
+    run "cargo clippy with rustls and no provider" \
+      cargo clippy --locked --lib --no-default-features --features rustls-no-provider -- -D warnings
+    ;;
+  *)
+    echo "LINT_LANE is for this script's own use: unset it" >&2
+    exit 1
+    ;;
+esac

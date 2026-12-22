@@ -518,3 +518,13 @@ impl From<BetaServerToolCaller20260120> for BetaToolUseCaller {
         Self::CodeExecution20260120(value)
     }
 }
+
+/// The model called one or more tools.
+///
+/// On the wire: a JSON object with `"type": "tool_use"`.
+#[derive(Clone, Object)]
+#[wire(reply, tag = "tool_use")]
+#[non_exhaustive]
+pub struct BetaToolUseStopDetails {
+    pub(crate) rest: Rest,
+}

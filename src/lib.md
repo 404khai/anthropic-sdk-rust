@@ -22,7 +22,7 @@ async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?; // reads ANTHROPIC_API_KEY
 
     let params = MessageCreateParams::new(
-        Model::ClaudeOpus5_5,
+        Model::ClaudeOpus5_6,
         [MessageParam::user("Hello, Claude")],
         1024,
     );

@@ -201,11 +201,11 @@ impl Apply for MessageStreamEvent {
     }
 }
 
-fn set_input(block: &mut Block, input: Value) {
-    match block {
-        Block::ToolUse(block) => block.input = input,
-        Block::ServerToolUse(block) => block.input = input,
-        _ => {}
+fn set_input<B: Wire>(block: &mut B, input: Value) {
+    let mut fields = block.view().to_value();
+    if let Some(field) = fields.get_mut("input") {
+        *field = input;
+        *block = wire::from_value(fields);
     }
 }
 

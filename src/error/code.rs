@@ -64,6 +64,10 @@ pub enum ErrorCode {
     ///
     /// Status 400, code `bundle_attachment_not_supported`.
     BundleAttachmentNotSupported,
+    /// The organization has reached the limit on Bundles.
+    ///
+    /// Status 400, code `bundle_limit_exceeded`.
+    BundleLimitExceeded,
     /// This Bundle is managed in claude.ai and can't be changed through the API.
     ///
     /// Status 400, code `bundle_on_call`.
@@ -119,6 +123,11 @@ pub enum ErrorCode {
     ///
     /// Status 400, code `claude_code_version_too_old`.
     ClaudeCodeVersionTooOld,
+    /// Bundle Credentials are not enabled for the organization. An organization owner can delete the
+    /// credential in claude.ai.
+    ///
+    /// Status 403, code `claude_tag_credentials_not_enabled`.
+    ClaudeTagCredentialsNotEnabled,
     /// Changes through the Claude Tag API are not enabled for the organization.
     ///
     /// Status 403, code `claude_tag_writes_not_enabled`.
@@ -242,11 +251,53 @@ pub enum ErrorCode {
     ///
     /// Status 429, code `contract_spend_limit_reached`.
     ContractSpendLimitReached,
+    /// Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+    ///
+    /// Status 409, code `credential_already_exists`.
+    CredentialAlreadyExists,
+    /// The update lets the credential match a request that it did not match before, or changes a setting
+    /// in `auth`, and leaves the secret out.
+    ///
+    /// Status 400, code `credential_auth_required`.
+    CredentialAuthRequired,
+    /// `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+    ///
+    /// Status 409, code `credential_host_in_use`.
+    CredentialHostInUse,
+    /// The request includes a host that no credential may reach.
+    ///
+    /// Status 400, code `credential_host_not_allowed`.
+    CredentialHostNotAllowed,
+    /// The organization has a network rule that blocks requests to a host in the request or requires
+    /// approval for them.
+    ///
+    /// Status 400, code `credential_host_restricted`.
+    CredentialHostRestricted,
+    /// The Bundle holds as many credentials as it can. Only a create returns this.
+    ///
+    /// Status 400, code `credential_limit_exceeded`.
+    CredentialLimitExceeded,
+    /// The credential is read-only: it is changed in claude.ai.
+    ///
+    /// Status 400, code `credential_read_only`.
+    CredentialReadOnly,
     /// The request's PDFs hold too much text, or its cited documents and web search results could be
     /// split into too many sentences. Send less text.
     ///
     /// Status 400, code `document_text_limit_exceeded`.
     DocumentTextLimitExceeded,
+    /// Another Bundle Domain of the Bundle has the same `match` and `action`.
+    ///
+    /// Status 409, code `domain_already_exists`.
+    DomainAlreadyExists,
+    /// The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+    ///
+    /// Status 400, code `domain_limit_exceeded`.
+    DomainLimitExceeded,
+    /// The Bundle Domain is read-only.
+    ///
+    /// Status 400, code `domain_read_only`.
+    DomainReadOnly,
     /// The version's file has been retired. List the versions again and download the newest.
     ///
     /// Status 404, code `eligibility_list_file_retired`.
@@ -652,6 +703,32 @@ pub enum ErrorCode {
     ///
     /// Status 400, code `request_json_values_limit_exceeded`.
     RequestJsonValuesLimitExceeded,
+    /// The request differs from the paused request in a field that it must keep, or the blocks you appended
+    /// are not the complete blocks returned before the pause. The message names the first field that
+    /// differs. Send the same value, or the complete blocks.
+    ///
+    /// Status 400, code `resumption_request_changed`.
+    ResumptionRequestChanged,
+    /// The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send
+    /// the same request again.
+    ///
+    /// Status 529, code `resumption_token_check_unavailable`.
+    ResumptionTokenCheckUnavailable,
+    /// `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused
+    /// response, unchanged.
+    ///
+    /// Status 400, code `resumption_token_invalid`.
+    ResumptionTokenInvalid,
+    /// With `resumption` enabled, only a token can continue this response. Send the token from the paused
+    /// response. If it has no token, start a new turn or disable `resumption`.
+    ///
+    /// Status 400, code `resumption_token_required`.
+    ResumptionTokenRequired,
+    /// The request could not continue from `resumption.token`. To start a new turn, remove the token
+    /// and the blocks you appended, or on a Thread, create a new Thread.
+    ///
+    /// Status 400, code `resumption_token_unusable`.
+    ResumptionTokenUnusable,
     /// The request came from a Claude sandbox with restricted network access, which is not allowed to
     /// make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
     ///
@@ -961,6 +1038,7 @@ impl ErrorCode {
             Self::BlockNotRecorded => "block_not_recorded",
             Self::BlockNotRemoved => "block_not_removed",
             Self::BundleAttachmentNotSupported => "bundle_attachment_not_supported",
+            Self::BundleLimitExceeded => "bundle_limit_exceeded",
             Self::BundleOnCall => "bundle_on_call",
             Self::CannotInviteEmailsWithUnverifiedDomains => {
                 "cannot_invite_emails_with_unverified_domains"
@@ -975,6 +1053,7 @@ impl ErrorCode {
             Self::ChangeOutcomeUnknown => "change_outcome_unknown",
             Self::ClaudeCodeKeyCreatorNotMember => "claude_code_key_creator_not_member",
             Self::ClaudeCodeVersionTooOld => "claude_code_version_too_old",
+            Self::ClaudeTagCredentialsNotEnabled => "claude_tag_credentials_not_enabled",
             Self::ClaudeTagWritesNotEnabled => "claude_tag_writes_not_enabled",
             Self::CmekContextUnavailable => "cmek_context_unavailable",
             Self::CmekFeatureUnsupported => "cmek_feature_unsupported",
@@ -1002,7 +1081,17 @@ impl ErrorCode {
             Self::ConnectorRequiresSetup => "connector_requires_setup",
             Self::ConnectorUnavailable => "connector_unavailable",
             Self::ContractSpendLimitReached => "contract_spend_limit_reached",
+            Self::CredentialAlreadyExists => "credential_already_exists",
+            Self::CredentialAuthRequired => "credential_auth_required",
+            Self::CredentialHostInUse => "credential_host_in_use",
+            Self::CredentialHostNotAllowed => "credential_host_not_allowed",
+            Self::CredentialHostRestricted => "credential_host_restricted",
+            Self::CredentialLimitExceeded => "credential_limit_exceeded",
+            Self::CredentialReadOnly => "credential_read_only",
             Self::DocumentTextLimitExceeded => "document_text_limit_exceeded",
+            Self::DomainAlreadyExists => "domain_already_exists",
+            Self::DomainLimitExceeded => "domain_limit_exceeded",
+            Self::DomainReadOnly => "domain_read_only",
             Self::EligibilityListFileRetired => "eligibility_list_file_retired",
             Self::EligibilityListNotFound => "eligibility_list_not_found",
             Self::EmailDomainNotAllowed => "email_domain_not_allowed",
@@ -1093,6 +1182,11 @@ impl ErrorCode {
             Self::RequestBodyTimeout => "request_body_timeout",
             Self::RequestBodyTooLargeAfterDecoding => "request_body_too_large_after_decoding",
             Self::RequestJsonValuesLimitExceeded => "request_json_values_limit_exceeded",
+            Self::ResumptionRequestChanged => "resumption_request_changed",
+            Self::ResumptionTokenCheckUnavailable => "resumption_token_check_unavailable",
+            Self::ResumptionTokenInvalid => "resumption_token_invalid",
+            Self::ResumptionTokenRequired => "resumption_token_required",
+            Self::ResumptionTokenUnusable => "resumption_token_unusable",
             Self::SandboxEgressRestricted => "sandbox_egress_restricted",
             Self::ScanFailed => "scan_failed",
             Self::ScanPending => "scan_pending",
@@ -1172,6 +1266,7 @@ impl ErrorCode {
             "block_not_recorded",
             "block_not_removed",
             "bundle_attachment_not_supported",
+            "bundle_limit_exceeded",
             "bundle_on_call",
             "cannot_invite_emails_with_unverified_domains",
             "cannot_remove_last_member",
@@ -1184,6 +1279,7 @@ impl ErrorCode {
             "change_outcome_unknown",
             "claude_code_key_creator_not_member",
             "claude_code_version_too_old",
+            "claude_tag_credentials_not_enabled",
             "claude_tag_writes_not_enabled",
             "cmek_context_unavailable",
             "cmek_feature_unsupported",
@@ -1211,7 +1307,17 @@ impl ErrorCode {
             "connector_requires_setup",
             "connector_unavailable",
             "contract_spend_limit_reached",
+            "credential_already_exists",
+            "credential_auth_required",
+            "credential_host_in_use",
+            "credential_host_not_allowed",
+            "credential_host_restricted",
+            "credential_limit_exceeded",
+            "credential_read_only",
             "document_text_limit_exceeded",
+            "domain_already_exists",
+            "domain_limit_exceeded",
+            "domain_read_only",
             "eligibility_list_file_retired",
             "eligibility_list_not_found",
             "email_domain_not_allowed",
@@ -1298,6 +1404,11 @@ impl ErrorCode {
             "request_body_timeout",
             "request_body_too_large_after_decoding",
             "request_json_values_limit_exceeded",
+            "resumption_request_changed",
+            "resumption_token_check_unavailable",
+            "resumption_token_invalid",
+            "resumption_token_required",
+            "resumption_token_unusable",
             "sandbox_egress_restricted",
             "scan_failed",
             "scan_pending",
@@ -1379,6 +1490,7 @@ impl ErrorCode {
             "block_not_recorded" => Some(Self::BlockNotRecorded),
             "block_not_removed" => Some(Self::BlockNotRemoved),
             "bundle_attachment_not_supported" => Some(Self::BundleAttachmentNotSupported),
+            "bundle_limit_exceeded" => Some(Self::BundleLimitExceeded),
             "bundle_on_call" => Some(Self::BundleOnCall),
             "cannot_invite_emails_with_unverified_domains" => {
                 Some(Self::CannotInviteEmailsWithUnverifiedDomains)
@@ -1393,6 +1505,7 @@ impl ErrorCode {
             "change_outcome_unknown" => Some(Self::ChangeOutcomeUnknown),
             "claude_code_key_creator_not_member" => Some(Self::ClaudeCodeKeyCreatorNotMember),
             "claude_code_version_too_old" => Some(Self::ClaudeCodeVersionTooOld),
+            "claude_tag_credentials_not_enabled" => Some(Self::ClaudeTagCredentialsNotEnabled),
             "claude_tag_writes_not_enabled" => Some(Self::ClaudeTagWritesNotEnabled),
             "cmek_context_unavailable" => Some(Self::CmekContextUnavailable),
             "cmek_feature_unsupported" => Some(Self::CmekFeatureUnsupported),
@@ -1420,7 +1533,17 @@ impl ErrorCode {
             "connector_requires_setup" => Some(Self::ConnectorRequiresSetup),
             "connector_unavailable" => Some(Self::ConnectorUnavailable),
             "contract_spend_limit_reached" => Some(Self::ContractSpendLimitReached),
+            "credential_already_exists" => Some(Self::CredentialAlreadyExists),
+            "credential_auth_required" => Some(Self::CredentialAuthRequired),
+            "credential_host_in_use" => Some(Self::CredentialHostInUse),
+            "credential_host_not_allowed" => Some(Self::CredentialHostNotAllowed),
+            "credential_host_restricted" => Some(Self::CredentialHostRestricted),
+            "credential_limit_exceeded" => Some(Self::CredentialLimitExceeded),
+            "credential_read_only" => Some(Self::CredentialReadOnly),
             "document_text_limit_exceeded" => Some(Self::DocumentTextLimitExceeded),
+            "domain_already_exists" => Some(Self::DomainAlreadyExists),
+            "domain_limit_exceeded" => Some(Self::DomainLimitExceeded),
+            "domain_read_only" => Some(Self::DomainReadOnly),
             "eligibility_list_file_retired" => Some(Self::EligibilityListFileRetired),
             "eligibility_list_not_found" => Some(Self::EligibilityListNotFound),
             "email_domain_not_allowed" => Some(Self::EmailDomainNotAllowed),
@@ -1515,6 +1638,11 @@ impl ErrorCode {
             "request_body_timeout" => Some(Self::RequestBodyTimeout),
             "request_body_too_large_after_decoding" => Some(Self::RequestBodyTooLargeAfterDecoding),
             "request_json_values_limit_exceeded" => Some(Self::RequestJsonValuesLimitExceeded),
+            "resumption_request_changed" => Some(Self::ResumptionRequestChanged),
+            "resumption_token_check_unavailable" => Some(Self::ResumptionTokenCheckUnavailable),
+            "resumption_token_invalid" => Some(Self::ResumptionTokenInvalid),
+            "resumption_token_required" => Some(Self::ResumptionTokenRequired),
+            "resumption_token_unusable" => Some(Self::ResumptionTokenUnusable),
             "sandbox_egress_restricted" => Some(Self::SandboxEgressRestricted),
             "scan_failed" => Some(Self::ScanFailed),
             "scan_pending" => Some(Self::ScanPending),
@@ -1648,6 +1776,7 @@ impl ErrorCode {
             | Self::AvailableToolsLimitExceeded
             | Self::BaaConfirmationRequired
             | Self::BundleAttachmentNotSupported
+            | Self::BundleLimitExceeded
             | Self::BundleOnCall
             | Self::CannotInviteEmailsWithUnverifiedDomains
             | Self::CannotRemoveLastMember
@@ -1675,7 +1804,14 @@ impl ErrorCode {
             | Self::ConnectorRequestDenied
             | Self::ConnectorRequiresSetup
             | Self::ConnectorUnavailable
+            | Self::CredentialAuthRequired
+            | Self::CredentialHostNotAllowed
+            | Self::CredentialHostRestricted
+            | Self::CredentialLimitExceeded
+            | Self::CredentialReadOnly
             | Self::DocumentTextLimitExceeded
+            | Self::DomainLimitExceeded
+            | Self::DomainReadOnly
             | Self::EmailDomainNotAllowed
             | Self::EnvironmentArchived
             | Self::ExternalKeyInWorkspacePolicy
@@ -1734,6 +1870,10 @@ impl ErrorCode {
             | Self::RequestBodyEncodingUnsupported
             | Self::RequestBodyTimeout
             | Self::RequestJsonValuesLimitExceeded
+            | Self::ResumptionRequestChanged
+            | Self::ResumptionTokenInvalid
+            | Self::ResumptionTokenRequired
+            | Self::ResumptionTokenUnusable
             | Self::ScanFailed
             | Self::SettingsDocumentLimitExceeded
             | Self::SettingsHistoryLimitExceeded
@@ -1780,6 +1920,7 @@ impl ErrorCode {
             | Self::CannotSignOutMembershipAdmin
             | Self::CannotSignOutOwner
             | Self::CannotSignOutPrivilegedMember
+            | Self::ClaudeTagCredentialsNotEnabled
             | Self::ClaudeTagWritesNotEnabled
             | Self::ComplianceConfigurationRestricted
             | Self::EnvironmentCreateDisabled
@@ -1805,6 +1946,9 @@ impl ErrorCode {
             | Self::SlackChannelSetUpEnvironmentNotFound
             | Self::ThreadNotFound => 404,
             Self::ConcurrentMembershipChange
+            | Self::CredentialAlreadyExists
+            | Self::CredentialHostInUse
+            | Self::DomainAlreadyExists
             | Self::ExternalKeyChanged
             | Self::GcpProjectControlledByAnotherOrganization
             | Self::IpAllowlistBusy
@@ -1834,7 +1978,7 @@ impl ErrorCode {
             | Self::RegistrationPending
             | Self::StorageNotReady
             | Self::WorkspaceCreatedIncomplete => 503,
-            Self::CompactionUnavailable => 529,
+            Self::CompactionUnavailable | Self::ResumptionTokenCheckUnavailable => 529,
             Self::Unknown(_) => return None,
         };
         http::StatusCode::from_u16(status).ok()
